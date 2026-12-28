@@ -1,0 +1,15 @@
+partdown 2
+part "뒤쪽 받침 링" {
+  material "7075-T6"
+  color "#4a4e53"
+  made by machine
+  or made by print(process: "SLM") then machine
+  // 덮개 원통 위에서 돌면서 반대쪽을 받친다
+  sketch plan on xy(0.05) {
+    outline = circle(r: 7.95) + slot(from: [0, 0], to: [10, 0], width: 9.6) + rect(5.4, 9.6, center: [11.7, 0], corner: 1.4) - circle(r: 7.35)
+  }
+  arm = extrude(plan, 1.1)
+  screws = hole(arm.bottom, at: [[12, -2.8], [12, 2.8]], d: 1.75, countersink_d: 2.9)
+  frame screw_seats = axis(screws, at: arm.bottom)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

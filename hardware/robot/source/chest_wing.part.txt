@@ -1,0 +1,41 @@
+partdown 2
+part "어깨판" {
+  material "PA12"
+  color "#F0ECE5"
+  mass 80 g
+  made by injection_mold then coat
+  or made by print(process: "SLS"), material "PA12"
+  or made by print, material "ABS"
+  // 얇은 흰 판의 겉면
+  let plate_s = [1374, 1366, 1357, 1349, 1341, 1332, 1318, 1300, 1280, 1261, 1244, 1226, 1204, 1172, 1135, 1100, 1070]
+  let plate_w = [54.57, 66.58, 89, 117.23, 145.99, 167.08, 179.36, 182.85, 181.48, 173, 160.45, 147.5, 136.5, 126, 117, 109.81, 104.76]
+  let plate_f = [48.95, 53.08, 59, 66.12, 72.54, 78.81, 85.12, 90.72, 95.62, 97.9, 98.54, 98.5, 97.5, 95, 91, 87.08, 83.93]
+  let plate_b = [52.65, 58.63, 67, 75.05, 81.72, 86.28, 90.55, 94.5, 96.82, 96.85, 95.86, 94.5, 92.5, 90, 87, 84.57, 83.01]
+  let plate_q = [0.04, 0.05, 0.08, 0.11, 0.13, 0.13, 0.14, 0.15, 0.16, 0.17, 0.18, 0.18, 0.17, 0.15, 0.13, 0.12, 0.12]
+  let plate_t = [0, 7.5, 15, 22.5, 30, 37.5, 45, 52.5, 60, 67.5, 75, 82.5, 90, 97.5, 105, 112.5, 120, 127.5, 135, 142.5, 150, 157.5, 165, 172.5, 180, 187.5, 195, 202.5, 210, 217.5, 225, 232.5, 240, 247.5, 255, 262.5, 270, 277.5, 285, 292.5, 300, 307.5, 315, 322.5, 330, 337.5, 345, 352.5, 360]
+  let plate_curves = plot(i, from: 0, to: 16, count: 17, at: plot(j, from: 0, to: 48, count: 49, at: [0 + (plate_w[i] + 3.2) * cos(plate_t[j] * 1 deg) * (1 + plate_q[i] * sin(plate_t[j] * 1 deg) * sin(plate_t[j] * 1 deg)), (max(0, sin(plate_t[j] * 1 deg)) * (plate_b[i] + 3.2) + min(0, sin(plate_t[j] * 1 deg)) * (plate_f[i] + 3.2)) * (1 + plate_q[i] * cos(plate_t[j] * 1 deg) * cos(plate_t[j] * 1 deg)), plate_s[i]]))
+  plate = sew([plate_curves])
+  // 안쪽을 비워 얇은 판으로 만듭니다
+  let plate_in_s = [1377.5, 1366, 1357, 1349, 1341, 1332, 1318, 1300, 1280, 1261, 1244, 1226, 1204, 1172, 1135, 1100, 1066]
+  let plate_in_w = [50.56, 66.58, 89, 117.23, 145.99, 167.08, 179.36, 182.85, 181.48, 173, 160.45, 147.5, 136.5, 126, 117, 109.81, 104.18]
+  let plate_in_f = [47.24, 53.08, 59, 66.12, 72.54, 78.81, 85.12, 90.72, 95.62, 97.9, 98.54, 98.5, 97.5, 95, 91, 87.08, 83.53]
+  let plate_in_b = [50.33, 58.63, 67, 75.05, 81.72, 86.28, 90.55, 94.5, 96.82, 96.85, 95.86, 94.5, 92.5, 90, 87, 84.57, 82.83]
+  let plate_in_q = [0.03, 0.05, 0.08, 0.11, 0.13, 0.13, 0.14, 0.15, 0.16, 0.17, 0.18, 0.18, 0.17, 0.15, 0.13, 0.12, 0.11]
+  let plate_in_t = [0, 7.5, 15, 22.5, 30, 37.5, 45, 52.5, 60, 67.5, 75, 82.5, 90, 97.5, 105, 112.5, 120, 127.5, 135, 142.5, 150, 157.5, 165, 172.5, 180, 187.5, 195, 202.5, 210, 217.5, 225, 232.5, 240, 247.5, 255, 262.5, 270, 277.5, 285, 292.5, 300, 307.5, 315, 322.5, 330, 337.5, 345, 352.5, 360]
+  let plate_in_curves = plot(i, from: 0, to: 16, count: 17, at: plot(j, from: 0, to: 48, count: 49, at: [0 + (plate_in_w[i] + 0.2) * cos(plate_in_t[j] * 1 deg) * (1 + plate_in_q[i] * sin(plate_in_t[j] * 1 deg) * sin(plate_in_t[j] * 1 deg)), (max(0, sin(plate_in_t[j] * 1 deg)) * (plate_in_b[i] + 0.2) + min(0, sin(plate_in_t[j] * 1 deg)) * (plate_in_f[i] + 0.2)) * (1 + plate_in_q[i] * cos(plate_in_t[j] * 1 deg) * cos(plate_in_t[j] * 1 deg)), plate_in_s[i]]))
+  plate_in = cut(sew: [plate_in_curves])
+  side = cut(above: yz(151.9))
+  other = cut(below: yz(-151.9))
+  // 쇄골에서 옆구리로 흐르는 선 위쪽
+  sketch front_view_plan on xz { outline = path([35.6, 1395], line([35.6, 1361.4]), spline([[57.6, 1310.6], [88.5, 1266.8], [130.8, 1230.8]]), line([134, 1236]), spline([[142, 1246], [152, 1256.5]]), line([152, 1395])) }
+  front_view = cut(front_view_plan, outside: true)
+  sketch neck_plan on xz(200) { v = polygon([[-70, 1392], [-46, 1364], [0, 1350], [46, 1364], [70, 1392]]) }
+  neck_line = cut(neck_plan, depth: 200)
+  sketch neck_hole_plan on xy(1400) { outline = circle(r: 47.5, center: [0, 0]) }
+  neck_hole = cut(neck_hole_plan, depth: 60)
+  // 팔이 들어가는 자리
+  sketch dome_plan on xz { half = path([180, 1232.2], arc([180, 1347.8], through: [237.8, 1290])) }
+  dome = cut(dome_plan, axis: y, at: 180)
+  frame pitch = place(origin: [0, 0, 992], z: [1, 0, 0], x: [0, -1, 0])
+  frame pitch_r = place(origin: [0, 0, 992], z: [-1, 0, 0], x: [0, -1, 0])
+}

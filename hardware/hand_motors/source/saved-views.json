@@ -1,0 +1,22 @@
+{
+ "views": [
+  {
+   "name": "펼친 모습",
+   "look": "home",
+   "explode": 0.75
+  },
+  {
+   "name": "가로 단면",
+   "look": "right",
+   "section": {
+    "axis": "x",
+    "at": 0.27
+   }
+  },
+  {
+   "name": "속이 비치게",
+   "look": "home",
+   "ghost": true
+  }
+ ]
+}

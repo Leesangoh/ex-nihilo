@@ -1,0 +1,206 @@
+{
+ "use": [
+  "wrist bend and sideways x4 (two per forearm, working together)"
+ ],
+ "kind": "hollow motor, ball nut in the rotor, 6 mm screw goes through the middle and moves without turning. No planetary gear",
+ "artifact": "1cd454dc-7928-47e3-a091-cb6cd2dc3096",
+ "outer_d": 25,
+ "body_d": 25,
+ "length": 51.5,
+ "screw": {
+  "d": 6,
+  "lead_mm": 1,
+  "stroke_mm": [
+   -11.5,
+   12
+  ],
+  "thread_into_piston": "5 mm end with a 3 mm cross pin"
+ },
+ "centre_bore_d": 6.9,
+ "mounting": {
+  "face": "bottom, screw side",
+  "holes": "4 x M2.5 on 20 mm circle, start 45 deg",
+  "longest_bolt_into_motor_mm": 3.4
+ },
+ "force_N": {
+  "peak_3s": 870,
+  "peak_3s_heat_limit": 1151,
+  "ten_s": 630,
+  "continuous_60C_case": 204,
+  "basis": "winding 60 to 130 C for 3 s and 10 s; continuous: 3.5 W per motor into the forearm skin at a 60 C case in 25 C air, 3 K/W winding to case (both assumed). The peak is cut to 870 N, which gives 11 Nm at the wrist"
+ },
+ "motor_torque_Nm": {
+  "peak": 0.169,
+  "continuous": 0.0396
+ },
+ "force_N_per_motor_Nm": 5152.0,
+ "screw_efficiency_assumed": 0.82,
+ "speed_mm_s": {
+  "no_load": 160.0,
+  "at_peak": 121.0
+ },
+ "rpm": {
+  "no_load": 9587.0,
+  "at_peak": 7257.0
+ },
+ "slots_poles": "12 / 10",
+ "stack_mm": 24,
+ "pole_pairs": 5,
+ "turns_per_tooth": 21,
+ "wire_d_mm": 0.33,
+ "Kt_Nm_per_A": 0.0393,
+ "R_phase_20C_ohm": 1.1,
+ "L_phase_mH": 0.18,
+ "phase_current_A_peak": 4.3,
+ "phase_current_A_continuous": 1.01,
+ "Km_100C": 0.0209,
+ "copper_loss_W_at_peak": 65.0,
+ "electrical_Hz_at_peak": 605.0,
+ "winding_rise_K": {
+  "three_s_870N": 40.0,
+  "ten_s_630N": 70
+ },
+ "flux_T": {
+  "gap": 0.94,
+  "tooth": 1.55,
+  "yoke": 0.77
+ },
+ "air_gap_shear_kPa": 20.4,
+ "rotor_inertia": 1.18e-06,
+ "screw_load": {
+  "ball_pressure_MPa_at_870N": 3384.0,
+  "allowed_MPa": 4000,
+  "static_rating_N": 1437.0,
+  "static_factor": 1.65,
+  "core_stress_MPa": 41.0,
+  "basis": "Hertz with 80 balls of 0.8 mm, load shared with a factor 1.2; no maker data"
+ },
+ "thrust_bearings": "pair of 71801 (12 x 21 x 5), 25 deg contact angle",
+ "top_bearing": "6700 (10 x 15 x 3)",
+ "mass": 0.109,
+ "mass_screw": 0.0081,
+ "bus_V": 48,
+ "backdrivable": "expected with a ball screw of 1 mm lead at 82 %, not tested",
+ "holds_when_power_is_off": false,
+ "used": 4,
+ "at_wrist": {
+  "note": "two motors of one forearm together, robot joint angles in deg, calculated",
+  "peak_3s_Nm": {
+   "pitch_at": {
+    "-60": 11.1,
+    "-45": 16.5,
+    "-30": 20.4,
+    "0": 22.9,
+    "30": 19.0,
+    "45": 15.4,
+    "60": 11.1
+   },
+   "side_at_pitch_0": {
+    "0": 14.3,
+    "10": 13.8,
+    "20": 13.0,
+    "35": 11.0
+   },
+   "side_at_pitch": {
+    "-60": 8.0,
+    "-45": 11.2,
+    "-30": 13.4,
+    "30": 11.2,
+    "45": 8.7,
+    "60": 5.9
+   }
+  },
+  "ten_s_Nm": {
+   "pitch_at": {
+    "-60": 8.0,
+    "-45": 11.9,
+    "-30": 14.8,
+    "0": 16.6,
+    "30": 13.8,
+    "45": 11.1,
+    "60": 8.1
+   },
+   "side_at_pitch_0": {
+    "0": 10.4,
+    "10": 10.0,
+    "20": 9.4,
+    "35": 8.0
+   },
+   "side_at_pitch": {
+    "-60": 5.8,
+    "-45": 8.1,
+    "-30": 9.7,
+    "30": 8.1,
+    "45": 6.3,
+    "60": 4.2
+   }
+  },
+  "continuous_Nm": {
+   "pitch_at": {
+    "-60": 2.6,
+    "-45": 3.9,
+    "-30": 4.8,
+    "0": 5.4,
+    "30": 4.4,
+    "45": 3.6,
+    "60": 2.6
+   },
+   "side_at_pitch_0": {
+    "0": 3.4,
+    "10": 3.2,
+    "20": 3.0,
+    "35": 2.6
+   },
+   "side_at_pitch": {
+    "-60": 1.9,
+    "-45": 2.6,
+    "-30": 3.1,
+    "30": 2.6,
+    "45": 2.0,
+    "60": 1.4
+   }
+  },
+  "speed_rad_s": {
+   "pitch": {
+    "no_load": 12.1,
+    "at_peak": 9.2
+   },
+   "side": {
+    "no_load": 18.8,
+    "at_peak": 14.2
+   },
+   "basis": "at the angle where the rods must move fastest"
+  },
+  "reflected_inertia": {
+   "pitch": 0.0161,
+   "side": 0.0063
+  },
+  "motor_turns_per_joint_turn": {
+   "pitch": 82.6,
+   "side": 51.7
+  }
+ },
+ "rod_model": {
+  "units": "mm, robot axes at zero: x left, y back, z up, wrist centre is 0",
+  "piston_x": [
+   12.7,
+   -12.7
+  ],
+  "piston_y": 0,
+  "piston_z_at_zero": 74.774,
+  "hand_eye_at_zero": [
+   [
+    8.3,
+    -12.951,
+    1.133
+   ],
+   [
+    -8.3,
+    -12.951,
+    1.133
+   ]
+  ],
+  "rod_length": 74.9,
+  "use": "piston height from the hand pose gives z(pitch, side); joint torque = J^T x rod force, each force within the limits above"
+ }
+}

@@ -1,0 +1,11 @@
+partdown 2
+part "목 가로 볼트 2개" {
+  material "alloy steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
+  color "#5C6066"
+  mass 5 g
+  bought
+  designation "ISO 4762 M4x25 10.9 with lock nut, 2 pcs"
+  sketch a_plan on yz(-14.8) { outline = circle(r: 2, center: [0, 1381]) + circle(r: 2, center: [0, 1390]) }
+  a = extrude(a_plan, 29.6)
+  frame neck_axis = place(origin: [0, 0, 1380], z: [0, 0, 1], x: [0, -1, 0])
+}

@@ -1,0 +1,46 @@
+partdown 2
+part "위팔 윗부분" {
+  material "7075-T6"
+  color "#383B3F"
+  made by machine then "knit cover"
+  or made by cast then "knit cover", material "6061-T6"
+  // why: 오른쪽은 같은 모터를 쓰므로 나사 자리만 30도 돌립니다
+  param hand: count = 0 in 0..1 "왼쪽 0, 오른쪽 1"
+  // 회전 액추에이터를 감싸는 둥근 통, 흰 소매가 이 둘레를 돕니다
+  sketch core_plan on xy(1180) { outline = circle(r: 44.9, center: [200, 0]) }
+  core = extrude(core_plan, 56.4)
+  // 팔 회전 베어링 안쪽 고리가 앉는 목
+  sketch sleeve_plan on xy(1168.8) { outline = circle(r: 35, center: [200, 0]) }
+  sleeve = extrude(sleeve_plan, 13.2)
+  sketch shoulder_step_plan on xy(1178.95) { outline = circle(r: 39, center: [200, 0]) }
+  shoulder_step = extrude(shoulder_step_plan, 3.05)
+  // 도는 바깥 고리를 비켜 갑니다
+  sketch relief_plan on xy(1180.7) { outline = circle(r: 50, center: [200, 0]) - circle(r: 39.2, center: [200, 0]) }
+  relief = cut(relief_plan, depth: 2)
+  // 어깨 공 자리
+  sketch socket_plan on xz { half = path([200, 1235.6], arc([200, 1344.4], through: [254.4, 1290])) }
+  socket = cut(socket_plan, axis: y, at: 200)
+  // 가슴 옆이 도는 자리
+  sketch notch_plan on xz { room = path([120, 1290], line([120, 1380]), line([148, 1373]), line([160, 1363]), line([174, 1353.5]), line([174, 1290])) - circle(r: 56.6, center: [200, 1290]) }
+  notch = cut(notch_plan, axis: x, at: 1290)
+  // 팔 회전 액추에이터 자리
+  sketch yaw_pocket_plan on xy(1240) { outline = circle(r: 33.4, center: [200, 0]) }
+  yaw_pocket = cut(yaw_pocket_plan, depth: 67.6)
+  // 전선 턱이 지나가는 홈
+  sketch cable_11_plan on xy(1240) { outline = polygon([[192.4, 0], [207.6, 0], [207.6, 36.6], [192.4, 36.6]]) }
+  cable_11 = cut(cable_11_plan, depth: 61.1)
+  // 도는 출력면이 지나는 구멍
+  sketch output_way_plan on xy(1173) { outline = circle(r: 25, center: [200, 0]) }
+  output_way = cut(output_way_plan, depth: 5)
+  frame roll = place(origin: [200, 0, 1290], z: [0, -1, 0], x: [0, 0, 1])
+  frame yaw = place(origin: [200, 0, 1160], z: [0, 0, 1], x: [0, -1, 0])
+  frame motor = place(origin: [200, 0, 1201.5], z: [0, 0, -1], x: [1, 0, 0])
+  frame motor_r = place(origin: [200, 0, 1201.5], z: [0, 0, -1], x: [-1, 0, 0])
+  // 어깨판 앞뒤를 잡는 M4 일곱 개. 베어링을 끼우기 전에 아래에서 조입니다
+  sketch yoke_heads_plan on xy(1226.5) { outline = repeat(circle(r: 3.8), at: [[232.766, -22.943], [216.905, -36.252], [196.514, -39.848], [181.221, -35.318], [232.766, 22.943], [216.905, 36.252], [185.016, 37.087]]) }
+  yoke_heads = cut(yoke_heads_plan, depth: 66.5)
+  sketch yoke_bolts_plan on xy(1240) { outline = repeat(circle(r: 2.15), at: [[232.766, -22.943], [216.905, -36.252], [196.514, -39.848], [181.221, -35.318], [232.766, 22.943], [216.905, 36.252], [185.016, 37.087]]) }
+  yoke_bolts = cut(yoke_bolts_plan, depth: 14)
+  yaw_screws = hole(sleeve.bottom, at: ring(center: [200, 0], d: 59.2, count: 6, start: 15 deg - hand * 30 deg), d: 3.4, countersink_d: 6.4)
+  frame yoke = place(origin: [200, 0, 1226.5], z: [0, 0, -1], x: [1, 0, 0])
+}

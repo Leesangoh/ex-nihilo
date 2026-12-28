@@ -1,0 +1,15 @@
+partdown 2
+part "무릎 안쪽 뚜껑" {
+  material "PA12"
+  color "#383B3F"
+  mass 8 g
+  made by injection_mold then coat
+  or made by print(process: "SLS"), material "PA12"
+  or made by print, material "ABS"
+  // 안쪽 무릎을 덮는 둥근 뚜껑
+  sketch disc_plan on yz(44.2) { outline = circle(r: 41.0, center: [0, 460]) }
+  disc = extrude(disc_plan, 1.4)
+  soft = chamfer(edges(disc.start, disc.sides), 1)
+  frame knee_axis = place(origin: [92, 0, 460], z: [1, 0, 0], x: [0, -1, 0])
+  frame knee_axis_r = place(origin: [92, 0, 460], z: [-1, 0, 0], x: [0, -1, 0])
+}

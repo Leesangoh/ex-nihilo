@@ -1,0 +1,103 @@
+partdown 2
+part "팔꿈치 모터 뚜껑" {
+  material "PA12"
+  color "#383B3F"
+  mass 12 g
+  made by print(process: "SLS")
+  // 위팔 아랫부분 천 겉면
+  let core_s = [1168, 1160, 1152, 1145, 1138, 1121, 1110, 1100, 1084, 1074, 1062, 1050, 1038, 1026, 1005, 980, 955, 925]
+  let core_w = [44.62, 44.2, 43.49, 42.8, 42.2, 41.1, 40.79, 40.5, 39.4, 38.64, 37.69, 36.6, 34.32, 32.44, 32.63, 36.94, 38.36, 36.28]
+  let core_f = [45.6, 45.6, 45.56, 45.5, 45.42, 45.1, 44.12, 42.6, 38.8, 36.65, 34.62, 33.2, 32.1, 31.26, 31.68, 36.45, 38.61, 36.84]
+  let core_b = [46.13, 46.3, 46.47, 46.6, 46.72, 46.8, 45.94, 44.4, 40.8, 38.52, 36.25, 34.6, 33.15, 32.26, 33.39, 36.6, 37.57, 35.71]
+  let core_q = [0.17, 0.24, 0.31, 0.36, 0.4, 0.44, 0.42, 0.39, 0.37, 0.37, 0.37, 0.36, 0.21, 0.13, 0.1, 0.1, 0.1, 0.1]
+  let core_t = [0, 11.25, 22.5, 33.75, 45, 56.25, 67.5, 78.75, 90, 101.25, 112.5, 123.75, 135, 146.25, 157.5, 168.75, 180, 191.25, 202.5, 213.75, 225, 236.25, 247.5, 258.75, 270, 281.25, 292.5, 303.75, 315, 326.25, 337.5, 348.75, 360]
+  let core_x = [199.94, 199.8, 199.53, 199.2, 198.8, 198.2, 198.42, 198.8, 199.6, 199.98, 200.27, 200.4, 200.25, 200.12, 200.12, 200.68, 200.99, 200.78]
+  let core_curves = plot(i, from: 0, to: 17, count: 18, at: plot(j, from: 0, to: 32, count: 33, at: [core_x[i] + (core_w[i] - 1.4) * cos(core_t[j] * 1 deg) * (1 + core_q[i] * sin(core_t[j] * 1 deg) * sin(core_t[j] * 1 deg)), (max(0, sin(core_t[j] * 1 deg)) * (core_b[i] - 1.4) + min(0, sin(core_t[j] * 1 deg)) * (core_f[i] - 1.4)) * (1 + core_q[i] * cos(core_t[j] * 1 deg) * cos(core_t[j] * 1 deg)), core_s[i]]))
+  core = sew([core_curves])
+  // 팔 회전 베어링 바깥 고리를 감싸는 목
+  sketch collar_plan on xy(1162) { outline = circle(r: 44.5, center: [200, 0]) }
+  collar = extrude(collar_plan, 16.8)
+  // 액추에이터 뒤쪽을 덮는 둥근 면
+  sketch motor_cover_plan on yz(157.9) { outline = circle(r: 42.2, center: [1.0, 1121.0]) }
+  motor_cover = extrude(motor_cover_plan, 17.1)
+  motor_cover_edge = fillet(edges(motor_cover.start, motor_cover.sides), 2.5)
+  // 베어링 자리
+  sketch ring_seat_plan on xy(1182) { outline = circle(r: 43, center: [200, 0]) }
+  ring_seat = cut(ring_seat_plan, depth: 11.2)
+  sketch ring_step_plan on xy(1174) { outline = circle(r: 38.9, center: [200, 0]) }
+  ring_step = cut(ring_step_plan, depth: 5.7)
+  // 회전 액추에이터 출력에 붙는 턱
+  sketch output_boss_plan on xy(1165) { outline = circle(r: 24, center: [200, 0]) }
+  output_boss = extrude(output_boss_plan, 7.4)
+  // 둥근 팔꿈치 끝
+  sketch hem_plan on yz(280) { outline = polygon([[-110, 845.73], [-13.4, 997.7], [-11.8, 996.8], [-10.2, 996.1], [-8.5, 995.4], [-6.7, 994.9], [-5.0, 994.2], [-3.2, 993.7], [-1.4, 993.2], [0.5, 992.9], [2.4, 992.8], [4.3, 992.7], [6.3, 992.8], [8.2, 993.2], [10.0, 993.9], [11.8, 994.6], [13.6, 995.5], [15.2, 996.5], [16.9, 997.6], [18.4, 998.9], [19.8, 1000.2], [21.1, 1001.6], [22.4, 1003.1], [110, 946.97], [110, 800], [-110, 800]]) }
+  hem = cut(hem_plan, depth: 160)
+  // 아래팔 안쪽 판이 도는 자리
+  sketch lug_room_plan on yz(184.3) { outline = circle(r: 24.8, center: [0, 1020]) }
+  lug_room = cut(lug_room_plan, depth: 7.4)
+  // 팔을 굽힐 때 안쪽 판이 지나는 길
+  sketch web_way_plan on yz(184.3) { outline = polygon([[0, 1020], [44.99, 1010.44], [43.43, 1004.84], [41.17, 999.48], [38.26, 994.46], [34.73, 989.84], [30.65, 985.7], [26.08, 982.11], [21.1, 979.12], [15.77, 976.79], [10.2, 975.15], [4.46, 974.22], [-1.35, 974.02], [-7.13, 974.56], [-12.8, 975.82], [-18.27, 977.79], [-23.45, 980.43], [-28.25, 983.7], [-32.6, 987.55], [-36.43, 991.92], [-39.68, 996.74], [-42.3, 1001.93], [-44.24, 1007.4], [-45.48, 1013.08], [-45.99, 1018.87], [-45.76, 1024.68], [-44.81, 1030.41], [-43.14, 1035.98], [-40.78, 1041.29], [-37.77, 1046.26], [-34.16, 1050.81], [-30.0, 1054.87], [-25.36, 1058.38], [-20.32, 1061.27], [-14.96, 1063.5], [-9.35, 1065.04], [-3.6, 1065.86], [2.21, 1065.95], [7.99, 1065.3]]) }
+  web_way = cut(web_way_plan, depth: 7.4)
+  sketch web_way_out_plan on yz(280) { outline = polygon([[0, 1020], [44.99, 1010.44], [43.43, 1004.84], [41.17, 999.48], [38.26, 994.46], [34.73, 989.84], [30.65, 985.7], [26.08, 982.11], [21.1, 979.12], [15.77, 976.79], [10.2, 975.15], [4.46, 974.22], [-1.35, 974.02], [-7.13, 974.56], [-12.8, 975.82], [-18.27, 977.79], [-23.45, 980.43], [-28.25, 983.7], [-32.6, 987.55], [-36.43, 991.92], [-39.68, 996.74], [-42.3, 1001.93], [-44.24, 1007.4], [-45.48, 1013.08], [-45.99, 1018.87], [-45.76, 1024.68], [-44.81, 1030.41], [-43.14, 1035.98], [-40.78, 1041.29], [-37.77, 1046.26], [-34.16, 1050.81], [-30.0, 1054.87], [-25.36, 1058.38], [-20.32, 1061.27], [-14.96, 1063.5], [-9.35, 1065.04], [-3.6, 1065.86], [2.21, 1065.95], [7.99, 1065.3]]) }
+  web_way_out = cut(web_way_out_plan, depth: 69.9)
+  // 아래팔 바깥쪽 팔꿈치 통이 도는 자리
+  sketch drum_room_plan on yz(280) { outline = circle(r: 32.2, center: [0, 1020]) }
+  drum_room = cut(drum_room_plan, depth: 69.9)
+  // 팔을 끝까지 굽힐 때 아래팔 윗단이 들어오는 자리
+  sketch front_crease_plan on yz(280) { outline = polygon([[-13.3, 996.96], [-16.38, 999.04], [-19.13, 1001.52], [-21.52, 1004.36], [-23.49, 1007.51], [-25.0, 1010.9], [-26.02, 1014.47], [-26.54, 1018.14], [-26.54, 1021.86], [-26.02, 1025.53], [-25.0, 1029.1], [-23.49, 1032.49], [-21.52, 1035.64], [-19.13, 1038.48], [-16.38, 1040.96], [-13.3, 1043.04], [-9.96, 1044.66], [-6.44, 1045.81], [-12.77, 1060.1], [-23.73, 1079.53], [-39.67, 1093.77], [-51.33, 1099.61], [-65.53, 1105.1], [-83.7, 1113.69], [-110, 1125], [-110, 850], [-36, 950]]) }
+  front_crease = cut(front_crease_plan, depth: 160)
+  // 아래팔 안쪽을 비켜 가는 옆면
+  sketch cheek_in_plan on xz(60) { outline = polygon([[120, 955], [171.6, 955], [171.6, 1026], [120, 1026]]) }
+  cheek_in = cut(cheek_in_plan, depth: 120)
+  // 팔꿈치 액추에이터 자리
+  sketch elbow_pocket_plan on yz(214.5) { outline = circle(r: 40.9, center: [1.0, 1121.0]) }
+  elbow_pocket = cut(elbow_pocket_plan, depth: 55.2)
+  sketch elbow_rim_plan on yz(223.7) { outline = circle(r: 42.4, center: [1.0, 1121.0]) }
+  elbow_rim = cut(elbow_rim_plan, depth: 9.6)
+  // 크랭크와 연결봉 머리가 도는 자리
+  sketch crank_room_plan on yz(238.3) { outline = circle(r: 32.4, center: [1.0, 1121.0]) }
+  crank_room = cut(crank_room_plan, depth: 14.8)
+  // 전선 턱이 지나가는 홈
+  sketch cable_way_plan on yz(215.5) { outline = polygon([[9.77, 1140.52], [27.16, 1157.91], [37.91, 1147.16], [20.52, 1129.77]]) }
+  cable_way = cut(cable_way_plan, depth: 56.2)
+  // 곧은 연결봉 두 개가 오르내리는 길
+  sketch rod_way_plan on xz(22.6) { outline = polygon([[227.29, 1124], [238.49, 1124], [229.55, 1030], [218.35, 1030]]) }
+  rod_way = cut(rod_way_plan, depth: 46.0)
+  // 팔꿈치 축 구멍
+  sketch axle_hole_plan on yz(211) { outline = circle(r: 5.2, center: [0, 1020]) }
+  axle_hole = cut(axle_hole_plan, depth: 27)
+  // 바늘 베어링 자리
+  sketch needle_a_plan on yz(196.7) { outline = circle(r: 7, center: [0, 1020]) }
+  needle_a = cut(needle_a_plan, depth: 12.7)
+  sketch needle_b_plan on yz(210.6) { outline = circle(r: 7, center: [0, 1020]) }
+  needle_b = cut(needle_b_plan, depth: 12.9)
+  frame yaw = place(origin: [200, 0, 1160], z: [0, 0, 1], x: [0, -1, 0])
+  frame yaw_bearing = place(origin: [200, 0, 1174.9], z: [0, 0, 1], x: [0, -1, 0])
+  frame elbow_motor = place(origin: [191.5, 1.0, 1121.0], z: [1, 0, 0], x: [0, -0.7071, 0.7071])
+  frame elbow_motor_r = place(origin: [191.5, 1.0, 1121.0], z: [1, 0, 0], x: [0, 0.7071, -0.7071])
+  frame crank = place(origin: [223.5, 1.0, 1121.0], z: [1, 0, 0], x: [0, -1, 0])
+  frame crank_r = place(origin: [223.5, 1.0, 1121.0], z: [-1, 0, 0], x: [0, -1, 0])
+  frame elbow_axis = place(origin: [200, 0, 1020], z: [1, 0, 0], x: [0, -1, 0])
+  frame elbow_axis_r = place(origin: [200, 0, 1020], z: [-1, 0, 0], x: [0, -1, 0])
+  frame bearing_in = place(origin: [190.5, 0, 1020], z: [1, 0, 0], x: [0, -1, 0])
+  frame bearing_in_r = place(origin: [190.5, 0, 1020], z: [-1, 0, 0], x: [0, -1, 0])
+  frame bearing_out = place(origin: [203.9, 0, 1020], z: [1, 0, 0], x: [0, -1, 0])
+  frame bearing_out_r = place(origin: [203.9, 0, 1020], z: [-1, 0, 0], x: [0, -1, 0])
+  // 팔 회전 출력 볼트 여덟 개. 팔꿈치 모터를 넣기 전에 아래에서 조입니다
+  sketch body_off_plan on yz(400) { outline = rect(400, 400, center: [0, 1120]) }
+  body_off = cut(body_off_plan, depth: 234)
+  // 팔 안쪽 둥근 면. 모터를 넣는 구멍을 막습니다
+  sketch round_plan on yz(170) { outline = rect(300, 400, center: [0, 1120]) - circle(r: 42.1, center: [1, 1121]) }
+  round = cut(round_plan, depth: 70)
+  sketch can_room_plan on yz(170) { outline = circle(r: 40.8, center: [1, 1121]) }
+  can_room = cut(can_room_plan, depth: 10.8)
+  sketch tabs_plan on yz(158) { outline = rect(28, 14, center: [1, 1162.8]) }
+  tabs = extrude(tabs_plan, 2.1)
+  sketch can_room_b_plan on yz(170) { outline = circle(r: 41, center: [1, 1121]) }
+  can_room_b = cut(can_room_b_plan, depth: 10.8)
+  sketch tab_holes_0_plan on place(origin: [158, -8, 1166.4], z: [0, -0, 1], x: [0, 1, 0]) { half = polygon([[0, 0.2], [3.3, 0.2], [3.2, 0], [1.7, -1.5], [1.7, -4], [0, -4]]) }
+  tab_holes_0 = cut(tab_holes_0_plan, axis: y, at: 0)
+  sketch tab_holes_1_plan on place(origin: [158, 10, 1166.4], z: [0, -0, 1], x: [0, 1, 0]) { half = polygon([[0, 0.2], [3.3, 0.2], [3.2, 0], [1.7, -1.5], [1.7, -4], [0, -4]]) }
+  tab_holes_1 = cut(tab_holes_1_plan, axis: y, at: 0)
+  frame screws = place(origin: [158, 1, 1121], z: [-1, 0, 0], x: [0, -1, 0])
+}

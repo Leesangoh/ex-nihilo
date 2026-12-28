@@ -1,0 +1,35 @@
+partdown 2
+part "손바닥 패드" {
+  material "Silicone rubber" (density: 0.00115 g/mm3)
+  color "#33363A"
+  made by mold
+  or made by print, material "TPU" (density: 0.00121 g/mm3)
+  // 살짝 오목하게 물건을 받치는 말랑한 면
+  let out_z = [14.0, 24.0, 36.0, 52.0, 66.0, 82.0, 95.0, 106.0]
+  let out_w = [30.836, 38.0, 41.4, 43.4, 44.4, 45.1, 45.694, 45.7]
+  let out_f = [19.224, 21.2, 21.1, 20.4, 19.7, 19.7, 19.631, 18.538]
+  let out_b = [17.81, 18.2, 17.8, 17.7, 17.7, 17.7, 17.523, 16.938]
+  let out_q = [0.261, 0.6, 0.76, 0.88, 0.93, 0.96, 0.951, 0.925]
+  let out_x = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+  let out_y = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+  let out_sq = formula(c, m, is: c * (1 - m + m * 1.01 / sqrt(abs(c) + 0.02)))
+  let out_curves = plot(i, from: 0, to: 7, count: 8, at: plot(t, from: 0, to: 360, count: 29, at: [out_x[i] + out_w[i] * out_sq(cos(t * 1 deg), out_q[i]), out_y[i] + max(0, out_sq(sin(t * 1 deg), out_q[i])) * out_b[i] + min(0, out_sq(sin(t * 1 deg), out_q[i])) * out_f[i], out_z[i]]))
+  out_body = sew([out_curves])
+  sketch outline_plan on xz(-1) { outline = path([4, 18], line([18, 18]), spline([[30, 24], [36.5, 40], [38.5, 60], [38, 78], [34, 89]]), spline([[22, 94.5], [6, 98], [-11, 99.5], [-26, 97], [-36.5, 91.5]]), spline([[-39, 80], [-38.5, 69], [-33, 59.5]]), spline([[-22, 54.5], [-10.5, 45.5], [-2.5, 32], [4, 18]])) }
+  outline_cut = cut(outline_plan, outside: true)
+  back_half = cut(below: xz(9))
+  // 손바닥 겉면에 맞춘 뒷면
+  let inn_z = [9.0, 24.0, 36.0, 52.0, 66.0, 82.0, 95.0, 110.0]
+  let inn_w = [26.55, 38.05, 41.45, 43.45, 44.45, 45.15, 45.744, 45.75]
+  let inn_f = [16.65, 18.85, 18.55, 18.45, 18.25, 18.05, 17.781, 16.85]
+  let inn_b = [17.35, 18.25, 17.85, 17.75, 17.75, 17.75, 17.573, 16.65]
+  let inn_q = [0.1, 0.6, 0.76, 0.88, 0.93, 0.96, 0.951, 0.92]
+  let inn_x = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+  let inn_y = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+  let inn_sq = formula(c, m, is: c * (1 - m + m * 1.01 / sqrt(abs(c) + 0.02)))
+  let inn_curves = plot(i, from: 0, to: 7, count: 8, at: plot(t, from: 0, to: 360, count: 29, at: [inn_x[i] + inn_w[i] * inn_sq(cos(t * 1 deg), inn_q[i]), inn_y[i] + max(0, inn_sq(sin(t * 1 deg), inn_q[i])) * inn_b[i] + min(0, inn_sq(sin(t * 1 deg), inn_q[i])) * inn_f[i], inn_z[i]]))
+  inner = cut(sew: [inn_curves])
+  sketch camera_plan on xz(40) { eye = circle(d: 21, center: [2, 52]) }
+  camera_hole = cut(camera_plan, depth: 40)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

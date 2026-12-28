@@ -1,0 +1,14 @@
+partdown 2
+part "엄지 뿌리 큰 기어" {
+  material "17-4PH stainless" (density: 0.00775 g/mm3)
+  color "#A9ADB2"
+  made by machine then heat_treat then grind
+  // 첫 마디에 붙는 이 31개 기어 조각
+  sketch gear_plan on xy { teeth = gear(31, module: 0.8, shift: -0.3, backlash: 0.04, turn: 242.419 deg) & polygon([[4.0, -5.0], [-22.0, -14.2], [-30.0, -10.0], [-30.0, 10.0], [-22.0, 14.2], [4.0, 5.0]]) }
+  gear_body = extrude(gear_plan, 4.2)
+  sketch hub_plan on xy(-3.75) { hub = circle(r: 6) }
+  hub = extrude(hub_plan, 7.95)
+  sketch bore_plan on xy { bore = circle(d: 5) }
+  bore = cut(bore_plan)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

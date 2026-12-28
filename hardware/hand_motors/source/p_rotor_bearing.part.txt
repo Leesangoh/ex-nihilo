@@ -1,0 +1,16 @@
+partdown 2
+part "회전자 베어링" {
+  material "100Cr6 bearing steel" (density: 0.00781 g/mm3)
+  color "#c9ccd1"
+  bought
+  designation "682 (2 x 5 x 1.5)"
+  sketch section on xz {
+    inner = rect(0.405, 1.5, center: [1.2025, 0.75])
+    outer = rect(0.405, 1.5, center: [2.2975, 0.75])
+    outline = inner + outer - circle(d: 0.8, center: [1.75, 0.75])
+  }
+  rings = revolve(section, axis: y)
+  sketch cage_plan on xy(0.55) { cage = circle(r: 2.15) - circle(r: 1.35) }
+  cage = extrude(cage_plan, 0.4)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

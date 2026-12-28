@@ -1,0 +1,28 @@
+partdown 2
+part "발목 좌우 벨크랭크" {
+  material "4340 steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
+  color "#8C9196"
+  made by machine then heat_treat
+  // 앞뒤 축 둘레로 돌며 짧은 링크의 옆 힘을 봉의 위아래 힘으로 바꿉니다. 두 팔은 20 mm와 21 mm
+  frame pivot = place(origin: [76, 0, 204], z: [0, -1, 0], x: [0, 0, 1])
+  frame link_pin = place(origin: [76, -11, 224], z: [0, -1, 0], x: [0, 0, 1])
+  frame rod_pin = place(origin: [97, 0, 204], z: [0, -1, 0], x: [0, 0, 1])
+  sketch tube_plan on xz(-6) { outline = circle(r: 7.2, center: [76, 204]) }
+  tube = extrude(tube_plan, 23)
+  sketch up_0_plan on xz(14.2) { outline = circle(r: 5.6, center: [76, 224]) + polygon([[70.4, 224], [81.6, 224], [83, 204], [69, 204]]) }
+  up_0 = extrude(up_0_plan, 2.8)
+  sketch up_1_plan on xz(5) { outline = circle(r: 5.6, center: [76, 224]) + polygon([[70.4, 224], [81.6, 224], [83, 204], [69, 204]]) }
+  up_1 = extrude(up_1_plan, 2.8)
+  sketch side_0_plan on xz(3.2) { outline = circle(r: 5.6, center: [97, 204]) + polygon([[76, 196.9], [97.0, 198.4], [97.0, 209.6], [76, 211.1]]) }
+  side_0 = extrude(side_0_plan, 2.8)
+  sketch side_1_plan on xz(-6) { outline = circle(r: 5.6, center: [97, 204]) + polygon([[76, 196.9], [97.0, 198.4], [97.0, 209.6], [76, 211.1]]) }
+  side_1 = extrude(side_1_plan, 2.8)
+  sketch bore_plan on xz(30) { outline = circle(r: 5, center: [76, 204]) }
+  bore = cut(bore_plan, depth: 70)
+  sketch bore_l_plan on xz(30) { outline = circle(r: 3, center: [76, 224]) }
+  bore_l = cut(bore_l_plan, depth: 40)
+  sketch bore_r_plan on xz(20) { outline = circle(r: 3, center: [97, 204]) }
+  bore_r = cut(bore_r_plan, depth: 35)
+  frame bush_0 = place(origin: [76, -11.9, 204], z: [0, -1, 0], x: [0, 0, 1])
+  frame bush_1 = place(origin: [76, 0.9, 204], z: [0, -1, 0], x: [0, 0, 1])
+}

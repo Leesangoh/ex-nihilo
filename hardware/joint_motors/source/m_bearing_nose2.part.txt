@@ -1,0 +1,16 @@
+partdown 2
+part "M 볼 베어링" {
+  material "100Cr6 bearing steel" (density: 0.00781 g/mm3)
+  color "#c9ccd1"
+  bought
+  designation "MR95 (5 x 9 x 3)"
+  sketch section on xz {
+    inner = rect(0.6, 2.9, center: [2.8, 50.9])
+    outer = rect(0.6, 2.9, center: [4.2, 50.9])
+    outline = inner + outer - circle(d: 1.2, center: [3.5, 50.9])
+  }
+  rings = revolve(section, axis: y)
+  sketch cage_plan on xy(50.61) { cage = circle(r: 4.1) - circle(r: 2.9) }
+  cage = extrude(cage_plan, 0.58)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

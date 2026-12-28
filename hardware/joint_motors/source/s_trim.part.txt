@@ -1,0 +1,22 @@
+partdown 2
+part "S 앞 고정 링과 멈춤" {
+  material "42CrMo4 steel, hardened" (density: 0.00785 g/mm3, modulus: 207000 MPa, yield: 1000 MPa)
+  color "#3b3f45"
+  made by laser then heat_treat then grind
+  or made by machine then heat_treat
+  // 베어링 바깥 링을 눌러 잡고, 출력이 150도 넘게 돌지 못하게 막는다. 관절마다 이 링만 바꾼다
+  // why: 멈춤이 없으면 제어가 풀렸을 때 관절이 꺾인다
+  sketch plan on xy(56) {
+    blocks = spin(polygon([[16.0000, -1.3578], [27.5000, -2.3337], [27.5000, 2.3337], [16.0000, 1.3578]]), count: 2)
+    travel = circle(r: 24.7) - (blocks - circle(r: 22.1))
+    outline = round(circle(r: 31) + turn(spin(circle(r: 2.2, center: [31.3, 0]), count: 6), 45 deg) + turn(spin(circle(r: 3, center: [29.6, 0]), count: 6), 15 deg), 1) - travel
+  }
+  trim = extrude(plan, 2)
+  soft = chamfer(edges(trim.top, trim.sides), 0.35)
+  bolts = hole(trim.top, at: ring(center: [0, 0], d: 56.6, count: 6, start: 0 deg), d: 2.2, countersink_d: 3.96)
+  mounts = hole(trim.top, at: ring(center: [0, 0], d: 59.2, count: 6, start: 15 deg), d: 3.3)
+  locate = hole(trim.top, at: ring(center: [0, 0], d: 56.6, count: 2, start: 30 deg), d: 2.5)
+  color soft "#b8693a"
+  frame seats = spin(place(origin: [28.3, 0, 58], z: [0, 0, 1]), count: 6, about: z)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

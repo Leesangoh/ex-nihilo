@@ -1,0 +1,14 @@
+partdown 2
+part "XS 자석 뒤쪽 철 링" {
+  material "1018 steel"
+  color "#9aa0a8"
+  made by turn then grind
+  or made by machine then grind
+  param thick: length = 1.7 in 1..3 "두께"
+  // 자석 사이로 자기장이 도는 길
+  sketch ring_plan on xy(4.6) { outline = circle(r: 18.4 + thick) - circle(r: 18.4) }
+  iron = extrude(ring_plan, 35.9)
+  sketch notch_plan on iron.bottom { notches = spin(rect(8, 2.3, center: [20.1, 0]), count: 3) }
+  notches = cut(notch_plan, depth: 1.3)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

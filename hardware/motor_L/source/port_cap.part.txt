@@ -1,0 +1,21 @@
+partdown 3
+part "전원 단자 덮개" {
+  material "PA66-GF30, V-0" (density: 0.00137 g/mm3)
+  color "#2b2e33"
+  made by injection_mold
+  or made by machine, material "PEI, V-0" (density: 0.00127 g/mm3)
+
+  // 볼트를 조인 뒤 끼워 두 극이 닿지 않게 덮는다
+  sketch plan on xy(-1 mm) { lid = rect(28 mm, 10 mm, center: [0, -66 mm], corner: [3 mm, 3 mm, 0, 0]) }
+  lid = extrude(plan, 0.95 mm)
+  sketch tongue_plan on lid.top { tongues = rect(0.9 mm, 5 mm, center: [-12.05 mm, -65 mm]) + rect(0.9 mm, 5 mm, center: [12.05 mm, -68.5 mm]) }
+  tongues = extrude(tongue_plan, 1.4 mm)
+  // 극 표시. 덮개 혀 두 개의 자리가 서로 달라 돌려 끼울 수 없다
+  sketch plus_plan on lid.bottom { plus = rect(5 mm, 1.3 mm, center: [6.2 mm, 66 mm]) + rect(1.3 mm, 5 mm, center: [6.2 mm, 66 mm]) }
+  plus_mark = cut(plus_plan, depth: 0.35 mm)
+  sketch minus_plan on lid.bottom { minus = rect(5 mm, 1.3 mm, center: [-6.2 mm, 66 mm]) }
+  minus_mark = cut(minus_plan, depth: 0.35 mm)
+  color plus_mark.floor "#d2452f"
+  color minus_mark.floor "#e8e6df"
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

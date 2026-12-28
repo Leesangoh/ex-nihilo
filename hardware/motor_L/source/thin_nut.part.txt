@@ -1,0 +1,11 @@
+partdown 2
+part "M4 얇은 너트" {
+  material "Alloy steel" (density: 0.00785 g/mm3)
+  color "#c9ccd1"
+  bought
+  designation "ISO 4035 M4, 높이 2.2"
+
+  sketch plan on xy(7.2) { outline = ngon(6, across: 7, center: [0, -66.6]) - circle(d: 4, center: [0, -66.6]) }
+  nut = extrude(plan, 1.9)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

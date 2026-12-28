@@ -1,0 +1,9 @@
+partdown 2
+part "W 먼지막이" {
+  material "PTFE" (density: 0.0022 g/mm3)
+  color "#E8E8E4"
+  made by turn
+  sketch ring_plan on xy(-1.05) { outline = circle(r: 3.55, center: [0, 0]) - circle(r: 3.02, center: [0, 0]) }
+  ring = extrude(ring_plan, 1)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,30 @@
+partdown 2
+part "손목 연결봉" {
+  material "4340 steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
+  color "#8C9196"
+  made by machine then heat_treat
+  // 연결봉. 두 눈에 둥근 베어링이 눌려 들어갑니다. 길이 74.9 mm
+  sketch eye_top_plan on place(origin: [-1.5, 0, 0], z: [1, 0, 0], x: [0, 1, 0]) { outline = circle(r: 5.4, center: [0, 0]) }
+  eye_top = extrude(eye_top_plan, 3)
+  sketch eye_low_plan on place(origin: [-5.9, -12.951, -73.641], z: [1, 0, 0], x: [0, 1, 0]) { outline = circle(r: 7, center: [0, 0]) }
+  eye_low = extrude(eye_low_plan, 3)
+  sketch neck_top_plan on place(origin: [-0.229, -0.674, -3.834], z: [-0.059, -0.173, -0.983], x: [0.998, -0.01, -0.058]) { outline = rect(3, 6, center: [0, 0]) }
+  neck_top = extrude(neck_top_plan, 6.2)
+  sketch shank_plan on place(origin: [-0.499, -1.47, -8.357], z: [-0.059, -0.173, -0.983], x: [0.998, -0.01, -0.058]) { outline = circle(r: 2.2, center: [0, 0]) }
+  shank = extrude(shank_plan, 58.8)
+  sketch neck_low_plan on place(origin: [-3.842, -11.308, -64.3], z: [-0.059, -0.173, -0.983], x: [0.998, -0.01, -0.058]) { outline = rect(3, 6, center: [0, 0]) }
+  neck_low = extrude(neck_low_plan, 4.6)
+  sketch cup_top_plan on place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0]) { half = path([0, -3.5], arc([0, 3.5], through: [3.5, 0])) }
+  cup_top = cut(cup_top_plan, axis: y, at: 0)
+  sketch cup_low_plan on place(origin: [-4.4, -12.951, -73.641], z: [0, 0, 1], x: [1, 0, 0]) { half = path([0, -5], arc([0, 5], through: [5, 0])) }
+  cup_low = cut(cup_low_plan, axis: y, at: 0)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
+  frame ry = place(origin: [0, 0, 0], z: [0, 1, 0], x: [0, 0, 1])
+  frame low = place(origin: [-4.4, -12.951, -73.641], z: [0, 0, 1], x: [0, -1, 0])
+  // 공을 90도 돌려 넣는 홈. 힘을 받는 위아래 자리는 깎이지 않습니다
+  sketch top_slot_plan on place(origin: [1.6, 0, 0], z: [1, 0, 0], x: [0, 0, 1]) { outline = rect(5.1, 7.06) }
+  top_slot = cut(top_slot_plan, depth: 1.6)
+  // 공을 90도 돌려 넣는 홈. 힘을 받는 위아래 자리는 깎이지 않습니다
+  sketch low_slot_plan on place(origin: [-2.8000000000000003, -12.951, -73.641], z: [1, 0, 0], x: [0, 0, 1]) { outline = rect(6.1, 10.06) }
+  low_slot = cut(low_slot_plan, depth: 1.6)
+}

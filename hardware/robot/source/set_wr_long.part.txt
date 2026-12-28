@@ -1,0 +1,23 @@
+partdown 2
+part "손목 긴 볼트" {
+  material "alloy steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
+  color "#5C6066"
+  mass 11.3 g
+  bought
+  designation "ISO 4762 M3x55 12.9, 3 pcs + pin 3x8"
+  sketch shank_0_plan on place(origin: [6.3, 12.7, 870.3], z: [0, 0, -1], x: [1, 0, 0]) { outline = circle(r: 1.5, center: [0, 0]) }
+  shank_0 = extrude(shank_0_plan, 55.05)
+  sketch head_0_plan on place(origin: [6.3, 12.7, 815.3], z: [0, 0, -1], x: [1, 0, 0]) { outline = circle(r: 2.75, center: [0, 0]) }
+  head_0 = extrude(head_0_plan, 3)
+  sketch shank_1_plan on place(origin: [-6.3, 12.7, 870.3], z: [0, 0, -1], x: [1, 0, 0]) { outline = circle(r: 1.5, center: [0, 0]) }
+  shank_1 = extrude(shank_1_plan, 55.05)
+  sketch head_1_plan on place(origin: [-6.3, 12.7, 815.3], z: [0, 0, -1], x: [1, 0, 0]) { outline = circle(r: 2.75, center: [0, 0]) }
+  head_1 = extrude(head_1_plan, 3)
+  sketch shank_2_plan on place(origin: [0, -5.6, 870.3], z: [0, 0, -1], x: [1, 0, 0]) { outline = circle(r: 1.5, center: [0, 0]) }
+  shank_2 = extrude(shank_2_plan, 55.05)
+  sketch head_2_plan on place(origin: [0, -5.6, 815.3], z: [0, 0, -1], x: [1, 0, 0]) { outline = circle(r: 2.75, center: [0, 0]) }
+  head_2 = extrude(head_2_plan, 3)
+  sketch shank_3_plan on place(origin: [0, -14.2, 825.4], z: [0, 0, -1], x: [1, 0, 0]) { outline = circle(r: 1.5, center: [0, 0]) }
+  shank_3 = extrude(shank_3_plan, 7.8)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
+}

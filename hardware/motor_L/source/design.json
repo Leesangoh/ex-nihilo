@@ -1,0 +1,28 @@
+{
+ "v": 1,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-24T06:40:00Z"
+ },
+ "title": "300Nm 무릎 액추에이터",
+ "units": "engineering",
+ "couldInjure": true,
+ "risks": [
+  "injury"
+ ],
+ "suggest": [
+  {
+   "title": "Try it",
+   "about": "발목에 단 무거운 추 들어 올리기"
+  },
+  {
+   "title": "Estimate heat",
+   "about": "Estimate 토크별 권선 온도와 버티는 시간"
+  },
+  {
+   "title": "Compare motors",
+   "about": "Estimate 시판 400 Nm 모듈과 비교"
+  }
+ ],
+ "safetyCheck": {"risks":["injury"],"outcome":"done","at":"2026-12-24T07:37:17.692Z"}
+}

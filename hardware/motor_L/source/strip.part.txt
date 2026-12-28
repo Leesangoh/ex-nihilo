@@ -1,0 +1,12 @@
+partdown 3
+part "배선 통로 덮개" {
+  material "6061-T6"
+  color "#ece7dd"
+  made by machine
+  or made by machine, material "PEI, V-0" (density: 0.00127 g/mm3)
+
+  // 뒤에서 밀어 넣는 덮개. 겉면이 하우징과 같은 높이다
+  sketch strip_plan on xy(10 mm) { outline = rect(14.8 mm, 1.1 mm, center: [0, 61.6 mm]) + rect(12.8 mm, 1.8 mm, center: [0, 62.5 mm]) }
+  strip = extrude(strip_plan, 40 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

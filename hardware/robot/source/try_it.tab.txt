@@ -1,0 +1,892 @@
+{
+  "title": "Try it",
+  "show": "world",
+  "format": "3.154",
+  "physics": 8,
+  "result": "illustrated",
+  "about": "스튜디오에서 걷고 손짓하는 모습. 걸음은 계산한 궤적이며 학습된 정책이 아닙니다. 골반은 고정되어 있습니다.",
+  "place": {
+    "sky": "studio"
+  },
+  "floor": {
+    "z": -45,
+    "color": "#efebe4",
+    "material": "plaster"
+  },
+  "scaleProp": false,
+  "design": {
+    "fixed": true,
+    "flexible": [
+      "all"
+    ]
+  },
+  "joints": {
+    "left_hip_pitch": {
+      "start": -2.5,
+      "sound": "plain"
+    },
+    "left_hip_roll": {
+      "start": 0.0,
+      "sound": "plain"
+    },
+    "left_hip_yaw": {
+      "start": 0.0,
+      "sound": "plain"
+    },
+    "left_knee": {
+      "start": 5.0,
+      "sound": "plain"
+    },
+    "left_ankle_pitch": {
+      "start": -2.5,
+      "sound": "plain"
+    },
+    "left_ankle_roll": {
+      "start": 0.0,
+      "sound": "plain"
+    },
+    "left_shoulder_pitch": {
+      "start": 3.0,
+      "sound": "plain"
+    },
+    "left_shoulder_roll": {
+      "start": 6.0,
+      "sound": "plain"
+    },
+    "left_shoulder_yaw": {
+      "start": 0.0,
+      "sound": "plain"
+    },
+    "left_elbow": {
+      "start": -13.0,
+      "sound": "plain"
+    },
+    "left_wrist_yaw": {
+      "start": 74.0,
+      "sound": "plain"
+    },
+    "left_wrist_pitch": {
+      "start": 0.0,
+      "sound": "plain"
+    },
+    "left_grip": {
+      "start": 16.0,
+      "sound": "plain"
+    },
+    "right_hip_pitch": {
+      "start": -2.5,
+      "sound": "plain"
+    },
+    "right_hip_roll": {
+      "start": 0.0,
+      "sound": "plain"
+    },
+    "right_hip_yaw": {
+      "start": 0.0,
+      "sound": "plain"
+    },
+    "right_knee": {
+      "start": 5.0,
+      "sound": "plain"
+    },
+    "right_ankle_pitch": {
+      "start": -2.5,
+      "sound": "plain"
+    },
+    "right_ankle_roll": {
+      "start": 0.0,
+      "sound": "plain"
+    },
+    "right_shoulder_pitch": {
+      "start": 3.0,
+      "sound": "plain"
+    },
+    "right_shoulder_roll": {
+      "start": -6.0,
+      "sound": "plain"
+    },
+    "right_shoulder_yaw": {
+      "start": 0.0,
+      "sound": "plain"
+    },
+    "right_elbow": {
+      "start": -13.0,
+      "sound": "plain"
+    },
+    "right_wrist_yaw": {
+      "start": -74.0,
+      "sound": "plain"
+    },
+    "right_wrist_pitch": {
+      "start": 0.0,
+      "sound": "plain"
+    },
+    "right_grip": {
+      "start": 16.0,
+      "sound": "plain"
+    },
+    "waist_yaw": {
+      "start": 0,
+      "sound": "plain"
+    },
+    "waist_roll": {
+      "start": 0,
+      "sound": "plain"
+    },
+    "waist_pitch": {
+      "start": 0,
+      "sound": "plain"
+    },
+    "neck_yaw": {
+      "start": 0,
+      "sound": "plain"
+    }
+  },
+  "props": {
+    "sweep": {
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "turn": [
+        0,
+        0,
+        90
+      ],
+      "fixed": true,
+      "ghost": true,
+      "material": "plaster",
+      "color": "#f3eee6",
+      "shapes": [
+        {
+          "prism": [
+            [
+              -6300,
+              0
+            ],
+            [
+              1100.0,
+              0.0
+            ],
+            [
+              1178.5,
+              2.1
+            ],
+            [
+              1256.8,
+              8.2
+            ],
+            [
+              1334.7,
+              18.5
+            ],
+            [
+              1411.9,
+              32.8
+            ],
+            [
+              1488.2,
+              51.1
+            ],
+            [
+              1563.5,
+              73.4
+            ],
+            [
+              1637.6,
+              99.6
+            ],
+            [
+              1710.1,
+              129.7
+            ],
+            [
+              1781.0,
+              163.5
+            ],
+            [
+              1850.0,
+              201.0
+            ],
+            [
+              1917.0,
+              242.0
+            ],
+            [
+              1981.7,
+              286.5
+            ],
+            [
+              2044.0,
+              334.3
+            ],
+            [
+              2103.7,
+              385.3
+            ],
+            [
+              2160.7,
+              439.3
+            ],
+            [
+              2214.7,
+              496.3
+            ],
+            [
+              2265.7,
+              556.0
+            ],
+            [
+              2313.5,
+              618.3
+            ],
+            [
+              2358.0,
+              683.0
+            ],
+            [
+              2399.0,
+              750.0
+            ],
+            [
+              2436.5,
+              819.0
+            ],
+            [
+              2470.3,
+              889.9
+            ],
+            [
+              2500.4,
+              962.4
+            ],
+            [
+              2526.6,
+              1036.5
+            ],
+            [
+              2548.9,
+              1111.8
+            ],
+            [
+              2567.2,
+              1188.1
+            ],
+            [
+              2581.5,
+              1265.3
+            ],
+            [
+              2591.8,
+              1343.2
+            ],
+            [
+              2597.9,
+              1421.5
+            ],
+            [
+              2600.0,
+              1500.0
+            ],
+            [
+              2600,
+              3400
+            ],
+            [
+              2660,
+              3400
+            ],
+            [
+              2660,
+              -40
+            ],
+            [
+              -6300,
+              -40
+            ]
+          ],
+          "width": 12700,
+          "ghost": true,
+          "finish": "matte"
+        }
+      ]
+    }
+  },
+  "scenes": [
+    {
+      "props": {
+        "sweep": {
+          "turn": [
+            0,
+            0,
+            132
+          ]
+        }
+      },
+      "title": "걷기",
+      "seconds": 15,
+      "expect": [
+        "design stays upright"
+      ],
+      "camera": {
+        "from": [
+          34,
+          3
+        ],
+        "at": [
+          0,
+          0,
+          815
+        ],
+        "span": 3050
+      },
+      "steps": [
+        {
+          "t": 0.8,
+          "for": 0.05,
+          "set": "look",
+          "to": 1
+        },
+        {
+          "t": 2.6,
+          "for": 0.05,
+          "set": "go",
+          "to": 1,
+          "button": "걷기"
+        },
+        {
+          "t": 2.6,
+          "for": 7,
+          "camera": {
+            "from": [
+              50,
+              3
+            ],
+            "span": 2950
+          }
+        },
+        {
+          "t": 11.2,
+          "for": 0.05,
+          "set": "go",
+          "to": 0,
+          "button": "멈추기"
+        },
+        {
+          "t": 11.2,
+          "for": 3.5,
+          "camera": {
+            "from": [
+              34,
+              3
+            ],
+            "span": 3050
+          }
+        }
+      ],
+      "electronics": {
+        "loop": {
+          "g1": "smooth(go, 0.45)",
+          "walk": "smooth(g1, 0.45)",
+          "ph": "mod(ph + dt * (0.35 + 0.65 * walk) * min(1, walk * 20) * 360 / 1.25, 360)",
+          "phr": "mod(ph + 180, 360)",
+          "l1": "smooth(look, 0.5)",
+          "gaze": "smooth(l1, 0.5)",
+          "breath": "sin(time * 80)"
+        },
+        "outputs": [
+          {
+            "motor": "left_hip_pitch",
+            "to": "(-2.5) * (1 - walk) + (-16.59 - 14.14 * cos(1 * ph) + 0.75 * sin(1 * ph) + 0.97 * cos(2 * ph) + 4.10 * sin(2 * ph) + 2.78 * cos(3 * ph) - 0.13 * sin(3 * ph) + 0.62 * cos(4 * ph) - 1.25 * sin(4 * ph) - 0.29 * cos(5 * ph) - 0.12 * sin(5 * ph) + 0.21 * cos(6 * ph) - 0.20 * sin(6 * ph)) * walk",
+            "speed": 700,
+            "most": "210 N·m"
+          },
+          {
+            "motor": "left_knee",
+            "to": "(5.0) * (1 - walk) + (32.72 - 1.77 * cos(1 * ph) - 10.77 * sin(1 * ph) - 7.28 * cos(2 * ph) - 1.18 * sin(2 * ph) - 4.42 * cos(3 * ph) + 2.24 * sin(3 * ph) - 0.75 * cos(4 * ph) + 2.30 * sin(4 * ph) + 0.48 * cos(5 * ph) + 0.04 * sin(5 * ph) - 0.60 * cos(6 * ph) + 0.35 * sin(6 * ph)) * walk",
+            "speed": 700,
+            "most": "300 N·m"
+          },
+          {
+            "motor": "left_ankle_pitch",
+            "to": "(-2.5) * (1 - walk) + (-13.91 + 10.06 * cos(1 * ph) + 5.90 * sin(1 * ph) + 4.07 * cos(2 * ph) + 1.99 * sin(2 * ph) + 2.27 * cos(3 * ph) - 2.91 * sin(3 * ph) - 1.69 * cos(4 * ph) - 0.13 * sin(4 * ph) + 0.11 * cos(5 * ph) + 0.35 * sin(5 * ph) - 0.42 * cos(6 * ph) - 0.35 * sin(6 * ph)) * walk",
+            "speed": 700,
+            "most": "158 N·m"
+          },
+          {
+            "motor": "left_hip_roll",
+            "to": "-2.5 * walk",
+            "speed": 200,
+            "most": "158 N·m"
+          },
+          {
+            "motor": "left_ankle_roll",
+            "to": "2.5 * walk",
+            "speed": 200,
+            "most": "48 N·m"
+          },
+          {
+            "motor": "left_hip_yaw",
+            "to": "0",
+            "speed": 200,
+            "most": "48 N·m"
+          },
+          {
+            "motor": "right_hip_pitch",
+            "to": "(-2.5) * (1 - walk) + (-16.59 - 14.14 * cos(1 * phr) + 0.75 * sin(1 * phr) + 0.97 * cos(2 * phr) + 4.10 * sin(2 * phr) + 2.78 * cos(3 * phr) - 0.13 * sin(3 * phr) + 0.62 * cos(4 * phr) - 1.25 * sin(4 * phr) - 0.29 * cos(5 * phr) - 0.12 * sin(5 * phr) + 0.21 * cos(6 * phr) - 0.20 * sin(6 * phr)) * walk",
+            "speed": 700,
+            "most": "210 N·m"
+          },
+          {
+            "motor": "right_knee",
+            "to": "(5.0) * (1 - walk) + (32.72 - 1.77 * cos(1 * phr) - 10.77 * sin(1 * phr) - 7.28 * cos(2 * phr) - 1.18 * sin(2 * phr) - 4.42 * cos(3 * phr) + 2.24 * sin(3 * phr) - 0.75 * cos(4 * phr) + 2.30 * sin(4 * phr) + 0.48 * cos(5 * phr) + 0.04 * sin(5 * phr) - 0.60 * cos(6 * phr) + 0.35 * sin(6 * phr)) * walk",
+            "speed": 700,
+            "most": "300 N·m"
+          },
+          {
+            "motor": "right_ankle_pitch",
+            "to": "(-2.5) * (1 - walk) + (-13.91 + 10.06 * cos(1 * phr) + 5.90 * sin(1 * phr) + 4.07 * cos(2 * phr) + 1.99 * sin(2 * phr) + 2.27 * cos(3 * phr) - 2.91 * sin(3 * phr) - 1.69 * cos(4 * phr) - 0.13 * sin(4 * phr) + 0.11 * cos(5 * phr) + 0.35 * sin(5 * phr) - 0.42 * cos(6 * phr) - 0.35 * sin(6 * phr)) * walk",
+            "speed": 700,
+            "most": "158 N·m"
+          },
+          {
+            "motor": "right_hip_roll",
+            "to": "2.5 * walk",
+            "speed": 200,
+            "most": "158 N·m"
+          },
+          {
+            "motor": "right_ankle_roll",
+            "to": "-2.5 * walk",
+            "speed": 200,
+            "most": "48 N·m"
+          },
+          {
+            "motor": "right_hip_yaw",
+            "to": "0",
+            "speed": 200,
+            "most": "48 N·m"
+          },
+          {
+            "motor": "waist_yaw",
+            "to": "walk * 5 * cos(ph + 10)",
+            "speed": 120,
+            "most": "48 N·m"
+          },
+          {
+            "motor": "waist_roll",
+            "to": "walk * 1.4 * sin(ph + 20)",
+            "speed": 120,
+            "most": "158 N·m"
+          },
+          {
+            "motor": "waist_pitch",
+            "to": "0.5 * breath + 2 * walk",
+            "speed": 120,
+            "most": "210 N·m"
+          },
+          {
+            "motor": "neck_yaw",
+            "to": "26 * gaze + 1.5 * sin(time * 31) - walk * 4 * cos(ph + 10)",
+            "speed": 120,
+            "most": "11 N·m"
+          },
+          {
+            "motor": "left_shoulder_pitch",
+            "to": "3.0 + walk * (-3 - 15 * cos(phr))",
+            "speed": 240,
+            "most": "158 N·m"
+          },
+          {
+            "motor": "left_shoulder_roll",
+            "to": "6.0 + 5 * walk",
+            "speed": 240,
+            "most": "158 N·m"
+          },
+          {
+            "motor": "left_shoulder_yaw",
+            "to": "0",
+            "speed": 240,
+            "most": "48 N·m"
+          },
+          {
+            "motor": "left_elbow",
+            "to": "-13.0 - walk * (9 - 7 * cos(phr))",
+            "speed": 240,
+            "most": "158 N·m"
+          },
+          {
+            "motor": "left_wrist_yaw",
+            "to": "74.0",
+            "speed": 240,
+            "most": "11 N·m"
+          },
+          {
+            "motor": "left_wrist_pitch",
+            "to": "0",
+            "speed": 240,
+            "most": "11 N·m"
+          },
+          {
+            "motor": "right_shoulder_pitch",
+            "to": "3.0 + walk * (-3 - 15 * cos(ph))",
+            "speed": 240,
+            "most": "158 N·m"
+          },
+          {
+            "motor": "right_shoulder_roll",
+            "to": "-6.0 - 5 * walk",
+            "speed": 240,
+            "most": "158 N·m"
+          },
+          {
+            "motor": "right_shoulder_yaw",
+            "to": "0",
+            "speed": 240,
+            "most": "48 N·m"
+          },
+          {
+            "motor": "right_elbow",
+            "to": "-13.0 - walk * (9 - 7 * cos(ph))",
+            "speed": 240,
+            "most": "158 N·m"
+          },
+          {
+            "motor": "right_wrist_yaw",
+            "to": "-74.0",
+            "speed": 240,
+            "most": "11 N·m"
+          },
+          {
+            "motor": "right_wrist_pitch",
+            "to": "0",
+            "speed": 240,
+            "most": "11 N·m"
+          },
+          {
+            "change": "sweep",
+            "shift": [
+              0,
+              0,
+              "walk * (739.3 - 712 - 9 * cos(2 * ph - 216))"
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "props": {
+        "sweep": {
+          "turn": [
+            0,
+            0,
+            56
+          ]
+        }
+      },
+      "title": "손짓",
+      "seconds": 13,
+      "expect": [
+        "design stays upright"
+      ],
+      "camera": {
+        "from": [
+          -30,
+          3
+        ],
+        "at": [
+          -40,
+          0,
+          1180
+        ],
+        "span": 1750
+      },
+      "steps": [
+        {
+          "t": 0.6,
+          "for": 0.05,
+          "set": "look",
+          "to": 1
+        },
+        {
+          "t": 1,
+          "for": 0.05,
+          "set": "lift",
+          "to": 1,
+          "button": "손 들기"
+        },
+        {
+          "t": 3.6,
+          "for": 0.05,
+          "set": "palm",
+          "to": 1
+        },
+        {
+          "t": 4.4,
+          "for": 0.05,
+          "set": "hold",
+          "to": 1
+        },
+        {
+          "t": 6.6,
+          "for": 0.05,
+          "set": "hold",
+          "to": 0
+        },
+        {
+          "t": 7.6,
+          "for": 0.05,
+          "set": "palm",
+          "to": 0
+        },
+        {
+          "t": 1,
+          "for": 4,
+          "camera": {
+            "from": [
+              -38,
+              3
+            ],
+            "at": [
+              -110,
+              -120,
+              1220
+            ],
+            "span": 1450
+          }
+        },
+        {
+          "t": 9.6,
+          "for": 0.05,
+          "set": "lift",
+          "to": 0,
+          "button": "손 내리기"
+        },
+        {
+          "t": 9.6,
+          "for": 0.05,
+          "set": "hold",
+          "to": 0
+        },
+        {
+          "t": 9.6,
+          "for": 3,
+          "camera": {
+            "from": [
+              -30,
+              3
+            ],
+            "at": [
+              -40,
+              0,
+              1180
+            ],
+            "span": 1750
+          }
+        }
+      ],
+      "electronics": {
+        "loop": {
+          "g1": "smooth(go, 0.45)",
+          "walk": "smooth(g1, 0.45)",
+          "ph": "mod(ph + dt * (0.35 + 0.65 * walk) * min(1, walk * 20) * 360 / 1.25, 360)",
+          "phr": "mod(ph + 180, 360)",
+          "l1": "smooth(look, 0.5)",
+          "gaze": "smooth(l1, 0.5)",
+          "breath": "sin(time * 80)",
+          "r1": "smooth(lift, 0.5)",
+          "rise": "smooth(r1, 0.5)",
+          "c1": "smooth(hold, 0.4)",
+          "grab": "smooth(c1, 0.4)",
+          "t1": "smooth(palm, 0.5)",
+          "turn": "smooth(t1, 0.5)"
+        },
+        "outputs": [
+          {
+            "motor": "left_hip_pitch",
+            "to": "(-2.5) * (1 - walk) + (-16.59 - 14.14 * cos(1 * ph) + 0.75 * sin(1 * ph) + 0.97 * cos(2 * ph) + 4.10 * sin(2 * ph) + 2.78 * cos(3 * ph) - 0.13 * sin(3 * ph) + 0.62 * cos(4 * ph) - 1.25 * sin(4 * ph) - 0.29 * cos(5 * ph) - 0.12 * sin(5 * ph) + 0.21 * cos(6 * ph) - 0.20 * sin(6 * ph)) * walk",
+            "speed": 700,
+            "most": "210 N·m"
+          },
+          {
+            "motor": "left_knee",
+            "to": "(5.0) * (1 - walk) + (32.72 - 1.77 * cos(1 * ph) - 10.77 * sin(1 * ph) - 7.28 * cos(2 * ph) - 1.18 * sin(2 * ph) - 4.42 * cos(3 * ph) + 2.24 * sin(3 * ph) - 0.75 * cos(4 * ph) + 2.30 * sin(4 * ph) + 0.48 * cos(5 * ph) + 0.04 * sin(5 * ph) - 0.60 * cos(6 * ph) + 0.35 * sin(6 * ph)) * walk",
+            "speed": 700,
+            "most": "300 N·m"
+          },
+          {
+            "motor": "left_ankle_pitch",
+            "to": "(-2.5) * (1 - walk) + (-13.91 + 10.06 * cos(1 * ph) + 5.90 * sin(1 * ph) + 4.07 * cos(2 * ph) + 1.99 * sin(2 * ph) + 2.27 * cos(3 * ph) - 2.91 * sin(3 * ph) - 1.69 * cos(4 * ph) - 0.13 * sin(4 * ph) + 0.11 * cos(5 * ph) + 0.35 * sin(5 * ph) - 0.42 * cos(6 * ph) - 0.35 * sin(6 * ph)) * walk",
+            "speed": 700,
+            "most": "158 N·m"
+          },
+          {
+            "motor": "left_hip_roll",
+            "to": "-2.5 * walk",
+            "speed": 200,
+            "most": "158 N·m"
+          },
+          {
+            "motor": "left_ankle_roll",
+            "to": "2.5 * walk",
+            "speed": 200,
+            "most": "48 N·m"
+          },
+          {
+            "motor": "left_hip_yaw",
+            "to": "0",
+            "speed": 200,
+            "most": "48 N·m"
+          },
+          {
+            "motor": "right_hip_pitch",
+            "to": "(-2.5) * (1 - walk) + (-16.59 - 14.14 * cos(1 * phr) + 0.75 * sin(1 * phr) + 0.97 * cos(2 * phr) + 4.10 * sin(2 * phr) + 2.78 * cos(3 * phr) - 0.13 * sin(3 * phr) + 0.62 * cos(4 * phr) - 1.25 * sin(4 * phr) - 0.29 * cos(5 * phr) - 0.12 * sin(5 * phr) + 0.21 * cos(6 * phr) - 0.20 * sin(6 * phr)) * walk",
+            "speed": 700,
+            "most": "210 N·m"
+          },
+          {
+            "motor": "right_knee",
+            "to": "(5.0) * (1 - walk) + (32.72 - 1.77 * cos(1 * phr) - 10.77 * sin(1 * phr) - 7.28 * cos(2 * phr) - 1.18 * sin(2 * phr) - 4.42 * cos(3 * phr) + 2.24 * sin(3 * phr) - 0.75 * cos(4 * phr) + 2.30 * sin(4 * phr) + 0.48 * cos(5 * phr) + 0.04 * sin(5 * phr) - 0.60 * cos(6 * phr) + 0.35 * sin(6 * phr)) * walk",
+            "speed": 700,
+            "most": "300 N·m"
+          },
+          {
+            "motor": "right_ankle_pitch",
+            "to": "(-2.5) * (1 - walk) + (-13.91 + 10.06 * cos(1 * phr) + 5.90 * sin(1 * phr) + 4.07 * cos(2 * phr) + 1.99 * sin(2 * phr) + 2.27 * cos(3 * phr) - 2.91 * sin(3 * phr) - 1.69 * cos(4 * phr) - 0.13 * sin(4 * phr) + 0.11 * cos(5 * phr) + 0.35 * sin(5 * phr) - 0.42 * cos(6 * phr) - 0.35 * sin(6 * phr)) * walk",
+            "speed": 700,
+            "most": "158 N·m"
+          },
+          {
+            "motor": "right_hip_roll",
+            "to": "2.5 * walk",
+            "speed": 200,
+            "most": "158 N·m"
+          },
+          {
+            "motor": "right_ankle_roll",
+            "to": "-2.5 * walk",
+            "speed": 200,
+            "most": "48 N·m"
+          },
+          {
+            "motor": "right_hip_yaw",
+            "to": "0",
+            "speed": 200,
+            "most": "48 N·m"
+          },
+          {
+            "motor": "waist_yaw",
+            "to": "walk * 5 * cos(ph + 10)",
+            "speed": 120,
+            "most": "48 N·m"
+          },
+          {
+            "motor": "waist_roll",
+            "to": "walk * 1.4 * sin(ph + 20)",
+            "speed": 120,
+            "most": "158 N·m"
+          },
+          {
+            "motor": "waist_pitch",
+            "to": "0.5 * breath + 2 * walk",
+            "speed": 120,
+            "most": "210 N·m"
+          },
+          {
+            "motor": "neck_yaw",
+            "to": "-24 * gaze + 1.5 * sin(time * 31) - walk * 4 * cos(ph + 10)",
+            "speed": 120,
+            "most": "11 N·m"
+          },
+          {
+            "motor": "left_shoulder_pitch",
+            "to": "3.0 + walk * (-3 - 15 * cos(phr))",
+            "speed": 240,
+            "most": "158 N·m"
+          },
+          {
+            "motor": "left_shoulder_roll",
+            "to": "6.0 + 5 * walk",
+            "speed": 240,
+            "most": "158 N·m"
+          },
+          {
+            "motor": "left_shoulder_yaw",
+            "to": "0",
+            "speed": 240,
+            "most": "48 N·m"
+          },
+          {
+            "motor": "left_elbow",
+            "to": "-13.0 - walk * (9 - 7 * cos(phr))",
+            "speed": 240,
+            "most": "158 N·m"
+          },
+          {
+            "motor": "left_wrist_yaw",
+            "to": "74.0",
+            "speed": 240,
+            "most": "11 N·m"
+          },
+          {
+            "motor": "left_wrist_pitch",
+            "to": "0",
+            "speed": 240,
+            "most": "11 N·m"
+          },
+          {
+            "motor": "right_shoulder_pitch",
+            "to": "(3.0 + walk * (-3 - 15 * cos(ph))) * (1 - rise) + (-34 + 1.2 * breath) * rise",
+            "speed": 240,
+            "most": "158 N·m"
+          },
+          {
+            "motor": "right_shoulder_roll",
+            "to": "(-6.0) * (1 - rise) + (-20) * rise",
+            "speed": 240,
+            "most": "158 N·m"
+          },
+          {
+            "motor": "right_shoulder_yaw",
+            "to": "(0) * (1 - rise) + (-30) * rise",
+            "speed": 240,
+            "most": "48 N·m"
+          },
+          {
+            "motor": "right_elbow",
+            "to": "(-13.0 - walk * (9 - 7 * cos(ph))) * (1 - rise) + (-106 + 1.5 * breath) * rise",
+            "speed": 240,
+            "most": "158 N·m"
+          },
+          {
+            "motor": "right_wrist_yaw",
+            "to": "(-74.0) * (1 - rise) + (-62 + 58 * turn) * rise",
+            "speed": 240,
+            "most": "11 N·m"
+          },
+          {
+            "motor": "right_wrist_pitch",
+            "to": "(0) * (1 - rise) + (-10 * turn) * rise",
+            "speed": 240,
+            "most": "11 N·m"
+          },
+          {
+            "motor": "right_grip",
+            "to": "16.0 + 42 * grab",
+            "speed": 160,
+            "most": "2 N·m"
+          },
+          {
+            "change": "sweep",
+            "shift": [
+              0,
+              0,
+              "walk * (739.3 - 712 - 9 * cos(2 * ph - 216))"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

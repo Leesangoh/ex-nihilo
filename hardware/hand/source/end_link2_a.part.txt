@@ -1,0 +1,13 @@
+partdown 2
+part "끝 관절 연결대 2" {
+  material "17-4PH stainless" (density: 0.00775 g/mm3)
+  color "#45474A"
+  made by machine then heat_treat then coat
+  or made by print(process: "DMLS"), material "17-4PH stainless" (density: 0.00775 g/mm3)
+  sketch bar0_plan on yz(-0.6) { outline = slot(from: [0.757, 16.594], to: [4.988, 24.967], width: 2.4) }
+  bar0 = extrude(bar0_plan, 1.4)
+  sketch eyes_plan on yz { outline = circle(d: 1.5, center: [0.757, 16.594]) + circle(d: 1.5, center: [4.988, 24.967]) }
+  eyes = cut(eyes_plan)
+  frame a = place(origin: [0.0, 0.757, 16.594], z: [1, 0, 0], x: [0, 0, 1])
+  frame b = place(origin: [0.0, 4.988, 24.967], z: [1, 0, 0], x: [0, 0, 1])
+}

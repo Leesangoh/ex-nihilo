@@ -1,0 +1,41 @@
+partdown 2
+part "신발" {
+  material "PA12"
+  color "#F0ECE5"
+  mass 280 g
+  made by injection_mold then coat
+  or made by print(process: "SLS"), material "PA12"
+  or made by print, material "ABS"
+  // 신발 덮개, 뒤꿈치에서 발끝으로
+  let upper_s = [66, 62, 54, 42, 26, 8, -12, -32, -54, -78, -102, -124, -143, -156, -164, -167]
+  let upper_w = [9.3, 19.53, 26.56, 30.81, 33.25, 35.04, 36.55, 38.39, 40.82, 43.1, 44.33, 43.29, 38.45, 29.76, 17.67, 6.51]
+  let upper_f = [55, 55, 55, 54.36, 53.97, 53.96, 53.49, 52.66, 51.1, 48.7, 46.3, 44.17, 42.87, 43, 43.5, 44]
+  let upper_b = [12.88, 24.84, 35.85, 38.82, 40.36, 41.5, 42.14, 38.58, 34.31, 26.63, 22.08, 18.56, 15.43, 12, 8.5, 4.5]
+  let upper_q = [0.1, 0.12, 0.14, 0.15, 0.15, 0.15, 0.15, 0.16, 0.18, 0.2, 0.2, 0.2, 0.2, 0.18, 0.14, 0.1]
+  let upper_t = [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200, 210, 220, 230, 240, 250, 260, 270, 280, 290, 300, 310, 320, 330, 340, 350, 360]
+  let upper_x = [92, 92, 92, 92, 92, 92, 92.04, 91.92, 91.52, 91.12, 90.5, 89.7, 88.81, 88, 87.5, 87.5]
+  let upper_y = [35, 35, 35, 34.36, 33.97, 33.96, 33.49, 32.66, 31.1, 28.7, 26.3, 24.17, 22.87, 23, 23.5, 24]
+  let upper_curves = plot(i, from: 0, to: 15, count: 16, at: plot(j, from: 0, to: 36, count: 37, at: [upper_x[i] + (upper_w[i]) * cos(upper_t[j] * 1 deg) * (1 + upper_q[i] * sin(upper_t[j] * 1 deg) * sin(upper_t[j] * 1 deg)), upper_s[i], upper_y[i] + (max(0, sin(upper_t[j] * 1 deg)) * (upper_b[i]) + min(0, sin(upper_t[j] * 1 deg)) * (upper_f[i])) * (1 + upper_q[i] * cos(upper_t[j] * 1 deg) * cos(upper_t[j] * 1 deg))]))
+  upper = sew([upper_curves])
+  // 밑창과 만나는 선
+  sketch below_plan on yz(170) { outline = path([90, 12.5], line([-120, 12.5]), spline([[-140, 14], [-156, 17.5], [-180, 26]], smooth: start), line([-180, -40]), line([90, -40])) }
+  below = cut(below_plan, depth: 150)
+  // 발목 공 자리
+  sketch ankle_room_plan on xz { half = path([92, 61.5], arc([92, 118.5], through: [120.5, 90])) }
+  ankle_room = cut(ankle_room_plan, axis: y, at: 92)
+  // 앞뒤가 높은 신발 목
+  sketch collar_plan on yz(170) { outline = path([-60, 110], line([-60, 80]), spline([[-38, 74.4], [-18, 69.2], [0, 67.6], [18, 71], [38, 77], [60, 82]]), line([60, 110])) }
+  collar = cut(collar_plan, depth: 150)
+  // 금속 받침 자리
+  sketch frame_room_plan on xy(20.4) { outline = polygon([[67.5, -105.5], [116.5, -105.5], [116.5, 28.5], [67.5, 28.5]]) }
+  frame_room = cut(frame_room_plan, depth: 8.4)
+  // 발목 기둥 자리
+  color ankle_room "#383B3F"
+  frame ankle_roll = place(origin: [92, 0, 90], z: [0, -1, 0], x: [0, 0, 1])
+  sketch post_base_room_plan on xy(28) { outline = rect(44, 56, center: [92, -9]) }
+  post_base_room = cut(post_base_room_plan, depth: 10)
+  sketch post_body_room_plan on xy(82) { outline = rect(20.6, 53, center: [92, -9.5]) }
+  post_body_room = cut(post_body_room_plan, depth: 56)
+  sketch side_arm_room_plan on xy(82) { outline = polygon([[92, -8.5], [123, -8.5], [123, 8.5], [92, 8.5]]) }
+  side_arm_room = cut(side_arm_room_plan, depth: 38)
+}

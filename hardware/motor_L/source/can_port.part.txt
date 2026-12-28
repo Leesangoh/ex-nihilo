@@ -1,0 +1,13 @@
+partdown 3
+part "CAN 단자" {
+  material "PA66 and brass" (density: 0.0019 g/mm3)
+  color "#d9d6cd"
+  bought
+  designation "GH1.25 4핀 CAN 단자, V-0 수지"
+
+  sketch plan on xy(5.65 mm) { shell_box = rect(9.4 mm, 8.8 mm, center: [51.7 mm, 0]) }
+  shell_box = extrude(plan, 3.6 mm)
+  sketch mouth_plan on shell_box.right { mouth = rect(7 mm, 2.2 mm, center: [0, 7.45 mm]) }
+  mouth = cut(mouth_plan, depth: 5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

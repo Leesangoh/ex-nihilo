@@ -1,0 +1,55 @@
+partdown 2
+part "기어 하우징" {
+  material "7075-T6"
+  color "#ece7dd"
+  mass 700 g
+  made by machine
+  or made by cast then machine as "Die casting", material "ADC12" (density: 0.0027 g/mm3)
+
+  param sleeve_od: length = 102 in 100..110 "바깥지름"
+  // 다리 구조물에 볼트로 붙는 플랜지. 귀와 볼트 자리가 부드럽게 이어진다
+  sketch flange_plan on xy(54) {
+    ear = turn(circle(d: 8, center: [58.2, 0]), 15 deg)
+    lug = slot(from: [50, 0], to: [63, 0], width: 22, end_width: 14)
+    outline = round(circle(d: 117) + spin(ear, count: 12) + spin(lug, count: 6) + rect(20, 8.4, center: [0, 59.2]), 1.5)
+  }
+  flange = extrude(flange_plan, 5)
+  sketch sleeve_plan on xy(54) { sleeve = circle(d: sleeve_od) }
+  sleeve = extrude(sleeve_plan, 33)
+  // 앞 고정 링과 이어지는 칼라
+  sketch collar_plan on xy(81) { collar = circle(d: 104) }
+  collar = extrude(collar_plan, 6)
+  // 링 기어, 간격 링, 출력 베어링이 차례로 앉는 구멍
+  sketch room_plan on xy(87) { room = circle(d: 95) }
+  room = cut(room_plan, depth: 28)
+  // 링 기어가 닿는 턱과 출력이 더 돌지 못하게 막는 멈춤 2개
+  // why: 멈춤이 없으면 제어가 풀렸을 때 무릎이 -140~0도 밖으로 꺾인다
+  sketch stop_plan on xy(59) {
+    wedge = polygon([[30, -5.29], [60, -10.58], [60, 10.58], [30, 5.29]])
+    blocks = turn(spin(wedge, count: 2), 30 deg) & (circle(r: 50) - circle(r: 40.1))
+    relief = spin(circle(r: 2.5, center: [32.9652, 30.9246]) + circle(r: 2.5, center: [43.2641, 13.0864]), count: 2)
+    travel = circle(r: 45.5) - blocks + relief
+  }
+  travel = cut(stop_plan, depth: 5)
+  // 링 기어를 못 돌게 잡는 핀 자리. 뒤쪽 면에서 뚫는다
+  sketch pin_plan on xy(54) { pins = spin(circle(d: 3, center: [47.5, 0]), count: 6) }
+  pin_seats = cut(pin_plan, depth: 21, from: -21)
+  // 플랜지와 원통을 잇는 곡선 리브
+  sketch rib_plan on xz { blade = path([50, 58], line([57.6, 58]), line([57.6, 60.5]), arc([50.8, 84], radius: 46, way: cw), line([50, 84])) }
+  rib_one = extrude(rib_plan, 2.4, both: true)
+  ribs = spin(rib_one, count: 12, about: z)
+  // 링 기어가 보이는 창. 무게를 줄이고 열을 뺀다
+  // 허벅지 앞쪽 살을 남기려고 귀 끝만 살짝 다듬었습니다. M5 여섯 개로 허벅지에 조입니다
+  sketch slim_plan on xy(-20) { outline = circle(r: 70.2) }
+  slim = cut(slim_plan, outside: true)
+  frame window_seat = place(origin: [52.1600, 13.9762, 68], z: [52.1600, 13.9762, 0], x: [-13.9762, 52.1600, 0])
+  sketch window_plan on window_seat { window = rect(16, 11, corner: 3) }
+  window = cut(window_plan, depth: 9)
+  windows = spin(window, count: 12, about: z)
+  bolts = hole(flange.top, at: ring(center: [0, 0], d: 117.4, count: 12, start: 15 deg), d: 3.3, counterbore_d: 6, counterbore_depth: 3.1)
+  mounts = hole(flange.top, at: ring(center: [0, 0], d: 126, count: 6), d: 5.3)
+  trim_taps = hole(sleeve.top, at: ring(center: [0, 0], d: 98.4, count: 12), thread: "M2.5", depth: 7)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame case_seats = spin(place(origin: [56.69985, 15.19268, 55.9], z: [0, 0, 1]), count: 12, about: z)
+  frame ring2_pin_seats = spin(place(origin: [47.5, 0, 54.2], z: [0, 0, 1]), count: 6, about: z)
+}

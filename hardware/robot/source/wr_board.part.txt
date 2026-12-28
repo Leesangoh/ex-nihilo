@@ -1,0 +1,18 @@
+partdown 2
+part "손목 구동 기판" {
+  material "FR4 board" (density: 0.0019 g/mm3)
+  color "#2e6b4f"
+  mass 7 g
+  bought
+  designation "2-axis FOC drive board, 31 x 41.5 mm, 100 V parts (to be designed)"
+  // 나사 모터 두 개의 구동 회로 기판. 틀의 앞 기둥에 나사 두 개로 붙습니다
+  sketch pcb_plan on place(origin: [0, -15.8, 872.5], z: [0, 1, 0], x: [1, 0, 0]) { outline = polygon([[-15.5, 0], [15.5, 0], [15.5, -41.5], [-15.5, -41.5]]) }
+  pcb = extrude(pcb_plan, 1.4)
+  sketch parts_front_plan on place(origin: [0, -18.3, 876], z: [0, 1, 0], x: [1, 0, 0]) { outline = rect(6, 6, center: [-8, -8]) + rect(6, 6, center: [-8, -17]) + rect(6, 6, center: [-8, -26]) + rect(6, 6, center: [0, -8]) + rect(6, 6, center: [0, -17]) + rect(6, 6, center: [0, -26]) + rect(6, 6, center: [8, -8]) + rect(6, 6, center: [8, -17]) + rect(6, 6, center: [8, -26]) }
+  parts_front = extrude(parts_front_plan, 2.6)
+  sketch hole_877_plan on place(origin: [0, -19, 877], z: [0, -1, 0], x: [1, 0, 0]) { outline = circle(r: 1, center: [0, 0]) }
+  hole_877 = cut(hole_877_plan, depth: 6)
+  sketch hole_909_plan on place(origin: [0, -19, 909], z: [0, -1, 0], x: [1, 0, 0]) { outline = circle(r: 1, center: [0, 0]) }
+  hole_909 = cut(hole_909_plan, depth: 6)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
+}

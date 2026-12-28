@@ -1,0 +1,11 @@
+partdown 2
+part "미끄럼 부시 10" {
+  material "304 stainless"
+  color "#8C9196"
+  mass 1.2 g
+  bought
+  designation "PTFE lined plain bush 10 x 12 x 7.6"
+  sketch ring_plan on xy(-3.8) { ring = circle(r: 6) - circle(r: 5) }
+  ring = extrude(ring_plan, 7.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

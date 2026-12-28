@@ -1,0 +1,200 @@
+partdown 2
+part "정강이" {
+  material "7075-T6"
+  color "#383B3F"
+  mass 900 g
+  made by machine then "knit cover"
+  or made by cast then "knit cover", material "6061-T6"
+  // why: 오른쪽은 같은 모터를 쓰므로 나사 자리만 30도 돌립니다
+  param hand: count = 0 in 0..1 "왼쪽 0, 오른쪽 1"
+  // 정강이와 종아리 천 겉면
+  let core_s = [500, 478, 455, 430, 400, 370, 340, 308, 275, 242, 232, 208, 172, 136, 104, 72]
+  let core_w = [45.01, 43.46, 42.58, 42.57, 43.57, 45.19, 46.27, 45.24, 41.47, 36.73, 35.456, 32.4, 29.09, 27.18, 27.28, 28.7]
+  let core_f = [48.38, 45.66, 43.65, 42.48, 41.79, 41.5, 41.38, 41.05, 40.23, 39.06, 38.666, 37.72, 36.29, 34.87, 34.49, 34.96]
+  let core_b = [46.91, 44.05, 42.22, 42.42, 48.01, 58.7, 62.0, 61.0, 54.8, 47.6, 46.0, 36.3, 30.65, 28.63, 29.15, 30.88]
+  let core_q = [0.2, 0.15, 0.11, 0.1, 0.1, 0.12, 0.13, 0.13, 0.12, 0.1, 0.094, 0.08, 0.07, 0.06, 0.05, 0.05]
+  let core_t = [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200, 210, 220, 230, 240, 250, 260, 270, 280, 290, 300, 310, 320, 330, 340, 350, 360]
+  let core_x = [87.13, 87.01, 87.15, 87.7, 89.72, 91.6, 92.28, 92.59, 92.51, 92.2, 92.135, 91.98, 91.99, 92, 92, 92]
+  let core_curves = plot(i, from: 0, to: 15, count: 16, at: plot(j, from: 0, to: 36, count: 37, at: [core_x[i] + (core_w[i] - 1.6) * cos(core_t[j] * 1 deg) * (1 + core_q[i] * sin(core_t[j] * 1 deg) * sin(core_t[j] * 1 deg)), (max(0, sin(core_t[j] * 1 deg)) * (core_b[i] - 1.6) + min(0, sin(core_t[j] * 1 deg)) * (core_f[i] - 1.6)) * (1 + core_q[i] * cos(core_t[j] * 1 deg) * cos(core_t[j] * 1 deg)), core_s[i]]))
+  core = sew([core_curves])
+  // 무릎 천과 만나는 윗단
+  sketch hem_plan on yz(180) { outline = polygon([[0, 456.8], [-140, 406.4], [-140, 560], [140, 560], [140, 256.86]]) }
+  hem = cut(hem_plan, depth: 160)
+  // 안쪽 무릎 통, 연결봉 머리를 감쌉니다
+  sketch drum_plan on yz(45.6) { outline = circle(r: 41.0, center: [0, 460]) }
+  drum = extrude(drum_plan, 23.5)
+  // 둥근 뚜껑 자리
+  sketch cap_seat_plan on yz(45.6) { outline = circle(r: 41.3, center: [0, 460]) }
+  cap_seat = cut(cap_seat_plan, depth: 25.6)
+  // 연결봉 머리가 도는 자리
+  sketch rod_room_plan on yz(60) { outline = circle(r: 39.7, center: [0, 460]) }
+  rod_room = cut(rod_room_plan, depth: 28)
+  // 연결봉이 드나드는 열린 쪽
+  sketch rod_open_plan on yz(60) { outline = polygon([[0.0, 460.0], [-37.56, 530.64], [-4.45, 539.88], [29.49, 534.37], [57.97, 515.13], [75.76, 485.71], [79.55, 451.54], [68.66, 418.94], [76.83, 391.27], [8.18, 432.33]]) }
+  rod_open = cut(rod_open_plan, depth: 40)
+  // 강철 판 자리
+  sketch lever_disc_plan on yz(69.2) { outline = circle(r: 33.2, center: [0, 460]) }
+  lever_disc = cut(lever_disc_plan, depth: 9.4)
+  sketch foot_room_plan on yz(61.1) { outline = circle(r: 35.8, center: [0, 460]) }
+  foot_room = cut(foot_room_plan, depth: 1.3)
+  sketch lever_web_plan on yz(69) { outline = polygon([[-22.2, 452], [22.2, 452], [23.2, 377.8], [-23.2, 377.8]]) }
+  lever_web = cut(lever_web_plan, depth: 9.2)
+  // 허벅지 끝이 도는 자리
+  sketch knit_room_plan on yz(114) { outline = circle(r: 36.5, center: [0, 460]) }
+  knit_room = cut(knit_room_plan, depth: 44.9)
+  sketch knob_out_plan on yz(180) { outline = circle(r: 33.7, center: [0, 460]) }
+  knob_out = cut(knob_out_plan, depth: 68)
+  // 무릎 축에 걸리는 바깥 판
+  sketch lug_l_plan on yz(104) { outline = circle(r: 33.5, center: [0, 460]) }
+  lug_l = extrude(lug_l_plan, 7.5)
+  sketch web_plan on yz(104) { web = polygon([[-20, 440], [20, 440], [26, 400], [-26, 400]]) }
+  web = extrude(web_plan, 7.5)
+  // 무릎 축 구멍
+  sketch axle_hole_plan on yz(113) { outline = circle(r: 7.5, center: [0, 460]) }
+  axle_hole = cut(axle_hole_plan, depth: 10)
+  // 강철 판을 잡는 나사 자리
+  sketch tap_1_plan on yz(82) { outline = circle(r: 2.6, center: [-17, 418]) }
+  tap_1 = cut(tap_1_plan, depth: 14)
+  // 나사를 넣는 구멍, 흰 판과 천 아래에 숨습니다
+  sketch reach_1_plan on yz(59.9) { outline = circle(r: 5.4, center: [-17, 418]) }
+  reach_1 = cut(reach_1_plan, depth: 39.9)
+  sketch tap_2_plan on yz(82) { outline = circle(r: 2.6, center: [5, 418]) }
+  tap_2 = cut(tap_2_plan, depth: 14)
+  sketch reach_2_plan on yz(59.9) { outline = circle(r: 5.4, center: [5, 418]) }
+  reach_2 = cut(reach_2_plan, depth: 39.9)
+  sketch tap_3_plan on yz(82) { outline = circle(r: 2.6, center: [-18, 401]) }
+  tap_3 = cut(tap_3_plan, depth: 14)
+  sketch reach_3_plan on yz(59.9) { outline = circle(r: 5.4, center: [-18, 401]) }
+  reach_3 = cut(reach_3_plan, depth: 39.9)
+  sketch tap_4_plan on yz(82) { outline = circle(r: 2.6, center: [6, 401]) }
+  tap_4 = cut(tap_4_plan, depth: 14)
+  sketch reach_4_plan on yz(59.9) { outline = circle(r: 5.4, center: [6, 401]) }
+  reach_4 = cut(reach_4_plan, depth: 39.9)
+  sketch tap_5_plan on yz(82) { outline = circle(r: 2.6, center: [-17, 385]) }
+  tap_5 = cut(tap_5_plan, depth: 14)
+  sketch reach_5_plan on yz(59.9) { outline = circle(r: 5.4, center: [-17, 385]) }
+  reach_5 = cut(reach_5_plan, depth: 39.9)
+  sketch tap_6_plan on yz(82) { outline = circle(r: 2.6, center: [7, 385]) }
+  tap_6 = cut(tap_6_plan, depth: 14)
+  sketch reach_6_plan on yz(59.9) { outline = circle(r: 5.4, center: [7, 385]) }
+  reach_6 = cut(reach_6_plan, depth: 39.9)
+  // 발목 공 자리
+  // 앞뒤는 높고 옆은 낮은 밑단
+  sketch ankle_hem_plan on yz(170) { outline = path([-70, 50], line([-70, 104]), spline([[-34, 99], [-16, 86], [0, 80], [16, 86], [34, 99], [70, 104]]), line([70, 50])) }
+  ankle_hem = cut(ankle_hem_plan, depth: 150)
+  // 발목 앞뒤 액추에이터 자리
+  // 발목 좌우 액추에이터 자리
+  // 전선 턱이 지나가는 홈
+  // 전선 턱이 지나가는 홈
+  // 발목으로 내려가는 봉 자리
+  frame knee_axis = place(origin: [92, 0, 460], z: [1, 0, 0], x: [0, -1, 0])
+  frame knee_axis_r = place(origin: [92, 0, 460], z: [-1, 0, 0], x: [0, -1, 0])
+  frame pitch_motor = place(origin: [92, 15, 326], z: [0, 0, 1], x: [-1, 0, 0])
+  frame pitch_motor_r = place(origin: [92, 15, 326], z: [0, 0, 1], x: [1, 0, 0])
+  frame roll_motor = place(origin: [92, 9, 264.5], z: [0, 0, -1], x: [1, 0, 0])
+  frame roll_motor_r = place(origin: [92, 9, 264.5], z: [0, 0, -1], x: [-1, 0, 0])
+  frame bell_p = place(origin: [92, -10, 392.6], z: [1, 0, 0], x: [0, -1, 0])
+  frame bell_r = place(origin: [76, 0, 204], z: [0, -1, 0], x: [0, 0, 1])
+  frame ankle = place(origin: [92, 0, 90], z: [1, 0, 0], x: [0, -1, 0])
+  frame ankle_r = place(origin: [92, 0, 90], z: [-1, 0, 0], x: [0, -1, 0])
+  // 발목 아래쪽은 귀 두 개만 내려옵니다
+  sketch below_plan on xy(104) { outline = rect(200, 200, center: [92, 0]) }
+  below = cut(below_plan, depth: 74)
+  // 발목 앞뒤 축을 잡는 귀 두 개
+  sketch ear_l_plan on yz(77.9) { outline = polygon([[-11.5, 124], [-8.8, 90], [8.8, 90], [14, 124]]) + circle(r: 8.8, center: [0, 90]) }
+  ear_l = extrude(ear_l_plan, 4.5)
+  sketch ear_r_plan on yz(101.6) { outline = polygon([[-11.5, 124], [-8.8, 90], [8.8, 90], [14, 124]]) + circle(r: 8.8, center: [0, 90]) }
+  ear_r = extrude(ear_r_plan, 4.5)
+  // 귀를 잡아 주는 두꺼운 바닥
+  sketch bulkhead_plan on xy(108) { outline = rect(46, 42, center: [92, -2], corner: 8) }
+  bulkhead = extrude(bulkhead_plan, 24)
+  // 발목 앞뒤 모터는 종아리 뒤에서 넣어 위쪽 판 밑에 겁니다
+  sketch pitch_pocket_plan on xy(358) { outline = circle(r: 42.3, center: [92, 15]) + rect(84.6, 80, center: [92, 55.0]) }
+  pitch_pocket = cut(pitch_pocket_plan, depth: 64.4)
+  sketch roll_pocket_plan on xy(294) { outline = circle(r: 33.3, center: [92, 9]) + rect(66.6, 80, center: [92, 48]) }
+  roll_pocket = cut(roll_pocket_plan, depth: 58.5)
+  sketch pitch_out_plan on xy(362) { outline = circle(r: 32.5, center: [92, 15]) }
+  pitch_out = cut(pitch_out_plan, depth: 7)
+  sketch roll_out_plan on xy(238) { outline = circle(r: 25.4, center: [92, 9]) }
+  roll_out = cut(roll_out_plan, depth: 8.5)
+  sketch crank_room_plan on xy(374) { outline = circle(r: 37.5, center: [92, 15]) + rect(75, 80, center: [92, 55]) }
+  crank_room = cut(crank_room_plan, depth: 13)
+  // 크랭크와 짧은 링크가 도는 자리
+  sketch crank_room_b_plan on xy(382.4) { outline = rect(44, 90, center: [107, 19]) }
+  crank_room_b = cut(crank_room_b_plan, depth: 21.4)
+  // 벨크랭크가 움직이는 자리
+  sketch bell_room_plan on yz(122.2) { outline = polygon([[-21, 402.8], [-36, 380], [-36, 359.6], [24, 359.6], [24, 384], [0.5, 402.8]]) }
+  bell_room = cut(bell_room_plan, depth: 39.7)
+  sketch bell_top_plan on yz(102) { outline = circle(r: 12.4, center: [-10, 392.6]) }
+  bell_top = cut(bell_top_plan, depth: 20)
+  sketch bell_front_plan on yz(103.4) { outline = polygon([[-10, 402], [-14, 422], [-52, 422], [-52, 361], [-16, 361]]) }
+  bell_front = cut(bell_front_plan, depth: 22.8)
+  sketch front_rod_way_plan on yz(100) { outline = polygon([[-52, 402], [-52, 100], [-13, 100], [-12, 140], [-16.4, 186], [-20.8, 208], [-22, 214], [-22, 225], [-23, 227], [-22.8, 240], [-22.8, 354], [-26.4, 354.1], [-26.4, 364], [-23.4, 364.1], [-23.4, 402]]) }
+  front_rod_way = cut(front_rod_way_plan, depth: 16)
+  sketch front_rod_shell_plan on yz(108.4) { outline = polygon([[-52, 371], [-52, 143], [-13, 143], [-16.4, 186], [-20.8, 208], [-22, 214], [-22, 225], [-23, 227], [-22.8, 240], [-22.8, 354], [-25, 354.1], [-25, 364], [-23.4, 364.1], [-23.4, 371]]) }
+  front_rod_shell = cut(front_rod_shell_plan, depth: 16.4)
+  sketch front_rod_shell_b_plan on yz(92) { outline = polygon([[-52, 371], [-52, 220], [-22, 220], [-22, 225], [-23, 227], [-22.8, 240], [-22.8, 354], [-25, 354.1], [-25, 364], [-23.4, 364.1], [-23.4, 371]]) }
+  front_rod_shell_b = cut(front_rod_shell_b_plan, depth: 16.4)
+  // 앞쪽 봉이 오르내리는 길. 위쪽은 흰 판이 덮습니다
+  sketch front_rod_wide_plan on yz(103.4) { outline = polygon([[-52, 402], [-52, 96], [-13, 96], [-12, 140], [-16.4, 186], [-20.8, 208], [-22, 214], [-22, 225], [-23, 227], [-22.8, 240], [-22.8, 354], [-26.4, 354.1], [-26.4, 364], [-23.4, 364.1], [-23.4, 402]]) }
+  front_rod_wide = cut(front_rod_wide_plan, depth: 22.8)
+  sketch cheek_room_plan on yz(103.4) { outline = circle(r: 29, center: [0, 90]) }
+  cheek_room = cut(cheek_room_plan, depth: 22.8)
+  // 발을 앞뒤로 젖히고 옆으로 기울일 때 앞 갈래 자리
+  sketch tilt_room_plan on xz(45) { outline = polygon([[74, 94], [110, 94], [110, 116], [74, 116]]) }
+  tilt_room = cut(tilt_room_plan, depth: 29.5)
+  // 좌우 크랭크와 벨크랭크 자리
+  sketch roll_room_plan on xy(232.7) { outline = polygon([[61.8, -14.5], [66, -20.4], [109, -20.4], [109, 9.6], [103, 13], [61.8, 13]]) }
+  roll_room = cut(roll_room_plan, depth: 16.7)
+  sketch roll_room_low_plan on xy(216.5) { outline = polygon([[61.8, -14.5], [64, -17.8], [84.2, -17.8], [84.2, -7.2], [104, -7.2], [104, 13], [61.8, 13]]) }
+  roll_room_low = cut(roll_room_low_plan, depth: 28.5)
+  sketch roll_room_mid_plan on xy(217) { outline = rect(28, 12, center: [76, -11.6]) }
+  roll_room_mid = cut(roll_room_mid_plan, depth: 14)
+  // 좌우 봉이 오르내리는 길
+  sketch roll_rod_way_plan on xz(9.6) { outline = polygon([[86.5, 232], [86.5, 190], [102, 126], [104, 104], [122, 104], [119.5, 125], [110, 200], [108, 232]]) }
+  roll_rod_way = cut(roll_rod_way_plan, depth: 19.2)
+  // 앞뒤 축 부시 자리
+  sketch journal_plan on yz(115) { outline = circle(r: 7, center: [0, 90]) }
+  journal = cut(journal_plan, depth: 45)
+  // 벨크랭크 축 자리
+  sketch pivot_p_plan on yz(140) { outline = circle(r: 6, center: [-10, 392.6]) }
+  pivot_p = cut(pivot_p_plan, depth: 62)
+  sketch pivot_r_plan on xz(26.8) { outline = circle(r: 4, center: [76, 204]) }
+  pivot_r = cut(pivot_r_plan, depth: 71.8)
+  sketch pin_p_screw_0_plan on place(origin: [69.4, -10, 392.6], z: [0, -0, 1], x: [0, 1, 0]) { half = polygon([[0, 0.2], [4.2, 0.2], [4.1, 0], [2.15, -1.95], [2.15, -12], [0, -12]]) }
+  pin_p_screw_0 = cut(pin_p_screw_0_plan, axis: y, at: 0)
+  // 축을 막는 나사 M10 자리
+  sketch plug_r_plan on xz(-19.1) { outline = circle(r: 4.25, center: [76, 204]) }
+  plug_r = cut(plug_r_plan, depth: 25.9)
+  // 종아리 뒤쪽은 떼어 내는 뚜껑
+  sketch calf_off_plan on xy(358) { outline = rect(200, 100, center: [92, 66]) }
+  calf_off = cut(calf_off_plan, depth: 122.5)
+  sketch calf_off_b_plan on xy(382.4) { outline = rect(200, 100, center: [92, 74]) }
+  calf_off_b = cut(calf_off_b_plan, depth: 21.4)
+  // 뚜껑 위아래를 잇는 자리
+  sketch cover_bridge_plan on xy(362) { outline = rect(18.6, 20, center: [92, 67.3]) }
+  cover_bridge = cut(cover_bridge_plan, depth: 5)
+  // 뚜껑 혀 자리
+  sketch cover_tongue_plan on xy(236) { outline = rect(22.6, 30, center: [92, 47.8]) }
+  cover_tongue = cut(cover_tongue_plan, depth: 16.2)
+  // 뚜껑 나사 M3. 옆은 흰 판 밑으로 끼웁니다
+  sketch cover_tap_plan on xz(-21) { outline = circle(r: 1.25, center: [92, 225]) }
+  cover_tap = cut(cover_tap_plan, depth: 13)
+  sketch pitch_face_plan on xy(364) { outline = circle(r: 43, center: [92, 15]) }
+  pitch_face = cut(pitch_face_plan, depth: 3.2)
+  pitch_screws = hole(pitch_face.floor, at: ring(center: [92, 15], d: 75.8, count: 6, start: -165 deg + hand * 30 deg), d: 4.3, countersink_d: 8.4)
+  sketch roll_lip_plan on xy(232.7) { outline = (circle(r: 33.6, center: [92, 9]) & rect(61.2, 120, center: [92, 0])) - circle(r: 25.4, center: [92, 9]) }
+  roll_lip = extrude(roll_lip_plan, 2.8)
+  sketch lip_front_plan on xy(235.6) { outline = rect(33, 20, center: [92, -33.4]) }
+  lip_front = cut(lip_front_plan, depth: 3)
+  roll_screws = hole(roll_lip.bottom, at: ring(center: [92, -9], d: 59.2, count: 6, start: 15 deg - hand * 30 deg), d: 3.4, countersink_d: 6.4)
+  frame pin_p = place(origin: [104.3, -10, 392.6], z: [1, 0, 0], x: [0, -1, 0])
+  frame pin_r = place(origin: [76, -3.85, 204], z: [0, -1, 0], x: [0, 0, 1])
+  frame pin_p_head = place(origin: [69.4, -10, 392.6], z: [-1, 0, 0], x: [0, -1, 0])
+  frame grub_r = place(origin: [76, 19.2, 204], z: [0, 1, 0], x: [0, 0, 1])
+  frame cover_screw = place(origin: [92, 35.6, 225], z: [0, 1, 0], x: [0, 0, 1])
+  frame ear_0 = place(origin: [80.15, 0, 90], z: [1, 0, 0], x: [0, -1, 0])
+  frame ear_1 = place(origin: [103.85, 0, 90], z: [1, 0, 0], x: [0, -1, 0])
+  frame crank_p = place(origin: [92, 15, 358], z: [0, 0, 1], x: [1, 0, 0])
+  frame crank_r = place(origin: [92, 9, 235.5], z: [0, 0, 1], x: [1, 0, 0])
+}

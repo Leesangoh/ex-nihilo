@@ -1,0 +1,11 @@
+partdown 2
+part "무릎 축" {
+  material "4340 steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
+  color "#8C9196"
+  made by turn then heat_treat
+  or made by machine then heat_treat
+  sketch axle_plan on yz(60) { outline = circle(r: 7.5, center: [0, 460]) }
+  axle = extrude(axle_plan, 62.4)
+  frame knee_axis = place(origin: [92, 0, 460], z: [1, 0, 0], x: [0, -1, 0])
+  frame knee_axis_r = place(origin: [92, 0, 460], z: [-1, 0, 0], x: [0, -1, 0])
+}

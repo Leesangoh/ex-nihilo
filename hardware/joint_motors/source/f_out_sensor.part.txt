@@ -1,0 +1,17 @@
+partdown 2
+part "F 출력 각도 센서와 연결 필름" {
+  material "Polyimide and silicon" (density: 0.0018 g/mm3)
+  color "#a06a2c"
+  bought
+  designation "자기식 각도 센서 칩, 연성 기판"
+  // 자석 고리를 옆에서 읽는 칩. 필름이 베어링 벽 바깥을 돌아 기판에 붙는다
+  sketch chip_plan on xz(-33.1) { chip = rect(2.4, 1.4, center: [0, 35.3]) }
+  chip = extrude(chip_plan, 0.8, down: true)
+  sketch film_plan on xy(34.95) { film = rect(3.6, 6.2, center: [0, 36.8]) }
+  film = extrude(film_plan, 0.3)
+  sketch rise_plan on xy(34.95) { rise = rect(3.6, 0.4, center: [0, 39.7]) }
+  rise = extrude(rise_plan, 3.53)
+  sketch foot_plan on xy(38.18) { foot = rect(3.6, 4.6, center: [0, 41.8]) }
+  foot = extrude(foot_plan, 0.3)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

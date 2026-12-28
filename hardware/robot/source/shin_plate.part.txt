@@ -1,0 +1,49 @@
+partdown 2
+part "정강이 갑옷판" {
+  // why: 바로 안쪽에 겉이 60도까지 오르는 모터가 있어 PLA는 물러집니다. 난연 UL94 V-0 등급 PC를 씁니다
+  material "PC"
+  color "#F0ECE5"
+  mass 110 g
+  made by print
+  or made by injection_mold then coat, material "PA12", color "#F0ECE5"
+  or made by print(process: "SLS"), material "PA12"
+  // 얇은 흰 판의 겉면, 긴 모서리 하나가 빛을 받습니다
+  let plate_s = [492, 465, 435, 405, 375, 345, 310, 270, 230, 190, 150, 112, 78]
+  let plate_w = [44.37, 42.86, 42.5, 43.35, 44.92, 46.2, 45.38, 40.76, 35.09, 30.58, 27.72, 27.09, 28.39]
+  let plate_f = [47.32, 44.4, 42.65, 41.88, 41.52, 41.4, 41.09, 40.07, 38.59, 37.02, 35.37, 34.48, 34.84]
+  let plate_b = [45.77, 42.85, 42.11, 46.73, 54.44, 59.5, 59.57, 51.64, 41.01, 32.92, 29.04, 28.86, 30.51]
+  let plate_q = [0.18, 0.13, 0.1, 0.1, 0.12, 0.13, 0.13, 0.12, 0.09, 0.07, 0.06, 0.05, 0.05]
+  let plate_t = [0, 11.25, 22.5, 33.75, 45, 56.25, 67.5, 78.75, 90, 101.25, 112.5, 123.75, 135, 146.25, 157.5, 168.75, 180, 191.25, 202.5, 213.75, 225, 236.25, 247.5, 258.75, 270, 270, 281.25, 292.5, 303.75, 315, 326.25, 337.5, 348.75, 360]
+  let plate_x = [87.05, 87.06, 87.52, 89.3, 91.39, 92.2, 92.58, 92.47, 92.1, 91.97, 92.01, 92, 92]
+  let plate_k = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1.009, 1.019, 1.03, 1.04, 1.05, 1.05, 1.04, 1.03, 1.019, 1.009, 1, 1, 1, 1]
+  let plate_curves = plot(i, from: 0, to: 12, count: 13, at: plot(j, from: 0, to: 33, count: 34, at: [plate_x[i] + (plate_w[i] + 1.7) * cos(plate_t[j] * 1 deg) * (1 + plate_q[i] * sin(plate_t[j] * 1 deg) * sin(plate_t[j] * 1 deg)) * plate_k[j], (max(0, sin(plate_t[j] * 1 deg)) * (plate_b[i] + 1.7) + min(0, sin(plate_t[j] * 1 deg)) * (plate_f[i] + 1.7)) * (1 + plate_q[i] * cos(plate_t[j] * 1 deg) * cos(plate_t[j] * 1 deg)) * plate_k[j], plate_s[i]]))
+  plate = sew([plate_curves])
+  // 안쪽을 비워 얇은 판으로 만듭니다
+  let plate_in_s = [495, 465, 435, 405, 375, 345, 310, 270, 230, 190, 150, 112, 75]
+  let plate_in_w = [44.6, 42.86, 42.5, 43.35, 44.92, 46.2, 45.38, 40.76, 35.09, 30.58, 27.72, 27.09, 28.54]
+  let plate_in_f = [47.71, 44.4, 42.65, 41.88, 41.52, 41.4, 41.09, 40.07, 38.59, 37.02, 35.37, 34.48, 34.9]
+  let plate_in_b = [46.18, 42.85, 42.11, 46.73, 54.44, 59.5, 59.57, 51.64, 41.01, 32.92, 29.04, 28.86, 30.69]
+  let plate_in_q = [0.19, 0.13, 0.1, 0.1, 0.12, 0.13, 0.13, 0.12, 0.09, 0.07, 0.06, 0.05, 0.05]
+  let plate_in_t = [0, 11.25, 22.5, 33.75, 45, 56.25, 67.5, 78.75, 90, 101.25, 112.5, 123.75, 135, 146.25, 157.5, 168.75, 180, 191.25, 202.5, 213.75, 225, 236.25, 247.5, 258.75, 270, 270, 281.25, 292.5, 303.75, 315, 326.25, 337.5, 348.75, 360]
+  let plate_in_x = [87.07, 87.06, 87.52, 89.3, 91.39, 92.2, 92.58, 92.47, 92.1, 91.97, 92.01, 92, 92]
+  let plate_in_k = [1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1.009, 1.019, 1.03, 1.04, 1.05, 1.05, 1.04, 1.03, 1.019, 1.009, 1, 1, 1, 1]
+  let plate_in_curves = plot(i, from: 0, to: 12, count: 13, at: plot(j, from: 0, to: 33, count: 34, at: [plate_in_x[i] + (plate_in_w[i] - 1.2) * cos(plate_in_t[j] * 1 deg) * (1 + plate_in_q[i] * sin(plate_in_t[j] * 1 deg) * sin(plate_in_t[j] * 1 deg)) * plate_in_k[j], (max(0, sin(plate_in_t[j] * 1 deg)) * (plate_in_b[i] - 1.2) + min(0, sin(plate_in_t[j] * 1 deg)) * (plate_in_f[i] - 1.2)) * (1 + plate_in_q[i] * cos(plate_in_t[j] * 1 deg) * cos(plate_in_t[j] * 1 deg)) * plate_in_k[j], plate_in_s[i]]))
+  plate_in = cut(sew: [plate_in_curves])
+  // 앞과 옆만 덮고 종아리 뒤는 천으로 남깁니다
+  sketch edge_plan on yz { outline = path([-110, 383.2], line([0, 454.6]), line([13, 436]), spline([[16, 400], [15, 310], [21, 215], [33, 140], [52, 100]]), line([52, 97]), spline([[33, 98], [16, 85.5], [0, 79.5], [-16, 85.5], [-33, 98], [-70, 104]]), line([-110, 104])) }
+  edge = cut(edge_plan, outside: true)
+  // 둥근 무릎 통을 비켜 갑니다
+  sketch drum_room_plan on yz(70) { outline = circle(r: 41.8, center: [0, 460]) }
+  drum_room = cut(drum_room_plan, depth: 70)
+  // 허벅지 끝이 도는 자리
+  sketch knob_room_plan on yz(125.4) { outline = circle(r: 34, center: [0, 460]) }
+  knob_room = cut(knob_room_plan, depth: 15.4)
+  frame knee_axis = place(origin: [92, 0, 460], z: [1, 0, 0], x: [0, -1, 0])
+  frame knee_axis_r = place(origin: [92, 0, 460], z: [-1, 0, 0], x: [0, -1, 0])
+  // 발 옆 팔이 지나는 자리
+  sketch post_way_plan on yz(124) { outline = polygon([[-11.6, 104], [-8.2, 107], [10, 107], [13.9, 103.4], [13.9, 89], [20.7, 76], [-20.7, 76], [-11.6, 92]]) }
+  post_way = cut(post_way_plan, depth: 14)
+  // 앞쪽 봉 머리 자리
+  sketch eye_way_plan on yz(103.4) { outline = rect(6, 60, center: [-40.3, 392]) }
+  eye_way = cut(eye_way_plan, depth: 22.8)
+}

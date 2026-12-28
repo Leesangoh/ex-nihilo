@@ -1,0 +1,13 @@
+partdown 2
+part "접시머리 M4x16" {
+  material "alloy steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 940 MPa)
+  color "#5C6066"
+  mass 1.5 g
+  bought
+  designation "ISO 10642 M4x16 10.9, thread lock"
+  sketch half_plan on xz { half = polygon([[0, 0], [4.0, 0], [4.0, -0.2], [2.0, -2.3], [2.0, -16], [0, -16]]) }
+  body = revolve(half_plan, axis: y, at: 0)
+  sketch key_plan on xy(0) { key = polygon([[1.443, 0.0], [0.722, 1.25], [-0.722, 1.25], [-1.443, 0.0], [-0.722, -1.25], [0.722, -1.25]]) }
+  key = cut(key_plan, depth: 1.15)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

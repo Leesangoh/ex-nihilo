@@ -1,0 +1,16 @@
+partdown 2
+part "니들 베어링 K10x14x13" {
+  material "100Cr6 bearing steel" (density: 0.00781 g/mm3)
+  color "#c9ccd1"
+  bought
+  designation "K10x14x13"
+
+  sketch plan on xy(60.5) {
+    cage = circle(r: 6.25) - circle(r: 5.75)
+    rollers = spin(circle(r: 0.99, center: [6, 0]), count: 14)
+    outline = cage + rollers
+  }
+  bearing = extrude(plan, 13)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame seat = place(origin: [0, 0, 59.4], z: [0, 0, 1])
+}

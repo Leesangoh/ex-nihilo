@@ -1,0 +1,26 @@
+partdown 2
+part "S 권선" {
+  material "Copper winding, class 200 wire" (density: 0.00896 g/mm3)
+  color "#c0642c"
+  made by "coil winding"
+  or made by "hairpin forming" then weld
+  // 이마다 감은 코일 24개
+  sketch coil_plan on xy(4.9) {
+    coil = polygon([[19.7, -2.4287], [23.5, -2.9261], [23.5, 2.9261], [19.7, 2.4287]], corner: 0.5)
+    outline = spin(coil, count: 24)
+  }
+  winding = extrude(coil_plan, 40.3)
+  // 철심 이가 지나가는 자리와 절연 틈
+  sketch tooth_plan on xy(41.5) { teeth = spin(rect(8.6, 3.4, center: [21.6, 0]), count: 24) }
+  tooth_room = cut(tooth_plan, depth: 32.9)
+  // 온도 센서 4개가 묻히는 자리. 0, 2, 4번 이는 서로 다른 상이라 어느 상이 뜨거워져도 하나는 바로 느낀다
+  // why: 가만히 버틸 때는 두 상만 뜨거워질 수 있어, 한 상만 재면 과열을 놓친다
+  sketch sensor_plan on winding.end { beads = turn(rect(3.1, 2.5, center: [21.6, 0], corner: 0.5), 0 deg) + turn(rect(3.1, 2.5, center: [21.6, 0], corner: 0.5), 30 deg) + turn(rect(3.1, 2.5, center: [21.6, 0], corner: 0.5), 60 deg) + turn(rect(3.1, 2.5, center: [21.6, 0], corner: 0.5), 195 deg) }
+  sensor_pockets = cut(sensor_plan, depth: 0.72)
+  mass 48.7 g
+  frame sensor_seat0 = place(origin: [21.6000, 0.0000, 44.490], z: [0, 0, 1], x: [1.000000, 0.000000, 0])
+  frame sensor_seat1 = place(origin: [18.7061, 10.8000, 44.490], z: [0, 0, 1], x: [0.866025, 0.500000, 0])
+  frame sensor_seat2 = place(origin: [10.8000, 18.7061, 44.490], z: [0, 0, 1], x: [0.500000, 0.866025, 0])
+  frame sensor_seat3 = place(origin: [-20.8640, -5.5905, 44.490], z: [0, 0, 1], x: [-0.965926, -0.258819, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

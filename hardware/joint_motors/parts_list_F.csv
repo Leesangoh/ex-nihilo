@@ -1,0 +1,56 @@
+﻿id,이름,수량,재료,구분,규격 또는 공정,개당 g,합계 g
+front,F 앞 하우징,1,7075-T6,제작,machine,118.6,118.6
+cup,F 뒤 하우징,1,7075-T6,제작,machine,127.5,127.5
+ring,F 링 기어 87T,1,18CrNiMo7-6 case-hardened,제작,machine then heat_treat then grind,108.7,108.7
+ring_snap,F 링 기어 멈춤 링,1,Spring steel,구매,"DIN 472형 멈춤 링, 구멍 74.8 x 1",2.7,2.7
+core_snap,F 고정자 멈춤 링,1,Spring steel,구매,"DIN 471형 멈춤 링, 축 79 x 1.1",3.8,3.8
+stator,F 고정자 철심 36슬롯,1,Silicon steel 0.2 mm,제작,"stamp then ""laminate stacking""",283.6,283.6
+coils,F 권선,1,"Copper winding, class 200 wire",제작,"200 °C급 에나멜선(폴리이미드), 이 36개에 이마다 6회, 병렬 2. 감는 순서: 이웃한 이 두 개씩 A, B, C를 되풀이하고 짝 안에서는 감는 방향이 반대. 슬롯마다 0.15 mm 아라미드 또는 폴리이미드 절연지, 양 끝 절연판",108.1,108.1
+main_bearing,F 크로스 롤러 베어링,1,100Cr6 bearing steel,구매,"크로스 롤러 60 x 76 x 8 (IKO CRBS608V, 꽉 찬 롤러)",84.0,84.0
+trim,F 앞 고정 링과 멈춤,1,"42CrMo4 steel, hardened",제작,laser then heat_treat then grind,26.9,26.9
+bumpers,F 멈춤 완충 조각,1,Polyurethane 95A,제작,"""water jet"" then glue",0.05,0.05
+bearing_rear,F 볼 베어링,1,100Cr6 bearing steel,구매,61800 (10 x 19 x 5),5.2,5.2
+out_sensor,F 출력 각도 센서와 연결 필름,1,Polyimide and silicon,구매,"자기식 각도 센서 칩, 연성 기판",0.03,0.03
+board,F 구동 회로 기판,1,FR4 board,구매,"맞춤 제작 고리 기판. 입력 40~58 V, 스위치와 콘덴서 100 V급, 스위치 12개(높이 1.0 mm), 상전류 최대값 139 A(3초). 제어 신호가 끊기거나 한계를 넘으면 권선 세 상을 서로 이어 천천히 내려오게 하는 것이 목표. 상마다 I2t 전류 제한. 모터 각도, 출력 각도, 권선 온도, 하우징 온도 입력, CAN-FD. 부품이 실제로 다 들어가는지는 배치해 보지 않음",11.2,11.2
+heat_sheet,F 절연 방열 시트,1,Ceramic filled silicone,제작,"""die cutting""",4.4,4.4
+power_tabs,F 전원 단자와 신호 단자,1,"C110 copper, tinned",제작,stamp,0.69,0.69
+cable_exit,F 전선 출구 블록,1,"PA66-GF30, V-0",제작,injection_mold,1.4,1.4
+cable_cover,F 전선 고정 덮개,1,"PA66-GF30, V-0",제작,injection_mold,0.65,0.65
+rotor,F 회전자 축과 1단 태양 기어 21T,1,18CrNiMo7-6 case-hardened,제작,machine then heat_treat then grind,31.3,31.3
+bell,F 회전자 원판,1,7075-T6,제작,machine,39.3,39.3
+iron,F 자석 뒤쪽 철 링,1,1018 steel,제작,turn then grind,142.3,142.3
+magnets,F 자석 42개,1,NdFeB N42SH,구매,"NdFeB N42SH 22.9 x 6.6 x 2.8 mm, 곡면",132.6,132.6
+motor_scale,F 모터 각도 자석 고리,1,NdFeB N42SH,구매,"다극 자석 고리 108.4 x 104.8 x 1, 두 줄 눈금",4.5,4.5
+carrier1,F 1단 캐리어와 2단 태양 기어 33T,1,18CrNiMo7-6 case-hardened,제작,machine then heat_treat then grind,87.6,87.6
+carrier2,F 출력 캐리어,1,7075-T6,제작,machine,125.9,125.9
+clamp,F 출력 고정판과 멈춤 돌기,1,"42CrMo4 steel, hardened",제작,laser then heat_treat then grind,42.2,42.2
+out_scale,F 출력 각도 자석 고리,1,NdFeB N42SH,구매,"다극 자석 고리 65 x 60.64 x 1.5, 두 줄 눈금",4.5,4.5
+bearing_nose1,F 볼 베어링,1,100Cr6 bearing steel,구매,688 (8 x 16 x 5),3.8,3.8
+bearing_nose2,F 볼 베어링,1,100Cr6 bearing steel,구매,61800 (10 x 19 x 5),5.1,5.1
+planet1,F 1단 유성 기어 33T,4,18CrNiMo7-6 case-hardened,제작,machine then heat_treat then grind,22.2,88.8
+planet2,F 2단 유성 기어 27T,5,18CrNiMo7-6 case-hardened,제작,machine then heat_treat then grind,22.6,113.0
+pin2,F 유성 핀,5,100Cr6 bearing steel,구매,"ISO 8734 8 x 19.9, DLC 코팅",6.2,31.0
+sensor,F 권선 온도 센서,4,Glass and epoxy,구매,"이 0, 2, 4(세 상에 하나씩)에 130 °C PTC, 네 번째 자리에 PT1000",0.01,0.04
+bush1,F 1단 무급유 부시,4,PTFE lined bronze,구매,MB0606 DU 부시,0.77,3.08
+needle2,F 니들 베어링,5,100Cr6 bearing steel,구매,K8x11x10,2.2,11.0
+ring_pins,고정 핀,8,100Cr6 bearing steel,구매,ISO 8734 2 x 18,0.44,3.52
+case_screws,육각 렌치 볼트,6,Alloy steel,구매,ISO 4762 M3 x 9,0.96,5.76
+trim_screws,접시머리 볼트,12,Alloy steel,구매,ISO 10642 M2.5 x 5,0.23,2.76
+hold_screws,접시머리 볼트,5,Alloy steel,구매,ISO 10642 M3 x 6,0.39,1.95
+bell_screws,접시머리 볼트,6,Alloy steel,구매,ISO 10642 M2.5 x 4.6,0.21,1.26
+board_screws_a,접시머리 볼트,2,Alloy steel,구매,ISO 10642 M2.5 x 5,0.23,0.46
+board_screws_b,접시머리 볼트,2,Alloy steel,구매,ISO 10642 M2.5 x 5,0.23,0.46
+cover_screws,접시머리 볼트,2,Alloy steel,구매,ISO 10642 M2 x 6.8,0.19,0.38
+slot_liner,슬롯 절연지,36,,구매,"두께 0.15 mm, 180 °C 이상. 권선과 철심 사이. 무게에 포함 안 됨",,
+case_temp,하우징 온도 센서,1,,구매,"기판 앞면, 방열 시트에 닿음. 60 °C에서 전류를 줄임",,
+hot_label,뜨거운 표면 표시,1,,구매,하우징 옆면에 붙임,,
+fuse,전원 퓨즈,1,,구매,배터리 쪽 전선 끝에 둠. 직류 58 V 이상. 최대 토크 때 배터리 전류 약 49 A를 3초 견디고 단락에는 끊기는지 제조사 곡선으로 확인할 것,,
+tvs,서지 흡수 다이오드,1,,구매,"대기 전압 58 V급, 최대 약 94 V에서 잡아 100 V급 부품보다 낮음",,
+power_wire,전원 선 2가닥,2,,구매,바깥지름 3.7 mm 이하 실리콘 선. 고정 덮개로 눌러 잡음,,
+signal_wire,신호 선,1,,구매,"바깥지름 2.4 mm 이하, 4심",,
+adhesive,고온 구조용 에폭시,1,,구매,"자석과 철 링, 고정 축 베어링용. 120 °C 이상",,
+magnet_jig,자석 조립 지그,1,,제작,자석 링을 통에 넣을 때 끌려가지 않게 밀어 넣는 나사식 지그. 손으로 끼우면 손가락을 다칠 수 있음,,
+retaining,끼움 고정제,1,,구매,"고정자와 링 기어, 핀용",,
+threadlock,나사 풀림 방지제,1,,구매,"중강도, 모든 나사",,
+grease,기어 그리스,1,,구매,고하중 합성 그리스. 무게에 포함 안 됨,,
+total,합계 (그려진 부품만),,,,,,1770.1

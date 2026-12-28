@@ -1,0 +1,28 @@
+partdown 3
+part "XS 전선 출구 블록" {
+  material "PA66-GF30, V-0" (density: 0.00137 g/mm3)
+  color "#2b2e33"
+  made by injection_mold
+  or made by machine, material "PEI, V-0" (density: 0.00127 g/mm3)
+  // 창을 메우는 목. 단자 사이와 둘레는 1 mm 넘는 절연 플라스틱이다
+  sketch neck_plan on xy(42.5 mm) { neck = rect(8.4 mm, 4.48 mm, center: [0, -21.84 mm]) - circle(r: 20.3 mm) }
+  neck = extrude(neck_plan, 3.7 mm)
+  // 회전자 옆은 안쪽을 더 비켜 1 mm 넘게 띄운다
+  sketch low_plan on xy(40.95 mm) { low_neck = rect(8.4 mm, 4.48 mm, center: [0, -21.84 mm]) - circle(r: 21.2 mm) }
+  low_neck = extrude(low_plan, 1.7 mm)
+  // 안쪽 턱: 선을 당겨도 블록이 빠지지 않게 벽에 걸린다. 회전자보다 1 mm 넘게 앞에 있다
+  sketch lip_plan on xy(42.6 mm) {
+    bosses = turn(spin(circle(r: 2.2 mm, center: [20.9 mm, 0]), count: 6), 15 deg)
+    lip_bar = (rect(11.1 mm, 6 mm, center: [0, -19.8 mm]) & (circle(r: 20.72 mm) - circle(r: 19.55 mm))) - bosses
+  }
+  lip_bar = extrude(lip_plan, 3.1 mm)
+  // 전선을 눕혀 잡는 바깥 받침
+  sketch base_plan on xy(41.45 mm) { base = rect(13.4 mm, 6.8 mm, center: [0, -27.18 mm], corner: 1 mm) }
+  base = extrude(base_plan, 3.25 mm)
+  sketch slot_plan on xy(45.2 mm) { slots = rect(1.5 mm, 30 mm, center: [2.45 mm, -12.58 mm]) + rect(1.5 mm, 30 mm, center: [-2.45 mm, -12.58 mm]) + rect(1.25 mm, 30 mm, center: [0, -12.58 mm]) }
+  slots = cut(slot_plan, depth: 1 mm)
+  sketch wire_plan on xz(30.58 mm) { wires = circle(d: 1.7 mm, center: [-2.45 mm, 44.7 mm]) + circle(d: 1.7 mm, center: [2.45 mm, 44.7 mm]) + circle(d: 1.4 mm, center: [0, 44.7 mm]) }
+  wires = cut(wire_plan, depth: 3.9 mm)
+  taps = hole(base.top, at: [[-5.05 mm, -27.93 mm], [5.05 mm, -27.93 mm]], thread: "M1.6", depth: 2.55 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

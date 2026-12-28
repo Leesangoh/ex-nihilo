@@ -1,0 +1,18 @@
+partdown 2
+part "XS 240도용 출력 고정판" {
+  material "42CrMo4 steel, hardened" (density: 0.00785 g/mm3, modulus: 207000 MPa, yield: 1000 MPa)
+  color "#a7adb5"
+  made by laser then heat_treat then grind
+  or made by machine then heat_treat
+  // 베어링 안쪽 링을 누르고, 돌기 1개가 멈춤에 닿아 더 돌지 못하게 한다
+  sketch plan on xy(52.2) {
+    wedge = polygon([[8, -0.9823], [17.5, -2.1487], [17.5, 2.1487], [8, 0.9823]])
+    lugs = turn(wedge, 90 deg) & circle(r: 14.4)
+    outline = circle(r: 11.8) + lugs - circle(r: 4.6)
+  }
+  plate = extrude(plan, 1.8)
+  bolts_0 = hole(plate.top, at: ring(center: [0, 0], d: 14.6, count: 6, start: 30 deg), d: 2.8)
+  holds = hole(plate.top, at: ring(center: [0, 0], d: 14.8, count: 3), d: 1.8, countersink_d: 3.208)
+  frame hold_seats = spin(place(origin: [7.4, 0, 54], z: [0, 0, 1]), count: 3, about: z)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

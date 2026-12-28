@@ -1,0 +1,19 @@
+partdown 2
+part "크로스 롤러 베어링" {
+  material "100Cr6 bearing steel" (density: 0.00781 g/mm3)
+  color "#c9ccd1"
+  bought
+  designation "크로스 롤러 75 x 95 x 10"
+
+  // 다리 무게와 휘는 힘을 받는 출력 베어링
+  sketch section on xz {
+    inner = rect(4.4, 10, center: [39.7, 82], corner: 0.4)
+    outer = rect(4.4, 10, center: [45.3, 82], corner: 0.4)
+    race = turn(rect(4.6, 4.6), 45 deg)
+    outline = inner + outer - move(race, by: [42.5, 82])
+  }
+  rings = revolve(section, axis: y)
+  sketch roller_plan on xy(80.4) { rollers = spin(circle(d: 3.2, center: [42.5, 0]), count: 56) }
+  rollers = extrude(roller_plan, 3.2)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

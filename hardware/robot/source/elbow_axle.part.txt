@@ -1,0 +1,11 @@
+partdown 2
+part "팔꿈치 축" {
+  material "4340 steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
+  color "#8C9196"
+  made by turn then heat_treat
+  or made by machine then heat_treat
+  sketch axle_plan on yz(177.7) { outline = circle(r: 5, center: [0, 1020]) }
+  axle = extrude(axle_plan, 40.3)
+  frame elbow_axis = place(origin: [200, 0, 1020], z: [1, 0, 0], x: [0, -1, 0])
+  frame elbow_axis_r = place(origin: [200, 0, 1020], z: [-1, 0, 0], x: [0, -1, 0])
+}

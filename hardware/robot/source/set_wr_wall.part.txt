@@ -1,0 +1,33 @@
+partdown 2
+part "아래팔 벽 나사" {
+  material "alloy steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
+  color "#5C6066"
+  mass 6.1 g
+  bought
+  designation "ISO 7380 type low head M3x10 10.9, 6 pcs"
+  sketch shank_0_plan on place(origin: [20.3, 0, 929.05], z: [1, 0, 0], x: [0, 0, 1]) { outline = circle(r: 1.5, center: [0, 0]) }
+  shank_0 = extrude(shank_0_plan, 10.05)
+  sketch head_0_plan on place(origin: [30.3, 0, 929.05], z: [1, 0, 0], x: [0, 0, 1]) { outline = circle(r: 2.75, center: [0, 0]) }
+  head_0 = extrude(head_0_plan, 2.5)
+  sketch shank_1_plan on place(origin: [10.15, 17.58, 929.05], z: [0.5, 0.866, 0], x: [0, 0, 1]) { outline = circle(r: 1.5, center: [0, 0]) }
+  shank_1 = extrude(shank_1_plan, 10.05)
+  sketch head_1_plan on place(origin: [15.15, 26.241, 929.05], z: [0.5, 0.866, 0], x: [0, 0, 1]) { outline = circle(r: 2.75, center: [0, 0]) }
+  head_1 = extrude(head_1_plan, 2.5)
+  sketch shank_2_plan on place(origin: [-10.15, 17.58, 929.05], z: [-0.5, 0.866, 0], x: [0, 0, 1]) { outline = circle(r: 1.5, center: [0, 0]) }
+  shank_2 = extrude(shank_2_plan, 10.05)
+  sketch head_2_plan on place(origin: [-15.15, 26.241, 929.05], z: [-0.5, 0.866, 0], x: [0, 0, 1]) { outline = circle(r: 2.75, center: [0, 0]) }
+  head_2 = extrude(head_2_plan, 2.5)
+  sketch shank_3_plan on place(origin: [-20.3, 0, 929.05], z: [-1, 0, 0], x: [0, 0, 1]) { outline = circle(r: 1.5, center: [0, 0]) }
+  shank_3 = extrude(shank_3_plan, 10.05)
+  sketch head_3_plan on place(origin: [-30.3, 0, 929.05], z: [-1, 0, 0], x: [0, 0, 1]) { outline = circle(r: 2.75, center: [0, 0]) }
+  head_3 = extrude(head_3_plan, 2.5)
+  sketch shank_4_plan on place(origin: [-10.15, -17.58, 929.05], z: [-0.5, -0.866, 0], x: [0, 0, 1]) { outline = circle(r: 1.5, center: [0, 0]) }
+  shank_4 = extrude(shank_4_plan, 10.05)
+  sketch head_4_plan on place(origin: [-15.15, -26.241, 929.05], z: [-0.5, -0.866, 0], x: [0, 0, 1]) { outline = circle(r: 2.75, center: [0, 0]) }
+  head_4 = extrude(head_4_plan, 2.5)
+  sketch shank_5_plan on place(origin: [10.15, -17.58, 929.05], z: [0.5, -0.866, 0], x: [0, 0, 1]) { outline = circle(r: 1.5, center: [0, 0]) }
+  shank_5 = extrude(shank_5_plan, 10.05)
+  sketch head_5_plan on place(origin: [15.15, -26.241, 929.05], z: [0.5, -0.866, 0], x: [0, 0, 1]) { outline = circle(r: 2.75, center: [0, 0]) }
+  head_5 = extrude(head_5_plan, 2.5)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
+}

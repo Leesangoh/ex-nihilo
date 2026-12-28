@@ -1,0 +1,12 @@
+partdown 2
+part "W 베어링 잠금 너트" {
+  material "4340 steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
+  color "#8C9196"
+  made by turn
+  // 두 베어링의 안쪽 고리를 조여 예압 100 N을 만듭니다. 조인 뒤 나사 풀림 방지제로 굳힙니다
+  sketch nut_plan on xy(1.6) { outline = circle(r: 7.55, center: [0, 0]) - circle(r: 5.98, center: [0, 0]) }
+  nut = extrude(nut_plan, 1.75)
+  sketch slots_plan on xy(2.5) { outline = rect(16, 1.6, center: [0, 0]) + rect(1.6, 16, center: [0, 0]) }
+  slots = cut(slots_plan, depth: 0.9)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

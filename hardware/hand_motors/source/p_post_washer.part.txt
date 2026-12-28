@@ -1,0 +1,15 @@
+partdown 2
+part "축 끝 와셔와 M1 나사" {
+  material "Alloy steel" (density: 0.00785 g/mm3)
+  color "#53585f"
+  bought
+  designation "M1 x 1.6 와셔 머리 나사, 나사 고정제"
+  // 앞쪽 베어링 안쪽 링을 눌러 회전자가 빠지지 않게 한다
+  sketch plan on xy(9.450000000000001) { washer = circle(r: 1.35) }
+  washer = extrude(plan, 0.25)
+  sketch rod_plan on xy(9.450000000000001) { rod = circle(r: 0.37) }
+  rod = extrude(rod_plan, 1.6, down: true)
+  sketch head_plan on xy(9.700000000000001) { head = circle(r: 0.9) }
+  head = extrude(head_plan, 0.3)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

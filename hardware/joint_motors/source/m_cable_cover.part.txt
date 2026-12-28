@@ -1,0 +1,27 @@
+partdown 3
+part "M 전선 고정 덮개" {
+  material "PA66-GF30, V-0" (density: 0.00137 g/mm3)
+  color "#2b2e33"
+  made by injection_mold
+  or made by machine, material "PEI, V-0" (density: 0.00127 g/mm3)
+  // 나사 2개로 전선을 눌러 잡는다. 당기는 힘이 납땜으로 가지 않는다
+  sketch plan on xy(51.2 mm) { cover = rect(19.9 mm, 8.9 mm, center: [0, -46.5 mm], corner: 1 mm) }
+  cover = extrude(plan, 3.4 mm)
+  soft = fillet(edges(cover.top, cover.sides), 0.6 mm)
+  sketch wire_plan on xz(50.95 mm) { wires = circle(d: 3.4 mm, center: [-3.95 mm, 51.1 mm]) + circle(d: 3.4 mm, center: [3.95 mm, 51.1 mm]) + circle(d: 2.1 mm, center: [0, 51.1 mm]) }
+  wires = cut(wire_plan, depth: 6.4 mm)
+  // 납땜한 자리가 들어가는 방 3칸
+  sketch pocket_plan on xy(52.6 mm) { pockets = rect(4 mm, 3.6 mm, center: [3.95 mm, -43.55 mm]) + rect(4 mm, 3.6 mm, center: [-3.95 mm, -43.55 mm]) + rect(2.14 mm, 3.6 mm, center: [0, -43.55 mm]) }
+  pockets = cut(pocket_plan, depth: 1.4 mm)
+  screws = hole(cover.top, at: [[-7.92 mm, -47.05 mm], [7.92 mm, -47.05 mm]], d: 2.2 mm, countersink_d: 3.96 mm)
+  // 극 표시. +x 쪽 선이 플러스
+  // why: 플러스와 마이너스를 바꿔 이으면 기판이 타고 불이 날 수 있다
+  sketch plus_plan on cover.top { plus = rect(3.2 mm, 0.8 mm, center: [3.95 mm, -47.7 mm]) + rect(0.8 mm, 3.2 mm, center: [3.95 mm, -47.7 mm]) }
+  plus_mark = cut(plus_plan, depth: 0.3 mm)
+  sketch minus_plan on cover.top { minus = rect(3.2 mm, 0.8 mm, center: [-3.95 mm, -47.7 mm]) }
+  minus_mark = cut(minus_plan, depth: 0.3 mm)
+  color plus_mark.floor "#d2452f"
+  color minus_mark.floor "#e8e6df"
+  frame seats = spin(place(origin: [-7.92 mm, -47.05 mm, 54.6 mm], z: [0, 0, 1]), count: 2, step: 19.1102 deg, about: z)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

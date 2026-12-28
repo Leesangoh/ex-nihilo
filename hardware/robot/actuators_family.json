@@ -1,0 +1,779 @@
+{
+ "status": "calculated estimates, nothing measured",
+ "units": "mm, Nm, rad/s, kg, kg m2, C",
+ "frame": "unit axis is z, rear face at z 0, mounting face at z = mount_face_z, output face at z = length. On M, S and XS both faces are at z = length. Seen from the output side, angle 0 is +x and 90 is +y. Cable leaves at -90 deg",
+ "range": {
+  "built_in_deg": 150,
+  "wide_set_deg": 240,
+  "wide_set_for": [
+   "shoulder_pitch (M)",
+   "shoulder_yaw (S)",
+   "wrist_yaw (XS)"
+  ],
+  "wide_set_files": [
+   "trim240",
+   "clamp240",
+   "bumpers240"
+  ],
+  "wide_set_note": "one stop block takes the load instead of two, so the stop takes twice the pressure",
+  "waist_yaw": "+-120 deg through the 1.3:1 belt is 312 deg at the motor, more than any ring allows. Put that stop on the waist and leave the motor's own stop off"
+ },
+ "load_paths": {
+  "basis": "tilting load = 1.5 x worst static load in the robot model, from the safety review: about 173 Nm at the hip, 125 Nm at the ankle. Allowed = static rating of the output bearing / 1.5. Not measured",
+  "needs_second_support_bearing_in_limb": {
+   "hip_yaw (S)": "about 173 Nm against 38 allowed",
+   "ankle_roll (S)": "about 125 Nm against 38 allowed",
+   "waist_yaw (S, belt)": "about 173 Nm plus belt pull. The waist needs its own large bearing and the motor only drives the pulley, which needs support on both sides"
+  },
+  "motor_bearing_is_enough": {
+   "hip_pitch (F)": "98 of 265",
+   "waist_pitch (F)": "80 of 265",
+   "hip_roll (M)": "173 of 189, little room, so check again once limb sizes are fixed",
+   "waist_roll (M)": "173 of 189, little room",
+   "ankle_pitch (M)": "the ankle cross carries it; the motor only drives a crank",
+   "shoulder_pitch (M)": "65 of 189",
+   "shoulder_roll (M)": "65 of 189",
+   "shoulder_yaw (S)": "about 31 of 38, little room",
+   "neck_yaw (XS)": "about 3 of 11",
+   "elbow (M)": "the elbow axle and its two needle bearings carry the arm; the motor only drives a crank",
+   "wrist_yaw (XS)": "about 7 of 11, shared with the 35 x 44 mm ball bearing at the cuff"
+  }
+ },
+ "electronics": {
+  "bus_V": [
+   40,
+   58
+  ],
+  "parts_V": "switches and capacitors 100 V class",
+  "surge": "clamp diode on each board, about 94 V at its rated pulse, below the 100 V parts",
+  "brake_resistor": "one on the robot, not in the motors: switch on at 56 V, about 3 ohm, 1 kW pulse, 100 W steady (estimate, size it from the simulated motion)",
+  "lost_signal": "when the control signal is lost or a limit trips while power remains, the board shorts the three phases together. The joint should then sink slowly instead of dropping. It does not hold still",
+  "no_power": "with no power at all the switches open and the joint is loose. The robot needs a hanging tether for every early test",
+  "heat": "one PTC per phase in series cuts the drive in hardware, a PT1000 and a case sensor feed the firmware. Case limit 60 C. Current limit per phase by I2t, so that one phase isn't overheated while standing still",
+  "fuse": "at the battery end of each motor's wire",
+  "emergency_stop": "wired, cuts torque to the shorted-winding state first and the battery after"
+ },
+ "stops": {
+  "basis": "rotor and gear energy only, 0.5 deg gear twist at the 3 s torque (assumed), pads 4 MJ/m3 (assumed). The limb's own mass comes on top",
+  "rule": "firmware must slow the joint before the stop: speed at most sqrt(2 x peak torque x remaining angle / inertia), and a joint that can reach full speed needs a rubber stop on the limb for limb_rubber_stop_J plus the limb's energy"
+ },
+ "units_list": {
+  "F": {
+   "use": [
+    "hip_pitch x2",
+    "waist_pitch"
+   ],
+   "outer_d": 122.4,
+   "body_d": 116.6,
+   "length": 47,
+   "mount_face_z": 44.8,
+   "mounting": {
+    "face": "front, ring from the pilot out to the edge",
+    "pilot_d": 86.4,
+    "pilot_height": 2.2,
+    "longest_bolt_into_motor_mm": 7.4,
+    "longest_bolt_why": "a longer one can reach the board or the spinning rotor",
+    "holes": "6 x M5 on 111.2 mm circle, start 15 deg, step 60"
+   },
+   "output": {
+    "face_z": 47,
+    "turning_d": 72.6,
+    "bolts": [
+     {
+      "thread": "M5",
+      "circle_d": 48,
+      "count": 10,
+      "start_deg": 18,
+      "depth": 10,
+      "longest_bolt_into_motor_mm": 12.2
+     }
+    ],
+    "centre_bore_d": 30,
+    "dowels": null,
+    "note": "link bolts pass through the 2.2 mm steel plate into the hub"
+   },
+   "tilt": {
+    "bearing": "60 x 76 x 8 CRBS608V, 롤러를 꽉 채운 형",
+    "static_limit_Nm": 398,
+    "allowed_Nm": 265,
+    "basis": "IKO static load rating x pitch diameter / 2, safety 1.5, no side or axial load at the same time"
+   },
+   "cable": {
+    "at_deg": -90,
+    "block_width": 20.3,
+    "z": [
+     36.1,
+     43.9
+    ],
+    "reaches_radius_mm": 69.55,
+    "stands_out_mm": 11.2,
+    "clamp": "2 x M2",
+    "wires": "2 power 3.7 mm, 1 signal 2.4 mm"
+   },
+   "torque_Nm": {
+    "peak_3s": 210,
+    "ten_s": 162.0,
+    "continuous_on_limb": 65.0,
+    "continuous_bare": 32.0,
+    "continuous_note": "case at most 60 C in 25 C air",
+    "not_for_touchable_use": {
+     "continuous_on_limb_winding_120C": 81.0,
+     "continuous_bare_winding_120C": 55.0,
+     "case": "76 to 87 C, can burn skin"
+    },
+    "standing_still_worst_phase": {
+     "three_s": 197.0,
+     "ten_s": 120.0
+    },
+    "basis": "winding 60 to 130 C for 3 s and 10 s, continuous limited by a 60 C case, tooth contact at most 1500 MPa, core shear as in the knee unit",
+    "limb_surface_m2": 0.08
+   },
+   "needed_Nm": {
+    "peak": 173,
+    "hold": 115.5
+   },
+   "margin": {
+    "peak": 1.21,
+    "ten_s": 1.4
+   },
+   "speed_rad_s": {
+    "no_load": 17.9,
+    "at_needed_peak": 13.0,
+    "at_peak": 11.0
+   },
+   "ratio": 18.701,
+   "mass": 1.77,
+   "reflected_inertia": 0.29,
+   "rotor_inertia": 0.000828,
+   "gear_efficiency_assumed": 0.94,
+   "shorted_windings": {
+    "damping_Nm_s_per_rad": 120.2,
+    "most_braking_Nm": 129.0,
+    "note": "damping falls off once the most braking torque is reached"
+   },
+   "stop": {
+    "rotor_energy_at_top_speed_J": 46.7,
+    "pads_J": 0.08,
+    "gear_wind_up_J": 0.92,
+    "speed_ok_on_built_in_stop_rad_s": 2.6,
+    "torque_if_hit_at_top_speed_Nm": 1500,
+    "times_3s_torque": 7.1,
+    "brake_from_top_speed_deg": 13,
+    "limb_rubber_stop_J": 45.7,
+    "falling_speed_with_windings_shorted_rad_s": 1.3
+   },
+   "friction_guess_Nm": 1.2,
+   "bus_V": 48,
+   "used": 3,
+   "drive_board": "custom ring board: 40 to 60 V in, 100 V parts, over-current and over-temperature limits, shorts the windings on lost signal, CAN-FD",
+   "phase_current_A_peak": 127.0,
+   "battery_A_at_needed_peak_and_8_rad_s": 36.0,
+   "Kt_Nm_per_A": 0.1177,
+   "R_phase_20C_ohm": 0.0205,
+   "pole_pairs": 21,
+   "backdrivable": true,
+   "holds_when_power_is_off": false
+  },
+  "M": {
+   "use": [
+    "hip_roll x2",
+    "ankle_pitch x2",
+    "waist_roll",
+    "shoulder_pitch x2",
+    "shoulder_roll x2",
+    "elbow x2, through a crank and two rods, 1:1"
+   ],
+   "outer_d": 84,
+   "body_d": 80.6,
+   "length": 64,
+   "mount_face_z": 64,
+   "mounting": {
+    "face": "whole front ring, flush with the output face. The limb needs 0.5 mm clearance over turning_d",
+    "locating_pins": {
+     "d": 3,
+     "circle_d": 73.6,
+     "at_deg": [
+      30,
+      210
+     ],
+     "depth": 7.2
+    },
+    "longest_bolt_into_motor_mm": 10.2,
+    "longest_bolt_why": "a longer one can reach the board or the spinning rotor",
+    "holes": "6 x M4 on 75.8 mm circle, start 15 deg, step 60"
+   },
+   "output": {
+    "face_z": 64,
+    "turning_d": 63.8,
+    "bolts": [
+     {
+      "thread": "M4",
+      "circle_d": 40,
+      "count": 8,
+      "start_deg": 22.5,
+      "depth": 8,
+      "longest_bolt_into_motor_mm": 10.2
+     }
+    ],
+    "centre_bore_d": 30,
+    "dowels": {
+     "d": 3,
+     "circle_d": 40,
+     "count": 4,
+     "start_deg": 45,
+     "depth": 6.2,
+     "why": "bolt friction alone only just reaches the 3 s torque"
+    },
+    "note": "link bolts pass through the 2.2 mm steel plate into the hub"
+   },
+   "tilt": {
+    "bearing": "50 x 66 x 8 CRBS508V, 롤러를 꽉 채운 형",
+    "static_limit_Nm": 284,
+    "allowed_Nm": 189,
+    "basis": "IKO static load rating x pitch diameter / 2, safety 1.5, no side or axial load at the same time"
+   },
+   "cable": {
+    "at_deg": -90,
+    "block_width": 19.9,
+    "z": [
+     47.0,
+     54.6
+    ],
+    "reaches_radius_mm": 50.95,
+    "stands_out_mm": 10.7,
+    "clamp": "2 x M2",
+    "wires": "2 power 3.6 mm, 1 signal 2.2 mm"
+   },
+   "torque_Nm": {
+    "peak_3s": 158,
+    "ten_s": 111.0,
+    "continuous_on_limb": 42.0,
+    "continuous_bare": 21.0,
+    "continuous_note": "case at most 60 C in 25 C air",
+    "not_for_touchable_use": {
+     "continuous_on_limb_winding_120C": 56.0,
+     "continuous_bare_winding_120C": 37.0,
+     "case": "76 to 87 C, can burn skin"
+    },
+    "standing_still_worst_phase": {
+     "three_s": 138.0,
+     "ten_s": 80.0
+    },
+    "basis": "winding 60 to 130 C for 3 s and 10 s, continuous limited by a 60 C case, tooth contact at most 1500 MPa, core shear as in the knee unit",
+    "limb_surface_m2": 0.05
+   },
+   "needed_Nm": {
+    "peak": 125,
+    "hold": 83.1
+   },
+   "margin": {
+    "peak": 1.26,
+    "ten_s": 1.33
+   },
+   "speed_rad_s": {
+    "no_load": 20.2,
+    "at_needed_peak": 14.7,
+    "at_peak": 12.6
+   },
+   "ratio": 25.412,
+   "mass": 1.4,
+   "reflected_inertia": 0.18,
+   "rotor_inertia": 0.000283,
+   "gear_efficiency_assumed": 0.94,
+   "shorted_windings": {
+    "damping_Nm_s_per_rad": 76.5,
+    "most_braking_Nm": 90.0,
+    "note": "damping falls off once the most braking torque is reached"
+   },
+   "stop": {
+    "rotor_energy_at_top_speed_J": 37.2,
+    "pads_J": 0.1,
+    "gear_wind_up_J": 0.69,
+    "speed_ok_on_built_in_stop_rad_s": 2.9,
+    "torque_if_hit_at_top_speed_Nm": 1161,
+    "times_3s_torque": 7.3,
+    "brake_from_top_speed_deg": 14,
+    "limb_rubber_stop_J": 36.4,
+    "falling_speed_with_windings_shorted_rad_s": 1.6
+   },
+   "friction_guess_Nm": 0.8,
+   "bus_V": 48,
+   "used": 9,
+   "drive_board": "custom ring board: 40 to 60 V in, 100 V parts, over-current and over-temperature limits, shorts the windings on lost signal, CAN-FD",
+   "phase_current_A_peak": 98.0,
+   "battery_A_at_needed_peak_and_8_rad_s": 26.3,
+   "Kt_Nm_per_A": 0.0771,
+   "R_phase_20C_ohm": 0.0255,
+   "pole_pairs": 14,
+   "backdrivable": true,
+   "holds_when_power_is_off": false
+  },
+  "S": {
+   "use": [
+    "hip_yaw x2",
+    "ankle_roll x2",
+    "shoulder_yaw x2",
+    "waist_yaw through a 1.3:1 belt"
+   ],
+   "outer_d": 66,
+   "body_d": 63.6,
+   "length": 58,
+   "mount_face_z": 58,
+   "mounting": {
+    "face": "whole front ring, flush with the output face. The limb needs 0.5 mm clearance over turning_d",
+    "locating_pins": {
+     "d": 2.5,
+     "circle_d": 56.6,
+     "at_deg": [
+      30,
+      210
+     ],
+     "depth": 7.0
+    },
+    "longest_bolt_into_motor_mm": 8.0,
+    "longest_bolt_why": "a longer one can reach the board or the spinning rotor",
+    "holes": "6 x M3 on 59.2 mm circle, start 15 deg, step 60"
+   },
+   "output": {
+    "face_z": 58,
+    "turning_d": 48.8,
+    "bolts": [
+     {
+      "thread": "M3",
+      "circle_d": 31.2,
+      "count": 8,
+      "start_deg": 22.5,
+      "depth": 5.2,
+      "longest_bolt_into_motor_mm": 7.2
+     }
+    ],
+    "centre_bore_d": 22,
+    "dowels": {
+     "d": 2,
+     "circle_d": 31.2,
+     "count": 2,
+     "start_deg": 45,
+     "depth": 6.0,
+     "why": "bolt friction alone only just reaches the 3 s torque"
+    },
+    "note": "link bolts pass through the 2 mm steel plate into the hub"
+   },
+   "tilt": {
+    "bearing": "40 x 51 x 5 CRBT405A",
+    "static_limit_Nm": 57,
+    "allowed_Nm": 38,
+    "basis": "IKO static load rating x pitch diameter / 2, safety 1.5, no side or axial load at the same time"
+   },
+   "cable": {
+    "at_deg": -90,
+    "block_width": 16.3,
+    "z": [
+     44.8,
+     51.4
+    ],
+    "reaches_radius_mm": 40.38,
+    "stands_out_mm": 8.6,
+    "clamp": "2 x M2",
+    "wires": "2 power 2.6 mm, 1 signal 1.8 mm"
+   },
+   "torque_Nm": {
+    "peak_3s": 48,
+    "ten_s": 29.0,
+    "continuous_on_limb": 10.8,
+    "continuous_bare": 6.0,
+    "continuous_note": "case at most 60 C in 25 C air",
+    "not_for_touchable_use": {
+     "continuous_on_limb_winding_120C": 14.7,
+     "continuous_bare_winding_120C": 10.0,
+     "case": "76 to 87 C, can burn skin"
+    },
+    "standing_still_worst_phase": {
+     "three_s": 36.7,
+     "ten_s": 21.1
+    },
+    "basis": "winding 60 to 130 C for 3 s and 10 s, continuous limited by a 60 C case, tooth contact at most 1500 MPa, core shear as in the knee unit",
+    "limb_surface_m2": 0.03
+   },
+   "needed_Nm": {
+    "peak": 39,
+    "hold": 25.9
+   },
+   "margin": {
+    "peak": 1.23,
+    "ten_s": 1.13
+   },
+   "speed_rad_s": {
+    "no_load": 32.3,
+    "at_needed_peak": 24.1,
+    "at_peak": 21.4
+   },
+   "ratio": 13.714,
+   "mass": 0.79,
+   "reflected_inertia": 0.022,
+   "rotor_inertia": 0.000115,
+   "gear_efficiency_assumed": 0.94,
+   "shorted_windings": {
+    "damping_Nm_s_per_rad": 7.9,
+    "most_braking_Nm": 43.0,
+    "note": "damping falls off once the most braking torque is reached"
+   },
+   "stop": {
+    "rotor_energy_at_top_speed_J": 11.3,
+    "pads_J": 0.05,
+    "gear_wind_up_J": 0.21,
+    "speed_ok_on_built_in_stop_rad_s": 4.8,
+    "torque_if_hit_at_top_speed_Nm": 352,
+    "times_3s_torque": 7.3,
+    "brake_from_top_speed_deg": 13,
+    "limb_rubber_stop_J": 11.0,
+    "falling_speed_with_windings_shorted_rad_s": 3.6
+   },
+   "friction_guess_Nm": 0.4,
+   "bus_V": 48,
+   "used": 9,
+   "drive_board": "custom ring board: 40 to 60 V in, 100 V parts, over-current and over-temperature limits, shorts the windings on lost signal, CAN-FD",
+   "phase_current_A_peak": 48.0,
+   "battery_A_at_needed_peak_and_8_rad_s": 11.8,
+   "Kt_Nm_per_A": 0.0892,
+   "R_phase_20C_ohm": 0.0957,
+   "pole_pairs": 14,
+   "backdrivable": true,
+   "holds_when_power_is_off": false
+  },
+  "XS": {
+   "use": [
+    "wrist_yaw x2",
+    "neck_yaw"
+   ],
+   "outer_d": 48.6,
+   "body_d": 45.2,
+   "length": 54,
+   "mount_face_z": 54,
+   "mounting": {
+    "face": "whole front ring, flush with the output face. The limb needs 0.5 mm clearance over turning_d",
+    "locating_pins": {
+     "d": 2,
+     "circle_d": 37.4,
+     "at_deg": [
+      30,
+      210
+     ],
+     "depth": 6.8
+    },
+    "longest_bolt_into_motor_mm": 6.8,
+    "longest_bolt_why": "a longer one can reach the board or the spinning rotor",
+    "holes": "6 x M2.5 on 41.8 mm circle, start 15 deg, step 60"
+   },
+   "output": {
+    "face_z": 54,
+    "turning_d": 28.8,
+    "bolts": [
+     {
+      "thread": "M2.5",
+      "circle_d": 14.6,
+      "count": 6,
+      "start_deg": 30,
+      "depth": 5.0,
+      "longest_bolt_into_motor_mm": 6.8
+     }
+    ],
+    "centre_bore_d": 9.2,
+    "dowels": null,
+    "note": "link bolts pass through the 1.8 mm steel plate into the hub"
+   },
+   "tilt": {
+    "bearing": "20 x 31 x 5 CRBT205A",
+    "static_limit_Nm": 16,
+    "allowed_Nm": 11,
+    "basis": "IKO static load rating x pitch diameter / 2, safety 1.5, no side or axial load at the same time"
+   },
+   "cable": {
+    "at_deg": -90,
+    "block_width": 13.4,
+    "z": [
+     41.5,
+     47.4
+    ],
+    "reaches_radius_mm": 30.58,
+    "stands_out_mm": 8.0,
+    "clamp": "2 x M1.6",
+    "wires": "2 power 1.9 mm, 1 signal 1.5 mm"
+   },
+   "torque_Nm": {
+    "peak_3s": 11,
+    "ten_s": 8.6,
+    "continuous_on_limb": 4.3,
+    "continuous_bare": 2.4,
+    "continuous_note": "case at most 60 C in 25 C air",
+    "not_for_touchable_use": {
+     "continuous_on_limb_winding_120C": 5.8,
+     "continuous_bare_winding_120C": 3.9,
+     "case": "76 to 87 C, can burn skin"
+    },
+    "standing_still_worst_phase": {
+     "three_s": 10.9,
+     "ten_s": 6.2
+    },
+    "basis": "winding 60 to 130 C for 3 s and 10 s, continuous limited by a 60 C case, tooth contact at most 1500 MPa, core shear as in the knee unit",
+    "limb_surface_m2": 0.02
+   },
+   "needed_Nm": {
+    "peak": 8.7,
+    "hold": 5.8
+   },
+   "margin": {
+    "peak": 1.26,
+    "ten_s": 1.49
+   },
+   "speed_rad_s": {
+    "no_load": 18.2,
+    "at_needed_peak": 13.0,
+    "at_peak": 10.8
+   },
+   "ratio": 17.829,
+   "mass": 0.36,
+   "reflected_inertia": 0.011,
+   "rotor_inertia": 3.49e-05,
+   "gear_efficiency_assumed": 0.94,
+   "shorted_windings": {
+    "damping_Nm_s_per_rad": 1.9,
+    "most_braking_Nm": 42.0,
+    "note": "damping falls off once the most braking torque is reached"
+   },
+   "stop": {
+    "rotor_energy_at_top_speed_J": 1.8,
+    "pads_J": 0.03,
+    "gear_wind_up_J": 0.05,
+    "speed_ok_on_built_in_stop_rad_s": 3.8,
+    "torque_if_hit_at_top_speed_Nm": 68,
+    "times_3s_torque": 6.2,
+    "brake_from_top_speed_deg": 10,
+    "limb_rubber_stop_J": 1.8,
+    "falling_speed_with_windings_shorted_rad_s": 3.1
+   },
+   "friction_guess_Nm": 0.15,
+   "bus_V": 48,
+   "used": 3,
+   "holds_continuously": {
+    "weight_kg_at_100mm_on_limb": 3.6,
+    "weight_kg_at_100mm_bare": 1.7,
+    "assumes": "arm level, hand 0.9 kg (estimate) with its centre 0.08 m from the wrist axis"
+   },
+   "drive_board": "custom ring board: 40 to 60 V in, 100 V parts, over-current and over-temperature limits, shorts the windings on lost signal, CAN-FD",
+   "phase_current_A_peak": 6.0,
+   "battery_A_at_needed_peak_and_8_rad_s": 2.5,
+   "Kt_Nm_per_A": 0.1218,
+   "R_phase_20C_ohm": 1.2862,
+   "pole_pairs": 7,
+   "backdrivable": true,
+   "holds_when_power_is_off": false
+  },
+  "W": {
+   "use": [
+    "wrist_pitch and wrist_side, x4 (two per forearm, working together)"
+   ],
+   "kind": "hollow motor, ball nut in the rotor, 6 mm screw goes through the middle and moves without turning. No planetary gear",
+   "artifact": "1cd454dc-7928-47e3-a091-cb6cd2dc3096",
+   "outer_d": 25,
+   "body_d": 25,
+   "length": 51.5,
+   "screw": {
+    "d": 6,
+    "lead_mm": 1,
+    "stroke_mm": [
+     -11.5,
+     12
+    ],
+    "thread_into_piston": "5 mm end with a 3 mm cross pin"
+   },
+   "centre_bore_d": 6.9,
+   "mounting": {
+    "face": "bottom, screw side",
+    "holes": "4 x M2.5 on 20 mm circle, start 45 deg",
+    "longest_bolt_into_motor_mm": 3.4
+   },
+   "force_N": {
+    "peak_3s": 870,
+    "peak_3s_heat_limit": 1151,
+    "ten_s": 630,
+    "continuous_60C_case": 204,
+    "basis": "winding 60 to 130 C for 3 s and 10 s; continuous: 3.5 W per motor into the forearm skin at a 60 C case in 25 C air, 3 K/W winding to case (both assumed). The peak is cut to 870 N, which gives 11 Nm at the wrist"
+   },
+   "motor_torque_Nm": {
+    "peak": 0.169,
+    "continuous": 0.0396
+   },
+   "force_N_per_motor_Nm": 5152.0,
+   "screw_efficiency_assumed": 0.82,
+   "speed_mm_s": {
+    "no_load": 160.0,
+    "at_peak": 121.0
+   },
+   "rpm": {
+    "no_load": 9587.0,
+    "at_peak": 7257.0
+   },
+   "slots_poles": "12 / 10",
+   "stack_mm": 24,
+   "pole_pairs": 5,
+   "turns_per_tooth": 21,
+   "wire_d_mm": 0.33,
+   "Kt_Nm_per_A": 0.0393,
+   "R_phase_20C_ohm": 1.1,
+   "L_phase_mH": 0.18,
+   "phase_current_A_peak": 4.3,
+   "phase_current_A_continuous": 1.01,
+   "Km_100C": 0.0209,
+   "copper_loss_W_at_peak": 65.0,
+   "electrical_Hz_at_peak": 605.0,
+   "winding_rise_K": {
+    "three_s_870N": 40.0,
+    "ten_s_630N": 70
+   },
+   "flux_T": {
+    "gap": 0.94,
+    "tooth": 1.55,
+    "yoke": 0.77
+   },
+   "air_gap_shear_kPa": 20.4,
+   "rotor_inertia": 1.18e-06,
+   "screw_load": {
+    "ball_pressure_MPa_at_870N": 3384.0,
+    "allowed_MPa": 4000,
+    "static_rating_N": 1437.0,
+    "static_factor": 1.65,
+    "core_stress_MPa": 41.0,
+    "basis": "Hertz with 80 balls of 0.8 mm, load shared with a factor 1.2; no maker data"
+   },
+   "thrust_bearings": "pair of 71801 (12 x 21 x 5), 25 deg contact angle",
+   "top_bearing": "6700 (10 x 15 x 3)",
+   "mass": 0.109,
+   "mass_screw": 0.0081,
+   "bus_V": 48,
+   "backdrivable": "expected with a ball screw of 1 mm lead at 82 %, not tested",
+   "holds_when_power_is_off": false,
+   "used": 4,
+   "at_wrist": {
+    "note": "two motors of one forearm together, robot joint angles in deg, calculated",
+    "peak_3s_Nm": {
+     "pitch_at": {
+      "-60": 11.1,
+      "-45": 16.5,
+      "-30": 20.4,
+      "0": 22.9,
+      "30": 19.0,
+      "45": 15.4,
+      "60": 11.1
+     },
+     "side_at_pitch_0": {
+      "0": 14.3,
+      "10": 13.8,
+      "20": 13.0,
+      "35": 11.0
+     },
+     "side_at_pitch": {
+      "-60": 8.0,
+      "-45": 11.2,
+      "-30": 13.4,
+      "30": 11.2,
+      "45": 8.7,
+      "60": 5.9
+     }
+    },
+    "ten_s_Nm": {
+     "pitch_at": {
+      "-60": 8.0,
+      "-45": 11.9,
+      "-30": 14.8,
+      "0": 16.6,
+      "30": 13.8,
+      "45": 11.1,
+      "60": 8.1
+     },
+     "side_at_pitch_0": {
+      "0": 10.4,
+      "10": 10.0,
+      "20": 9.4,
+      "35": 8.0
+     },
+     "side_at_pitch": {
+      "-60": 5.8,
+      "-45": 8.1,
+      "-30": 9.7,
+      "30": 8.1,
+      "45": 6.3,
+      "60": 4.2
+     }
+    },
+    "continuous_Nm": {
+     "pitch_at": {
+      "-60": 2.6,
+      "-45": 3.9,
+      "-30": 4.8,
+      "0": 5.4,
+      "30": 4.4,
+      "45": 3.6,
+      "60": 2.6
+     },
+     "side_at_pitch_0": {
+      "0": 3.4,
+      "10": 3.2,
+      "20": 3.0,
+      "35": 2.6
+     },
+     "side_at_pitch": {
+      "-60": 1.9,
+      "-45": 2.6,
+      "-30": 3.1,
+      "30": 2.6,
+      "45": 2.0,
+      "60": 1.4
+     }
+    },
+    "speed_rad_s": {
+     "pitch": {
+      "no_load": 12.1,
+      "at_peak": 9.2
+     },
+     "side": {
+      "no_load": 18.8,
+      "at_peak": 14.2
+     },
+     "basis": "at the angle where the rods must move fastest"
+    },
+    "reflected_inertia": {
+     "pitch": 0.0161,
+     "side": 0.0063
+    },
+    "motor_turns_per_joint_turn": {
+     "pitch": 82.6,
+     "side": 51.7
+    }
+   },
+   "rod_model": {
+    "units": "mm, robot axes at zero: x left, y back, z up, wrist centre is 0",
+    "piston_x": [
+     12.7,
+     -12.7
+    ],
+    "piston_y": 0,
+    "piston_z_at_zero": 74.774,
+    "hand_eye_at_zero": [
+     [
+      8.3,
+      -12.951,
+      1.133
+     ],
+     [
+      -8.3,
+      -12.951,
+      1.133
+     ]
+    ],
+    "rod_length": 74.9,
+    "use": "piston height from the hand pose gives z(pitch, side); joint torque = J^T x rod force, each force within the limits above"
+   }
+  }
+ },
+ "joint_names": "same names as cad_links.json: hip_pitch F, hip_roll M, hip_yaw S, knee L (actuator_L.json), ankle_pitch M, ankle_roll S, waist_yaw S, waist_roll M, waist_pitch F, shoulder_pitch M, shoulder_roll M, shoulder_yaw S, elbow M, wrist_yaw XS, wrist_pitch and wrist_side W, neck_yaw XS"
+}

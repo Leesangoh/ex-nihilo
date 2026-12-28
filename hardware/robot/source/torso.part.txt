@@ -1,0 +1,142 @@
+partdown 2
+part "가슴" {
+  material "7075-T6"
+  color "#383B3F"
+  mass 7800 g
+  made by machine then weld then "knit cover"
+  or made by cast then "knit cover", material "6061-T6"
+  // why: 뼈대와 천 1.3 kg에 배터리 4.5 kg, 컴퓨터와 전원부 2.0 kg을 더한 값입니다
+  // 가슴과 갈비뼈에서 허리까지 내려오는 천 겉면
+  let core_s = [1378, 1370, 1361, 1352, 1343, 1334, 1320, 1302, 1282, 1262, 1244, 1226, 1204, 1172, 1135, 1095, 1063, 1042, 1024, 1004]
+  let core_w = [50, 59.86, 77.69, 106.08, 139.33, 163.62, 178.52, 182.65, 181.93, 173.64, 160.45, 147.5, 136.5, 126, 117, 108.89, 102.6, 99.4, 97.8, 96.8]
+  let core_f = [47, 50.96, 56.08, 63.39, 71.04, 77.51, 84.44, 90.11, 95.26, 97.83, 98.54, 98.5, 97.5, 95, 91, 86.53, 83.9, 83.2, 82.9, 82.8]
+  let core_b = [50, 55.47, 63.1, 72.09, 80.27, 85.49, 90.03, 94.12, 96.71, 96.89, 95.86, 94.5, 92.5, 90, 87, 84.28, 84.4, 85.6, 86.2, 86.2]
+  let core_q = [0.03, 0.05, 0.07, 0.1, 0.12, 0.13, 0.13, 0.14, 0.16, 0.17, 0.18, 0.18, 0.17, 0.15, 0.13, 0.12, 0.1, 0.1, 0.1, 0.1]
+  let core_t = [0, 7.5, 15, 22.5, 30, 37.5, 45, 52.5, 60, 67.5, 75, 82.5, 90, 97.5, 105, 112.5, 120, 127.5, 135, 142.5, 150, 157.5, 165, 172.5, 180, 187.5, 195, 202.5, 210, 217.5, 225, 232.5, 240, 247.5, 255, 262.5, 270, 277.5, 285, 292.5, 300, 307.5, 315, 322.5, 330, 337.5, 345, 352.5, 360]
+  let core_curves = plot(i, from: 0, to: 19, count: 20, at: plot(j, from: 0, to: 48, count: 49, at: [0 + (core_w[i]) * cos(core_t[j] * 1 deg) * (1 + core_q[i] * sin(core_t[j] * 1 deg) * sin(core_t[j] * 1 deg)), (max(0, sin(core_t[j] * 1 deg)) * (core_b[i]) + min(0, sin(core_t[j] * 1 deg)) * (core_f[i])) * (1 + core_q[i] * cos(core_t[j] * 1 deg) * cos(core_t[j] * 1 deg)), core_s[i]]))
+  core = sew([core_curves])
+  side_l = cut(above: yz(152))
+  side_r = cut(below: yz(-152))
+  // 팔이 들어가는 자리
+  sketch dome_l_plan on xz { half = path([180, 1232.2], arc([180, 1347.8], through: [237.8, 1290])) }
+  dome_l = cut(dome_l_plan, axis: y, at: 180)
+  sketch dome_r_plan on xz { half = path([-180, 1232.2], arc([-180, 1347.8], through: [-122.2, 1290])) }
+  dome_r = cut(dome_r_plan, axis: y, at: -180)
+  // 둥근 배 위쪽이 들어가 도는 자리
+  let belly_room_s = [996, 1015.8, 1031.8, 1041.8, 1050.8, 1057.8, 1062.8, 1065.4]
+  let belly_room_w = [95.4, 96.1, 97.1, 91.2, 78.7, 63.7, 43.7, 21.7]
+  let belly_room_f = [81.6, 81.7, 81.9, 77.9, 69.2, 55.7, 38.7, 19.7]
+  let belly_room_b = [84.2, 84.3, 79.9, 71.7, 61.9, 49.9, 33.9, 16.9]
+  let belly_room_q = [0.1, 0.1, 0.1, 0.1, 0.09, 0.07, 0.05, 0.02]
+  let belly_room_t = [0, 9, 18, 27, 36, 45, 54, 63, 72, 81, 90, 99, 108, 117, 126, 135, 144, 153, 162, 171, 180, 189, 198, 207, 216, 225, 234, 243, 252, 261, 270, 279, 288, 297, 306, 315, 324, 333, 342, 351, 360]
+  let belly_room_curves = plot(i, from: 0, to: 7, count: 8, at: plot(j, from: 0, to: 40, count: 41, at: [0 + (belly_room_w[i]) * cos(belly_room_t[j] * 1 deg) * (1 + belly_room_q[i] * sin(belly_room_t[j] * 1 deg) * sin(belly_room_t[j] * 1 deg)), (max(0, sin(belly_room_t[j] * 1 deg)) * (belly_room_b[i]) + min(0, sin(belly_room_t[j] * 1 deg)) * (belly_room_f[i])) * (1 + belly_room_q[i] * cos(belly_room_t[j] * 1 deg) * cos(belly_room_t[j] * 1 deg)), belly_room_s[i]]))
+  belly_room = cut(sew: [belly_room_curves])
+  // 앞이 높고 뒤가 낮은 옷단, 허리를 굽히면 배 위로 미끄러집니다
+  sketch hem_plan on yz(160) { outline = path([-130, 1038.5], line([-84, 1038.5]), spline([[-40, 1034], [0, 1027], [40, 1019.5], [86, 1013.5]]), line([130, 1012]), line([130, 960]), line([-130, 960])) }
+  hem = cut(hem_plan, depth: 320)
+  // 어깨 앞뒤 액추에이터 자리
+  // 전선 턱이 지나가는 홈
+  // 어깨 앞뒤 베어링 자리
+  sketch left_neck_way_plan on yz(160) { outline = circle(r: 27.5, center: [0, 1290]) }
+  left_neck_way = cut(left_neck_way_plan, depth: 38)
+  frame left_ring_seat = place(origin: [119, 0, 1290], z: [1, 0, 0], x: [0, -1, 0])
+  // 어깨 앞뒤 액추에이터 자리
+  // 전선 턱이 지나가는 홈
+  // 어깨 앞뒤 베어링 자리
+  sketch right_neck_way_plan on yz(-122) { outline = circle(r: 27.5, center: [0, 1290]) }
+  right_neck_way = cut(right_neck_way_plan, depth: 38)
+  frame right_ring_seat = place(origin: [-119, 0, 1290], z: [1, 0, 0], x: [0, -1, 0])
+  // 앞이 낮은 목둘레
+  sketch neck_slope_plan on yz(160) { outline = path([-140, 1420], line([-140, 1346]), spline([[-62, 1357], [-30, 1363], [0, 1370], [40, 1377], [140, 1381]]), line([140, 1420])) }
+  neck_slope = cut(neck_slope_plan, depth: 320)
+  // 목이 올라오는 자리
+  sketch collar_plan on xy(1390) { outline = circle(r: 45, center: [0, 0]) }
+  collar = cut(collar_plan, depth: 38)
+  // 목 회전 액추에이터 자리
+  sketch neck_pocket_plan on xy(1369.2) { outline = circle(r: 24.8, center: [0, 0]) }
+  neck_pocket = cut(neck_pocket_plan, depth: 54.4)
+  // 전선 턱이 지나가는 홈
+  sketch cable_16_plan on xy(1369) { outline = polygon([[-7.6, 0], [7.6, 0], [7.6, 27.6], [-7.6, 27.6]]) }
+  cable_16 = cut(cable_16_plan, depth: 15)
+  // 허리 굽힘 액추에이터 자리
+  // 전선 턱이 지나가는 홈
+  // 허리 축을 잡는 귀
+  sketch ear_plan on yz(63.6) { ear = slot(from: [0, 992], to: [0, 1080], width: 25) }
+  ear_l = extrude(ear_plan, 7.6)
+  sketch ear_r_plan on yz(-71.2) { ear = slot(from: [0, 992], to: [0, 1080], width: 25) }
+  ear_r = extrude(ear_r_plan, 7.6)
+  // 허리 축 구멍
+  sketch pin_hole_plan on yz(73) { outline = circle(r: 8.7, center: [0, 992]) }
+  pin_hole = cut(pin_hole_plan, depth: 146)
+  frame pitch = place(origin: [0, 0, 992], z: [1, 0, 0], x: [0, -1, 0])
+  frame neck = place(origin: [0, 0, 1380], z: [0, 0, 1], x: [0, -1, 0])
+  frame neck_motor = place(origin: [0, 0, 1342], z: [0, 0, 1], x: [-1, 0, 0])
+  frame neck_motor_r = place(origin: [0, 0, 1342], z: [0, 0, 1], x: [1, 0, 0])
+  frame pitch_motor = place(origin: [22.5, 0, 1130], z: [1, 0, 0], x: [0, -1, 0])
+  frame left_shoulder = place(origin: [180, 0, 1290], z: [1, 0, 0], x: [0, -1, 0])
+  frame left_motor = place(origin: [79, 0, 1290], z: [1, 0, 0], x: [0, -1, 0])
+  frame right_shoulder = place(origin: [-180, 0, 1290], z: [1, 0, 0], x: [0, -1, 0])
+  frame right_motor = place(origin: [-79, 0, 1290], z: [-1, 0, 0], x: [0, -1, 0])
+  // 어깨 앞뒤 모터 두 개는 등 쪽 문으로 넣어 바깥으로 밀어 끼웁니다
+  sketch shoulder_bore_plan on yz(111) { outline = circle(r: 42.3, center: [0, 1290]) }
+  shoulder_bore = cut(shoulder_bore_plan, depth: 222)
+  // 등판을 떼면 열리는 문. 모터 끝과 전선에 손이 닿습니다
+  sketch back_door_plan on yz(47.2) { outline = rect(140, 84.6, center: [70, 1290]) }
+  back_door = cut(back_door_plan, depth: 94.4)
+  sketch cable_14_plan on yz(102) { outline = polygon([[-7.6, 1290], [7.6, 1290], [7.6, 1335.2], [-7.6, 1335.2]]) }
+  cable_14 = cut(cable_14_plan, depth: 62)
+  sketch cable_15_plan on yz(-40) { outline = polygon([[-7.6, 1290], [7.6, 1290], [7.6, 1244.8], [-7.6, 1244.8]]) }
+  cable_15 = cut(cable_15_plan, depth: 62)
+  sketch left_out_way_plan on yz(112.5) { outline = circle(r: 32.5, center: [0, 1290]) }
+  left_out_way = cut(left_out_way_plan, depth: 2.5)
+  sketch left_ring_step_plan on yz(115.5) { outline = circle(r: 30.6, center: [0, 1290]) }
+  left_ring_step = cut(left_ring_step_plan, depth: 3.5)
+  // 어깨 앞뒤 베어링 자리
+  sketch left_ring_plan on yz(124) { outline = circle(r: 33, center: [0, 1290]) }
+  left_ring = cut(left_ring_plan, depth: 9)
+  // 모터를 잡는 M4 여섯 개. 팔을 달기 전에 바깥에서 조입니다
+  sketch left_bolt_heads_plan on yz(150) { outline = repeat(circle(r: 3.8), at: [[-36.609, 1280.19], [-9.809, 1253.39], [26.799, 1263.2], [36.609, 1299.81], [9.809, 1326.61], [-26.799, 1316.8]]) }
+  left_bolt_heads = cut(left_bolt_heads_plan, depth: 34)
+  sketch left_bolts_plan on yz(117) { outline = repeat(circle(r: 2.2), at: [[-36.609, 1280.19], [-9.809, 1253.39], [26.799, 1263.2], [36.609, 1299.81], [9.809, 1326.61], [-26.799, 1316.8]]) }
+  left_bolts = cut(left_bolts_plan, depth: 7)
+  sketch right_out_way_plan on yz(-110) { outline = circle(r: 32.5, center: [0, 1290]) }
+  right_out_way = cut(right_out_way_plan, depth: 2.5)
+  sketch right_ring_step_plan on yz(-112) { outline = circle(r: 30.6, center: [0, 1290]) }
+  right_ring_step = cut(right_ring_step_plan, depth: 3.5)
+  // 어깨 앞뒤 베어링 자리
+  sketch right_ring_plan on yz(-115) { outline = circle(r: 33, center: [0, 1290]) }
+  right_ring = cut(right_ring_plan, depth: 9)
+  // 모터를 잡는 M4 여섯 개. 팔을 달기 전에 바깥에서 조입니다
+  sketch right_bolt_heads_plan on yz(-116) { outline = repeat(circle(r: 3.8), at: [[-36.609, 1299.81], [-9.809, 1326.61], [26.799, 1316.8], [36.609, 1280.19], [9.809, 1253.39], [-26.799, 1263.2]]) }
+  right_bolt_heads = cut(right_bolt_heads_plan, depth: 34)
+  sketch right_bolts_plan on yz(-110) { outline = repeat(circle(r: 2.2), at: [[-36.609, 1299.81], [-9.809, 1326.61], [26.799, 1316.8], [36.609, 1280.19], [9.809, 1253.39], [-26.799, 1263.2]]) }
+  right_bolts = cut(right_bolts_plan, depth: 7)
+  // 목 모터 통을 잡는 M4 나사 구멍
+  sketch neck_taps_plan on xy(1352.1) { outline = repeat(circle(r: 1.65), at: [[31.95, 11.629], [14.369, 30.814], [-14.369, 30.814], [-31.95, 11.629], [-30.814, -14.369], [-11.629, -31.95], [11.629, -31.95], [30.814, -14.369]]) }
+  neck_taps = cut(neck_taps_plan, depth: 12.1)
+  // 등 쪽 문이 얹히는 턱
+  sketch door_step_plan on xz(-66) { outline = rect(66.9, 140.4, center: [-26.75, 1130]) }
+  door_step = cut(door_step_plan, depth: 64)
+  sketch door_taps_plan on xz(-52) { outline = repeat(circle(r: 1.25), at: [[-56, 1075], [-56, 1185], [2.5, 1075], [2.5, 1185]]) }
+  door_taps = cut(door_taps_plan, depth: 15)
+  frame waist_door = place(origin: [-26.75, 66, 1130], z: [0, 1, 0], x: [1, 0, 0])
+  // 허리 굽힘 모터는 등 쪽 문으로 넣어 왼쪽으로 밀어 끼웁니다
+  sketch pitch_bore_plan on yz(43.8) { outline = circle(r: 62.3, center: [0, 1130]) }
+  pitch_bore = cut(pitch_bore_plan, depth: 95.8)
+  sketch pitch_door_plan on yz(-1.5) { outline = rect(140, 124.6, center: [70, 1130]) }
+  pitch_door = cut(pitch_door_plan, depth: 50.5)
+  sketch pitch_pilot_plan on yz(47.5) { outline = circle(r: 43.5, center: [0, 1130]) }
+  pitch_pilot = cut(pitch_pilot_plan, depth: 7.5)
+  // 크랭크와 연결봉이 움직이는 자리
+  sketch pitch_room_plan on yz(63.4) { outline = circle(r: 62, center: [0, 1130]) + polygon([[-9, 1130], [57, 1130], [57, 988], [16, 988], [-9, 1040]]) }
+  pitch_room = cut(pitch_room_plan, depth: 16.4)
+  pitch_screws = hole(pitch_room.floor, at: ring(center: [0, 1130], d: 111.2, count: 6, start: -165 deg), d: 5.3, countersink_d: 10.3)
+  frame w_crank = place(origin: [46.0, 0, 1130], z: [1, 0, 0], x: [0, -1, 0])
+  // 허리 굽힘 끝 멈춤 턱
+  sketch bend_post_low_plan on yz(47.10) { outline = polygon([[-31.75, 1072.14], [-31.28, 1071.88], [-30.81, 1071.63], [-30.35, 1071.39], [-29.88, 1071.15], [-29.40, 1070.91], [-28.93, 1070.68], [-28.45, 1070.45], [-27.97, 1070.22], [-27.49, 1070.00], [-27.01, 1069.78], [-26.53, 1069.57], [-26.04, 1069.36], [-25.56, 1069.15], [-25.07, 1068.95], [-24.58, 1068.75], [-24.09, 1068.55], [-23.60, 1068.36], [-23.10, 1068.17], [-22.61, 1067.99], [-22.11, 1067.81], [-21.61, 1067.64], [-21.11, 1067.47], [-20.61, 1067.30], [-20.10, 1067.14], [-19.60, 1066.98], [-19.09, 1066.82], [-18.59, 1066.67], [-18.08, 1066.52], [-17.57, 1066.38], [-17.06, 1066.24], [-16.55, 1066.11], [-16.04, 1065.98], [-15.52, 1065.85], [-15.01, 1065.73], [-14.49, 1065.61], [-13.98, 1065.50], [-13.46, 1065.39], [-12.94, 1065.28], [-12.42, 1065.18], [-7.72, 1089.73], [-8.04, 1089.80], [-8.36, 1089.86], [-8.68, 1089.93], [-9.00, 1090.00], [-9.32, 1090.07], [-9.64, 1090.15], [-9.96, 1090.23], [-10.28, 1090.31], [-10.60, 1090.39], [-10.92, 1090.48], [-11.23, 1090.57], [-11.55, 1090.66], [-11.86, 1090.75], [-12.18, 1090.85], [-12.49, 1090.95], [-12.80, 1091.05], [-13.11, 1091.15], [-13.42, 1091.26], [-13.73, 1091.37], [-14.04, 1091.48], [-14.35, 1091.59], [-14.66, 1091.71], [-14.96, 1091.83], [-15.27, 1091.95], [-15.57, 1092.07], [-15.88, 1092.20], [-16.18, 1092.33], [-16.48, 1092.46], [-16.78, 1092.59], [-17.08, 1092.73], [-17.38, 1092.87], [-17.67, 1093.01], [-17.97, 1093.15], [-18.27, 1093.29], [-18.56, 1093.44], [-18.85, 1093.59], [-19.14, 1093.74], [-19.43, 1093.90], [-19.72, 1094.05]]) }
+  bend_post_low = extrude(bend_post_low_plan, 5.50)
+  // 허리 굽힘 끝 멈춤 턱
+  sketch bend_post_up_plan on yz(47.10) { outline = polygon([[45.68, 1177.64], [45.30, 1178.00], [44.91, 1178.36], [44.52, 1178.72], [44.13, 1179.08], [43.74, 1179.43], [43.34, 1179.78], [42.94, 1180.12], [42.54, 1180.46], [42.13, 1180.80], [41.72, 1181.14], [41.31, 1181.47], [40.90, 1181.80], [40.48, 1182.13], [40.06, 1182.45], [39.64, 1182.77], [39.22, 1183.08], [38.79, 1183.40], [38.36, 1183.71], [37.93, 1184.01], [37.50, 1184.31], [37.06, 1184.61], [36.62, 1184.91], [36.18, 1185.20], [35.74, 1185.49], [35.29, 1185.77], [34.84, 1186.05], [34.39, 1186.33], [33.94, 1186.60], [33.49, 1186.87], [33.03, 1187.14], [32.57, 1187.40], [32.11, 1187.66], [31.65, 1187.92], [31.18, 1188.17], [30.72, 1188.42], [30.25, 1188.66], [29.78, 1188.90], [29.30, 1189.14], [28.83, 1189.37], [17.91, 1166.88], [18.20, 1166.74], [18.50, 1166.59], [18.79, 1166.44], [19.08, 1166.29], [19.37, 1166.14], [19.66, 1165.98], [19.95, 1165.82], [20.23, 1165.66], [20.52, 1165.50], [20.80, 1165.33], [21.09, 1165.16], [21.37, 1164.99], [21.65, 1164.82], [21.92, 1164.65], [22.20, 1164.47], [22.48, 1164.29], [22.75, 1164.11], [23.02, 1163.93], [23.29, 1163.74], [23.56, 1163.55], [23.83, 1163.36], [24.10, 1163.17], [24.36, 1162.98], [24.63, 1162.78], [24.89, 1162.58], [25.15, 1162.38], [25.41, 1162.18], [25.66, 1161.97], [25.92, 1161.77], [26.17, 1161.56], [26.42, 1161.35], [26.67, 1161.14], [26.92, 1160.92], [27.17, 1160.70], [27.42, 1160.49], [27.66, 1160.27], [27.90, 1160.04], [28.14, 1159.82], [28.38, 1159.59]]) }
+  bend_post_up = extrude(bend_post_up_plan, 5.50)
+  frame stop_fit = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
+}

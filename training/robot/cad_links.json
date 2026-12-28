@@ -1,0 +1,6198 @@
+{
+ "what": "humanoid links and joints from the drawn CAD",
+ "all_figures": "calculated estimates, nothing measured",
+ "cad_version": "1798292595-1f2e",
+ "hand_version": "1798107871-afd2",
+ "units": "m, kg, kg m2, rad unless the key says deg, Nm",
+ "frame": "x forward, y left, z up. Origin on the floor under the pelvis at zero pose",
+ "links": [
+  {
+   "name": "pelvis",
+   "mass": 5.3523,
+   "com": [
+    -0.00041,
+    4e-05,
+    0.0193
+   ],
+   "inertia_about_com": {
+    "xx": 0.0154912,
+    "yy": 0.0162481,
+    "zz": 0.0093719,
+    "xy": 1e-07,
+    "xz": -9.46e-05,
+    "yz": -1.32e-05
+   },
+   "frame_origin_at_zero": [
+    0.0,
+    0.0,
+    0.83
+   ],
+   "collision": [
+    {
+     "type": "box",
+     "center": [
+      -0.0092,
+      -0.0,
+      0.0277
+     ],
+     "half_size": [
+      0.0825,
+      0.1139,
+      0.0909
+     ]
+    }
+   ],
+   "parts": [
+    "hip_fill_l",
+    "hip_fill_r",
+    "hip_knit_l",
+    "hip_knit_r",
+    "hip_ring_l",
+    "hip_ring_r",
+    "m_f[0]",
+    "m_f[1]",
+    "m_s[0]",
+    "pelvis",
+    "pelvis_knit",
+    "set_ff[0]",
+    "set_ff[1]",
+    "set_ring_l",
+    "set_ring_r",
+    "set_sf[0]"
+   ]
+  },
+  {
+   "name": "waist_yaw",
+   "mass": 2.297,
+   "com": [
+    -0.00234,
+    -0.00277,
+    0.05638
+   ],
+   "inertia_about_com": {
+    "xx": 0.0040091,
+    "yy": 0.0036494,
+    "zz": 0.0031537,
+    "xy": -7.96e-05,
+    "xz": 3.8e-05,
+    "yz": 8.67e-05
+   },
+   "frame_origin_at_zero": [
+    0.0,
+    0.0,
+    0.93
+   ],
+   "collision": [
+    {
+     "type": "sphere",
+     "radius": 0.0933,
+     "center": [
+      -0.0013,
+      -0.0,
+      0.0632
+     ]
+    }
+   ],
+   "parts": [
+    "abdomen",
+    "m_m[0]",
+    "ring_70[0]",
+    "ring_70[1]",
+    "set_mf[0]",
+    "set_yaw_out",
+    "waist_knit"
+   ]
+  },
+  {
+   "name": "waist_roll",
+   "mass": 0.8269,
+   "com": [
+    0.02308,
+    0.01121,
+    0.00123
+   ],
+   "inertia_about_com": {
+    "xx": 0.001097,
+    "yy": 0.0006223,
+    "zz": 0.0014367,
+    "xy": 0.0002025,
+    "xz": 5.74e-05,
+    "yz": -4.04e-05
+   },
+   "frame_origin_at_zero": [
+    0.0,
+    0.0,
+    0.992
+   ],
+   "collision": [],
+   "parts": [
+    "rod_cap_k[9]",
+    "rod_screw_k[9]",
+    "set_waist_out",
+    "waist_cross"
+   ]
+  },
+  {
+   "name": "waist_pitch",
+   "mass": 13.9722,
+   "com": [
+    0.00222,
+    0.00412,
+    0.23108
+   ],
+   "inertia_about_com": {
+    "xx": 0.1772834,
+    "yy": 0.1313408,
+    "zz": 0.1001509,
+    "xy": 0.0006253,
+    "xz": -0.0008564,
+    "yz": 0.0057999
+   },
+   "frame_origin_at_zero": [
+    0.0,
+    0.0,
+    0.992
+   ],
+   "collision": [
+    {
+     "type": "box",
+     "center": [
+      0.001,
+      0.0,
+      0.2872
+     ],
+     "half_size": [
+      0.0962,
+      0.152,
+      0.0948
+     ]
+    },
+    {
+     "type": "box",
+     "center": [
+      0.0023,
+      -0.0028,
+      0.088
+     ],
+     "half_size": [
+      0.0899,
+      0.1148,
+      0.0961
+     ]
+    }
+   ],
+   "parts": [
+    "chest_back",
+    "chest_front",
+    "chest_wing_l",
+    "chest_wing_r",
+    "joint_w[0]",
+    "joint_w[1]",
+    "m_fw",
+    "m_m[4]",
+    "m_m[8]",
+    "m_xs",
+    "neck",
+    "neck_can",
+    "neck_line",
+    "ring_50[0]",
+    "ring_50[1]",
+    "rod_cap_k[8]",
+    "rod_screw_k[8]",
+    "set_can",
+    "set_door",
+    "set_fw",
+    "set_mc[0]",
+    "set_mc[1]",
+    "set_wc",
+    "set_xf",
+    "torso",
+    "waist_crank",
+    "waist_door",
+    "waist_rod"
+   ]
+  },
+  {
+   "name": "neck_yaw",
+   "mass": 0.8444,
+   "com": [
+    0.01275,
+    0.0,
+    0.11356
+   ],
+   "inertia_about_com": {
+    "xx": 0.0031525,
+    "yy": 0.0038283,
+    "zz": 0.0020463,
+    "xy": -0.0,
+    "xz": 8.12e-05,
+    "yz": 0.0
+   },
+   "frame_origin_at_zero": [
+    0.0,
+    0.0,
+    1.38
+   ],
+   "collision": [
+    {
+     "type": "capsule",
+     "radius": 0.0809,
+     "from": [
+      0.0056,
+      0.0001,
+      0.0643
+     ],
+     "to": [
+      0.0056,
+      0.0001,
+      0.1391
+     ]
+    }
+   ],
+   "parts": [
+    "head",
+    "head_blade_l",
+    "head_blade_r",
+    "head_camera[0]",
+    "head_camera[1]",
+    "head_glass",
+    "neck_hub",
+    "neck_post",
+    "set_ncross",
+    "set_nout",
+    "set_ntop"
+   ]
+  },
+  {
+   "name": "left_hip_pitch",
+   "mass": 1.9449,
+   "com": [
+    -0.03846,
+    -0.00368,
+    0.00217
+   ],
+   "inertia_about_com": {
+    "xx": 0.0022411,
+    "yy": 0.0025323,
+    "zz": 0.0025069,
+    "xy": 0.0002551,
+    "xz": -2.93e-05,
+    "yz": 5.54e-05
+   },
+   "frame_origin_at_zero": [
+    0.0,
+    0.092,
+    0.83
+   ],
+   "collision": [
+    {
+     "type": "box",
+     "center": [
+      -0.0535,
+      0.0022,
+      0.0019
+     ],
+     "half_size": [
+      0.0401,
+      0.0466,
+      0.0661
+     ]
+    }
+   ],
+   "parts": [
+    "hip_band_l",
+    "hip_link_l",
+    "hip_seat_l",
+    "m_m[1]",
+    "needle_15[0]",
+    "set_band_l",
+    "set_fh[0]",
+    "set_mf[1]"
+   ]
+  },
+  {
+   "name": "left_hip_roll",
+   "mass": 2.1305,
+   "com": [
+    0.00775,
+    0.00403,
+    -0.03776
+   ],
+   "inertia_about_com": {
+    "xx": 0.0047308,
+    "yy": 0.0048167,
+    "zz": 0.0017342,
+    "xy": -1e-07,
+    "xz": -0.0004262,
+    "yz": -0.0003054
+   },
+   "frame_origin_at_zero": [
+    0.0,
+    0.092,
+    0.83
+   ],
+   "collision": [],
+   "parts": [
+    "hip_cup_l",
+    "hip_plugs_l",
+    "hip_roll_pin[0]",
+    "hip_yaw_tube_l",
+    "m_s[1]",
+    "ring_70[2]",
+    "set_mh_l",
+    "set_sf[1]",
+    "set_tube_l"
+   ]
+  },
+  {
+   "name": "left_hip_yaw",
+   "mass": 4.3514,
+   "com": [
+    -0.00198,
+    -0.00669,
+    -0.10212
+   ],
+   "inertia_about_com": {
+    "xx": 0.0212411,
+    "yy": 0.0225137,
+    "zz": 0.0079787,
+    "xy": -0.0001075,
+    "xz": 0.0002468,
+    "yz": -0.0011052
+   },
+   "frame_origin_at_zero": [
+    0.0,
+    0.092,
+    0.74
+   ],
+   "collision": [
+    {
+     "type": "capsule",
+     "radius": 0.0783,
+     "from": [
+      -0.0048,
+      -0.0003,
+      -0.2585
+     ],
+     "to": [
+      -0.0048,
+      -0.0003,
+      0.0907
+     ]
+    }
+   ],
+   "parts": [
+    "joint_k[0]",
+    "joint_k[1]",
+    "joint_t[0]",
+    "joint_t[1]",
+    "knee_crank_l",
+    "knee_knit_l",
+    "knee_rod_l[0]",
+    "knee_rod_l[1]",
+    "l_body[0]",
+    "l_carrier_l",
+    "l_cover[0]",
+    "l_front_l",
+    "l_mid[0]",
+    "l_trim[0]",
+    "needle_15[2]",
+    "needle_15[3]",
+    "rod_cap_k[0]",
+    "rod_cap_k[1]",
+    "rod_screw_k[0]",
+    "rod_screw_k[1]",
+    "set_kc_l",
+    "set_lf_l",
+    "set_sh[0]",
+    "thigh_l",
+    "thigh_plate_l",
+    "thigh_plugs_l"
+   ]
+  },
+  {
+   "name": "left_knee",
+   "mass": 4.7808,
+   "com": [
+    -0.0034,
+    -0.00225,
+    -0.14769
+   ],
+   "inertia_about_com": {
+    "xx": 0.0359776,
+    "yy": 0.0364811,
+    "zz": 0.0043896,
+    "xy": 4.71e-05,
+    "xz": 0.0006136,
+    "yz": 0.001452
+   },
+   "frame_origin_at_zero": [
+    0.0,
+    0.092,
+    0.46
+   ],
+   "collision": [
+    {
+     "type": "capsule",
+     "radius": 0.0481,
+     "from": [
+      -0.004,
+      -0.0009,
+      -0.3324
+     ],
+     "to": [
+      -0.004,
+      -0.0009,
+      -0.0071
+     ]
+    }
+   ],
+   "parts": [
+    "ank_bell_p_l",
+    "ank_bell_r_l",
+    "ank_cap[0]",
+    "ank_crank_p_l",
+    "ank_crank_r_l",
+    "ank_link_p_l",
+    "ank_link_r_l",
+    "ank_rod_p_l",
+    "ank_rod_r_l",
+    "ank_screw[0]",
+    "ank_screw[1]",
+    "ank_screw[2]",
+    "ankle_cuff_l",
+    "ankle_patch_l",
+    "bush_10[0]",
+    "bush_12a[0]",
+    "bush_12a[1]",
+    "bush_12t[0]",
+    "bush_12t[1]",
+    "bush_8t[0]",
+    "bush_8t[1]",
+    "calf_cover_l",
+    "csk_m4x16[0]",
+    "grub_10[0]",
+    "knee_axle_l",
+    "knee_cap_l",
+    "knee_lever_l",
+    "m_m[2]",
+    "m_s[2]",
+    "pin_10[0]",
+    "pin_12[0]",
+    "pin_6a[0]",
+    "pin_6a[1]",
+    "pin_8a[0]",
+    "pin_8b[0]",
+    "pin_8d[0]",
+    "rod_cap_k[2]",
+    "rod_cap_k[3]",
+    "rod_screw_k[2]",
+    "rod_screw_k[3]",
+    "set_ank_p",
+    "set_ank_r[0]",
+    "set_mf[5]",
+    "set_sf[5]",
+    "shin_l",
+    "shin_plate_l",
+    "sph_10[0]",
+    "sph_10[1]",
+    "sph_12w[0]",
+    "sph_12w[1]",
+    "sph_13w[0]",
+    "sph_14[0]"
+   ]
+  },
+  {
+   "name": "left_ankle_pitch",
+   "mass": 0.0505,
+   "com": [
+    -0.00019,
+    -0.0,
+    0.0
+   ],
+   "inertia_about_com": {
+    "xx": 2.9e-06,
+    "yy": 2.6e-06,
+    "zz": 3.9e-06,
+    "xy": -0.0,
+    "xz": 0.0,
+    "yz": -0.0
+   },
+   "frame_origin_at_zero": [
+    0.0,
+    0.092,
+    0.09
+   ],
+   "collision": [],
+   "parts": [
+    "ankle_ball_l"
+   ]
+  },
+  {
+   "name": "left_ankle_roll",
+   "mass": 0.9365,
+   "com": [
+    0.02482,
+    0.00089,
+    -0.05192
+   ],
+   "inertia_about_com": {
+    "xx": 0.0007623,
+    "yy": 0.0025286,
+    "zz": 0.0022846,
+    "xy": 5.83e-05,
+    "xz": 0.000313,
+    "yz": -4.61e-05
+   },
+   "frame_origin_at_zero": [
+    0.0,
+    0.092,
+    0.09
+   ],
+   "collision": [
+    {
+     "type": "box",
+     "center": [
+      0.0505,
+      -0.0017,
+      -0.0529
+     ],
+     "half_size": [
+      0.1165,
+      0.0449,
+      0.0371
+     ]
+    }
+   ],
+   "parts": [
+    "ankle_post_l",
+    "bush_12b[0]",
+    "bush_12b[1]",
+    "foot_frame_l",
+    "foot_l",
+    "pin_8c[0]",
+    "set_foot_l",
+    "sole_l"
+   ]
+  },
+  {
+   "name": "left_shoulder_pitch",
+   "mass": 2.1846,
+   "com": [
+    -0.00391,
+    -0.00578,
+    -0.0
+   ],
+   "inertia_about_com": {
+    "xx": 0.0030174,
+    "yy": 0.0019773,
+    "zz": 0.0026536,
+    "xy": 4.98e-05,
+    "xz": 0.0,
+    "yz": -2e-07
+   },
+   "frame_origin_at_zero": [
+    0.0,
+    0.18,
+    1.29
+   ],
+   "collision": [
+    {
+     "type": "sphere",
+     "radius": 0.0555,
+     "center": [
+      0.0008,
+      -0.0022,
+      0.0
+     ]
+    }
+   ],
+   "parts": [
+    "ball_30[0]",
+    "m_m[3]",
+    "set_cap_l",
+    "set_mf[3]",
+    "set_mn[0]",
+    "set_n5[0]",
+    "shoulder_ball_l",
+    "shoulder_cap_l",
+    "shoulder_neck_l"
+   ]
+  },
+  {
+   "name": "left_shoulder_roll",
+   "mass": 1.9294,
+   "com": [
+    0.00121,
+    0.00502,
+    -0.06263
+   ],
+   "inertia_about_com": {
+    "xx": 0.0039891,
+    "yy": 0.004349,
+    "zz": 0.0025494,
+    "xy": 1.33e-05,
+    "xz": -0.0001536,
+    "yz": -0.0002426
+   },
+   "frame_origin_at_zero": [
+    0.0,
+    0.18,
+    1.29
+   ],
+   "collision": [
+    {
+     "type": "capsule",
+     "radius": 0.0557,
+     "from": [
+      0.0014,
+      0.0033,
+      -0.0655
+     ],
+     "to": [
+      0.0014,
+      0.0033,
+      -0.0021
+     ]
+    }
+   ],
+   "parts": [
+    "arm_back_l",
+    "arm_cap_l",
+    "arm_plate_l",
+    "arm_top_l",
+    "m_s[3]",
+    "set_ma[0]",
+    "set_sf[3]",
+    "set_yoke_l"
+   ]
+  },
+  {
+   "name": "left_shoulder_yaw",
+   "mass": 2.1573,
+   "com": [
+    -0.00109,
+    -0.00194,
+    -0.04334
+   ],
+   "inertia_about_com": {
+    "xx": 0.0040782,
+    "yy": 0.0039946,
+    "zz": 0.0020046,
+    "xy": -4.6e-06,
+    "xz": -2.44e-05,
+    "yz": 9.42e-05
+   },
+   "frame_origin_at_zero": [
+    0.0,
+    0.18,
+    1.16
+   ],
+   "collision": [
+    {
+     "type": "capsule",
+     "radius": 0.0486,
+     "from": [
+      -0.0005,
+      0.0002,
+      -0.1198
+     ],
+     "to": [
+      -0.0005,
+      0.0002,
+      0.025
+     ]
+    }
+   ],
+   "parts": [
+    "elbow_cover_l",
+    "elbow_crank_l",
+    "elbow_knit_l",
+    "elbow_plate_l",
+    "elbow_rod_l[0]",
+    "elbow_rod_l[1]",
+    "joint_e[0]",
+    "joint_e[1]",
+    "joint_e[2]",
+    "joint_e[3]",
+    "m_ml",
+    "needle_10[0]",
+    "needle_10[1]",
+    "ring_70[4]",
+    "rod_cap_e[0]",
+    "rod_cap_e[1]",
+    "rod_screw_e[0]",
+    "rod_screw_e[1]",
+    "set_eb_l",
+    "set_ec_l",
+    "set_ecov_l",
+    "set_sa[0]",
+    "upper_arm_l"
+   ]
+  },
+  {
+   "name": "left_elbow",
+   "mass": 1.0498,
+   "com": [
+    -0.0005,
+    0.00183,
+    -0.05469
+   ],
+   "inertia_about_com": {
+    "xx": 0.0028257,
+    "yy": 0.002787,
+    "zz": 0.000544,
+    "xy": -1e-07,
+    "xz": 1.89e-05,
+    "yz": 3.89e-05
+   },
+   "frame_origin_at_zero": [
+    0.0,
+    0.18,
+    1.02
+   ],
+   "collision": [
+    {
+     "type": "capsule",
+     "radius": 0.0378,
+     "from": [
+      -0.0005,
+      0.0027,
+      -0.1822
+     ],
+     "to": [
+      -0.0005,
+      0.0027,
+      -0.0068
+     ]
+    }
+   ],
+   "parts": [
+    "ball_35[0]",
+    "elbow_axle_l",
+    "elbow_cap_l",
+    "elbow_lever_l",
+    "forearm_l",
+    "forearm_plate_l",
+    "m_xs_l",
+    "rod_cap_e[2]",
+    "rod_cap_e[3]",
+    "rod_screw_e[2]",
+    "rod_screw_e[3]",
+    "set_wr_wall[0]",
+    "set_wr_xs[0]",
+    "wr_plugs[0]",
+    "wr_ring[0]"
+   ]
+  },
+  {
+   "name": "left_wrist_yaw",
+   "mass": 0.5691,
+   "com": [
+    0.00024,
+    0.0,
+    -0.01521
+   ],
+   "inertia_about_com": {
+    "xx": 0.0011203,
+    "yy": 0.0010767,
+    "zz": 0.0001354,
+    "xy": -0.0,
+    "xz": -2.5e-06,
+    "yz": -0.0
+   },
+   "frame_origin_at_zero": [
+    0.0,
+    0.18,
+    0.88
+   ],
+   "collision": [
+    {
+     "type": "capsule",
+     "radius": 0.0218,
+     "from": [
+      0.0006,
+      -0.0,
+      -0.0986
+     ],
+     "to": [
+      0.0006,
+      -0.0,
+      0.0356
+     ]
+    }
+   ],
+   "parts": [
+    "motor_w_m[0]",
+    "motor_w_p[0]",
+    "set_wr_long[0]",
+    "set_wr_w[0]",
+    "w_screw[0]",
+    "w_screw[1]",
+    "wr_ball7[0]",
+    "wr_ball7[1]",
+    "wr_board[0]",
+    "wr_carrier[0]",
+    "wr_guide[0]",
+    "wr_key[0]",
+    "wr_key[1]",
+    "wr_pin4[0]",
+    "wr_pin4[1]",
+    "wr_piston[0]",
+    "wr_piston[1]",
+    "wr_rod_m[0]",
+    "wr_rod_p[0]",
+    "wr_sense[0]",
+    "wrist_knit[0]",
+    "wrist_sleeve_l"
+   ]
+  },
+  {
+   "name": "left_wrist_pitch",
+   "mass": 0.011,
+   "com": [
+    0.0,
+    0.0,
+    -0.0
+   ],
+   "inertia_about_com": {
+    "xx": 5e-07,
+    "yy": 2e-07,
+    "zz": 5e-07,
+    "xy": -0.0,
+    "xz": 0.0,
+    "yz": 0.0
+   },
+   "frame_origin_at_zero": [
+    0.0,
+    0.18,
+    0.77
+   ],
+   "collision": [],
+   "parts": [
+    "wr_axle_x[0]",
+    "wr_bush5[0]",
+    "wrist_ball_l"
+   ]
+  },
+  {
+   "name": "left_index_knuckle",
+   "mass": 0.0056,
+   "com": [
+    -0.00212,
+    0.00113,
+    0.00393
+   ],
+   "inertia_about_com": {
+    "xx": 2.95e-07,
+    "yy": 3.03e-07,
+    "zz": 1.99e-07,
+    "xy": 4.3e-08,
+    "xz": 9.8e-08,
+    "yz": -5.4e-08
+   },
+   "frame_origin_at_zero": [
+    0.0,
+    0.1478,
+    0.662
+   ],
+   "collision": [
+    {
+     "type": "capsule",
+     "radius": 0.0078,
+     "from": [
+      -0.0005,
+      -0.0,
+      0.0009
+     ],
+     "to": [
+      -0.0101,
+      0.0079,
+      0.0103
+     ],
+     "note": "drawn pose, fingers slightly bent (grip 16 deg)"
+    }
+   ]
+  },
+  {
+   "name": "left_index_proximal",
+   "mass": 0.0388,
+   "com": [
+    0.00055,
+    -0.00373,
+    -0.02857
+   ],
+   "inertia_about_com": {
+    "xx": 1.0455e-05,
+    "yy": 1.0023e-05,
+    "zz": 2.419e-06,
+    "xy": -6.2e-08,
+    "xz": -4.44e-07,
+    "yz": -1.282e-06
+   },
+   "frame_origin_at_zero": [
+    0.0,
+    0.1478,
+    0.662
+   ],
+   "collision": [
+    {
+     "type": "capsule",
+     "radius": 0.0121,
+     "from": [
+      -0.0053,
+      -0.0048,
+      -0.033
+     ],
+     "to": [
+      0.0014,
+      -0.0001,
+      -0.0023
+     ],
+     "note": "drawn pose, fingers slightly bent (grip 16 deg)"
+    }
+   ]
+  },
+  {
+   "name": "left_index_middle",
+   "mass": 0.0154,
+   "com": [
+    0.00107,
+    -0.00226,
+    -0.01504
+   ],
+   "inertia_about_com": {
+    "xx": 1.426e-06,
+    "yy": 1.256e-06,
+    "zz": 7.87e-07,
+    "xy": -8e-09,
+    "xz": -3.4e-08,
+    "yz": -7.8e-08
+   },
+   "frame_origin_at_zero": [
+    0.0,
+    0.14223,
+    0.62138
+   ],
+   "collision": [
+    {
+     "type": "capsule",
+     "radius": 0.0119,
+     "from": [
+      -0.0198,
+      -0.002,
+      -0.0162
+     ],
+     "to": [
+      -0.0106,
+      -0.0005,
+      -0.0038
+     ],
+     "note": "drawn pose, fingers slightly bent (grip 16 deg)"
+    }
+   ]
+  },
+  {
+   "name": "left_index_distal",
+   "mass": 0.0067,
+   "com": [
+    0.0003,
+    -0.00107,
+    -0.00793
+   ],
+   "inertia_about_com": {
+    "xx": 5.51e-07,
+    "yy": 4.22e-07,
+    "zz": 2.73e-07,
+    "xy": -2e-09,
+    "xz": -1.3e-08,
+    "yz": -2.2e-08
+   },
+   "frame_origin_at_zero": [
+    0.0,
+    0.13883,
+    0.59661
+   ],
+   "collision": [
+    {
+     "type": "capsule",
+     "radius": 0.0089,
+     "from": [
+      -0.0252,
+      0.0008,
+      0.0035
+     ],
+     "to": [
+      -0.0361,
+      -0.0007,
+      -0.0056
+     ],
+     "note": "drawn pose, fingers slightly bent (grip 16 deg)"
+    }
+   ]
+  },
+  {
+   "name": "left_middle_knuckle",
+   "mass": 0.0056,
+   "com": [
+    -0.00211,
+    0.00065,
+    0.00402
+   ],
+   "inertia_about_com": {
+    "xx": 2.89e-07,
+    "yy": 3.12e-07,
+    "zz": 1.83e-07,
+    "xy": 2.9e-08,
+    "xz": 1.02e-07,
+    "yz": -3.7e-08
+   },
+   "frame_origin_at_zero": [
+    0.0,
+    0.1691,
+    0.657
+   ],
+   "collision": [
+    {
+     "type": "capsule",
+     "radius": 0.0077,
+     "from": [
+      -0.0006,
+      -0.0001,
+      0.001
+     ],
+     "to": [
+      -0.0101,
+      0.0058,
+      0.0111
+     ],
+     "note": "drawn pose, fingers slightly bent (grip 16 deg)"
+    }
+   ]
+  },
+  {
+   "name": "left_middle_proximal",
+   "mass": 0.0396,
+   "com": [
+    0.00056,
+    -0.00148,
+    -0.03084
+   ],
+   "inertia_about_com": {
+    "xx": 1.2006e-05,
+    "yy": 1.1789e-05,
+    "zz": 2.286e-06,
+    "xy": -1.1e-08,
+    "xz": -4.95e-07,
+    "yz": -1.89e-07
+   },
+   "frame_origin_at_zero": [
+    0.0,
+    0.1691,
+    0.657
+   ],
+   "collision": [
+    {
+     "type": "capsule",
+     "radius": 0.0121,
+     "from": [
+      0.0014,
+      -0.0004,
+      -0.0023
+     ],
+     "to": [
+      -0.0064,
+      -0.0016,
+      -0.036
+     ],
+     "note": "drawn pose, fingers slightly bent (grip 16 deg)"
+    }
+   ]
+  },
+  {
+   "name": "left_middle_middle",
+   "mass": 0.0168,
+   "com": [
+    0.00105,
+    -0.00091,
+    -0.01613
+   ],
+   "inertia_about_com": {
+    "xx": 1.678e-06,
+    "yy": 1.504e-06,
+    "zz": 8.53e-07,
+    "xy": -5e-09,
+    "xz": -3.5e-08,
+    "yz": -4.2e-08
+   },
+   "frame_origin_at_zero": [
+    0.0,
+    0.16716,
+    0.61304
+   ],
+   "collision": [
+    {
+     "type": "capsule",
+     "radius": 0.0119,
+     "from": [
+      -0.0223,
+      -0.0005,
+      -0.0176
+     ],
+     "to": [
+      -0.0115,
+      -0.0,
+      -0.0037
+     ],
+     "note": "drawn pose, fingers slightly bent (grip 16 deg)"
+    }
+   ]
+  },
+  {
+   "name": "left_middle_distal",
+   "mass": 0.0067,
+   "com": [
+    0.0003,
+    -0.00033,
+    -0.00799
+   ],
+   "inertia_about_com": {
+    "xx": 5.51e-07,
+    "yy": 4.25e-07,
+    "zz": 2.7e-07,
+    "xy": -1e-09,
+    "xz": -1.3e-08,
+    "yz": -8e-09
+   },
+   "frame_origin_at_zero": [
+    0.0,
+    0.16598,
+    0.58607
+   ],
+   "collision": [
+    {
+     "type": "capsule",
+     "radius": 0.0089,
+     "from": [
+      -0.0279,
+      0.0005,
+      0.0044
+     ],
+     "to": [
+      -0.0392,
+      -0.0002,
+      -0.0042
+     ],
+     "note": "drawn pose, fingers slightly bent (grip 16 deg)"
+    }
+   ]
+  },
+  {
+   "name": "left_ring_knuckle",
+   "mass": 0.0056,
+   "com": [
+    -0.00211,
+    -0.00065,
+    0.00402
+   ],
+   "inertia_about_com": {
+    "xx": 2.89e-07,
+    "yy": 3.12e-07,
+    "zz": 1.83e-07,
+    "xy": -2.9e-08,
+    "xz": 1.02e-07,
+    "yz": 3.7e-08
+   },
+   "frame_origin_at_zero": [
+    0.0,
+    0.1907,
+    0.66
+   ],
+   "collision": [
+    {
+     "type": "capsule",
+     "radius": 0.0077,
+     "from": [
+      -0.0101,
+      -0.0058,
+      0.0111
+     ],
+     "to": [
+      -0.0006,
+      0.0001,
+      0.001
+     ],
+     "note": "drawn pose, fingers slightly bent (grip 16 deg)"
+    }
+   ]
+  },
+  {
+   "name": "left_ring_proximal",
+   "mass": 0.0388,
+   "com": [
+    0.00055,
+    0.00146,
+    -0.02877
+   ],
+   "inertia_about_com": {
+    "xx": 1.0455e-05,
+    "yy": 1.0231e-05,
+    "zz": 2.211e-06,
+    "xy": 1.9e-08,
+    "xz": -4.48e-07,
+    "yz": 1.43e-07
+   },
+   "frame_origin_at_zero": [
+    0.0,
+    0.1907,
+    0.66
+   ],
+   "collision": [
+    {
+     "type": "capsule",
+     "radius": 0.0121,
+     "from": [
+      0.0013,
+      0.0003,
+      -0.0023
+     ],
+     "to": [
+      -0.0061,
+      0.0012,
+      -0.0332
+     ],
+     "note": "drawn pose, fingers slightly bent (grip 16 deg)"
+    }
+   ]
+  },
+  {
+   "name": "left_ring_middle",
+   "mass": 0.0154,
+   "com": [
+    0.0011,
+    0.00048,
+    -0.01523
+   ],
+   "inertia_about_com": {
+    "xx": 1.426e-06,
+    "yy": 1.267e-06,
+    "zz": 7.74e-07,
+    "xy": -1e-09,
+    "xz": -3.6e-08,
+    "yz": 1.1e-08
+   },
+   "frame_origin_at_zero": [
+    0.0,
+    0.1925,
+    0.61904
+   ],
+   "collision": [
+    {
+     "type": "capsule",
+     "radius": 0.0119,
+     "from": [
+      -0.022,
+      0.0009,
+      -0.0153
+     ],
+     "to": [
+      -0.0118,
+      0.0002,
+      -0.0036
+     ],
+     "note": "drawn pose, fingers slightly bent (grip 16 deg)"
+    }
+   ]
+  },
+  {
+   "name": "left_ring_distal",
+   "mass": 0.0067,
+   "com": [
+    0.0003,
+    0.00037,
+    -0.00799
+   ],
+   "inertia_about_com": {
+    "xx": 5.51e-07,
+    "yy": 4.25e-07,
+    "zz": 2.7e-07,
+    "xy": 1e-09,
+    "xz": -1.3e-08,
+    "yz": 6e-09
+   },
+   "frame_origin_at_zero": [
+    0.0,
+    0.1936,
+    0.59406
+   ],
+   "collision": [
+    {
+     "type": "capsule",
+     "radius": 0.0089,
+     "from": [
+      -0.0279,
+      0.0001,
+      0.005
+     ],
+     "to": [
+      -0.0397,
+      0.0002,
+      -0.003
+     ],
+     "note": "drawn pose, fingers slightly bent (grip 16 deg)"
+    }
+   ]
+  },
+  {
+   "name": "left_little_knuckle",
+   "mass": 0.0056,
+   "com": [
+    -0.00212,
+    -0.00114,
+    0.00393
+   ],
+   "inertia_about_com": {
+    "xx": 2.95e-07,
+    "yy": 3.03e-07,
+    "zz": 1.99e-07,
+    "xy": -4.3e-08,
+    "xz": 9.8e-08,
+    "yz": 5.4e-08
+   },
+   "frame_origin_at_zero": [
+    0.0,
+    0.212,
+    0.666
+   ],
+   "collision": [
+    {
+     "type": "capsule",
+     "radius": 0.0078,
+     "from": [
+      -0.0101,
+      -0.0079,
+      0.0103
+     ],
+     "to": [
+      -0.0005,
+      0.0,
+      0.0009
+     ],
+     "note": "drawn pose, fingers slightly bent (grip 16 deg)"
+    }
+   ]
+  },
+  {
+   "name": "left_little_proximal",
+   "mass": 0.0364,
+   "com": [
+    0.00051,
+    0.00299,
+    -0.02222
+   ],
+   "inertia_about_com": {
+    "xx": 6.709e-06,
+    "yy": 6.32e-06,
+    "zz": 2.128e-06,
+    "xy": 5.6e-08,
+    "xz": -3.13e-07,
+    "yz": 7.8e-07
+   },
+   "frame_origin_at_zero": [
+    0.0,
+    0.212,
+    0.666
+   ],
+   "collision": [
+    {
+     "type": "capsule",
+     "radius": 0.0121,
+     "from": [
+      0.0013,
+      -0.0,
+      -0.0024
+     ],
+     "to": [
+      -0.0037,
+      0.0036,
+      -0.0245
+     ],
+     "note": "drawn pose, fingers slightly bent (grip 16 deg)"
+    }
+   ]
+  },
+  {
+   "name": "left_little_middle",
+   "mass": 0.0139,
+   "com": [
+    0.00114,
+    0.00181,
+    -0.01425
+   ],
+   "inertia_about_com": {
+    "xx": 1.203e-06,
+    "yy": 1.053e-06,
+    "zz": 7.02e-07,
+    "xy": 2e-09,
+    "xz": -3.7e-08,
+    "yz": 4.1e-08
+   },
+   "frame_origin_at_zero": [
+    0.0,
+    0.21645,
+    0.63431
+   ],
+   "collision": [
+    {
+     "type": "capsule",
+     "radius": 0.012,
+     "from": [
+      -0.0193,
+      0.0021,
+      -0.0135
+     ],
+     "to": [
+      -0.01,
+      0.0006,
+      -0.0038
+     ],
+     "note": "drawn pose, fingers slightly bent (grip 16 deg)"
+    }
+   ]
+  },
+  {
+   "name": "left_little_distal",
+   "mass": 0.0067,
+   "com": [
+    0.0003,
+    0.00113,
+    -0.00792
+   ],
+   "inertia_about_com": {
+    "xx": 5.51e-07,
+    "yy": 4.22e-07,
+    "zz": 2.73e-07,
+    "xy": 2e-09,
+    "xz": -1.3e-08,
+    "yz": 2e-08
+   },
+   "frame_origin_at_zero": [
+    0.0,
+    0.21965,
+    0.61153
+   ],
+   "collision": [
+    {
+     "type": "capsule",
+     "radius": 0.0089,
+     "from": [
+      -0.0255,
+      -0.0004,
+      0.005
+     ],
+     "to": [
+      -0.0377,
+      0.0004,
+      -0.0023
+     ],
+     "note": "drawn pose, fingers slightly bent (grip 16 deg)"
+    }
+   ]
+  },
+  {
+   "name": "left_thumb_root",
+   "mass": 0.085,
+   "com": [
+    0.0,
+    -0.00132,
+    -0.00088
+   ],
+   "inertia_about_com": {
+    "xx": 1.8475e-05,
+    "yy": 1.7693e-05,
+    "zz": 7.643e-06,
+    "xy": -2e-09,
+    "xz": -7e-09,
+    "yz": 4.89e-07
+   },
+   "frame_origin_at_zero": [
+    -0.028,
+    0.148,
+    0.737
+   ],
+   "collision": [
+    {
+     "type": "capsule",
+     "radius": 0.0164,
+     "from": [
+      -0.0015,
+      -0.0019,
+      0.0078
+     ],
+     "to": [
+      -0.0001,
+      -0.0001,
+      -0.0214
+     ],
+     "note": "drawn pose, fingers slightly bent (grip 16 deg)"
+    }
+   ]
+  },
+  {
+   "name": "left_thumb_proximal",
+   "mass": 0.0481,
+   "com": [
+    -0.00045,
+    -0.02612,
+    0.00015
+   ],
+   "inertia_about_com": {
+    "xx": 1.7163e-05,
+    "yy": 2.372e-06,
+    "zz": 1.7414e-05,
+    "xy": 6.28e-07,
+    "xz": 4.2e-08,
+    "yz": 1.24e-07
+   },
+   "frame_origin_at_zero": [
+    -0.028,
+    0.148,
+    0.711
+   ],
+   "collision": [
+    {
+     "type": "capsule",
+     "radius": 0.0116,
+     "from": [
+      -0.0178,
+      -0.0201,
+      -0.0263
+     ],
+     "to": [
+      -0.0015,
+      -0.0013,
+      -0.0047
+     ],
+     "note": "drawn pose, fingers slightly bent (grip 16 deg)"
+    }
+   ]
+  },
+  {
+   "name": "left_thumb_middle",
+   "mass": 0.0415,
+   "com": [
+    0.0,
+    -0.02437,
+    0.00052
+   ],
+   "inertia_about_com": {
+    "xx": 5.34e-06,
+    "yy": 2.059e-06,
+    "zz": 5.676e-06,
+    "xy": 0.0,
+    "xz": 0.0,
+    "yz": -1.34e-07
+   },
+   "frame_origin_at_zero": [
+    -0.028,
+    0.104,
+    0.711
+   ],
+   "collision": [
+    {
+     "type": "capsule",
+     "radius": 0.0131,
+     "from": [
+      -0.0211,
+      0.0197,
+      -0.0374
+     ],
+     "to": [
+      -0.029,
+      0.0105,
+      -0.0539
+     ],
+     "note": "drawn pose, fingers slightly bent (grip 16 deg)"
+    }
+   ]
+  },
+  {
+   "name": "left_thumb_distal",
+   "mass": 0.0102,
+   "com": [
+    0.0,
+    -0.01254,
+    0.00029
+   ],
+   "inertia_about_com": {
+    "xx": 5.56e-07,
+    "yy": 4.64e-07,
+    "zz": 7.23e-07,
+    "xy": 0.0,
+    "xz": 0.0,
+    "yz": -3.1e-08
+   },
+   "frame_origin_at_zero": [
+    -0.028,
+    0.07,
+    0.711
+   ],
+   "collision": [
+    {
+     "type": "capsule",
+     "radius": 0.0109,
+     "from": [
+      -0.0304,
+      0.043,
+      -0.0662
+     ],
+     "to": [
+      -0.0337,
+      0.0392,
+      -0.0794
+     ],
+     "note": "drawn pose, fingers slightly bent (grip 16 deg)"
+    }
+   ]
+  },
+  {
+   "name": "left_wrist_side",
+   "mass": 0.5107,
+   "com": [
+    -0.00087,
+    -0.001,
+    -0.05104
+   ],
+   "inertia_about_com": {
+    "xx": 0.00060552,
+    "yy": 0.000430622,
+    "zz": 0.000255331,
+    "xy": -8.645e-06,
+    "xz": 1.8099e-05,
+    "yz": 4.961e-06
+   },
+   "frame_origin_at_zero": [
+    0.0,
+    0.18,
+    0.77
+   ],
+   "collision": [
+    {
+     "type": "box",
+     "center": [
+      -0.0116,
+      -0.0009,
+      -0.0583
+     ],
+     "half_size": [
+      0.0289,
+      0.0446,
+      0.0521
+     ]
+    }
+   ]
+  },
+  {
+   "name": "right_hip_pitch",
+   "mass": 1.9449,
+   "com": [
+    -0.03846,
+    0.00368,
+    0.00217
+   ],
+   "inertia_about_com": {
+    "xx": 0.0022411,
+    "yy": 0.0025323,
+    "zz": 0.0025069,
+    "xy": -0.0002551,
+    "xz": -2.92e-05,
+    "yz": -5.49e-05
+   },
+   "frame_origin_at_zero": [
+    0.0,
+    -0.092,
+    0.83
+   ],
+   "collision": [
+    {
+     "type": "box",
+     "center": [
+      -0.0535,
+      -0.0022,
+      0.0019
+     ],
+     "half_size": [
+      0.0401,
+      0.0466,
+      0.0661
+     ]
+    }
+   ],
+   "parts": [
+    "hip_band_r",
+    "hip_link_r",
+    "hip_seat_r",
+    "m_m[5]",
+    "needle_15[1]",
+    "set_band_r",
+    "set_fh[1]",
+    "set_mf[2]"
+   ]
+  },
+  {
+   "name": "right_hip_roll",
+   "mass": 2.1305,
+   "com": [
+    0.00775,
+    -0.00403,
+    -0.03776
+   ],
+   "inertia_about_com": {
+    "xx": 0.0047308,
+    "yy": 0.0048167,
+    "zz": 0.0017342,
+    "xy": 3e-07,
+    "xz": -0.0004262,
+    "yz": 0.0003054
+   },
+   "frame_origin_at_zero": [
+    0.0,
+    -0.092,
+    0.83
+   ],
+   "collision": [],
+   "parts": [
+    "hip_cup_r",
+    "hip_plugs_r",
+    "hip_roll_pin[1]",
+    "hip_yaw_tube_r",
+    "m_s[4]",
+    "ring_70[3]",
+    "set_mh_r",
+    "set_sf[2]",
+    "set_tube_r"
+   ]
+  },
+  {
+   "name": "right_hip_yaw",
+   "mass": 4.3514,
+   "com": [
+    -0.00198,
+    0.00669,
+    -0.10231
+   ],
+   "inertia_about_com": {
+    "xx": 0.0212079,
+    "yy": 0.0224804,
+    "zz": 0.0079788,
+    "xy": 0.0001074,
+    "xz": 0.0002459,
+    "yz": 0.0010902
+   },
+   "frame_origin_at_zero": [
+    0.0,
+    -0.092,
+    0.74
+   ],
+   "collision": [
+    {
+     "type": "capsule",
+     "radius": 0.0783,
+     "from": [
+      -0.0048,
+      0.0003,
+      -0.2585
+     ],
+     "to": [
+      -0.0048,
+      0.0003,
+      0.0907
+     ]
+    }
+   ],
+   "parts": [
+    "joint_k[2]",
+    "joint_k[3]",
+    "joint_t[2]",
+    "joint_t[3]",
+    "knee_crank_r",
+    "knee_knit_r",
+    "knee_rod_r[0]",
+    "knee_rod_r[1]",
+    "l_body[1]",
+    "l_carrier_r",
+    "l_cover[1]",
+    "l_front_r",
+    "l_mid[1]",
+    "l_trim[1]",
+    "needle_15[4]",
+    "needle_15[5]",
+    "rod_cap_k[4]",
+    "rod_cap_k[5]",
+    "rod_screw_k[4]",
+    "rod_screw_k[5]",
+    "set_kc_r",
+    "set_lf_r",
+    "set_sh[1]",
+    "thigh_plate_r",
+    "thigh_plugs_r",
+    "thigh_r"
+   ]
+  },
+  {
+   "name": "right_knee",
+   "mass": 4.7808,
+   "com": [
+    -0.0034,
+    0.00225,
+    -0.14771
+   ],
+   "inertia_about_com": {
+    "xx": 0.0359758,
+    "yy": 0.0364791,
+    "zz": 0.0043894,
+    "xy": -4.65e-05,
+    "xz": 0.0006148,
+    "yz": -0.0014567
+   },
+   "frame_origin_at_zero": [
+    0.0,
+    -0.092,
+    0.46
+   ],
+   "collision": [
+    {
+     "type": "capsule",
+     "radius": 0.0481,
+     "from": [
+      -0.0039,
+      0.0009,
+      -0.3324
+     ],
+     "to": [
+      -0.0039,
+      0.0009,
+      -0.0071
+     ]
+    }
+   ],
+   "parts": [
+    "ank_bell_p_r",
+    "ank_bell_r_r",
+    "ank_cap[1]",
+    "ank_crank_p_r",
+    "ank_crank_r_r",
+    "ank_link_p_r",
+    "ank_link_r_r",
+    "ank_rod_p_r",
+    "ank_rod_r_r",
+    "ank_screw[3]",
+    "ank_screw[4]",
+    "ank_screw[5]",
+    "ankle_cuff_r",
+    "ankle_patch_r",
+    "bush_10[1]",
+    "bush_12a[2]",
+    "bush_12a[3]",
+    "bush_12t[2]",
+    "bush_12t[3]",
+    "bush_8t[2]",
+    "bush_8t[3]",
+    "calf_cover_r",
+    "csk_m4x16[1]",
+    "grub_10[1]",
+    "knee_axle_r",
+    "knee_cap_r",
+    "knee_lever_r",
+    "m_m[6]",
+    "m_s[5]",
+    "pin_10[1]",
+    "pin_12[1]",
+    "pin_6a[2]",
+    "pin_6a[3]",
+    "pin_8a[1]",
+    "pin_8b[1]",
+    "pin_8d[1]",
+    "rod_cap_k[6]",
+    "rod_cap_k[7]",
+    "rod_screw_k[6]",
+    "rod_screw_k[7]",
+    "set_ank_pr",
+    "set_ank_r[1]",
+    "set_mf[6]",
+    "set_sf[6]",
+    "shin_plate_r",
+    "shin_r",
+    "sph_10[2]",
+    "sph_10[3]",
+    "sph_12w[2]",
+    "sph_12w[3]",
+    "sph_13w[1]",
+    "sph_14[1]"
+   ]
+  },
+  {
+   "name": "right_ankle_pitch",
+   "mass": 0.0505,
+   "com": [
+    -0.00019,
+    -0.0,
+    -0.0
+   ],
+   "inertia_about_com": {
+    "xx": 2.9e-06,
+    "yy": 2.6e-06,
+    "zz": 3.9e-06,
+    "xy": -0.0,
+    "xz": 0.0,
+    "yz": -0.0
+   },
+   "frame_origin_at_zero": [
+    0.0,
+    -0.092,
+    0.09
+   ],
+   "collision": [],
+   "parts": [
+    "ankle_ball_r"
+   ]
+  },
+  {
+   "name": "right_ankle_roll",
+   "mass": 0.9365,
+   "com": [
+    0.02482,
+    -0.00089,
+    -0.05192
+   ],
+   "inertia_about_com": {
+    "xx": 0.0007623,
+    "yy": 0.0025286,
+    "zz": 0.0022846,
+    "xy": -5.83e-05,
+    "xz": 0.0003129,
+    "yz": 4.61e-05
+   },
+   "frame_origin_at_zero": [
+    0.0,
+    -0.092,
+    0.09
+   ],
+   "collision": [
+    {
+     "type": "box",
+     "center": [
+      0.0505,
+      0.0017,
+      -0.0529
+     ],
+     "half_size": [
+      0.1165,
+      0.0449,
+      0.0371
+     ]
+    }
+   ],
+   "parts": [
+    "ankle_post_r",
+    "bush_12b[2]",
+    "bush_12b[3]",
+    "foot_frame_r",
+    "foot_r",
+    "pin_8c[1]",
+    "set_foot_r",
+    "sole_r"
+   ]
+  },
+  {
+   "name": "right_shoulder_pitch",
+   "mass": 2.1846,
+   "com": [
+    -0.00391,
+    0.00578,
+    0.0
+   ],
+   "inertia_about_com": {
+    "xx": 0.0030174,
+    "yy": 0.0019773,
+    "zz": 0.0026536,
+    "xy": -4.98e-05,
+    "xz": -0.0,
+    "yz": -2e-07
+   },
+   "frame_origin_at_zero": [
+    0.0,
+    -0.18,
+    1.29
+   ],
+   "collision": [
+    {
+     "type": "sphere",
+     "radius": 0.0555,
+     "center": [
+      0.0008,
+      0.0022,
+      0.0
+     ]
+    }
+   ],
+   "parts": [
+    "ball_30[1]",
+    "m_m[7]",
+    "set_cap_r",
+    "set_mf[4]",
+    "set_mn[1]",
+    "set_n5[1]",
+    "shoulder_ball_r",
+    "shoulder_cap_r",
+    "shoulder_neck_r"
+   ]
+  },
+  {
+   "name": "right_shoulder_roll",
+   "mass": 1.9294,
+   "com": [
+    0.00121,
+    -0.00502,
+    -0.06262
+   ],
+   "inertia_about_com": {
+    "xx": 0.0039893,
+    "yy": 0.0043492,
+    "zz": 0.0025494,
+    "xy": -1.31e-05,
+    "xz": -0.0001535,
+    "yz": 0.0002426
+   },
+   "frame_origin_at_zero": [
+    0.0,
+    -0.18,
+    1.29
+   ],
+   "collision": [
+    {
+     "type": "capsule",
+     "radius": 0.0557,
+     "from": [
+      0.0014,
+      -0.0032,
+      -0.0655
+     ],
+     "to": [
+      0.0014,
+      -0.0032,
+      -0.0021
+     ]
+    }
+   ],
+   "parts": [
+    "arm_back_r",
+    "arm_cap_r",
+    "arm_plate_r",
+    "arm_top_r",
+    "m_s[6]",
+    "set_ma[1]",
+    "set_sf[4]",
+    "set_yoke_r"
+   ]
+  },
+  {
+   "name": "right_shoulder_yaw",
+   "mass": 2.1557,
+   "com": [
+    -0.00109,
+    0.00196,
+    -0.04332
+   ],
+   "inertia_about_com": {
+    "xx": 0.0040758,
+    "yy": 0.0039925,
+    "zz": 0.002003,
+    "xy": 4.6e-06,
+    "xz": -2.44e-05,
+    "yz": -9.34e-05
+   },
+   "frame_origin_at_zero": [
+    0.0,
+    -0.18,
+    1.16
+   ],
+   "collision": [
+    {
+     "type": "capsule",
+     "radius": 0.0487,
+     "from": [
+      -0.0004,
+      -0.0002,
+      -0.1197
+     ],
+     "to": [
+      -0.0004,
+      -0.0002,
+      0.0249
+     ]
+    }
+   ],
+   "parts": [
+    "elbow_cover_r",
+    "elbow_crank_r",
+    "elbow_knit_r",
+    "elbow_plate_r",
+    "elbow_rod_r[0]",
+    "elbow_rod_r[1]",
+    "joint_e[4]",
+    "joint_e[5]",
+    "joint_e[6]",
+    "joint_e[7]",
+    "m_mr",
+    "needle_10[2]",
+    "needle_10[3]",
+    "ring_70[5]",
+    "rod_cap_e[4]",
+    "rod_cap_e[5]",
+    "rod_screw_e[4]",
+    "rod_screw_e[5]",
+    "set_eb_r",
+    "set_ec_r",
+    "set_ecov_r",
+    "set_sa[1]",
+    "upper_arm_r"
+   ]
+  },
+  {
+   "name": "right_elbow",
+   "mass": 1.0498,
+   "com": [
+    -0.0005,
+    -0.00182,
+    -0.05469
+   ],
+   "inertia_about_com": {
+    "xx": 0.0028257,
+    "yy": 0.002787,
+    "zz": 0.000544,
+    "xy": -0.0,
+    "xz": 1.89e-05,
+    "yz": -3.89e-05
+   },
+   "frame_origin_at_zero": [
+    0.0,
+    -0.18,
+    1.02
+   ],
+   "collision": [
+    {
+     "type": "capsule",
+     "radius": 0.0379,
+     "from": [
+      -0.0005,
+      -0.0027,
+      -0.1821
+     ],
+     "to": [
+      -0.0005,
+      -0.0027,
+      -0.0069
+     ]
+    }
+   ],
+   "parts": [
+    "ball_35[1]",
+    "elbow_axle_r",
+    "elbow_cap_r",
+    "elbow_lever_r",
+    "forearm_plate_r",
+    "forearm_r",
+    "m_xs_r",
+    "rod_cap_e[6]",
+    "rod_cap_e[7]",
+    "rod_screw_e[6]",
+    "rod_screw_e[7]",
+    "set_wr_wall[1]",
+    "set_wr_xs[1]",
+    "wr_plugs[1]",
+    "wr_ring[1]"
+   ]
+  },
+  {
+   "name": "right_wrist_yaw",
+   "mass": 0.5691,
+   "com": [
+    0.00024,
+    0.0,
+    -0.01521
+   ],
+   "inertia_about_com": {
+    "xx": 0.0011203,
+    "yy": 0.0010767,
+    "zz": 0.0001354,
+    "xy": -0.0,
+    "xz": -2.5e-06,
+    "yz": -0.0
+   },
+   "frame_origin_at_zero": [
+    0.0,
+    -0.18,
+    0.88
+   ],
+   "collision": [
+    {
+     "type": "capsule",
+     "radius": 0.0218,
+     "from": [
+      0.0006,
+      -0.0,
+      -0.0986
+     ],
+     "to": [
+      0.0006,
+      -0.0,
+      0.0356
+     ]
+    }
+   ],
+   "parts": [
+    "motor_w_m[1]",
+    "motor_w_p[1]",
+    "set_wr_long[1]",
+    "set_wr_w[1]",
+    "w_screw[2]",
+    "w_screw[3]",
+    "wr_ball7[2]",
+    "wr_ball7[3]",
+    "wr_board[1]",
+    "wr_carrier[1]",
+    "wr_guide[1]",
+    "wr_key[2]",
+    "wr_key[3]",
+    "wr_pin4[2]",
+    "wr_pin4[3]",
+    "wr_piston[2]",
+    "wr_piston[3]",
+    "wr_rod_m[1]",
+    "wr_rod_p[1]",
+    "wr_sense[1]",
+    "wrist_knit[1]",
+    "wrist_sleeve_r"
+   ]
+  },
+  {
+   "name": "right_wrist_pitch",
+   "mass": 0.011,
+   "com": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "inertia_about_com": {
+    "xx": 5e-07,
+    "yy": 2e-07,
+    "zz": 5e-07,
+    "xy": 0.0,
+    "xz": -0.0,
+    "yz": 0.0
+   },
+   "frame_origin_at_zero": [
+    0.0,
+    -0.18,
+    0.77
+   ],
+   "collision": [],
+   "parts": [
+    "wr_axle_x[1]",
+    "wr_bush5[1]",
+    "wrist_ball_r"
+   ]
+  },
+  {
+   "name": "right_index_knuckle",
+   "mass": 0.0056,
+   "com": [
+    -0.00212,
+    -0.00113,
+    0.00393
+   ],
+   "inertia_about_com": {
+    "xx": 2.95e-07,
+    "yy": 3.03e-07,
+    "zz": 1.99e-07,
+    "xy": -4.3e-08,
+    "xz": 9.8e-08,
+    "yz": 5.4e-08
+   },
+   "frame_origin_at_zero": [
+    0.0,
+    -0.1478,
+    0.662
+   ],
+   "collision": [
+    {
+     "type": "capsule",
+     "radius": 0.0078,
+     "from": [
+      -0.0101,
+      -0.0079,
+      0.0103
+     ],
+     "to": [
+      -0.0005,
+      0.0,
+      0.0009
+     ],
+     "note": "drawn pose, fingers slightly bent (grip 16 deg)"
+    }
+   ]
+  },
+  {
+   "name": "right_index_proximal",
+   "mass": 0.0388,
+   "com": [
+    0.00055,
+    0.00373,
+    -0.02857
+   ],
+   "inertia_about_com": {
+    "xx": 1.0455e-05,
+    "yy": 1.0023e-05,
+    "zz": 2.419e-06,
+    "xy": 6.2e-08,
+    "xz": -4.44e-07,
+    "yz": 1.282e-06
+   },
+   "frame_origin_at_zero": [
+    0.0,
+    -0.1478,
+    0.662
+   ],
+   "collision": [
+    {
+     "type": "capsule",
+     "radius": 0.0121,
+     "from": [
+      0.0014,
+      0.0001,
+      -0.0023
+     ],
+     "to": [
+      -0.0054,
+      0.0047,
+      -0.033
+     ],
+     "note": "drawn pose, fingers slightly bent (grip 16 deg)"
+    }
+   ]
+  },
+  {
+   "name": "right_index_middle",
+   "mass": 0.0154,
+   "com": [
+    0.00107,
+    0.00226,
+    -0.01504
+   ],
+   "inertia_about_com": {
+    "xx": 1.426e-06,
+    "yy": 1.256e-06,
+    "zz": 7.87e-07,
+    "xy": 8e-09,
+    "xz": -3.4e-08,
+    "yz": 7.8e-08
+   },
+   "frame_origin_at_zero": [
+    0.0,
+    -0.14223,
+    0.62138
+   ],
+   "collision": [
+    {
+     "type": "capsule",
+     "radius": 0.012,
+     "from": [
+      -0.0198,
+      0.002,
+      -0.0162
+     ],
+     "to": [
+      -0.0105,
+      0.0005,
+      -0.0038
+     ],
+     "note": "drawn pose, fingers slightly bent (grip 16 deg)"
+    }
+   ]
+  },
+  {
+   "name": "right_index_distal",
+   "mass": 0.0067,
+   "com": [
+    0.0003,
+    0.00107,
+    -0.00793
+   ],
+   "inertia_about_com": {
+    "xx": 5.51e-07,
+    "yy": 4.22e-07,
+    "zz": 2.73e-07,
+    "xy": 2e-09,
+    "xz": -1.3e-08,
+    "yz": 2.2e-08
+   },
+   "frame_origin_at_zero": [
+    0.0,
+    -0.13883,
+    0.59661
+   ],
+   "collision": [
+    {
+     "type": "capsule",
+     "radius": 0.0089,
+     "from": [
+      -0.0252,
+      -0.0008,
+      0.0035
+     ],
+     "to": [
+      -0.0361,
+      0.0008,
+      -0.0056
+     ],
+     "note": "drawn pose, fingers slightly bent (grip 16 deg)"
+    }
+   ]
+  },
+  {
+   "name": "right_middle_knuckle",
+   "mass": 0.0056,
+   "com": [
+    -0.00211,
+    -0.00065,
+    0.00402
+   ],
+   "inertia_about_com": {
+    "xx": 2.89e-07,
+    "yy": 3.12e-07,
+    "zz": 1.83e-07,
+    "xy": -2.9e-08,
+    "xz": 1.02e-07,
+    "yz": 3.7e-08
+   },
+   "frame_origin_at_zero": [
+    0.0,
+    -0.1691,
+    0.657
+   ],
+   "collision": [
+    {
+     "type": "capsule",
+     "radius": 0.0077,
+     "from": [
+      -0.0101,
+      -0.0058,
+      0.0111
+     ],
+     "to": [
+      -0.0006,
+      0.0001,
+      0.001
+     ],
+     "note": "drawn pose, fingers slightly bent (grip 16 deg)"
+    }
+   ]
+  },
+  {
+   "name": "right_middle_proximal",
+   "mass": 0.0396,
+   "com": [
+    0.00056,
+    0.00148,
+    -0.03084
+   ],
+   "inertia_about_com": {
+    "xx": 1.2006e-05,
+    "yy": 1.1789e-05,
+    "zz": 2.286e-06,
+    "xy": 1.1e-08,
+    "xz": -4.95e-07,
+    "yz": 1.89e-07
+   },
+   "frame_origin_at_zero": [
+    0.0,
+    -0.1691,
+    0.657
+   ],
+   "collision": [
+    {
+     "type": "capsule",
+     "radius": 0.0121,
+     "from": [
+      -0.0066,
+      0.0015,
+      -0.036
+     ],
+     "to": [
+      0.0014,
+      0.0003,
+      -0.0023
+     ],
+     "note": "drawn pose, fingers slightly bent (grip 16 deg)"
+    }
+   ]
+  },
+  {
+   "name": "right_middle_middle",
+   "mass": 0.0168,
+   "com": [
+    0.00105,
+    0.00091,
+    -0.01613
+   ],
+   "inertia_about_com": {
+    "xx": 1.678e-06,
+    "yy": 1.504e-06,
+    "zz": 8.53e-07,
+    "xy": 5e-09,
+    "xz": -3.5e-08,
+    "yz": 4.2e-08
+   },
+   "frame_origin_at_zero": [
+    0.0,
+    -0.16716,
+    0.61304
+   ],
+   "collision": [
+    {
+     "type": "capsule",
+     "radius": 0.0119,
+     "from": [
+      -0.0223,
+      0.0004,
+      -0.0176
+     ],
+     "to": [
+      -0.0115,
+      0.0001,
+      -0.0036
+     ],
+     "note": "drawn pose, fingers slightly bent (grip 16 deg)"
+    }
+   ]
+  },
+  {
+   "name": "right_middle_distal",
+   "mass": 0.0067,
+   "com": [
+    0.0003,
+    0.00033,
+    -0.00799
+   ],
+   "inertia_about_com": {
+    "xx": 5.51e-07,
+    "yy": 4.25e-07,
+    "zz": 2.7e-07,
+    "xy": 1e-09,
+    "xz": -1.3e-08,
+    "yz": 8e-09
+   },
+   "frame_origin_at_zero": [
+    0.0,
+    -0.16598,
+    0.58607
+   ],
+   "collision": [
+    {
+     "type": "capsule",
+     "radius": 0.0089,
+     "from": [
+      -0.0279,
+      -0.0005,
+      0.0044
+     ],
+     "to": [
+      -0.0392,
+      0.0002,
+      -0.0042
+     ],
+     "note": "drawn pose, fingers slightly bent (grip 16 deg)"
+    }
+   ]
+  },
+  {
+   "name": "right_ring_knuckle",
+   "mass": 0.0056,
+   "com": [
+    -0.00211,
+    0.00065,
+    0.00402
+   ],
+   "inertia_about_com": {
+    "xx": 2.89e-07,
+    "yy": 3.12e-07,
+    "zz": 1.83e-07,
+    "xy": 2.9e-08,
+    "xz": 1.02e-07,
+    "yz": -3.7e-08
+   },
+   "frame_origin_at_zero": [
+    0.0,
+    -0.1907,
+    0.66
+   ],
+   "collision": [
+    {
+     "type": "capsule",
+     "radius": 0.0077,
+     "from": [
+      -0.0006,
+      -0.0001,
+      0.001
+     ],
+     "to": [
+      -0.0101,
+      0.0058,
+      0.0111
+     ],
+     "note": "drawn pose, fingers slightly bent (grip 16 deg)"
+    }
+   ]
+  },
+  {
+   "name": "right_ring_proximal",
+   "mass": 0.0388,
+   "com": [
+    0.00055,
+    -0.00146,
+    -0.02877
+   ],
+   "inertia_about_com": {
+    "xx": 1.0455e-05,
+    "yy": 1.0231e-05,
+    "zz": 2.211e-06,
+    "xy": -1.9e-08,
+    "xz": -4.48e-07,
+    "yz": -1.43e-07
+   },
+   "frame_origin_at_zero": [
+    0.0,
+    -0.1907,
+    0.66
+   ],
+   "collision": [
+    {
+     "type": "capsule",
+     "radius": 0.0121,
+     "from": [
+      0.0013,
+      -0.0003,
+      -0.0023
+     ],
+     "to": [
+      -0.0061,
+      -0.0013,
+      -0.0332
+     ],
+     "note": "drawn pose, fingers slightly bent (grip 16 deg)"
+    }
+   ]
+  },
+  {
+   "name": "right_ring_middle",
+   "mass": 0.0154,
+   "com": [
+    0.0011,
+    -0.00048,
+    -0.01523
+   ],
+   "inertia_about_com": {
+    "xx": 1.426e-06,
+    "yy": 1.267e-06,
+    "zz": 7.74e-07,
+    "xy": 1e-09,
+    "xz": -3.6e-08,
+    "yz": -1.1e-08
+   },
+   "frame_origin_at_zero": [
+    0.0,
+    -0.1925,
+    0.61904
+   ],
+   "collision": [
+    {
+     "type": "capsule",
+     "radius": 0.012,
+     "from": [
+      -0.022,
+      -0.0009,
+      -0.0153
+     ],
+     "to": [
+      -0.0118,
+      -0.0002,
+      -0.0036
+     ],
+     "note": "drawn pose, fingers slightly bent (grip 16 deg)"
+    }
+   ]
+  },
+  {
+   "name": "right_ring_distal",
+   "mass": 0.0067,
+   "com": [
+    0.0003,
+    -0.00037,
+    -0.00799
+   ],
+   "inertia_about_com": {
+    "xx": 5.51e-07,
+    "yy": 4.25e-07,
+    "zz": 2.7e-07,
+    "xy": -1e-09,
+    "xz": -1.3e-08,
+    "yz": -6e-09
+   },
+   "frame_origin_at_zero": [
+    0.0,
+    -0.1936,
+    0.59406
+   ],
+   "collision": [
+    {
+     "type": "capsule",
+     "radius": 0.0089,
+     "from": [
+      -0.0279,
+      -0.0001,
+      0.005
+     ],
+     "to": [
+      -0.0397,
+      -0.0002,
+      -0.003
+     ],
+     "note": "drawn pose, fingers slightly bent (grip 16 deg)"
+    }
+   ]
+  },
+  {
+   "name": "right_little_knuckle",
+   "mass": 0.0056,
+   "com": [
+    -0.00212,
+    0.00114,
+    0.00393
+   ],
+   "inertia_about_com": {
+    "xx": 2.95e-07,
+    "yy": 3.03e-07,
+    "zz": 1.99e-07,
+    "xy": 4.3e-08,
+    "xz": 9.8e-08,
+    "yz": -5.4e-08
+   },
+   "frame_origin_at_zero": [
+    0.0,
+    -0.212,
+    0.666
+   ],
+   "collision": [
+    {
+     "type": "capsule",
+     "radius": 0.0078,
+     "from": [
+      -0.0005,
+      -0.0,
+      0.0009
+     ],
+     "to": [
+      -0.0101,
+      0.0079,
+      0.0103
+     ],
+     "note": "drawn pose, fingers slightly bent (grip 16 deg)"
+    }
+   ]
+  },
+  {
+   "name": "right_little_proximal",
+   "mass": 0.0364,
+   "com": [
+    0.00051,
+    -0.00299,
+    -0.02222
+   ],
+   "inertia_about_com": {
+    "xx": 6.709e-06,
+    "yy": 6.32e-06,
+    "zz": 2.128e-06,
+    "xy": -5.6e-08,
+    "xz": -3.13e-07,
+    "yz": -7.8e-07
+   },
+   "frame_origin_at_zero": [
+    0.0,
+    -0.212,
+    0.666
+   ],
+   "collision": [
+    {
+     "type": "capsule",
+     "radius": 0.0121,
+     "from": [
+      -0.0037,
+      -0.0036,
+      -0.0245
+     ],
+     "to": [
+      0.0013,
+      -0.0,
+      -0.0023
+     ],
+     "note": "drawn pose, fingers slightly bent (grip 16 deg)"
+    }
+   ]
+  },
+  {
+   "name": "right_little_middle",
+   "mass": 0.0139,
+   "com": [
+    0.00114,
+    -0.00181,
+    -0.01425
+   ],
+   "inertia_about_com": {
+    "xx": 1.203e-06,
+    "yy": 1.053e-06,
+    "zz": 7.02e-07,
+    "xy": -2e-09,
+    "xz": -3.7e-08,
+    "yz": -4.1e-08
+   },
+   "frame_origin_at_zero": [
+    0.0,
+    -0.21645,
+    0.63431
+   ],
+   "collision": [
+    {
+     "type": "capsule",
+     "radius": 0.0119,
+     "from": [
+      -0.0193,
+      -0.0022,
+      -0.0135
+     ],
+     "to": [
+      -0.01,
+      -0.0006,
+      -0.0038
+     ],
+     "note": "drawn pose, fingers slightly bent (grip 16 deg)"
+    }
+   ]
+  },
+  {
+   "name": "right_little_distal",
+   "mass": 0.0067,
+   "com": [
+    0.0003,
+    -0.00113,
+    -0.00792
+   ],
+   "inertia_about_com": {
+    "xx": 5.51e-07,
+    "yy": 4.22e-07,
+    "zz": 2.73e-07,
+    "xy": -2e-09,
+    "xz": -1.3e-08,
+    "yz": -2e-08
+   },
+   "frame_origin_at_zero": [
+    0.0,
+    -0.21965,
+    0.61153
+   ],
+   "collision": [
+    {
+     "type": "capsule",
+     "radius": 0.0089,
+     "from": [
+      -0.0255,
+      0.0004,
+      0.005
+     ],
+     "to": [
+      -0.0377,
+      -0.0003,
+      -0.0023
+     ],
+     "note": "drawn pose, fingers slightly bent (grip 16 deg)"
+    }
+   ]
+  },
+  {
+   "name": "right_thumb_root",
+   "mass": 0.085,
+   "com": [
+    0.0,
+    0.00132,
+    -0.00088
+   ],
+   "inertia_about_com": {
+    "xx": 1.8475e-05,
+    "yy": 1.7693e-05,
+    "zz": 7.643e-06,
+    "xy": 2e-09,
+    "xz": -7e-09,
+    "yz": -4.89e-07
+   },
+   "frame_origin_at_zero": [
+    -0.028,
+    -0.148,
+    0.737
+   ],
+   "collision": [
+    {
+     "type": "capsule",
+     "radius": 0.0164,
+     "from": [
+      -0.0015,
+      0.0019,
+      0.0078
+     ],
+     "to": [
+      -0.0001,
+      0.0001,
+      -0.0214
+     ],
+     "note": "drawn pose, fingers slightly bent (grip 16 deg)"
+    }
+   ]
+  },
+  {
+   "name": "right_thumb_proximal",
+   "mass": 0.0481,
+   "com": [
+    -0.00045,
+    0.02612,
+    0.00015
+   ],
+   "inertia_about_com": {
+    "xx": 1.7163e-05,
+    "yy": 2.372e-06,
+    "zz": 1.7414e-05,
+    "xy": -6.28e-07,
+    "xz": 4.2e-08,
+    "yz": -1.24e-07
+   },
+   "frame_origin_at_zero": [
+    -0.028,
+    -0.148,
+    0.711
+   ],
+   "collision": [
+    {
+     "type": "capsule",
+     "radius": 0.0117,
+     "from": [
+      -0.0016,
+      0.0013,
+      -0.0047
+     ],
+     "to": [
+      -0.0177,
+      0.02,
+      -0.0263
+     ],
+     "note": "drawn pose, fingers slightly bent (grip 16 deg)"
+    }
+   ]
+  },
+  {
+   "name": "right_thumb_middle",
+   "mass": 0.0415,
+   "com": [
+    0.0,
+    0.02437,
+    0.00052
+   ],
+   "inertia_about_com": {
+    "xx": 5.34e-06,
+    "yy": 2.059e-06,
+    "zz": 5.676e-06,
+    "xy": 0.0,
+    "xz": 0.0,
+    "yz": 1.34e-07
+   },
+   "frame_origin_at_zero": [
+    -0.028,
+    -0.104,
+    0.711
+   ],
+   "collision": [
+    {
+     "type": "capsule",
+     "radius": 0.0131,
+     "from": [
+      -0.0211,
+      -0.0197,
+      -0.0374
+     ],
+     "to": [
+      -0.029,
+      -0.0107,
+      -0.054
+     ],
+     "note": "drawn pose, fingers slightly bent (grip 16 deg)"
+    }
+   ]
+  },
+  {
+   "name": "right_thumb_distal",
+   "mass": 0.0102,
+   "com": [
+    0.0,
+    0.01254,
+    0.00029
+   ],
+   "inertia_about_com": {
+    "xx": 5.56e-07,
+    "yy": 4.64e-07,
+    "zz": 7.23e-07,
+    "xy": 0.0,
+    "xz": 0.0,
+    "yz": 3.1e-08
+   },
+   "frame_origin_at_zero": [
+    -0.028,
+    -0.07,
+    0.711
+   ],
+   "collision": [
+    {
+     "type": "capsule",
+     "radius": 0.0109,
+     "from": [
+      -0.0304,
+      -0.043,
+      -0.0662
+     ],
+     "to": [
+      -0.0337,
+      -0.0393,
+      -0.0794
+     ],
+     "note": "drawn pose, fingers slightly bent (grip 16 deg)"
+    }
+   ]
+  },
+  {
+   "name": "right_wrist_side",
+   "mass": 0.5107,
+   "com": [
+    -0.00087,
+    0.001,
+    -0.05104
+   ],
+   "inertia_about_com": {
+    "xx": 0.00060552,
+    "yy": 0.000430622,
+    "zz": 0.000255331,
+    "xy": 8.645e-06,
+    "xz": 1.8099e-05,
+    "yz": -4.961e-06
+   },
+   "frame_origin_at_zero": [
+    0.0,
+    -0.18,
+    0.77
+   ],
+   "collision": [
+    {
+     "type": "box",
+     "center": [
+      -0.0116,
+      0.001,
+      -0.0584
+     ],
+     "half_size": [
+      0.0289,
+      0.0446,
+      0.0522
+     ]
+    }
+   ]
+  }
+ ],
+ "joints": [
+  {
+   "name": "waist_yaw",
+   "parent": "pelvis",
+   "child": "waist_yaw",
+   "origin_in_parent": [
+    0.0,
+    0.0,
+    0.1
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "limits_deg": [
+    -75.0,
+    75.0
+   ],
+   "actuator": "S",
+   "torque_Nm": {
+    "peak_3s": 48,
+    "ten_s": 29.0,
+    "continuous_60C_case": 10.8
+   },
+   "speed_rad_s": {
+    "no_load": 32.3,
+    "at_needed_peak": 24.1,
+    "at_peak": 21.4
+   },
+   "reflected_inertia": 0.022,
+   "friction_guess_Nm": 0.4,
+   "bending_load": {
+    "load_Nm": 173,
+    "motor_allows_Nm": 38,
+    "carried_by": "ring bearing, 70 mm bore, in the waist; motor only turns"
+   }
+  },
+  {
+   "name": "waist_roll",
+   "parent": "waist_yaw",
+   "child": "waist_roll",
+   "origin_in_parent": [
+    0.0,
+    0.0,
+    0.062
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "limits_deg": [
+    -20.0,
+    20.0
+   ],
+   "actuator": "M",
+   "torque_Nm": {
+    "peak_3s": 158,
+    "ten_s": 111.0,
+    "continuous_60C_case": 42.0
+   },
+   "speed_rad_s": {
+    "no_load": 20.2,
+    "at_needed_peak": 14.7,
+    "at_peak": 12.6
+   },
+   "reflected_inertia": 0.18,
+   "friction_guess_Nm": 0.8,
+   "bending_load": {
+    "load_Nm": 173,
+    "motor_allows_Nm": 189,
+    "carried_by": "motor bearing alone passes with little room; ring bearing, 70 mm bore, shares the load"
+   }
+  },
+  {
+   "name": "waist_pitch",
+   "parent": "waist_roll",
+   "child": "waist_pitch",
+   "origin_in_parent": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "limits_deg": [
+    -20.0,
+    60.0
+   ],
+   "actuator": "F",
+   "torque_Nm": {
+    "peak_3s": 293.8,
+    "ten_s": 226.6,
+    "continuous_60C_case": 90.9,
+    "note": "at the joint, at the angle with the smallest ratio; use ratio_by_deg for other angles; the top value is also cut by structure_cap_by_deg_Nm"
+   },
+   "speed_rad_s": {
+    "no_load": 11.7,
+    "at_needed_peak": 8.5,
+    "at_peak": 7.2
+   },
+   "reflected_inertia": 0.6789,
+   "friction_guess_Nm": 1.2,
+   "bending_load": {
+    "load_Nm": 80,
+    "motor_allows_Nm": null,
+    "carried_by": "waist cross and the two chest lugs with their own bearings; the motor drives through a crank and one rod"
+   },
+   "drive": "F motor across the belly, crank 28.5 mm, one straight rod, 40 mm arm on the waist cross",
+   "transmission": {
+    "ratio_by_deg": {
+     "-20": 2.458,
+     "-10": 1.749,
+     "0": 1.53,
+     "10": 1.436,
+     "20": 1.399,
+     "30": 1.403,
+     "40": 1.457,
+     "50": 1.611,
+     "60": 2.214
+    },
+    "ratio_meaning": "motor angle per joint angle, equals joint torque per motor torque; speed_rad_s and reflected_inertia are given at joint angle 0, divide speed by the ratio and use the motor value times ratio squared elsewhere",
+    "structure_cap_by_deg_Nm": {
+     "-20": 300,
+     "-10": 300,
+     "0": 300,
+     "10": 300,
+     "20": 300,
+     "30": 300,
+     "40": 300,
+     "50": 300,
+     "60": 300
+    },
+    "structure_cap_why": "rod, crank, cross and the waist roll bearing are tested at 300 Nm; keep the motor below this",
+    "motor_values": {
+     "torque_Nm": {
+      "peak_3s": 210,
+      "ten_s": 162.0,
+      "continuous_60C_case": 65.0
+     },
+     "speed_rad_s": {
+      "no_load": 17.9,
+      "at_needed_peak": 13.0,
+      "at_peak": 11.0
+     },
+     "reflected_inertia": 0.29
+    }
+   }
+  },
+  {
+   "name": "neck_yaw",
+   "parent": "waist_pitch",
+   "child": "neck_yaw",
+   "origin_in_parent": [
+    0.0,
+    0.0,
+    0.388
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "limits_deg": [
+    -70.0,
+    70.0
+   ],
+   "actuator": "XS",
+   "torque_Nm": {
+    "peak_3s": 11,
+    "ten_s": 8.6,
+    "continuous_60C_case": 4.3
+   },
+   "speed_rad_s": {
+    "no_load": 18.2,
+    "at_needed_peak": 13.0,
+    "at_peak": 10.8
+   },
+   "reflected_inertia": 0.011,
+   "friction_guess_Nm": 0.15,
+   "bending_load": {
+    "load_Nm": 3,
+    "motor_allows_Nm": 11,
+    "carried_by": "motor bearing alone"
+   }
+  },
+  {
+   "name": "left_hip_pitch",
+   "parent": "pelvis",
+   "child": "left_hip_pitch",
+   "origin_in_parent": [
+    0.0,
+    0.092,
+    0.0
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "limits_deg": [
+    -115.0,
+    25.0
+   ],
+   "actuator": "F",
+   "torque_Nm": {
+    "peak_3s": 210,
+    "ten_s": 162.0,
+    "continuous_60C_case": 65.0
+   },
+   "speed_rad_s": {
+    "no_load": 17.9,
+    "at_needed_peak": 13.0,
+    "at_peak": 11.0
+   },
+   "reflected_inertia": 0.29,
+   "friction_guess_Nm": 1.2,
+   "bending_load": {
+    "load_Nm": 98,
+    "motor_allows_Nm": 265,
+    "carried_by": "motor bearing alone"
+   }
+  },
+  {
+   "name": "left_hip_roll",
+   "parent": "left_hip_pitch",
+   "child": "left_hip_roll",
+   "origin_in_parent": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "limits_deg": [
+    -8.0,
+    30.0
+   ],
+   "actuator": "M",
+   "torque_Nm": {
+    "peak_3s": 158,
+    "ten_s": 111.0,
+    "continuous_60C_case": 42.0
+   },
+   "speed_rad_s": {
+    "no_load": 20.2,
+    "at_needed_peak": 14.7,
+    "at_peak": 12.6
+   },
+   "reflected_inertia": 0.18,
+   "friction_guess_Nm": 0.8,
+   "bending_load": {
+    "load_Nm": 173,
+    "motor_allows_Nm": 189,
+    "carried_by": "motor bearing alone passes with little room; needle bearing 15x28x13 at the far side shares the load"
+   }
+  },
+  {
+   "name": "left_hip_yaw",
+   "parent": "left_hip_roll",
+   "child": "left_hip_yaw",
+   "origin_in_parent": [
+    0.0,
+    0.0,
+    -0.09
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "limits_deg": [
+    -30.0,
+    25.0
+   ],
+   "actuator": "S",
+   "torque_Nm": {
+    "peak_3s": 48,
+    "ten_s": 29.0,
+    "continuous_60C_case": 10.8
+   },
+   "speed_rad_s": {
+    "no_load": 32.3,
+    "at_needed_peak": 24.1,
+    "at_peak": 21.4
+   },
+   "reflected_inertia": 0.022,
+   "friction_guess_Nm": 0.4,
+   "bending_load": {
+    "load_Nm": 173,
+    "motor_allows_Nm": 38,
+    "carried_by": "thin ring bearing, 70 mm bore, around the motor output carries it; motor only turns"
+   }
+  },
+  {
+   "name": "left_knee",
+   "parent": "left_hip_yaw",
+   "child": "left_knee",
+   "origin_in_parent": [
+    0.0,
+    0.0,
+    -0.28
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "limits_deg": [
+    0.0,
+    120.0
+   ],
+   "actuator": "L",
+   "torque_Nm": {
+    "peak": 300,
+    "peak_s": 6,
+    "ten_s": 258,
+    "continuous_60C_case": 90,
+    "note": "ten_s is the 120 A drive limit; continuous needs the thigh as heat sink; 90 Nm is for a 120 C winding, case temperature is not given for this unit"
+   },
+   "speed_rad_s": {
+    "no_load": 15.7,
+    "at_peak": 12.1
+   },
+   "reflected_inertia": 0.38,
+   "friction_guess_Nm": 1.5,
+   "bending_load": {
+    "load_Nm": null,
+    "motor_allows_Nm": null,
+    "carried_by": "15 mm knee axle, two needle bearings 15x28x13, steel plate and shin lug on both sides. The motor drives through a crank and two straight rods on opposite sides, so with an even share it sees almost no side pull; with a 60 to 40 share about 4.9 kN side pull at 300 Nm, and the tilting load the L unit allows is not given"
+   },
+   "drive": "L unit in the thigh, crank and two straight rods 24.5 mm from the axis on opposite sides, 1:1",
+   "structure_limit_Nm": {
+    "at_factor_2": 202.0,
+    "at_factor_1p3": 300,
+    "weakest_part": "knee_crank",
+    "factor_at_motor_peak": 1.35,
+    "basis": "calculated stress in the drawn parts, 4340 steel at 1080 MPa yield (elbow crank: 18Ni300 at 1600 MPa), worst bend angle, one rod taking 60 % of the couple. Not measured. Steady load, no fatigue figure",
+    "joint_torque_per_motor_torque": "1.0 at every angle (two parallel cranks), friction not counted",
+    "rod_force_N_per_Nm": {
+     "0": 40.8,
+     "30": 23.6,
+     "60": 20.4,
+     "90": 23.6,
+     "120": 40.8
+    }
+   }
+  },
+  {
+   "name": "left_ankle_pitch",
+   "parent": "left_knee",
+   "child": "left_ankle_pitch",
+   "origin_in_parent": [
+    0.0,
+    0.0,
+    -0.37
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "limits_deg": [
+    -40.0,
+    35.0
+   ],
+   "actuator": "M",
+   "torque_Nm": {
+    "peak_3s": 146.8,
+    "ten_s": 103.1,
+    "continuous_60C_case": 39.0,
+    "note": "at the joint, at the angle with the smallest ratio; use ratio_by_deg for other angles; the top value is also cut by structure_cap_by_deg_Nm"
+   },
+   "speed_rad_s": {
+    "no_load": 20.2,
+    "at_needed_peak": 14.7,
+    "at_peak": 12.6
+   },
+   "reflected_inertia": 0.18,
+   "friction_guess_Nm": 0.8,
+   "bending_load": {
+    "load_Nm": 39,
+    "motor_allows_Nm": null,
+    "carried_by": "steel cross, 12 mm pin in two PTFE bushes held by two shin lugs; the motor only drives a crank"
+   },
+   "drive": "M motor upright in the calf, crank 22 mm, short link, bell crank 22/24 mm, long rod in front of the shin to 24 mm in front of the ankle; the rod end lies on the roll axis, so roll does not move it",
+   "transmission": {
+    "ratio_by_deg": {
+     "-40": 1.186,
+     "-30": 1.004,
+     "-20": 0.96,
+     "-10": 0.968,
+     "0": 1.0,
+     "10": 1.033,
+     "20": 1.041,
+     "30": 0.988,
+     "35": 0.929
+    },
+    "ratio_meaning": "motor angle per joint angle, equals joint torque per motor torque; speed_rad_s and reflected_inertia are given at joint angle 0, divide speed by the ratio and use the motor value times ratio squared elsewhere",
+    "structure_cap_by_deg_Nm": {
+     "-40": 129,
+     "-30": 145,
+     "-20": 158,
+     "-10": 165,
+     "0": 168,
+     "10": 165,
+     "20": 158,
+     "30": 145,
+     "35": 138
+    },
+    "structure_cap_why": "keeps the long rod at or below 7 kN, the load of the stress tests",
+    "motor_values": {
+     "torque_Nm": {
+      "peak_3s": 158,
+      "ten_s": 111.0,
+      "continuous_60C_case": 42.0
+     },
+     "speed_rad_s": {
+      "no_load": 20.2,
+      "at_needed_peak": 14.7,
+      "at_peak": 12.6
+     },
+     "reflected_inertia": 0.18
+    }
+   }
+  },
+  {
+   "name": "left_ankle_roll",
+   "parent": "left_ankle_pitch",
+   "child": "left_ankle_roll",
+   "origin_in_parent": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "limits_deg": [
+    -20.0,
+    20.0
+   ],
+   "actuator": "S",
+   "torque_Nm": {
+    "peak_3s": 45.4,
+    "ten_s": 27.4,
+    "continuous_60C_case": 10.2,
+    "note": "at the joint, at the angle with the smallest ratio; use ratio_by_deg for other angles; the top value is also cut by structure_cap_by_deg_Nm"
+   },
+   "speed_rad_s": {
+    "no_load": 32.3,
+    "at_needed_peak": 24.1,
+    "at_peak": 21.4
+   },
+   "reflected_inertia": 0.022,
+   "friction_guess_Nm": 0.4,
+   "bending_load": {
+    "load_Nm": 125,
+    "motor_allows_Nm": null,
+    "carried_by": "steel cross, 12 mm pin in two PTFE bushes in the ankle post; the motor only drives a crank"
+   },
+   "drive": "S motor in the calf, crank 20 mm, short link, bell crank 20/21 mm, long rod to a ball 21 mm outside the ankle on the pitch axis; with pitch and roll together the motor needs up to 5 deg more or less than the table says",
+   "transmission": {
+    "ratio_by_deg": {
+     "-20": 0.946,
+     "-10": 0.993,
+     "0": 1.0,
+     "10": 1.007,
+     "20": 1.06
+    },
+    "ratio_meaning": "motor angle per joint angle, equals joint torque per motor torque; speed_rad_s and reflected_inertia are given at joint angle 0, divide speed by the ratio and use the motor value times ratio squared elsewhere",
+    "structure_cap_by_deg_Nm": {
+     "-20": 48,
+     "-10": 48,
+     "0": 48,
+     "10": 48,
+     "20": 48
+    },
+    "structure_cap_why": "stress tests are at 48 Nm of the motor",
+    "motor_values": {
+     "torque_Nm": {
+      "peak_3s": 48,
+      "ten_s": 29.0,
+      "continuous_60C_case": 10.8
+     },
+     "speed_rad_s": {
+      "no_load": 32.3,
+      "at_needed_peak": 24.1,
+      "at_peak": 21.4
+     },
+     "reflected_inertia": 0.022
+    }
+   }
+  },
+  {
+   "name": "left_shoulder_pitch",
+   "parent": "waist_pitch",
+   "child": "left_shoulder_pitch",
+   "origin_in_parent": [
+    0.0,
+    0.18,
+    0.298
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "limits_deg": [
+    -180.0,
+    60.0
+   ],
+   "actuator": "M",
+   "torque_Nm": {
+    "peak_3s": 158,
+    "ten_s": 111.0,
+    "continuous_60C_case": 42.0
+   },
+   "speed_rad_s": {
+    "no_load": 20.2,
+    "at_needed_peak": 14.7,
+    "at_peak": 12.6
+   },
+   "reflected_inertia": 0.18,
+   "friction_guess_Nm": 0.8,
+   "bending_load": {
+    "load_Nm": 67,
+    "motor_allows_Nm": 189,
+    "carried_by": "motor bearing alone; ring bearing, 50 mm bore, shares the load"
+   }
+  },
+  {
+   "name": "left_shoulder_roll",
+   "parent": "left_shoulder_pitch",
+   "child": "left_shoulder_roll",
+   "origin_in_parent": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "limits_deg": [
+    3.0,
+    110.0
+   ],
+   "actuator": "M",
+   "torque_Nm": {
+    "peak_3s": 158,
+    "ten_s": 111.0,
+    "continuous_60C_case": 42.0
+   },
+   "speed_rad_s": {
+    "no_load": 20.2,
+    "at_needed_peak": 14.7,
+    "at_peak": 12.6
+   },
+   "reflected_inertia": 0.18,
+   "friction_guess_Nm": 0.8,
+   "bending_load": {
+    "load_Nm": 67,
+    "motor_allows_Nm": 189,
+    "carried_by": "motor bearing alone; ball bearing 30x42x7 at the far side shares the load"
+   }
+  },
+  {
+   "name": "left_shoulder_yaw",
+   "parent": "left_shoulder_roll",
+   "child": "left_shoulder_yaw",
+   "origin_in_parent": [
+    0.0,
+    0.0,
+    -0.13
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "limits_deg": [
+    -90.0,
+    90.0
+   ],
+   "actuator": "S",
+   "torque_Nm": {
+    "peak_3s": 48,
+    "ten_s": 29.0,
+    "continuous_60C_case": 10.8
+   },
+   "speed_rad_s": {
+    "no_load": 32.3,
+    "at_needed_peak": 24.1,
+    "at_peak": 21.4
+   },
+   "reflected_inertia": 0.022,
+   "friction_guess_Nm": 0.4,
+   "bending_load": {
+    "load_Nm": 50,
+    "motor_allows_Nm": null,
+    "carried_by": "ring bearing, 70 mm bore, round the motor output carries it; motor only turns"
+   }
+  },
+  {
+   "name": "left_elbow",
+   "parent": "left_shoulder_yaw",
+   "child": "left_elbow",
+   "origin_in_parent": [
+    0.0,
+    0.0,
+    -0.14
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "limits_deg": [
+    -120.0,
+    0.0
+   ],
+   "actuator": "M",
+   "torque_Nm": {
+    "peak_3s": 158,
+    "ten_s": 111.0,
+    "continuous_60C_case": 42.0
+   },
+   "speed_rad_s": {
+    "no_load": 20.2,
+    "at_needed_peak": 14.7,
+    "at_peak": 12.6
+   },
+   "reflected_inertia": 0.18,
+   "friction_guess_Nm": 0.8,
+   "bending_load": {
+    "load_Nm": null,
+    "motor_allows_Nm": null,
+    "carried_by": "10 mm elbow axle, two needle bearings 10x14x12, steel fork on both sides. The motor drives through a crank and two straight rods on opposite sides; with a 60 to 40 share about 3.7 kN side pull at 158 Nm"
+   },
+   "drive": "M motor across the upper arm, crank and two straight rods 17 mm from the axis on opposite sides, 1:1",
+   "structure_limit_Nm": {
+    "at_factor_2": 103.0,
+    "at_factor_1p3": 158,
+    "weakest_part": "elbow_lever",
+    "factor_at_motor_peak": 1.3,
+    "basis": "calculated stress in the drawn parts, 4340 steel at 1080 MPa yield (elbow crank: 18Ni300 at 1600 MPa), worst bend angle, one rod taking 60 % of the couple. Not measured. Steady load, no fatigue figure",
+    "joint_torque_per_motor_torque": "1.0 at every angle (two parallel cranks), friction not counted",
+    "rod_force_N_per_Nm": {
+     "0": 58.8,
+     "-30": 34.0,
+     "-60": 29.4,
+     "-90": 34.0,
+     "-120": 58.8
+    }
+   }
+  },
+  {
+   "name": "left_wrist_yaw",
+   "parent": "left_elbow",
+   "child": "left_wrist_yaw",
+   "origin_in_parent": [
+    0.0,
+    0.0,
+    -0.14
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "limits_deg": [
+    -90.0,
+    90.0
+   ],
+   "actuator": "XS",
+   "torque_Nm": {
+    "peak_3s": 11,
+    "ten_s": 8.6,
+    "continuous_60C_case": 4.3
+   },
+   "speed_rad_s": {
+    "no_load": 18.2,
+    "at_needed_peak": 13.0,
+    "at_peak": 10.8
+   },
+   "reflected_inertia": 0.011,
+   "friction_guess_Nm": 0.15,
+   "bending_load": {
+    "load_Nm": 22,
+    "motor_allows_Nm": null,
+    "carried_by": "thin ball bearing 35x44x5 near the lower end of the forearm, 110 mm from the motor bearing; the pair takes the tilting load as about 200 N on each"
+   },
+   "drive": "XS motor in the upper forearm, 1:1. Its output turns a frame that carries the two W motors, the piston housing and the cuff"
+  },
+  {
+   "name": "left_wrist_pitch",
+   "parent": "left_wrist_yaw",
+   "child": "left_wrist_pitch",
+   "origin_in_parent": [
+    0.0,
+    0.0,
+    -0.11
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "limits_deg": [
+    -60.0,
+    60.0
+   ],
+   "actuator": "W",
+   "torque_Nm": {
+    "peak_3s": 11.0,
+    "ten_s": 8.1,
+    "continuous_60C_case": 2.6,
+    "note": "smallest value over the whole pitch range; peak cut to 11"
+   },
+   "speed_rad_s": {
+    "no_load": 12.1,
+    "at_peak": 9.2
+   },
+   "reflected_inertia": 0.0161,
+   "friction_guess_Nm": 0.2,
+   "bending_load": {
+    "load_Nm": 8,
+    "motor_allows_Nm": null,
+    "carried_by": "two 5 mm pins in PTFE bushes 5x7 between the two arms of the cuff and the steel cross; the motors only push and pull rods"
+   },
+   "drive": "two hollow W motors side by side in the turning part of the forearm. Each moves a 6 mm screw through its middle; a piston and a 74.9 mm rod go to the hand, 13 mm in front of the wrist centre. Both together: pitch, opposite: side",
+   "torque_by_deg": {
+    "peak_3s_Nm": {
+     "pitch_at": {
+      "-60": 11.1,
+      "-45": 16.5,
+      "-30": 20.4,
+      "0": 22.9,
+      "30": 19.0,
+      "45": 15.4,
+      "60": 11.1
+     }
+    },
+    "ten_s_Nm": {
+     "pitch_at": {
+      "-60": 8.0,
+      "-45": 11.9,
+      "-30": 14.8,
+      "0": 16.6,
+      "30": 13.8,
+      "45": 11.1,
+      "60": 8.1
+     }
+    },
+    "continuous_Nm": {
+     "pitch_at": {
+      "-60": 2.6,
+      "-45": 3.9,
+      "-30": 4.8,
+      "0": 5.4,
+      "30": 4.4,
+      "45": 3.6,
+      "60": 2.6
+     }
+    },
+    "note": "this axis alone, both motors helping; side at the listed pitch angle where the key says so"
+   },
+   "rod_force_N": {
+    "peak_3s": 870,
+    "ten_s": 630,
+    "continuous": 204
+   },
+   "rod_model": {
+    "units": "mm, robot axes at zero: x left, y back, z up, wrist centre is 0",
+    "piston_x": [
+     12.7,
+     -12.7
+    ],
+    "piston_y": 0,
+    "piston_z_at_zero": 74.774,
+    "hand_eye_at_zero": [
+     [
+      8.3,
+      -12.951,
+      1.133
+     ],
+     [
+      -8.3,
+      -12.951,
+      1.133
+     ]
+    ],
+    "rod_length": 74.9,
+    "use": "piston height from the hand pose gives z(pitch, side); joint torque = J^T x rod force, each force within the limits above"
+   },
+   "shared_with": "wrist_side",
+   "motor_turns_per_joint_turn_at_0": 82.6,
+   "combined_limit": "abs(wrist_pitch deg) + 1.2 * abs(wrist_side deg) <= 62"
+  },
+  {
+   "name": "left_wrist_side",
+   "parent": "left_wrist_pitch",
+   "child": "left_wrist_side",
+   "origin_in_parent": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "limits_deg": [
+    -35.0,
+    35.0
+   ],
+   "actuator": "W",
+   "torque_Nm": {
+    "peak_3s": 11.0,
+    "ten_s": 8.0,
+    "continuous_60C_case": 2.6,
+    "note": "smallest value over the whole side range with pitch 0; less when the hand is also pitched, see torque_by_deg; peak cut to 11"
+   },
+   "speed_rad_s": {
+    "no_load": 18.8,
+    "at_peak": 14.2
+   },
+   "reflected_inertia": 0.0063,
+   "friction_guess_Nm": 0.2,
+   "bending_load": {
+    "load_Nm": 8,
+    "motor_allows_Nm": null,
+    "carried_by": "one 5 mm pin in two PTFE bushes 5x7 in the steel cross; the motors only push and pull rods"
+   },
+   "drive": "two hollow W motors side by side in the turning part of the forearm. Each moves a 6 mm screw through its middle; a piston and a 74.9 mm rod go to the hand, 13 mm in front of the wrist centre. Both together: pitch, opposite: side",
+   "torque_by_deg": {
+    "peak_3s_Nm": {
+     "side_at_pitch_0": {
+      "0": 14.3,
+      "10": 13.8,
+      "20": 13.0,
+      "35": 11.0
+     },
+     "side_at_pitch": {
+      "-60": 8.0,
+      "-45": 11.2,
+      "-30": 13.4,
+      "30": 11.2,
+      "45": 8.7,
+      "60": 5.9
+     }
+    },
+    "ten_s_Nm": {
+     "side_at_pitch_0": {
+      "0": 10.4,
+      "10": 10.0,
+      "20": 9.4,
+      "35": 8.0
+     },
+     "side_at_pitch": {
+      "-60": 5.8,
+      "-45": 8.1,
+      "-30": 9.7,
+      "30": 8.1,
+      "45": 6.3,
+      "60": 4.2
+     }
+    },
+    "continuous_Nm": {
+     "side_at_pitch_0": {
+      "0": 3.4,
+      "10": 3.2,
+      "20": 3.0,
+      "35": 2.6
+     },
+     "side_at_pitch": {
+      "-60": 1.9,
+      "-45": 2.6,
+      "-30": 3.1,
+      "30": 2.6,
+      "45": 2.0,
+      "60": 1.4
+     }
+    },
+    "note": "this axis alone, both motors helping; side at the listed pitch angle where the key says so"
+   },
+   "rod_force_N": {
+    "peak_3s": 870,
+    "ten_s": 630,
+    "continuous": 204
+   },
+   "rod_model": {
+    "units": "mm, robot axes at zero: x left, y back, z up, wrist centre is 0",
+    "piston_x": [
+     12.7,
+     -12.7
+    ],
+    "piston_y": 0,
+    "piston_z_at_zero": 74.774,
+    "hand_eye_at_zero": [
+     [
+      8.3,
+      -12.951,
+      1.133
+     ],
+     [
+      -8.3,
+      -12.951,
+      1.133
+     ]
+    ],
+    "rod_length": 74.9,
+    "use": "piston height from the hand pose gives z(pitch, side); joint torque = J^T x rod force, each force within the limits above"
+   },
+   "shared_with": "wrist_pitch",
+   "motor_turns_per_joint_turn_at_0": 51.7,
+   "combined_limit": "abs(wrist_pitch deg) + 1.2 * abs(wrist_side deg) <= 62"
+  },
+  {
+   "name": "right_hip_pitch",
+   "parent": "pelvis",
+   "child": "right_hip_pitch",
+   "origin_in_parent": [
+    0.0,
+    -0.092,
+    0.0
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "limits_deg": [
+    -115.0,
+    25.0
+   ],
+   "actuator": "F",
+   "torque_Nm": {
+    "peak_3s": 210,
+    "ten_s": 162.0,
+    "continuous_60C_case": 65.0
+   },
+   "speed_rad_s": {
+    "no_load": 17.9,
+    "at_needed_peak": 13.0,
+    "at_peak": 11.0
+   },
+   "reflected_inertia": 0.29,
+   "friction_guess_Nm": 1.2,
+   "bending_load": {
+    "load_Nm": 98,
+    "motor_allows_Nm": 265,
+    "carried_by": "motor bearing alone"
+   }
+  },
+  {
+   "name": "right_hip_roll",
+   "parent": "right_hip_pitch",
+   "child": "right_hip_roll",
+   "origin_in_parent": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "limits_deg": [
+    -30.0,
+    8.0
+   ],
+   "actuator": "M",
+   "torque_Nm": {
+    "peak_3s": 158,
+    "ten_s": 111.0,
+    "continuous_60C_case": 42.0
+   },
+   "speed_rad_s": {
+    "no_load": 20.2,
+    "at_needed_peak": 14.7,
+    "at_peak": 12.6
+   },
+   "reflected_inertia": 0.18,
+   "friction_guess_Nm": 0.8,
+   "bending_load": {
+    "load_Nm": 173,
+    "motor_allows_Nm": 189,
+    "carried_by": "motor bearing alone passes with little room; needle bearing 15x28x13 at the far side shares the load"
+   }
+  },
+  {
+   "name": "right_hip_yaw",
+   "parent": "right_hip_roll",
+   "child": "right_hip_yaw",
+   "origin_in_parent": [
+    0.0,
+    0.0,
+    -0.09
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "limits_deg": [
+    -25.0,
+    30.0
+   ],
+   "actuator": "S",
+   "torque_Nm": {
+    "peak_3s": 48,
+    "ten_s": 29.0,
+    "continuous_60C_case": 10.8
+   },
+   "speed_rad_s": {
+    "no_load": 32.3,
+    "at_needed_peak": 24.1,
+    "at_peak": 21.4
+   },
+   "reflected_inertia": 0.022,
+   "friction_guess_Nm": 0.4,
+   "bending_load": {
+    "load_Nm": 173,
+    "motor_allows_Nm": 38,
+    "carried_by": "thin ring bearing, 70 mm bore, around the motor output carries it; motor only turns"
+   }
+  },
+  {
+   "name": "right_knee",
+   "parent": "right_hip_yaw",
+   "child": "right_knee",
+   "origin_in_parent": [
+    0.0,
+    0.0,
+    -0.28
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "limits_deg": [
+    0.0,
+    120.0
+   ],
+   "actuator": "L",
+   "torque_Nm": {
+    "peak": 300,
+    "peak_s": 6,
+    "ten_s": 258,
+    "continuous_60C_case": 90,
+    "note": "ten_s is the 120 A drive limit; continuous needs the thigh as heat sink; 90 Nm is for a 120 C winding, case temperature is not given for this unit"
+   },
+   "speed_rad_s": {
+    "no_load": 15.7,
+    "at_peak": 12.1
+   },
+   "reflected_inertia": 0.38,
+   "friction_guess_Nm": 1.5,
+   "bending_load": {
+    "load_Nm": null,
+    "motor_allows_Nm": null,
+    "carried_by": "15 mm knee axle, two needle bearings 15x28x13, steel plate and shin lug on both sides. The motor drives through a crank and two straight rods on opposite sides, so with an even share it sees almost no side pull; with a 60 to 40 share about 4.9 kN side pull at 300 Nm, and the tilting load the L unit allows is not given"
+   },
+   "drive": "L unit in the thigh, crank and two straight rods 24.5 mm from the axis on opposite sides, 1:1",
+   "structure_limit_Nm": {
+    "at_factor_2": 202.0,
+    "at_factor_1p3": 300,
+    "weakest_part": "knee_crank",
+    "factor_at_motor_peak": 1.35,
+    "basis": "calculated stress in the drawn parts, 4340 steel at 1080 MPa yield (elbow crank: 18Ni300 at 1600 MPa), worst bend angle, one rod taking 60 % of the couple. Not measured. Steady load, no fatigue figure",
+    "joint_torque_per_motor_torque": "1.0 at every angle (two parallel cranks), friction not counted",
+    "rod_force_N_per_Nm": {
+     "0": 40.8,
+     "30": 23.6,
+     "60": 20.4,
+     "90": 23.6,
+     "120": 40.8
+    }
+   }
+  },
+  {
+   "name": "right_ankle_pitch",
+   "parent": "right_knee",
+   "child": "right_ankle_pitch",
+   "origin_in_parent": [
+    0.0,
+    0.0,
+    -0.37
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "limits_deg": [
+    -40.0,
+    35.0
+   ],
+   "actuator": "M",
+   "torque_Nm": {
+    "peak_3s": 146.8,
+    "ten_s": 103.1,
+    "continuous_60C_case": 39.0,
+    "note": "at the joint, at the angle with the smallest ratio; use ratio_by_deg for other angles; the top value is also cut by structure_cap_by_deg_Nm"
+   },
+   "speed_rad_s": {
+    "no_load": 20.2,
+    "at_needed_peak": 14.7,
+    "at_peak": 12.6
+   },
+   "reflected_inertia": 0.18,
+   "friction_guess_Nm": 0.8,
+   "bending_load": {
+    "load_Nm": 39,
+    "motor_allows_Nm": null,
+    "carried_by": "steel cross, 12 mm pin in two PTFE bushes held by two shin lugs; the motor only drives a crank"
+   },
+   "drive": "M motor upright in the calf, crank 22 mm, short link, bell crank 22/24 mm, long rod in front of the shin to 24 mm in front of the ankle; the rod end lies on the roll axis, so roll does not move it",
+   "transmission": {
+    "ratio_by_deg": {
+     "-40": 1.186,
+     "-30": 1.004,
+     "-20": 0.96,
+     "-10": 0.968,
+     "0": 1.0,
+     "10": 1.033,
+     "20": 1.041,
+     "30": 0.988,
+     "35": 0.929
+    },
+    "ratio_meaning": "motor angle per joint angle, equals joint torque per motor torque; speed_rad_s and reflected_inertia are given at joint angle 0, divide speed by the ratio and use the motor value times ratio squared elsewhere",
+    "structure_cap_by_deg_Nm": {
+     "-40": 129,
+     "-30": 145,
+     "-20": 158,
+     "-10": 165,
+     "0": 168,
+     "10": 165,
+     "20": 158,
+     "30": 145,
+     "35": 138
+    },
+    "structure_cap_why": "keeps the long rod at or below 7 kN, the load of the stress tests",
+    "motor_values": {
+     "torque_Nm": {
+      "peak_3s": 158,
+      "ten_s": 111.0,
+      "continuous_60C_case": 42.0
+     },
+     "speed_rad_s": {
+      "no_load": 20.2,
+      "at_needed_peak": 14.7,
+      "at_peak": 12.6
+     },
+     "reflected_inertia": 0.18
+    }
+   }
+  },
+  {
+   "name": "right_ankle_roll",
+   "parent": "right_ankle_pitch",
+   "child": "right_ankle_roll",
+   "origin_in_parent": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "limits_deg": [
+    -20.0,
+    20.0
+   ],
+   "actuator": "S",
+   "torque_Nm": {
+    "peak_3s": 45.4,
+    "ten_s": 27.4,
+    "continuous_60C_case": 10.2,
+    "note": "at the joint, at the angle with the smallest ratio; use ratio_by_deg for other angles; the top value is also cut by structure_cap_by_deg_Nm"
+   },
+   "speed_rad_s": {
+    "no_load": 32.3,
+    "at_needed_peak": 24.1,
+    "at_peak": 21.4
+   },
+   "reflected_inertia": 0.022,
+   "friction_guess_Nm": 0.4,
+   "bending_load": {
+    "load_Nm": 125,
+    "motor_allows_Nm": null,
+    "carried_by": "steel cross, 12 mm pin in two PTFE bushes in the ankle post; the motor only drives a crank"
+   },
+   "drive": "S motor in the calf, crank 20 mm, short link, bell crank 20/21 mm, long rod to a ball 21 mm outside the ankle on the pitch axis; with pitch and roll together the motor needs up to 5 deg more or less than the table says",
+   "transmission": {
+    "ratio_by_deg": {
+     "-20": 0.946,
+     "-10": 0.993,
+     "0": 1.0,
+     "10": 1.007,
+     "20": 1.06
+    },
+    "ratio_meaning": "motor angle per joint angle, equals joint torque per motor torque; speed_rad_s and reflected_inertia are given at joint angle 0, divide speed by the ratio and use the motor value times ratio squared elsewhere",
+    "structure_cap_by_deg_Nm": {
+     "-20": 48,
+     "-10": 48,
+     "0": 48,
+     "10": 48,
+     "20": 48
+    },
+    "structure_cap_why": "stress tests are at 48 Nm of the motor",
+    "motor_values": {
+     "torque_Nm": {
+      "peak_3s": 48,
+      "ten_s": 29.0,
+      "continuous_60C_case": 10.8
+     },
+     "speed_rad_s": {
+      "no_load": 32.3,
+      "at_needed_peak": 24.1,
+      "at_peak": 21.4
+     },
+     "reflected_inertia": 0.022
+    }
+   }
+  },
+  {
+   "name": "right_shoulder_pitch",
+   "parent": "waist_pitch",
+   "child": "right_shoulder_pitch",
+   "origin_in_parent": [
+    0.0,
+    -0.18,
+    0.298
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "limits_deg": [
+    -180.0,
+    60.0
+   ],
+   "actuator": "M",
+   "torque_Nm": {
+    "peak_3s": 158,
+    "ten_s": 111.0,
+    "continuous_60C_case": 42.0
+   },
+   "speed_rad_s": {
+    "no_load": 20.2,
+    "at_needed_peak": 14.7,
+    "at_peak": 12.6
+   },
+   "reflected_inertia": 0.18,
+   "friction_guess_Nm": 0.8,
+   "bending_load": {
+    "load_Nm": 67,
+    "motor_allows_Nm": 189,
+    "carried_by": "motor bearing alone; ring bearing, 50 mm bore, shares the load"
+   }
+  },
+  {
+   "name": "right_shoulder_roll",
+   "parent": "right_shoulder_pitch",
+   "child": "right_shoulder_roll",
+   "origin_in_parent": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "limits_deg": [
+    -110.0,
+    -3.0
+   ],
+   "actuator": "M",
+   "torque_Nm": {
+    "peak_3s": 158,
+    "ten_s": 111.0,
+    "continuous_60C_case": 42.0
+   },
+   "speed_rad_s": {
+    "no_load": 20.2,
+    "at_needed_peak": 14.7,
+    "at_peak": 12.6
+   },
+   "reflected_inertia": 0.18,
+   "friction_guess_Nm": 0.8,
+   "bending_load": {
+    "load_Nm": 67,
+    "motor_allows_Nm": 189,
+    "carried_by": "motor bearing alone; ball bearing 30x42x7 at the far side shares the load"
+   }
+  },
+  {
+   "name": "right_shoulder_yaw",
+   "parent": "right_shoulder_roll",
+   "child": "right_shoulder_yaw",
+   "origin_in_parent": [
+    0.0,
+    0.0,
+    -0.13
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "limits_deg": [
+    -90.0,
+    90.0
+   ],
+   "actuator": "S",
+   "torque_Nm": {
+    "peak_3s": 48,
+    "ten_s": 29.0,
+    "continuous_60C_case": 10.8
+   },
+   "speed_rad_s": {
+    "no_load": 32.3,
+    "at_needed_peak": 24.1,
+    "at_peak": 21.4
+   },
+   "reflected_inertia": 0.022,
+   "friction_guess_Nm": 0.4,
+   "bending_load": {
+    "load_Nm": 50,
+    "motor_allows_Nm": null,
+    "carried_by": "ring bearing, 70 mm bore, round the motor output carries it; motor only turns"
+   }
+  },
+  {
+   "name": "right_elbow",
+   "parent": "right_shoulder_yaw",
+   "child": "right_elbow",
+   "origin_in_parent": [
+    0.0,
+    0.0,
+    -0.14
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "limits_deg": [
+    -120.0,
+    0.0
+   ],
+   "actuator": "M",
+   "torque_Nm": {
+    "peak_3s": 158,
+    "ten_s": 111.0,
+    "continuous_60C_case": 42.0
+   },
+   "speed_rad_s": {
+    "no_load": 20.2,
+    "at_needed_peak": 14.7,
+    "at_peak": 12.6
+   },
+   "reflected_inertia": 0.18,
+   "friction_guess_Nm": 0.8,
+   "bending_load": {
+    "load_Nm": null,
+    "motor_allows_Nm": null,
+    "carried_by": "10 mm elbow axle, two needle bearings 10x14x12, steel fork on both sides. The motor drives through a crank and two straight rods on opposite sides; with a 60 to 40 share about 3.7 kN side pull at 158 Nm"
+   },
+   "drive": "M motor across the upper arm, crank and two straight rods 17 mm from the axis on opposite sides, 1:1",
+   "structure_limit_Nm": {
+    "at_factor_2": 103.0,
+    "at_factor_1p3": 158,
+    "weakest_part": "elbow_lever",
+    "factor_at_motor_peak": 1.3,
+    "basis": "calculated stress in the drawn parts, 4340 steel at 1080 MPa yield (elbow crank: 18Ni300 at 1600 MPa), worst bend angle, one rod taking 60 % of the couple. Not measured. Steady load, no fatigue figure",
+    "joint_torque_per_motor_torque": "1.0 at every angle (two parallel cranks), friction not counted",
+    "rod_force_N_per_Nm": {
+     "0": 58.8,
+     "-30": 34.0,
+     "-60": 29.4,
+     "-90": 34.0,
+     "-120": 58.8
+    }
+   }
+  },
+  {
+   "name": "right_wrist_yaw",
+   "parent": "right_elbow",
+   "child": "right_wrist_yaw",
+   "origin_in_parent": [
+    0.0,
+    0.0,
+    -0.14
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "limits_deg": [
+    -90.0,
+    90.0
+   ],
+   "actuator": "XS",
+   "torque_Nm": {
+    "peak_3s": 11,
+    "ten_s": 8.6,
+    "continuous_60C_case": 4.3
+   },
+   "speed_rad_s": {
+    "no_load": 18.2,
+    "at_needed_peak": 13.0,
+    "at_peak": 10.8
+   },
+   "reflected_inertia": 0.011,
+   "friction_guess_Nm": 0.15,
+   "bending_load": {
+    "load_Nm": 22,
+    "motor_allows_Nm": null,
+    "carried_by": "thin ball bearing 35x44x5 near the lower end of the forearm, 110 mm from the motor bearing; the pair takes the tilting load as about 200 N on each"
+   },
+   "drive": "XS motor in the upper forearm, 1:1. Its output turns a frame that carries the two W motors, the piston housing and the cuff"
+  },
+  {
+   "name": "right_wrist_pitch",
+   "parent": "right_wrist_yaw",
+   "child": "right_wrist_pitch",
+   "origin_in_parent": [
+    0.0,
+    0.0,
+    -0.11
+   ],
+   "axis": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "limits_deg": [
+    -60.0,
+    60.0
+   ],
+   "actuator": "W",
+   "torque_Nm": {
+    "peak_3s": 11.0,
+    "ten_s": 8.1,
+    "continuous_60C_case": 2.6,
+    "note": "smallest value over the whole pitch range; peak cut to 11"
+   },
+   "speed_rad_s": {
+    "no_load": 12.1,
+    "at_peak": 9.2
+   },
+   "reflected_inertia": 0.0161,
+   "friction_guess_Nm": 0.2,
+   "bending_load": {
+    "load_Nm": 8,
+    "motor_allows_Nm": null,
+    "carried_by": "two 5 mm pins in PTFE bushes 5x7 between the two arms of the cuff and the steel cross; the motors only push and pull rods"
+   },
+   "drive": "two hollow W motors side by side in the turning part of the forearm. Each moves a 6 mm screw through its middle; a piston and a 74.9 mm rod go to the hand, 13 mm in front of the wrist centre. Both together: pitch, opposite: side",
+   "torque_by_deg": {
+    "peak_3s_Nm": {
+     "pitch_at": {
+      "-60": 11.1,
+      "-45": 16.5,
+      "-30": 20.4,
+      "0": 22.9,
+      "30": 19.0,
+      "45": 15.4,
+      "60": 11.1
+     }
+    },
+    "ten_s_Nm": {
+     "pitch_at": {
+      "-60": 8.0,
+      "-45": 11.9,
+      "-30": 14.8,
+      "0": 16.6,
+      "30": 13.8,
+      "45": 11.1,
+      "60": 8.1
+     }
+    },
+    "continuous_Nm": {
+     "pitch_at": {
+      "-60": 2.6,
+      "-45": 3.9,
+      "-30": 4.8,
+      "0": 5.4,
+      "30": 4.4,
+      "45": 3.6,
+      "60": 2.6
+     }
+    },
+    "note": "this axis alone, both motors helping; side at the listed pitch angle where the key says so"
+   },
+   "rod_force_N": {
+    "peak_3s": 870,
+    "ten_s": 630,
+    "continuous": 204
+   },
+   "rod_model": {
+    "units": "mm, robot axes at zero: x left, y back, z up, wrist centre is 0",
+    "piston_x": [
+     12.7,
+     -12.7
+    ],
+    "piston_y": 0,
+    "piston_z_at_zero": 74.774,
+    "hand_eye_at_zero": [
+     [
+      8.3,
+      -12.951,
+      1.133
+     ],
+     [
+      -8.3,
+      -12.951,
+      1.133
+     ]
+    ],
+    "rod_length": 74.9,
+    "use": "piston height from the hand pose gives z(pitch, side); joint torque = J^T x rod force, each force within the limits above"
+   },
+   "shared_with": "wrist_side",
+   "motor_turns_per_joint_turn_at_0": 82.6,
+   "combined_limit": "abs(wrist_pitch deg) + 1.2 * abs(wrist_side deg) <= 62"
+  },
+  {
+   "name": "right_wrist_side",
+   "parent": "right_wrist_pitch",
+   "child": "right_wrist_side",
+   "origin_in_parent": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "limits_deg": [
+    -35.0,
+    35.0
+   ],
+   "actuator": "W",
+   "torque_Nm": {
+    "peak_3s": 11.0,
+    "ten_s": 8.0,
+    "continuous_60C_case": 2.6,
+    "note": "smallest value over the whole side range with pitch 0; less when the hand is also pitched, see torque_by_deg; peak cut to 11"
+   },
+   "speed_rad_s": {
+    "no_load": 18.8,
+    "at_peak": 14.2
+   },
+   "reflected_inertia": 0.0063,
+   "friction_guess_Nm": 0.2,
+   "bending_load": {
+    "load_Nm": 8,
+    "motor_allows_Nm": null,
+    "carried_by": "one 5 mm pin in two PTFE bushes 5x7 in the steel cross; the motors only push and pull rods"
+   },
+   "drive": "two hollow W motors side by side in the turning part of the forearm. Each moves a 6 mm screw through its middle; a piston and a 74.9 mm rod go to the hand, 13 mm in front of the wrist centre. Both together: pitch, opposite: side",
+   "torque_by_deg": {
+    "peak_3s_Nm": {
+     "side_at_pitch_0": {
+      "0": 14.3,
+      "10": 13.8,
+      "20": 13.0,
+      "35": 11.0
+     },
+     "side_at_pitch": {
+      "-60": 8.0,
+      "-45": 11.2,
+      "-30": 13.4,
+      "30": 11.2,
+      "45": 8.7,
+      "60": 5.9
+     }
+    },
+    "ten_s_Nm": {
+     "side_at_pitch_0": {
+      "0": 10.4,
+      "10": 10.0,
+      "20": 9.4,
+      "35": 8.0
+     },
+     "side_at_pitch": {
+      "-60": 5.8,
+      "-45": 8.1,
+      "-30": 9.7,
+      "30": 8.1,
+      "45": 6.3,
+      "60": 4.2
+     }
+    },
+    "continuous_Nm": {
+     "side_at_pitch_0": {
+      "0": 3.4,
+      "10": 3.2,
+      "20": 3.0,
+      "35": 2.6
+     },
+     "side_at_pitch": {
+      "-60": 1.9,
+      "-45": 2.6,
+      "-30": 3.1,
+      "30": 2.6,
+      "45": 2.0,
+      "60": 1.4
+     }
+    },
+    "note": "this axis alone, both motors helping; side at the listed pitch angle where the key says so"
+   },
+   "rod_force_N": {
+    "peak_3s": 870,
+    "ten_s": 630,
+    "continuous": 204
+   },
+   "rod_model": {
+    "units": "mm, robot axes at zero: x left, y back, z up, wrist centre is 0",
+    "piston_x": [
+     12.7,
+     -12.7
+    ],
+    "piston_y": 0,
+    "piston_z_at_zero": 74.774,
+    "hand_eye_at_zero": [
+     [
+      8.3,
+      -12.951,
+      1.133
+     ],
+     [
+      -8.3,
+      -12.951,
+      1.133
+     ]
+    ],
+    "rod_length": 74.9,
+    "use": "piston height from the hand pose gives z(pitch, side); joint torque = J^T x rod force, each force within the limits above"
+   },
+   "shared_with": "wrist_pitch",
+   "motor_turns_per_joint_turn_at_0": 51.7,
+   "combined_limit": "abs(wrist_pitch deg) + 1.2 * abs(wrist_side deg) <= 62"
+  },
+  {
+   "name": "left_index_swing",
+   "parent": "left_wrist_side",
+   "child": "left_index_knuckle",
+   "origin_in_parent": [
+    0.0,
+    -0.0322,
+    -0.108
+   ],
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "limits_deg": [
+    -10,
+    10
+   ],
+   "driven": true,
+   "motor": "finger motor",
+   "torque_Nm": {
+    "continuous": 0.18,
+    "ten_seconds": 0.95,
+    "peak_1s": 1.1
+   },
+   "reflected_inertia_kgm2": 8.03e-05
+  },
+  {
+   "name": "left_index_bend",
+   "parent": "left_index_knuckle",
+   "child": "left_index_proximal",
+   "origin_in_parent": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": [
+    0.0,
+    0.99071,
+    -0.13596
+   ],
+   "limits_deg": [
+    0,
+    85
+   ],
+   "driven": true,
+   "motor": "palm motor",
+   "torque_Nm": {
+    "continuous": 0.59,
+    "ten_seconds": 1.94,
+    "peak_1s": 2.13
+   },
+   "reflected_inertia_kgm2": 0.000307
+  },
+  {
+   "name": "left_index_curl",
+   "parent": "left_index_proximal",
+   "child": "left_index_middle",
+   "origin_in_parent": [
+    0.0,
+    -0.00557,
+    -0.04062
+   ],
+   "axis": [
+    0.0,
+    0.99071,
+    -0.13596
+   ],
+   "limits_deg": [
+    0,
+    90
+   ],
+   "driven": true,
+   "motor": "finger motor",
+   "torque_Nm": {
+    "continuous": 0.18,
+    "continuous_with_shell_heat_path": 0.25,
+    "ten_seconds": 0.95,
+    "peak_1s": 1.1
+   },
+   "reflected_inertia_kgm2": 8.03e-05
+  },
+  {
+   "name": "left_index_end",
+   "parent": "left_index_middle",
+   "child": "left_index_distal",
+   "origin_in_parent": [
+    0.0,
+    -0.0034,
+    -0.02477
+   ],
+   "axis": [
+    0.0,
+    0.99071,
+    -0.13596
+   ],
+   "limits_deg": [
+    0,
+    61.5
+   ],
+   "driven": false,
+   "follows": "index_curl",
+   "curve_curl_to_end_deg": [
+    [
+     0,
+     0.0
+    ],
+    [
+     10,
+     6.4
+    ],
+    [
+     20,
+     12.1
+    ],
+    [
+     30,
+     18.4
+    ],
+    [
+     40,
+     26.0
+    ],
+    [
+     50,
+     34.8
+    ],
+    [
+     60,
+     44.5
+    ],
+    [
+     70,
+     53.5
+    ],
+    [
+     80,
+     59.5
+    ],
+    [
+     90,
+     61.5
+    ]
+   ]
+  },
+  {
+   "name": "left_middle_swing",
+   "parent": "left_wrist_side",
+   "child": "left_middle_knuckle",
+   "origin_in_parent": [
+    0.0,
+    -0.0109,
+    -0.113
+   ],
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "limits_deg": [
+    -10,
+    10
+   ],
+   "driven": true,
+   "motor": "finger motor",
+   "torque_Nm": {
+    "continuous": 0.18,
+    "ten_seconds": 0.95,
+    "peak_1s": 1.1
+   },
+   "reflected_inertia_kgm2": 8.03e-05
+  },
+  {
+   "name": "left_middle_bend",
+   "parent": "left_middle_knuckle",
+   "child": "left_middle_proximal",
+   "origin_in_parent": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": [
+    0.0,
+    0.99903,
+    -0.044
+   ],
+   "limits_deg": [
+    0,
+    85
+   ],
+   "driven": true,
+   "motor": "palm motor",
+   "torque_Nm": {
+    "continuous": 0.59,
+    "ten_seconds": 1.94,
+    "peak_1s": 2.13
+   },
+   "reflected_inertia_kgm2": 0.000307
+  },
+  {
+   "name": "left_middle_curl",
+   "parent": "left_middle_proximal",
+   "child": "left_middle_middle",
+   "origin_in_parent": [
+    0.0,
+    -0.00194,
+    -0.04396
+   ],
+   "axis": [
+    0.0,
+    0.99903,
+    -0.044
+   ],
+   "limits_deg": [
+    0,
+    90
+   ],
+   "driven": true,
+   "motor": "finger motor",
+   "torque_Nm": {
+    "continuous": 0.18,
+    "continuous_with_shell_heat_path": 0.25,
+    "ten_seconds": 0.95,
+    "peak_1s": 1.1
+   },
+   "reflected_inertia_kgm2": 8.03e-05
+  },
+  {
+   "name": "left_middle_end",
+   "parent": "left_middle_middle",
+   "child": "left_middle_distal",
+   "origin_in_parent": [
+    0.0,
+    -0.00119,
+    -0.02697
+   ],
+   "axis": [
+    0.0,
+    0.99903,
+    -0.044
+   ],
+   "limits_deg": [
+    0,
+    57.6
+   ],
+   "driven": false,
+   "follows": "middle_curl",
+   "curve_curl_to_end_deg": [
+    [
+     0,
+     0.0
+    ],
+    [
+     10,
+     5.5
+    ],
+    [
+     20,
+     10.7
+    ],
+    [
+     30,
+     16.6
+    ],
+    [
+     40,
+     23.9
+    ],
+    [
+     50,
+     32.3
+    ],
+    [
+     60,
+     41.6
+    ],
+    [
+     70,
+     50.1
+    ],
+    [
+     80,
+     55.7
+    ],
+    [
+     90,
+     57.6
+    ]
+   ]
+  },
+  {
+   "name": "left_ring_swing",
+   "parent": "left_wrist_side",
+   "child": "left_ring_knuckle",
+   "origin_in_parent": [
+    0.0,
+    0.0107,
+    -0.11
+   ],
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "limits_deg": [
+    -10,
+    10
+   ],
+   "driven": true,
+   "motor": "finger motor",
+   "torque_Nm": {
+    "continuous": 0.18,
+    "ten_seconds": 0.95,
+    "peak_1s": 1.1
+   },
+   "reflected_inertia_kgm2": 8.03e-05
+  },
+  {
+   "name": "left_ring_bend",
+   "parent": "left_ring_knuckle",
+   "child": "left_ring_proximal",
+   "origin_in_parent": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": [
+    0.0,
+    0.99903,
+    0.044
+   ],
+   "limits_deg": [
+    0,
+    85
+   ],
+   "driven": true,
+   "motor": "palm motor",
+   "torque_Nm": {
+    "continuous": 0.59,
+    "ten_seconds": 1.94,
+    "peak_1s": 2.13
+   },
+   "reflected_inertia_kgm2": 0.000307
+  },
+  {
+   "name": "left_ring_curl",
+   "parent": "left_ring_proximal",
+   "child": "left_ring_middle",
+   "origin_in_parent": [
+    0.0,
+    0.0018,
+    -0.04096
+   ],
+   "axis": [
+    0.0,
+    0.99903,
+    0.044
+   ],
+   "limits_deg": [
+    0,
+    90
+   ],
+   "driven": true,
+   "motor": "finger motor",
+   "torque_Nm": {
+    "continuous": 0.18,
+    "continuous_with_shell_heat_path": 0.25,
+    "ten_seconds": 0.95,
+    "peak_1s": 1.1
+   },
+   "reflected_inertia_kgm2": 8.03e-05
+  },
+  {
+   "name": "left_ring_end",
+   "parent": "left_ring_middle",
+   "child": "left_ring_distal",
+   "origin_in_parent": [
+    0.0,
+    0.0011,
+    -0.02498
+   ],
+   "axis": [
+    0.0,
+    0.99903,
+    0.044
+   ],
+   "limits_deg": [
+    0,
+    61.5
+   ],
+   "driven": false,
+   "follows": "ring_curl",
+   "curve_curl_to_end_deg": [
+    [
+     0,
+     0.0
+    ],
+    [
+     10,
+     6.4
+    ],
+    [
+     20,
+     12.1
+    ],
+    [
+     30,
+     18.4
+    ],
+    [
+     40,
+     26.0
+    ],
+    [
+     50,
+     34.8
+    ],
+    [
+     60,
+     44.5
+    ],
+    [
+     70,
+     53.5
+    ],
+    [
+     80,
+     59.5
+    ],
+    [
+     90,
+     61.5
+    ]
+   ]
+  },
+  {
+   "name": "left_little_swing",
+   "parent": "left_wrist_side",
+   "child": "left_little_knuckle",
+   "origin_in_parent": [
+    0.0,
+    0.032,
+    -0.104
+   ],
+   "axis": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "limits_deg": [
+    -10,
+    10
+   ],
+   "driven": true,
+   "motor": "finger motor",
+   "torque_Nm": {
+    "continuous": 0.18,
+    "ten_seconds": 0.95,
+    "peak_1s": 1.1
+   },
+   "reflected_inertia_kgm2": 8.03e-05
+  },
+  {
+   "name": "left_little_bend",
+   "parent": "left_little_knuckle",
+   "child": "left_little_proximal",
+   "origin_in_parent": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": [
+    0.0,
+    0.99029,
+    0.13904
+   ],
+   "limits_deg": [
+    0,
+    85
+   ],
+   "driven": true,
+   "motor": "palm motor",
+   "torque_Nm": {
+    "continuous": 0.59,
+    "ten_seconds": 1.94,
+    "peak_1s": 2.13
+   },
+   "reflected_inertia_kgm2": 0.000307
+  },
+  {
+   "name": "left_little_curl",
+   "parent": "left_little_proximal",
+   "child": "left_little_middle",
+   "origin_in_parent": [
+    0.0,
+    0.00445,
+    -0.03169
+   ],
+   "axis": [
+    0.0,
+    0.99029,
+    0.13904
+   ],
+   "limits_deg": [
+    0,
+    90
+   ],
+   "driven": true,
+   "motor": "finger motor",
+   "torque_Nm": {
+    "continuous": 0.18,
+    "continuous_with_shell_heat_path": 0.25,
+    "ten_seconds": 0.95,
+    "peak_1s": 1.1
+   },
+   "reflected_inertia_kgm2": 8.03e-05
+  },
+  {
+   "name": "left_little_end",
+   "parent": "left_little_middle",
+   "child": "left_little_distal",
+   "origin_in_parent": [
+    0.0,
+    0.0032,
+    -0.02278
+   ],
+   "axis": [
+    0.0,
+    0.99029,
+    0.13904
+   ],
+   "limits_deg": [
+    0,
+    67.9
+   ],
+   "driven": false,
+   "follows": "little_curl",
+   "curve_curl_to_end_deg": [
+    [
+     0,
+     0.0
+    ],
+    [
+     10,
+     7.8
+    ],
+    [
+     20,
+     14.3
+    ],
+    [
+     30,
+     21.2
+    ],
+    [
+     40,
+     29.4
+    ],
+    [
+     50,
+     38.8
+    ],
+    [
+     60,
+     49.2
+    ],
+    [
+     70,
+     58.9
+    ],
+    [
+     80,
+     65.6
+    ],
+    [
+     90,
+     67.9
+    ]
+   ]
+  },
+  {
+   "name": "left_thumb_turn",
+   "parent": "left_wrist_side",
+   "child": "left_thumb_root",
+   "origin_in_parent": [
+    -0.028,
+    -0.032,
+    -0.033
+   ],
+   "axis": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "limits_deg": [
+    40,
+    112
+   ],
+   "driven": true,
+   "motor": "finger motor",
+   "torque_Nm": {
+    "continuous": 0.18,
+    "ten_seconds": 0.95,
+    "peak_1s": 1.1
+   },
+   "reflected_inertia_kgm2": 8.03e-05
+  },
+  {
+   "name": "left_thumb_lift",
+   "parent": "left_thumb_root",
+   "child": "left_thumb_proximal",
+   "origin_in_parent": [
+    0.0,
+    0.0,
+    -0.026
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "limits_deg": [
+    20,
+    70
+   ],
+   "driven": true,
+   "motor": "palm motor",
+   "torque_Nm": {
+    "continuous": 1.15,
+    "ten_seconds": 3.76,
+    "peak_1s": 4.13
+   },
+   "reflected_inertia_kgm2": 0.00115
+  },
+  {
+   "name": "left_thumb_bend",
+   "parent": "left_thumb_proximal",
+   "child": "left_thumb_middle",
+   "origin_in_parent": [
+    0.0,
+    -0.044,
+    0.0
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "limits_deg": [
+    0,
+    80
+   ],
+   "driven": true,
+   "motor": "finger motor",
+   "torque_Nm": {
+    "continuous": 0.18,
+    "continuous_with_shell_heat_path": 0.25,
+    "ten_seconds": 0.95,
+    "peak_1s": 1.1
+   },
+   "reflected_inertia_kgm2": 8.03e-05
+  },
+  {
+   "name": "left_thumb_end",
+   "parent": "left_thumb_middle",
+   "child": "left_thumb_distal",
+   "origin_in_parent": [
+    0.0,
+    -0.034,
+    0.0
+   ],
+   "axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "limits_deg": [
+    0,
+    85
+   ],
+   "driven": true,
+   "motor": "finger motor",
+   "torque_Nm": {
+    "continuous": 0.18,
+    "continuous_with_shell_heat_path": 0.25,
+    "ten_seconds": 0.95,
+    "peak_1s": 1.1
+   },
+   "reflected_inertia_kgm2": 8.03e-05
+  },
+  {
+   "name": "right_index_swing",
+   "parent": "right_wrist_side",
+   "child": "right_index_knuckle",
+   "origin_in_parent": [
+    0.0,
+    0.0322,
+    -0.108
+   ],
+   "axis": [
+    1.0,
+    -0.0,
+    -0.0
+   ],
+   "limits_deg": [
+    -10,
+    10
+   ],
+   "driven": true,
+   "motor": "finger motor",
+   "torque_Nm": {
+    "continuous": 0.18,
+    "ten_seconds": 0.95,
+    "peak_1s": 1.1
+   },
+   "reflected_inertia_kgm2": 8.03e-05
+  },
+  {
+   "name": "right_index_bend",
+   "parent": "right_index_knuckle",
+   "child": "right_index_proximal",
+   "origin_in_parent": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": [
+    -0.0,
+    0.99071,
+    0.13596
+   ],
+   "limits_deg": [
+    0,
+    85
+   ],
+   "driven": true,
+   "motor": "palm motor",
+   "torque_Nm": {
+    "continuous": 0.59,
+    "ten_seconds": 1.94,
+    "peak_1s": 2.13
+   },
+   "reflected_inertia_kgm2": 0.000307
+  },
+  {
+   "name": "right_index_curl",
+   "parent": "right_index_proximal",
+   "child": "right_index_middle",
+   "origin_in_parent": [
+    0.0,
+    0.00557,
+    -0.04062
+   ],
+   "axis": [
+    -0.0,
+    0.99071,
+    0.13596
+   ],
+   "limits_deg": [
+    0,
+    90
+   ],
+   "driven": true,
+   "motor": "finger motor",
+   "torque_Nm": {
+    "continuous": 0.18,
+    "continuous_with_shell_heat_path": 0.25,
+    "ten_seconds": 0.95,
+    "peak_1s": 1.1
+   },
+   "reflected_inertia_kgm2": 8.03e-05
+  },
+  {
+   "name": "right_index_end",
+   "parent": "right_index_middle",
+   "child": "right_index_distal",
+   "origin_in_parent": [
+    0.0,
+    0.0034,
+    -0.02477
+   ],
+   "axis": [
+    -0.0,
+    0.99071,
+    0.13596
+   ],
+   "limits_deg": [
+    0,
+    61.5
+   ],
+   "driven": false,
+   "follows": "index_curl",
+   "curve_curl_to_end_deg": [
+    [
+     0,
+     0.0
+    ],
+    [
+     10,
+     6.4
+    ],
+    [
+     20,
+     12.1
+    ],
+    [
+     30,
+     18.4
+    ],
+    [
+     40,
+     26.0
+    ],
+    [
+     50,
+     34.8
+    ],
+    [
+     60,
+     44.5
+    ],
+    [
+     70,
+     53.5
+    ],
+    [
+     80,
+     59.5
+    ],
+    [
+     90,
+     61.5
+    ]
+   ]
+  },
+  {
+   "name": "right_middle_swing",
+   "parent": "right_wrist_side",
+   "child": "right_middle_knuckle",
+   "origin_in_parent": [
+    0.0,
+    0.0109,
+    -0.113
+   ],
+   "axis": [
+    1.0,
+    -0.0,
+    -0.0
+   ],
+   "limits_deg": [
+    -10,
+    10
+   ],
+   "driven": true,
+   "motor": "finger motor",
+   "torque_Nm": {
+    "continuous": 0.18,
+    "ten_seconds": 0.95,
+    "peak_1s": 1.1
+   },
+   "reflected_inertia_kgm2": 8.03e-05
+  },
+  {
+   "name": "right_middle_bend",
+   "parent": "right_middle_knuckle",
+   "child": "right_middle_proximal",
+   "origin_in_parent": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": [
+    -0.0,
+    0.99903,
+    0.044
+   ],
+   "limits_deg": [
+    0,
+    85
+   ],
+   "driven": true,
+   "motor": "palm motor",
+   "torque_Nm": {
+    "continuous": 0.59,
+    "ten_seconds": 1.94,
+    "peak_1s": 2.13
+   },
+   "reflected_inertia_kgm2": 0.000307
+  },
+  {
+   "name": "right_middle_curl",
+   "parent": "right_middle_proximal",
+   "child": "right_middle_middle",
+   "origin_in_parent": [
+    0.0,
+    0.00194,
+    -0.04396
+   ],
+   "axis": [
+    -0.0,
+    0.99903,
+    0.044
+   ],
+   "limits_deg": [
+    0,
+    90
+   ],
+   "driven": true,
+   "motor": "finger motor",
+   "torque_Nm": {
+    "continuous": 0.18,
+    "continuous_with_shell_heat_path": 0.25,
+    "ten_seconds": 0.95,
+    "peak_1s": 1.1
+   },
+   "reflected_inertia_kgm2": 8.03e-05
+  },
+  {
+   "name": "right_middle_end",
+   "parent": "right_middle_middle",
+   "child": "right_middle_distal",
+   "origin_in_parent": [
+    0.0,
+    0.00119,
+    -0.02697
+   ],
+   "axis": [
+    -0.0,
+    0.99903,
+    0.044
+   ],
+   "limits_deg": [
+    0,
+    57.6
+   ],
+   "driven": false,
+   "follows": "middle_curl",
+   "curve_curl_to_end_deg": [
+    [
+     0,
+     0.0
+    ],
+    [
+     10,
+     5.5
+    ],
+    [
+     20,
+     10.7
+    ],
+    [
+     30,
+     16.6
+    ],
+    [
+     40,
+     23.9
+    ],
+    [
+     50,
+     32.3
+    ],
+    [
+     60,
+     41.6
+    ],
+    [
+     70,
+     50.1
+    ],
+    [
+     80,
+     55.7
+    ],
+    [
+     90,
+     57.6
+    ]
+   ]
+  },
+  {
+   "name": "right_ring_swing",
+   "parent": "right_wrist_side",
+   "child": "right_ring_knuckle",
+   "origin_in_parent": [
+    0.0,
+    -0.0107,
+    -0.11
+   ],
+   "axis": [
+    1.0,
+    -0.0,
+    -0.0
+   ],
+   "limits_deg": [
+    -10,
+    10
+   ],
+   "driven": true,
+   "motor": "finger motor",
+   "torque_Nm": {
+    "continuous": 0.18,
+    "ten_seconds": 0.95,
+    "peak_1s": 1.1
+   },
+   "reflected_inertia_kgm2": 8.03e-05
+  },
+  {
+   "name": "right_ring_bend",
+   "parent": "right_ring_knuckle",
+   "child": "right_ring_proximal",
+   "origin_in_parent": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": [
+    -0.0,
+    0.99903,
+    -0.044
+   ],
+   "limits_deg": [
+    0,
+    85
+   ],
+   "driven": true,
+   "motor": "palm motor",
+   "torque_Nm": {
+    "continuous": 0.59,
+    "ten_seconds": 1.94,
+    "peak_1s": 2.13
+   },
+   "reflected_inertia_kgm2": 0.000307
+  },
+  {
+   "name": "right_ring_curl",
+   "parent": "right_ring_proximal",
+   "child": "right_ring_middle",
+   "origin_in_parent": [
+    0.0,
+    -0.0018,
+    -0.04096
+   ],
+   "axis": [
+    -0.0,
+    0.99903,
+    -0.044
+   ],
+   "limits_deg": [
+    0,
+    90
+   ],
+   "driven": true,
+   "motor": "finger motor",
+   "torque_Nm": {
+    "continuous": 0.18,
+    "continuous_with_shell_heat_path": 0.25,
+    "ten_seconds": 0.95,
+    "peak_1s": 1.1
+   },
+   "reflected_inertia_kgm2": 8.03e-05
+  },
+  {
+   "name": "right_ring_end",
+   "parent": "right_ring_middle",
+   "child": "right_ring_distal",
+   "origin_in_parent": [
+    0.0,
+    -0.0011,
+    -0.02498
+   ],
+   "axis": [
+    -0.0,
+    0.99903,
+    -0.044
+   ],
+   "limits_deg": [
+    0,
+    61.5
+   ],
+   "driven": false,
+   "follows": "ring_curl",
+   "curve_curl_to_end_deg": [
+    [
+     0,
+     0.0
+    ],
+    [
+     10,
+     6.4
+    ],
+    [
+     20,
+     12.1
+    ],
+    [
+     30,
+     18.4
+    ],
+    [
+     40,
+     26.0
+    ],
+    [
+     50,
+     34.8
+    ],
+    [
+     60,
+     44.5
+    ],
+    [
+     70,
+     53.5
+    ],
+    [
+     80,
+     59.5
+    ],
+    [
+     90,
+     61.5
+    ]
+   ]
+  },
+  {
+   "name": "right_little_swing",
+   "parent": "right_wrist_side",
+   "child": "right_little_knuckle",
+   "origin_in_parent": [
+    0.0,
+    -0.032,
+    -0.104
+   ],
+   "axis": [
+    1.0,
+    -0.0,
+    -0.0
+   ],
+   "limits_deg": [
+    -10,
+    10
+   ],
+   "driven": true,
+   "motor": "finger motor",
+   "torque_Nm": {
+    "continuous": 0.18,
+    "ten_seconds": 0.95,
+    "peak_1s": 1.1
+   },
+   "reflected_inertia_kgm2": 8.03e-05
+  },
+  {
+   "name": "right_little_bend",
+   "parent": "right_little_knuckle",
+   "child": "right_little_proximal",
+   "origin_in_parent": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "axis": [
+    -0.0,
+    0.99029,
+    -0.13904
+   ],
+   "limits_deg": [
+    0,
+    85
+   ],
+   "driven": true,
+   "motor": "palm motor",
+   "torque_Nm": {
+    "continuous": 0.59,
+    "ten_seconds": 1.94,
+    "peak_1s": 2.13
+   },
+   "reflected_inertia_kgm2": 0.000307
+  },
+  {
+   "name": "right_little_curl",
+   "parent": "right_little_proximal",
+   "child": "right_little_middle",
+   "origin_in_parent": [
+    0.0,
+    -0.00445,
+    -0.03169
+   ],
+   "axis": [
+    -0.0,
+    0.99029,
+    -0.13904
+   ],
+   "limits_deg": [
+    0,
+    90
+   ],
+   "driven": true,
+   "motor": "finger motor",
+   "torque_Nm": {
+    "continuous": 0.18,
+    "continuous_with_shell_heat_path": 0.25,
+    "ten_seconds": 0.95,
+    "peak_1s": 1.1
+   },
+   "reflected_inertia_kgm2": 8.03e-05
+  },
+  {
+   "name": "right_little_end",
+   "parent": "right_little_middle",
+   "child": "right_little_distal",
+   "origin_in_parent": [
+    0.0,
+    -0.0032,
+    -0.02278
+   ],
+   "axis": [
+    -0.0,
+    0.99029,
+    -0.13904
+   ],
+   "limits_deg": [
+    0,
+    67.9
+   ],
+   "driven": false,
+   "follows": "little_curl",
+   "curve_curl_to_end_deg": [
+    [
+     0,
+     0.0
+    ],
+    [
+     10,
+     7.8
+    ],
+    [
+     20,
+     14.3
+    ],
+    [
+     30,
+     21.2
+    ],
+    [
+     40,
+     29.4
+    ],
+    [
+     50,
+     38.8
+    ],
+    [
+     60,
+     49.2
+    ],
+    [
+     70,
+     58.9
+    ],
+    [
+     80,
+     65.6
+    ],
+    [
+     90,
+     67.9
+    ]
+   ]
+  },
+  {
+   "name": "right_thumb_turn",
+   "parent": "right_wrist_side",
+   "child": "right_thumb_root",
+   "origin_in_parent": [
+    -0.028,
+    0.032,
+    -0.033
+   ],
+   "axis": [
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   "limits_deg": [
+    40,
+    112
+   ],
+   "driven": true,
+   "motor": "finger motor",
+   "torque_Nm": {
+    "continuous": 0.18,
+    "ten_seconds": 0.95,
+    "peak_1s": 1.1
+   },
+   "reflected_inertia_kgm2": 8.03e-05
+  },
+  {
+   "name": "right_thumb_lift",
+   "parent": "right_thumb_root",
+   "child": "right_thumb_proximal",
+   "origin_in_parent": [
+    0.0,
+    0.0,
+    -0.026
+   ],
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "limits_deg": [
+    20,
+    70
+   ],
+   "driven": true,
+   "motor": "palm motor",
+   "torque_Nm": {
+    "continuous": 1.15,
+    "ten_seconds": 3.76,
+    "peak_1s": 4.13
+   },
+   "reflected_inertia_kgm2": 0.00115
+  },
+  {
+   "name": "right_thumb_bend",
+   "parent": "right_thumb_proximal",
+   "child": "right_thumb_middle",
+   "origin_in_parent": [
+    0.0,
+    0.044,
+    0.0
+   ],
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "limits_deg": [
+    0,
+    80
+   ],
+   "driven": true,
+   "motor": "finger motor",
+   "torque_Nm": {
+    "continuous": 0.18,
+    "continuous_with_shell_heat_path": 0.25,
+    "ten_seconds": 0.95,
+    "peak_1s": 1.1
+   },
+   "reflected_inertia_kgm2": 8.03e-05
+  },
+  {
+   "name": "right_thumb_end",
+   "parent": "right_thumb_middle",
+   "child": "right_thumb_distal",
+   "origin_in_parent": [
+    0.0,
+    0.034,
+    0.0
+   ],
+   "axis": [
+    -1.0,
+    -0.0,
+    -0.0
+   ],
+   "limits_deg": [
+    0,
+    85
+   ],
+   "driven": true,
+   "motor": "finger motor",
+   "torque_Nm": {
+    "continuous": 0.18,
+    "continuous_with_shell_heat_path": 0.25,
+    "ten_seconds": 0.95,
+    "peak_1s": 1.1
+   },
+   "reflected_inertia_kgm2": 8.03e-05
+  }
+ ],
+ "closed_loops": [],
+ "zero_pose": "All joints 0. Every link frame sits at its joint point and is parallel to the robot frame at zero. Positive angles turn right-handed about axis. Elbow bends forward with negative angles, knee bends back with positive angles, hip pitch negative lifts the leg forward.",
+ "combined_limits": [
+  {
+   "joints": [
+    "left_wrist_pitch",
+    "left_wrist_side"
+   ],
+   "rule": "abs(pitch_deg) + 1.2 * abs(side_deg) <= 62",
+   "why": "the range the wrist drive and the hand were checked in; no contact inside it"
+  },
+  {
+   "joints": [
+    "right_wrist_pitch",
+    "right_wrist_side"
+   ],
+   "rule": "abs(pitch_deg) + 1.2 * abs(side_deg) <= 62",
+   "why": "the range the wrist drive and the hand were checked in; no contact inside it"
+  }
+ ],
+ "total_mass": 69.402,
+ "mass_note": "The big knit covered shells (torso, thigh, shin, upper arm, forearm, head, cloth and rubber fills) are drawn as solids but counted with an assumed hollow weight; as drawn solids they would weigh far more. The load carrying parts of hips, shoulders, waist, ankles and the turning part of the forearm with the wrist drive are counted as drawn."
+}

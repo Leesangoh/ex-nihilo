@@ -1,0 +1,28 @@
+partdown 2
+part "엄지 회전 받침" {
+  material "7075-T6"
+  color "#45474A"
+  made by machine then coat
+  or made by print(process: "DMLS"), material "AlSi10Mg" (density: 0.00268 g/mm3)
+  // 세로로 서서 엄지를 좌우로 돌리는 축
+  sketch post_plan on xy(-22.3) { outline = circle(d: 9) }
+  post = extrude(post_plan, 5)
+  // 아래에서 잡는 넓은 머리
+  sketch head_plan on xy(-23.7) { outline = circle(d: 20) }
+  head = extrude(head_plan, 1.4)
+  soft_head = chamfer(edges(head.start, head.sides), 0.8)
+  sketch washer_plan on xy(-19.68) { outline = circle(d: 12.4) }
+  washer = extrude(washer_plan, 2.1)
+  sketch crank_plan on xy(-17.7) { outline = slot(from: [0, 0], to: [-5.24, -8.517], width: 4.4) }
+  crank = extrude(crank_plan, 1.4)
+  sketch eye_plan on xy(-19.6) { eye = circle(d: 2.6, center: [-5.24, -8.517]) }
+  eye = extrude(eye_plan, 2.4)
+  // 모터 목이 앉는 자리
+  sketch seat_plan on xy(-17.7) { outline = rect(12, 25, corner: 2) }
+  seat = extrude(seat_plan, 1.65)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame motor = place(origin: [0, 0.63, 0], z: [0, 1, 0], x: [0, 0, 1])
+  frame pinion = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
+  frame tip = place(origin: [13.294, 0.0, 13.294], z: [0, -1, 0], x: [1, 0, 0])
+  frame pin = place(origin: [-5.24, -8.517, -18.9], z: [0, 0, 1], x: [1, 0, 0])
+}

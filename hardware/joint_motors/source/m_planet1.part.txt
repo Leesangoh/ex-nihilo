@@ -1,0 +1,10 @@
+partdown 2
+part "M 1단 유성 기어 33T" {
+  material "18CrNiMo7-6 case-hardened" (density: 0.00785 g/mm3, modulus: 207000 MPa, yield: 1000 MPa)
+  color "#b9bec5"
+  made by machine then heat_treat then grind
+  or made by "power skiving" then heat_treat
+  sketch gear_plan on xy(8.9) { outline = gear(33, module: 0.5, turn: 174.546 deg, backlash: 0.04, arcs: true) - circle(d: 7) }
+  gear_body = extrude(gear_plan, 8)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,48 @@
+partdown 2
+part "아래팔 갑옷판" {
+  // why: 안쪽에 뜨거운 모터가 있어 난연 UL94 V-0 등급으로 만듭니다
+  material "PA12"
+  color "#F0ECE5"
+  mass 70 g
+  made by injection_mold then coat
+  or made by print(process: "SLS"), material "PA12"
+  or made by print, material "ABS"
+  // 얇은 흰 판의 겉면, 긴 모서리 하나가 빛을 받습니다
+  let plate_s = [1060, 1040, 1018, 995, 970, 942, 912, 880, 850, 822, 801]
+  let plate_w = [30.53, 29.26, 30.48, 34.53, 37.9, 37.88, 34.63, 30.5, 27.88, 25.82, 23.5]
+  let plate_f = [29.87, 28.38, 29.48, 33.7, 35.6, 35.6, 35.12, 30.79, 28.07, 25.87, 23.31]
+  let plate_b = [33.27, 31.55, 31.89, 34.8, 37.3, 37.11, 34.26, 30.45, 27.9, 25.75, 23.11]
+  let plate_q = [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.09, 0.07, 0.06, 0.06]
+  let plate_t = [0, 11.25, 22.5, 33.75, 45, 56.25, 67.5, 78.75, 90, 101.25, 112.5, 123.75, 135, 146.25, 157.5, 168.75, 180, 191.25, 202.5, 213.75, 225, 236.25, 247.5, 258.75, 270, 281.25, 292.5, 303.75, 315, 326.25, 335, 335, 348.75, 360]
+  let plate_x = [199.75, 199.67, 199.86, 200.35, 200.85, 200.97, 200.57, 200.22, 200.08, 199.99, 200]
+  let plate_k = [1.019, 1.012, 1.005, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1.001, 1.008, 1.015, 1.022, 1.029, 1.035, 1.035, 1.026, 1.019]
+  let plate_curves = plot(i, from: 0, to: 10, count: 11, at: plot(j, from: 0, to: 33, count: 34, at: [plate_x[i] + (plate_w[i] + 1.5) * cos(plate_t[j] * 1 deg) * (1 + plate_q[i] * sin(plate_t[j] * 1 deg) * sin(plate_t[j] * 1 deg)) * plate_k[j], (max(0, sin(plate_t[j] * 1 deg)) * (plate_b[i] + 1.5) + min(0, sin(plate_t[j] * 1 deg)) * (plate_f[i] + 1.5)) * (1 + plate_q[i] * cos(plate_t[j] * 1 deg) * cos(plate_t[j] * 1 deg)) * plate_k[j], plate_s[i]]))
+  plate = sew([plate_curves])
+  // 안쪽을 비워 얇은 판으로 만듭니다
+  let plate_in_s = [1063, 1040, 1018, 995, 970, 942, 912, 880, 850, 822, 798]
+  let plate_in_w = [30.85, 29.26, 30.48, 34.53, 37.9, 37.88, 34.63, 30.5, 27.88, 25.82, 23.21]
+  let plate_in_f = [30.22, 28.38, 29.48, 33.7, 35.6, 35.6, 35.12, 30.79, 28.07, 25.87, 22.98]
+  let plate_in_b = [33.62, 31.55, 31.89, 34.8, 37.3, 37.11, 34.26, 30.45, 27.9, 25.75, 22.78]
+  let plate_in_q = [0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.1, 0.09, 0.07, 0.06, 0.06]
+  let plate_in_t = [0, 11.25, 22.5, 33.75, 45, 56.25, 67.5, 78.75, 90, 101.25, 112.5, 123.75, 135, 146.25, 157.5, 168.75, 180, 191.25, 202.5, 213.75, 225, 236.25, 247.5, 258.75, 270, 281.25, 292.5, 303.75, 315, 326.25, 335, 335, 348.75, 360]
+  let plate_in_x = [199.77, 199.67, 199.86, 200.35, 200.85, 200.97, 200.57, 200.22, 200.08, 199.99, 200]
+  let plate_in_k = [1.019, 1.012, 1.005, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1.001, 1.008, 1.015, 1.022, 1.029, 1.035, 1.035, 1.026, 1.019]
+  let plate_in_curves = plot(i, from: 0, to: 10, count: 11, at: plot(j, from: 0, to: 33, count: 34, at: [plate_in_x[i] + (plate_in_w[i] - 1.2) * cos(plate_in_t[j] * 1 deg) * (1 + plate_in_q[i] * sin(plate_in_t[j] * 1 deg) * sin(plate_in_t[j] * 1 deg)) * plate_in_k[j], (max(0, sin(plate_in_t[j] * 1 deg)) * (plate_in_b[i] - 1.2) + min(0, sin(plate_in_t[j] * 1 deg)) * (plate_in_f[i] - 1.2)) * (1 + plate_in_q[i] * cos(plate_in_t[j] * 1 deg) * cos(plate_in_t[j] * 1 deg)) * plate_in_k[j], plate_in_s[i]]))
+  plate_in = cut(sew: [plate_in_curves])
+  // 안쪽은 천으로 남깁니다
+  sketch front_view_plan on xz { outline = path([187, 1070], line([184, 1010]), spline([[180.5, 975], [181, 940], [185.5, 890], [192, 845], [199, 802]]), line([270, 802]), line([270, 1070])) }
+  front_view = cut(front_view_plan, outside: true)
+  // 팔꿈치 쪽 윗단
+  sketch hem_plan on yz(280) { outline = polygon([[0, 1016], [-110, 843.33], [-110, 1110], [110, 1110], [110, 944.57]]) }
+  hem = cut(hem_plan, depth: 160)
+  // 둥근 팔꿈치 끝이 도는 자리
+  sketch knob_room_plan on yz(210.2) { outline = circle(r: 30, center: [0, 1020]) }
+  knob_room = cut(knob_room_plan, depth: 90.2)
+  // 둥근 팔꿈치 통을 비켜 갑니다
+  sketch drum_room_plan on yz(280) { outline = circle(r: 31.8, center: [0, 1020]) }
+  drum_room = cut(drum_room_plan, depth: 70)
+  sketch rod_open_plan on yz(280) { outline = polygon([[0.0, 1020.0], [30.9, 1071.43], [6.2, 1079.68], [-19.68, 1076.68], [-41.84, 1063.0], [-56.12, 1041.22], [-59.83, 1015.44], [-52.26, 990.52], [-58.05, 970.83], [-5.8, 1000.31]]) }
+  rod_open = cut(rod_open_plan, depth: 62)
+  frame elbow_axis = place(origin: [200, 0, 1020], z: [1, 0, 0], x: [0, -1, 0])
+  frame elbow_axis_r = place(origin: [200, 0, 1020], z: [-1, 0, 0], x: [0, -1, 0])
+}

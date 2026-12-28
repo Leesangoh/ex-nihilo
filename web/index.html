@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><title>Ex Nihilo, 휴머노이드 직접 조종</title>
+<meta name="claude:search" content="A humanoid robot in a physics simulation that you drive with the arrow keys or an on-screen pad, and whose hands you drag to make it reach, squat and lean, through a hall of 72 dishwasher kitchens or on an empty floor. A controller trained by reinforcement learning keeps it balanced while it walks, turns and sidesteps, and you can shove it to test its balance. Full-screen 3D scene with footprints and live speed and motor load. Like a robot walking demo or MuJoCo viewer in the browser.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#1c6a73;--panel:#0d3f46e0;--line:#ffffff2e;--ink:#fff;--soft:#d3e8ea;--hot:#ffb272}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0f363c;--panel:#07242af0}}
+:root[data-theme=dark]{--bg:#0f363c;--panel:#07242af0}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "IBM Plex Sans KR",system-ui,sans-serif;overflow:hidden;-webkit-user-select:none;user-select:none}
+button{font:inherit;font-weight:500;color:var(--ink);background:var(--panel);border:1px solid var(--line);border-radius:10px;min-height:44px;padding:0 14px;cursor:pointer;touch-action:manipulation}
+button:focus-visible,canvas:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+button[aria-pressed=true],button.on{background:var(--hot);color:#23160a;border-color:var(--hot)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+canvas{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
+.ui{position:fixed;inset:0;pointer-events:none;padding:18px 20px;display:grid;grid-template:auto 1fr auto/minmax(0,1fr) auto minmax(0,1fr);gap:12px}
+.ui button{pointer-events:auto}
+h1{font-size:28px;line-height:1.1;font-weight:700;margin:0 0 4px;letter-spacing:-.02em}
+#say{margin:0;color:var(--soft);max-width:34ch}
+#more{display:none}
+.opts{grid-column:2/4;justify-self:end;display:flex;flex-direction:column;gap:6px;align-items:flex-end;background:var(--panel);border-radius:12px;padding:10px}
+.opts button{background:#ffffff14;min-height:36px;padding:0 12px;font-size:15px}.opts button[aria-pressed=true]{background:var(--hot)}
+.row{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
+.row span{font-size:14px;color:var(--soft);margin-right:4px}
+</style>
+<canvas id="view" tabindex="0" aria-label="로봇 시뮬레이션 화면. 방향키로 조종합니다."></canvas>
+<div class="ui">
+<header><h1>휴머노이드 직접 조종</h1><p id="say" role="status">불러오는 중입니다.</p>
+<div class="read"><div class="big"><span id="v">0.00</span> <small>m/s</small></div><p id="ask">명령 0.00 m/s</p><p id="dist">이동 0.0 m, 버틴 시간 0초</p></div></header>
+<button id="more" aria-expanded="false" aria-controls="opts">설정</button>
+<div class="opts" id="opts">
+<div class="row" id="places"><span>장소</span><button data-s="kitchen" aria-pressed="true">주방</button><button data-s="empty">빈 공간</button></div>
+<div class="row" id="brains"><span>학습한 시간</span><button data-p="body_8min">8분</button><button data-p="body_60min" aria-pressed="true">1시간</button></div>
+<div class="row" id="gears"><span>속도</span><button data-g="0">느림</button><button data-g="1" aria-pressed="true">보통</button><button data-g="2">빠름</button></div>
+<div class="row" id="poses"><span>자세</span><button data-b="up" aria-pressed="true">서기</button><button data-b="squat">앉기</button><button data-b="lean">숙이기</button></div>
+<div class="row" id="arms"><span>팔</span><button data-a="hang" aria-pressed="true">내리기</button><button data-a="out">앞으로 뻗기</button></div>
+<div class="row" id="guards"><span>가구 앞에서 멈춤</span><button data-w="1" aria-pressed="true">켬</button><button data-w="0">끔</button></div>
+<div class="row" id="kicks"><span>미는 세기</span><button data-k="0.5">약</button><button data-k="0.9" aria-pressed="true">중</button><button data-k="1.5">강</button></div>
+</div>
+<style>
+header{justify-self:start;align-self:start;width:min(376px,100%);background:var(--panel);border-radius:12px;padding:14px 16px}.read{margin-top:12px}
+.big{font-size:40px;font-weight:700;line-height:1;font-variant-numeric:tabular-nums}.big small{font-size:18px;font-weight:500;color:var(--soft)}
+.read p{margin:4px 0 0;color:var(--soft);font-variant-numeric:tabular-nums}
+.pad{grid-row:3;grid-column:1;align-self:end;justify-self:start;display:grid;grid-template-columns:repeat(3,64px);gap:6px}
+.pad button{height:56px;padding:0;font-size:14px;line-height:1.15;touch-action:none}.pad b{display:block;font-size:18px}
+.pad .wide{grid-column:span 2}
+.load{grid-row:3;grid-column:3;align-self:end;justify-self:end;width:min(280px,100%);background:var(--panel);border-radius:12px;padding:12px 14px;font-size:14px}
+.load h2{font-size:14px;font-weight:600;margin:0 0 6px}
+.bar{display:grid;grid-template-columns:4.6em 1fr 5.4em;gap:8px;align-items:center;font-variant-numeric:tabular-nums;line-height:1.75}
+.bar i{height:8px;border-radius:4px;background:#ffffff26;overflow:hidden}.bar i u{display:block;height:100%;background:#fff;width:0}.bar.over u{background:var(--hot)}.bar em{font-style:normal;text-align:right}
+@media(max-width:860px){.load{display:none}.ui{padding:14px;grid-template-columns:minmax(0,1fr) auto}#more{display:block;grid-row:2;grid-column:1/3;justify-self:start;align-self:start}.opts{display:none;grid-column:1/3;grid-row:2;align-self:start;justify-self:start;align-items:flex-start;margin-top:52px;background:var(--panel);border-radius:12px;padding:10px}.opts.show{display:flex;max-height:58vh;overflow-y:auto;pointer-events:auto}.row{justify-content:flex-start}h1{font-size:26px}.pad{grid-column:1/3;justify-self:center;grid-template-columns:repeat(3,76px)}.pad button{height:48px}.read{position:absolute;top:20px;right:26px;margin:0;text-align:right}#ask,#dist,#say{display:none}.big{font-size:28px}header{grid-column:1/3;justify-self:stretch;width:auto;padding:10px 14px}.opts button{min-height:44px}.row span{min-width:4.6em}.row button{padding:0 11px}}
+@media(max-height:560px){#say{display:none}.pad button{height:46px}}
+</style>
+<div class="pad" id="pad">
+<button data-m="q"><b>⇠</b>옆 Q</button><button data-m="up"><b>↑</b>앞으로</button><button data-m="e"><b>⇢</b>옆 E</button>
+<button data-m="left"><b>↺</b>왼쪽</button><button data-m="down"><b>↓</b>뒤로</button><button data-m="right"><b>↻</b>오른쪽</button>
+<button id="shove" class="wide">밀기 (스페이스)</button><button id="again">다시 R</button>
+</div>
+<div class="load"><h2>모터 부하, 최근 5초 평균 / 연속 한계</h2><div id="bars"></div></div>
+</div>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
+<script type="module">
+const $ = i => document.getElementById(i), say = t => { if ($('say').textContent !== t) $('say').textContent = t; };
+const HELP = '방향키로 걷습니다. 손에 있는 주황색 고리를 끌면 그곳으로 손을 뻗고, 낮은 곳은 몸을 굽혀 닿습니다.';
+const VX = [[.4, -.3], [.7, -.4], [1, -.5]], VY = [.2, .25, .3], WZ = [.5, .65, .8];
+let gear = 1, kick = .9;
+const held = new Set(), KEY = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', KeyW: 'up', KeyS: 'down', KeyA: 'left', KeyD: 'right', KeyQ: 'q', KeyE: 'e' };
+
+async function get(name, bytes, onBytes) {                         // file with real progress
+  const r = await fetch(name); if (!r.ok) throw Error(name + ' ' + r.status);
+  const rd = r.body.getReader(), out = new Uint8Array(bytes); let n = 0;
+  for (;;) { const { done, value } = await rd.read(); if (done) break; out.set(value, n); n += value.length; onBytes(value.length); }
+  if (!name.endsWith('.txt')) return out.buffer;
+  const t = atob(new TextDecoder().decode(out)), b = new Uint8Array(t.length); for (let i = 0; i < t.length; i++) b[i] = t.charCodeAt(i); return b.buffer;
+}
+try {
+  const SIZE = {"mujoco.wasm": 6143410, "robot_look.b64.txt": 3712392, "body_8min.b64.txt": 1711312, "body_60min.b64.txt": 1711312}; let got = 0; const all = Object.values(SIZE).reduce((a, b) => a + b, 0);
+  const tick = n => { got += n; say(`불러오는 중입니다. ${Math.round(got / 1e5) / 10} / ${Math.round(all / 1e5) / 10} MB`); };
+  const [T, env, BG, RB, K, dishes, { default: load }, W, xml, R, look, ...bufs] = await Promise.all([import('three'), import('three/addons/environments/RoomEnvironment.js'), import('three/addons/utils/BufferGeometryUtils.js'), import('three/addons/geometries/RoundedBoxGeometry.js'), import('./kitchen.js'), fetch('station.json').then(r => r.json()), import('./mujoco.js'), import('./walker.js'),
+    fetch('walk.txt').then(r => r.text()), fetch('control.json').then(r => r.json()), fetch('robot_look.json').then(r => r.json()), ...Object.entries(SIZE).map(([k, n]) => get(k, n, tick))]);
+  const file = Object.fromEntries(Object.keys(SIZE).map((k, i) => [k.replace(/\..*/, ''), bufs[i]]));
+  const mj = await load({ wasmBinary: new Uint8Array(file.mujoco) });
+  const brains = { body_8min: W.readPolicy(file.body_8min, R.layers), body_60min: W.readPolicy(file.body_60min, R.layers) };
+  const world = { kitchen: new W.Walker(mj, K.withKitchens(xml), R, brains.body_60min, K.START) }; let place = 'kitchen', w = world.kitchen;
+
+  // ---------- scene
+  const cv = $('view'), gl = new T.WebGLRenderer({ canvas: cv, antialias: true }); gl.setPixelRatio(Math.min(devicePixelRatio, 2)); gl.shadowMap.enabled = true; gl.shadowMap.type = T.PCFShadowMap; gl.toneMapping = T.ACESFilmicToneMapping; gl.toneMappingExposure = 1.05;
+  const sc = new T.Scene(), cam = new T.PerspectiveCamera(34, 1, .05, 80); cam.up.set(0, 0, 1);
+  const pm = new T.PMREMGenerator(gl); sc.environment = pm.fromScene(new env.RoomEnvironment(), .04).texture; sc.environmentIntensity = .55;
+  const sun = new T.DirectionalLight(0xfff1de, 2.6); sun.castShadow = true; sun.shadow.mapSize.set(2048, 2048); Object.assign(sun.shadow.camera, { left: -1.6, right: 1.6, top: 1.6, bottom: -1.6, near: .5, far: 9 }); sun.shadow.bias = -.0004; sun.shadow.normalBias = .012; sc.add(sun, sun.target);
+  const g = document.createElement('canvas'); g.width = g.height = 1024; const x = g.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, 1024, 1024);
+  for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) if ((i + j) % 2) { x.fillStyle = '#e4e4e4'; x.fillRect(i * 256, j * 256, 256, 256); }
+  x.strokeStyle = '#ffffff'; x.lineWidth = 5; for (let i = 0; i <= 4; i++) { x.beginPath(); x.moveTo(i * 256, 0); x.lineTo(i * 256, 1024); x.moveTo(0, i * 256); x.lineTo(1024, i * 256); x.stroke(); }
+  const gt = new T.CanvasTexture(g); gt.colorSpace = T.SRGBColorSpace; gt.wrapS = gt.wrapT = T.RepeatWrapping; gt.repeat.set(15, 15); gt.anisotropy = 8;
+  const floorM = new T.MeshStandardMaterial({ map: gt, roughness: .85, envMapIntensity: .4 }), floor = new T.Mesh(new T.PlaneGeometry(60, 60), floorM); floor.receiveShadow = true; sc.add(floor); sc.fog = new T.Fog(0, 7, 26); const hall = K.drawKitchens(T, BG, RB, dishes); sc.add(hall);
+  const cg = document.createElement('canvas'); cg.width = cg.height = 512; { const y = cg.getContext('2d'); y.fillStyle = '#a9a59d'; y.fillRect(0, 0, 512, 512); for (let i = 0; i < 2600; i++) { const v = 150 + Math.random() * 40 | 0; y.fillStyle = `rgba(${v},${v - 3},${v - 10},.10)`; const q = 4 + Math.random() * 60; y.beginPath(); y.ellipse(Math.random() * 512, Math.random() * 512, q, q * .6, Math.random() * 3, 0, 7); y.fill(); } y.strokeStyle = '#8b877f'; y.lineWidth = 1.5; y.strokeRect(0, 0, 512, 512); }
+  const ct = new T.CanvasTexture(cg); ct.colorSpace = T.SRGBColorSpace; ct.wrapS = ct.wrapT = T.RepeatWrapping; ct.repeat.set(15, 15); ct.anisotropy = 8; const concrete = new T.MeshStandardMaterial({ map: ct, roughness: .38, metalness: .05 });
+  const paint = () => { const c = new T.Color(getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()); sc.background = c; sc.fog.color = c; floorM.color.copy(c).multiplyScalar(1.25); hall.visible = place === 'kitchen'; floor.material = hall.visible ? concrete : floorM; sc.fog.near = hall.visible ? 9 : 7; sc.fog.far = hall.visible ? 24 : 26; };
+  paint(); matchMedia('(prefers-color-scheme:dark)').addEventListener('change', paint); new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+  // ---------- the robot as drawn in CAD, one group per link
+  const BODY = mj.mjtObj.mjOBJ_BODY.value, SENS = mj.mjtObj.mjOBJ_SENSOR.value, links = new Map(), mats = {};
+  const mat = c => mats[c] ??= (() => { const k = new T.Color(c), l = k.r + k.g + k.b, copper = k.r > k.b * 3 && l > .3, black = l < .02; return new T.MeshPhysicalMaterial({ color: k, metalness: copper ? .85 : l < .3 && !black ? .35 : 0, roughness: copper ? .32 : black ? .12 : l > 1.5 ? .42 : .55, clearcoat: black ? 1 : l > 1.5 ? .25 : 0, clearcoatRoughness: .25 }); })();
+  for (const p of look.parts) {
+    const geo = new T.BufferGeometry(), a = Float32Array.from(new Int16Array(file.robot_look, p.at, p.nv * 3), v => v * look.unit); let at = p.at + p.nv * 6; at += -at & 3;
+    geo.setAttribute('position', new T.BufferAttribute(a, 3)); geo.setAttribute('normal', new T.InterleavedBufferAttribute(new T.InterleavedBuffer(new Int8Array(file.robot_look, at, p.nv * 4), 4), 3, 0, true)); geo.setIndex(new T.BufferAttribute(new Uint16Array(file.robot_look, at + p.nv * 4, p.ni), 1));
+    if (!links.has(p.link)) { const o = new T.Group(); o.userData.id = mj.mj_name2id(w.m, BODY, p.link); links.set(p.link, o); sc.add(o); }
+    const me = new T.Mesh(geo, mat(p.color)); me.castShadow = me.receiveShadow = true; me.frustumCulled = false; links.get(p.link).add(me);
+  }
+  // footprints and the arrow of a shove
+  const PR = 90, shape = new T.Shape(); shape.absellipse(0, 0, .5, .5, 0, 7); const prints = new T.InstancedMesh(new T.ShapeGeometry(shape, 20), new T.MeshBasicMaterial({ color: 0xffffff, transparent: true, opacity: .3, depthWrite: false }), PR); prints.count = 0; prints.frustumCulled = false; sc.add(prints);
+  let np = 0; const M4 = new T.Matrix4(), QZ = new T.Quaternion(), up = new T.Vector3(0, 0, 1), foot = ['left', 'right'].map(s => ({ load: w.m.sensor_adr[mj.mj_name2id(w.m, SENS, s + '_touch')], pos: w.m.sensor_adr[mj.mj_name2id(w.m, SENS, s + '_pos')], down: true }));
+  const arrow = new T.ArrowHelper(new T.Vector3(1, 0, 0), new T.Vector3(), .5, 0xffb272, .16, .1); arrow.visible = false; sc.add(arrow); let arrowT = 0;
+
+  // orange rings on the hands, to drag
+  const ring = document.createElement('canvas'); ring.width = ring.height = 96; { const y = ring.getContext('2d'); y.lineWidth = 9; y.strokeStyle = '#ffb272'; y.beginPath(); y.arc(48, 48, 36, 0, 7); y.stroke(); y.fillStyle = '#ffb27255'; y.fill(); } const rt = new T.CanvasTexture(ring); rt.colorSpace = T.SRGBColorSpace;
+  const rings = [0, 1].map(() => { const o = new T.Sprite(new T.SpriteMaterial({ map: rt, depthTest: false, transparent: true, fog: false })); o.scale.setScalar(.15); o.renderOrder = 9; sc.add(o); return o; }), ray = new T.Raycaster(), plane = new T.Plane(), hit = new T.Vector3(), ndc = new T.Vector2();
+  const aim = e => ray.setFromCamera(ndc.set(e.clientX / innerWidth * 2 - 1, 1 - e.clientY / innerHeight * 2), cam);
+  const handAt = e => { let b = null; rings.forEach((o, s) => { const v = o.position.clone().project(cam), d = Math.hypot((v.x + 1) / 2 * innerWidth - e.clientX, (1 - v.y) / 2 * innerHeight - e.clientY); if (v.z < 1 && d < 40 && (!b || d < b.d)) b = { s, d }; }); return b; };
+  const pull = e => { aim(e); if (!ray.ray.intersectPlane(plane, hit)) return; const q = w.d.qpos, y = w.yaw, c = Math.cos(y), n = Math.sin(y), dx = hit.x - q[0], dy = hit.y - q[1], lim = (v, a, b) => Math.max(a, Math.min(b, v)), f = lim(c * dx + n * dy, .26, .8), l = lim(-n * dx + c * dy, grab ? -.8 : -.1, grab ? .1 : .8), z = lim(hit.z, .36, 1.9); hold[grab] = [q[0] + c * f - n * l, q[1] + n * f + c * l, z]; };
+
+  // ---------- controls
+  const shove = () => { if (w.fell) return; const a = Math.random() * 2 * Math.PI, c = Math.cos(a), s = Math.sin(a), q = w.d.qpos; w.push(kick * c, kick * s); arrow.setDirection(new T.Vector3(c, s, 0)); arrow.setLength(.35 + kick * .35, .16, .1); arrow.position.set(q[0] - c * (.65 + kick * .35), q[1] - s * (.65 + kick * .35), 1.1); arrow.visible = true; arrowT = .6; };
+  let path = 0, last = null, downT = 0;
+  const again = () => { w.reset(); np = 0; prints.count = 0; path = 0; last = null; downT = 0; ramp.fill(0); hold = [null, null]; grab = null; w.want = [0, 0, 0, ...POSE[pose]]; setArms(); foot.forEach(f => f.down = true); jump(); };
+  let armMode = 'hang'; const setArms = () => { w.armGoal = armMode === 'out' ? [[-1.45, .12, 0, -.15, 0, 0, 0], [-1.45, -.12, 0, -.15, 0, 0, 0]] : [null, null]; };
+  const show = () => document.querySelectorAll('#pad [data-m]').forEach(b => b.classList.toggle('on', held.has(b.dataset.m)));
+  addEventListener('keydown', e => { if (e.ctrlKey || e.metaKey || e.altKey) return; const k = KEY[e.code]; if (k) { held.add(k); chase = true; show(); e.preventDefault(); } else if (e.code === 'Space') { e.preventDefault(); if (!e.repeat) shove(); } else if (e.code === 'KeyR' && !e.repeat) again(); });
+  addEventListener('keyup', e => { const k = KEY[e.code]; if (k) { held.delete(k); show(); } else if (e.code === 'Space') e.preventDefault(); });
+  addEventListener('blur', () => { held.clear(); show(); });
+  document.querySelectorAll('#pad [data-m]').forEach(b => { const off = () => { held.delete(b.dataset.m); show(); }; b.addEventListener('pointerdown', e => { b.setPointerCapture(e.pointerId); held.add(b.dataset.m); chase = true; show(); }); for (const t of ['pointerup', 'pointercancel', 'lostpointercapture']) b.addEventListener(t, off); b.addEventListener('contextmenu', e => e.preventDefault()); });
+  $('more').onclick = () => $('more').setAttribute('aria-expanded', $('opts').classList.toggle('show')); $('shove').onclick = shove; $('again').onclick = again;
+  const pick = (box, f) => $(box).addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $(box).querySelectorAll('button').forEach(o => o.setAttribute('aria-pressed', o === b)); f(b.dataset); cv.focus({ preventScroll: true }); });
+  let brain = 'body_60min'; pick('brains', d => { brain = d.p; w.P = brains[brain]; again(); });
+  pick('places', d => { place = d.s; w = world[place] ??= new W.Walker(mj, xml, R, brains[brain]); w.P = brains[brain]; again(); jump(); paint(); }); pick('poses', d => { pose = d.b; hold = [null, null]; }); pick('arms', d => { armMode = d.a; hold = [null, null]; setArms(); }); pick('guards', d => guard = d.w === '1'); pick('gears', d => gear = +d.g); pick('kicks', d => kick = +d.k);
+
+  // ---------- camera: a look at the face first, then behind the robot once you drive
+  let chase = false, az = -.55, el = .2, dist = 3.7, yawS = 0; const tgt = new T.Vector3(0, 0, .86), ptr = new Map(); let pinch = 0;
+  cv.addEventListener('pointerdown', e => { cv.focus({ preventScroll: true }); cv.setPointerCapture(e.pointerId); const h = w.fell ? null : handAt(e); if (h && !ptr.size) { grab = h.s; cam.getWorldDirection(hit); plane.setFromNormalAndCoplanarPoint(hit, rings[grab].position); cv.style.cursor = 'grabbing'; e.stopImmediatePropagation(); return; } ptr.set(e.pointerId, [e.clientX, e.clientY]); pinch = 0; });
+  cv.addEventListener('pointermove', e => { if (grab !== null) return pull(e); const p = ptr.get(e.pointerId); if (!p) { cv.style.cursor = handAt(e) ? 'grab' : 'default'; return; } if (ptr.size === 1) { az -= (e.clientX - p[0]) * .006; el = Math.max(.03, Math.min(1.4, el + (e.clientY - p[1]) * .005)); drag = true; } ptr.set(e.pointerId, [e.clientX, e.clientY]); if (ptr.size === 2) { const [a, b] = [...ptr.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]); if (pinch) dist = Math.max(1.4, Math.min(9, dist * pinch / d)); pinch = d; } });
+  for (const t of ['pointerup', 'pointercancel']) cv.addEventListener(t, e => { ptr.delete(e.pointerId); pinch = 0; grab = null; });
+  cv.addEventListener('wheel', e => { e.preventDefault(); dist = Math.max(1.4, Math.min(9, dist * Math.exp(e.deltaY * .001))); }, { passive: false });
+  let drag = false, swung = false; const jump = () => { const q = w.d.qpos; tgt.set(q[0], q[1], .84); yawS = w.yaw; };
+  const fit = () => { const a = innerWidth, b = innerHeight; gl.setSize(a, b, false); cam.aspect = a / b; cam.fov = a < b ? 50 : 34; a < b ? cam.setViewOffset(a, b, 0, -b * .035, a, b) : cam.clearViewOffset(); cam.updateProjectionMatrix(); }; fit(); addEventListener('resize', fit);
+
+  // ---------- read-outs
+  const NAMES = [['무릎', 'knee'], ['골반 앞뒤', 'hip_pitch'], ['골반 옆', 'hip_roll'], ['발목', 'ankle_pitch'], ['허리 숙임', 'waist_pitch'], ['어깨', 'shoulder_pitch']];
+  $('bars').innerHTML = NAMES.map(([n]) => `<div class="bar"><span>${n}</span><i><u></u></i><em></em></div>`).join(''); const bars = [...$('bars').children];
+  let slowUI = 0, stopped = 0;
+  const readouts = dt => {
+    slowUI += dt; if (slowUI < .12) return; slowUI = 0; const s = w.speed, c = w.cmd;
+    $('v').textContent = Math.hypot(s[0], s[1]).toFixed(2); $('ask').textContent = `명령 ${Math.hypot(c[0], c[1]).toFixed(2)} m/s, 회전 ${c[2].toFixed(2)} rad/s`; $('dist').textContent = `이동 ${path.toFixed(1)} m, 버틴 시간 ${Math.floor(w.time)}초`;
+    NAMES.forEach(([, k], i) => { const j = k in w.ix ? [w.ix[k]] : [w.ix['left_' + k], w.ix['right_' + k]], h = Math.max(...j.map(q => Math.sqrt(w.heat[q]))), lim = R.cont[j[0]]; bars[i].querySelector('u').style.width = Math.min(100, h / lim * 100) + '%'; bars[i].querySelector('em').textContent = `${h.toFixed(0)} / ${lim.toFixed(0)} Nm`; bars[i].classList.toggle('over', h > lim); });
+    say(w.fell ? '넘어졌습니다. 곧 다시 세웁니다.' : (stopped -= .12) > 0 ? '앞에 가구가 있어 멈췄습니다. 돌아서 가거나 손을 뻗어 보세요.' : miss > .06 ? '거기까지는 손이 닿지 않습니다.' : HELP);
+  };
+
+  // ---------- loop
+  const ramp = [0, 0, 0]; let grab = null, hold = [null, null], miss = 0, pose = 'up', guard = true; const POSE = { up: [R.h0, 0], squat: [.6, .35], lean: [.72, .8] }; let t0 = performance.now(), acc = 0; const Q = new T.Quaternion();
+  const near = (a, b, s) => a + Math.max(-s, Math.min(s, b - a));
+  function frame(t) {
+    requestAnimationFrame(frame); const dt = Math.max(0, Math.min(.1, (t - t0) / 1000)); t0 = t; acc = Math.min(acc + dt, .06);
+    const on = k => held.has(k), want = [on('up') ? VX[gear][0] : on('down') ? VX[gear][1] : 0, (on('q') - on('e')) * VY[gear], (on('left') - on('right')) * WZ[gear]];
+    while (acc >= W.DT) {
+      acc -= W.DT; if (w.k === 3) {
+        if (guard && place === 'kitchen' && (want[0] || want[1])) { const q = w.d.qpos, y = w.yaw, v = Math.hypot(want[0], want[1]), a = y + Math.atan2(want[1], want[0]); for (const f of [.34, .38 + .42 * v]) for (const o of [-.2, 0, .2]) if (K.taken(q[0] + f * Math.cos(a) - o * Math.sin(a), q[1] + f * Math.sin(a) + o * Math.cos(a))) { want[0] = want[1] = 0; stopped = .8; } }
+        const go = want.some(v => v); if (go && (hold[0] || hold[1])) { hold = [null, null]; }
+        ramp[0] = near(ramp[0], want[0], .04); ramp[1] = near(ramp[1], want[1], .02); ramp[2] = near(ramp[2], want[2], .06); const on = Math.hypot(ramp[0], ramp[1]) < .08 && Math.abs(ramp[2]) < .1 ? [0, 0, 0] : ramp;
+        for (let i = 0; i < 3; i++) w.want[i] = on[i]; const [h, l] = POSE[pose]; w.want[3] = go ? Math.max(h, .7) : h; w.want[4] = go ? Math.min(l, .3) : l;
+        miss = 0; [0, 1].forEach(s => { if (hold[s]) miss = Math.max(miss, w.reach(s, hold[s])); }); }
+      w.tick(); if (w.fell && w.d.qpos[2] < .55) w.limp = true;
+      const s = w.d.sensordata; foot.forEach((f, i) => { const on = s[f.load] > 60; if (on && !f.down && !w.fell) { QZ.setFromAxisAngle(up, w.yaw); prints.setMatrixAt(np++ % PR, M4.compose(new T.Vector3(s[f.pos] + .035 * Math.cos(w.yaw), s[f.pos + 1] + .035 * Math.sin(w.yaw), .003), QZ, new T.Vector3(.24, .09, 1))); prints.count = Math.min(np, PR); prints.instanceMatrix.needsUpdate = true; f.down = true; } else if (s[f.load] < 5 && s[f.pos + 2] > .015) f.down = false; });
+    }
+    if (w.fell && (downT += dt) > 2.4) again();
+    const q = w.d.qpos, X = w.d.xpos, E = w.d.xquat; if (last) path += Math.hypot(q[0] - last[0], q[1] - last[1]) > .004 ? Math.hypot(q[0] - last[0], q[1] - last[1]) : 0; if (!last || Math.hypot(q[0] - last[0], q[1] - last[1]) > .004) last = [q[0], q[1]];
+    for (const o of links.values()) { const i = o.userData.id; o.position.set(X[3 * i], X[3 * i + 1], X[3 * i + 2]); o.quaternion.set(E[4 * i + 1], E[4 * i + 2], E[4 * i + 3], E[4 * i]); }
+    if ((arrowT -= dt) < 0) arrow.visible = false;
+    rings.forEach((o, s) => { const h = w.hand(s); o.position.set(h[0], h[1], h[2]); o.visible = !w.fell && !want.some(v => v); });
+    // camera
+    const e = 1 - Math.exp(-dt * 5); tgt.x += (q[0] - tgt.x) * e; tgt.y += (q[1] - tgt.y) * e; tgt.z += ((w.fell ? .5 : .84) - tgt.z) * e * .6; let dy = w.yaw - yawS; dy = Math.atan2(Math.sin(dy), Math.cos(dy)); yawS += dy * (1 - Math.exp(-dt * 2));
+    if (chase && !swung && !drag) { const goal = Math.PI - .5, k = 1 - Math.exp(-dt * 2.2); let d = goal - az; d = Math.atan2(Math.sin(d), Math.cos(d)); az += d * k; if (Math.abs(d) < .02) swung = true; }
+    const A = yawS + az; cam.position.set(tgt.x + dist * Math.cos(el) * Math.cos(A), tgt.y + dist * Math.cos(el) * Math.sin(A), Math.max(.12, tgt.z + dist * Math.sin(el))); cam.lookAt(tgt);
+    sun.target.position.set(tgt.x, tgt.y, .7); sun.position.set(tgt.x + 1.1, tgt.y - 1.5, 4.8); floor.position.set(Math.round(tgt.x / 4) * 4, Math.round(tgt.y / 4) * 4, 0);
+    readouts(dt); gl.render(sc, cam);
+  }
+  jump(); say(HELP); cv.focus({ preventScroll: true }); requestAnimationFrame(frame);
+} catch (e) { console.error(e); say('여기서는 실행하지 못했습니다. 최신 크롬이나 사파리에서 열어 주세요. (' + e.message + ')'); }
+</script>
+</body></html>

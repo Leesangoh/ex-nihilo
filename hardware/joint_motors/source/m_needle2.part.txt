@@ -1,0 +1,14 @@
+partdown 2
+part "M 니들 베어링" {
+  material "100Cr6 bearing steel" (density: 0.00781 g/mm3)
+  color "#c9ccd1"
+  bought
+  designation "K7x10x10 두 개"
+  sketch plan on xy(23.8) {
+    cage = circle(r: 4.4875) - circle(r: 3.9875)
+    rollers = spin(circle(r: 0.7175, center: [4.2375, 0]), count: 12)
+    outline = cage + rollers
+  }
+  bearing = extrude(plan, 25.1)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

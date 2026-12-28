@@ -1,0 +1,27 @@
+partdown 2
+part "손가락 뿌리 십자축" {
+  material "17-4PH stainless" (density: 0.00775 g/mm3)
+  color "#45474A"
+  made by machine then heat_treat then coat
+  or made by print(process: "DMLS"), material "17-4PH stainless" (density: 0.00775 g/mm3)
+  // 굽힘 축과 벌림 축이 한 점에서 만나는 고리
+  sketch ring_plan on xy(-2.4) { outline = rect(11.6, 10.4, corner: 1) - rect(7, 5.8) }
+  ring = extrude(ring_plan, 4.8)
+  sketch bend_pin_l_plan on yz(-7.8) { outline = circle(d: 3.96) }
+  bend_pin_l = extrude(bend_pin_l_plan, 2.2)
+  sketch bend_pin_r_plan on yz(5.6) { outline = circle(d: 3.96) }
+  bend_pin_r = extrude(bend_pin_r_plan, 2.2)
+  sketch swing_plan on xz(-5) { pin = circle(d: 2.96) }
+  swing_pin = extrude(swing_plan, 10)
+  // 벌림 막대가 미는 팔
+  sketch tail_plan on xz(3.0) { outline = rect(5.6, 14.4, center: [0, -9.2]) }
+  tail = extrude(tail_plan, 2.2)
+  sketch foot_plan on xy(-16.4) { outline = polygon([[-2.8, -3.0], [2.8, -3.0], [-6.0, -13.9], [-10.0, -13.9]]) }
+  foot = extrude(foot_plan, 1.8)
+  sketch pin_plan on xz(13) { pin = circle(d: 2.6, center: [-8, -15.5]) }
+  pin = extrude(pin_plan, 2.5)
+  frame swing = place(origin: [0, 0, 0], z: [0, -1, 0], x: [0, 0, 1])
+  frame tip = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+  frame rod = place(origin: [-8, -14.8, -15.5], z: [0, -1, 0], x: [0, 0, 1])
+  frame tip_flip = place(origin: [0, 0, 0], z: [-1, -0, -0], x: [0, 0, 1])
+}

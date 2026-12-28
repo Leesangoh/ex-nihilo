@@ -1,0 +1,20 @@
+partdown 2
+part "손목 피스톤" {
+  material "4340 steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
+  color "#8C9196"
+  made by turn then machine then coat
+  // why: 위와 아래 끝을 짧게 해서 고무 멈춤 자리를 만들었습니다
+  // 나사 모터의 나사봉과 연결봉을 잇는 피스톤. 원점은 연결봉이 도는 점
+  sketch body_plan on xy(-3.8) { outline = circle(r: 6.5, center: [0, 0]) }
+  body = extrude(body_plan, 15.7)
+  sketch fork_plan on xy(5.9) { outline = rect(5.4, 14, center: [0, 0]) }
+  fork = cut(fork_plan, depth: 9.7)
+  sketch screw_seat_plan on xy(11.9) { outline = circle(r: 2.5, center: [0, 0]) }
+  screw_seat = cut(screw_seat_plan, depth: 5)
+  sketch pin_hole_plan on place(origin: [-7, 0, 0], z: [-1, 0, 0], x: [0, 1, 0]) { outline = circle(r: 2, center: [0, 0]) }
+  pin_hole = cut(pin_hole_plan, depth: 14)
+  sketch key_hole_plan on place(origin: [0, -7, 9.8], z: [0, -1, 0], x: [1, 0, 0]) { outline = circle(r: 1.5, center: [0, 0]) }
+  key_hole = cut(key_hole_plan, depth: 11.2)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
+  frame rx = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+}

@@ -1,0 +1,28 @@
+partdown 3
+part "회전자 원판" {
+  material "7075-T6"
+  color "#3b3f45"
+  made by machine
+  or made by cast then machine as "Die casting", material "ADC12" (density: 0.0027 g/mm3), warning "주조 합금은 항복 강도가 가공재보다 낮아 강도를 다시 시험해야 합니다"
+
+  // 자석 통과 축을 잇는 가벼운 원판
+  sketch disc_plan on xy(17 mm) { disc = circle(r: 54.2 mm) - circle(r: 8.5 mm) }
+  disc = extrude(disc_plan, 2.2 mm)
+  sketch window_plan on xy(19.2 mm) { windows = spin(slot(from: [21 mm, 0], to: [43 mm, 0], width: 9 mm, end_width: 24 mm), count: 8) }
+  windows = cut(window_plan, depth: 2.2 mm)
+  // 철 링이 앉는 받침과 3 mm 단차. 단차가 중심을 잡는다
+  sketch base_plan on xy(19.2 mm) { base = circle(r: 54.2 mm) - circle(r: 50.4 mm) }
+  base = extrude(base_plan, 1 mm)
+  sketch pilot_plan on xy(19.2 mm) { pilot = circle(r: 52.37 mm) - circle(r: 50.4 mm) }
+  pilot = extrude(pilot_plan, 4 mm)
+  // 접착이 떨어져도 철 링이 헛돌지 않게 거는 돌기 3개
+  sketch key_plan on xy(19.2 mm) {
+    band = circle(r: 54.2 mm) - circle(r: 52 mm)
+    keys = spin(rect(6 mm, 6 mm, center: [53 mm, 0]), count: 3) & band
+  }
+  keys = extrude(key_plan, 2.2 mm)
+  // 축에 조이는 접시머리 나사 6개
+  screws = hole(disc.bottom, at: ring(center: [0, 0], d: 23.5 mm, count: 6), d: 2.7 mm, countersink_d: 5 mm)
+  frame screw_seats = spin(place(origin: [11.75 mm, 0, 17 mm], z: [0, 0, -1]), count: 6, about: z)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

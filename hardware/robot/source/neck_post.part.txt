@@ -1,0 +1,22 @@
+partdown 2
+part "머리 기둥" {
+  material "7075-T6"
+  color "#383B3F"
+  made by turn then machine then coat
+  // 머리 바닥에 M4 여섯 개로 먼저 달고, 머리째 목 출력 꼭지에 씌웁니다
+  frame neck_axis = place(origin: [0, 0, 1380], z: [0, 0, 1], x: [0, -1, 0])
+  sketch tube_plan on xy(1373.4) { outline = circle(r: 15, center: [0, 0]) }
+  tube = extrude(tube_plan, 96.6)
+  sketch top_plan on xy(1467) { outline = circle(r: 40, center: [0, 0]) }
+  top = extrude(top_plan, 4.9)
+  sketch socket_plan on xy(1398) { outline = circle(r: 10.05, center: [0, 0]) }
+  socket = cut(socket_plan, depth: 28)
+  sketch hollow_plan on xy(1475) { outline = circle(r: 11.5, center: [0, 0]) }
+  hollow = cut(hollow_plan, depth: 75)
+  sketch top_holes_plan on xy(1475) { outline = repeat(circle(r: 2.2), at: [[28.579, 16.5], [0, 33], [-28.579, 16.5], [-28.579, -16.5], [-0, -33], [28.579, -16.5]]) }
+  top_holes = cut(top_holes_plan, depth: 10)
+  sketch cross_0_plan on yz(20) { outline = circle(r: 2.1, center: [0, 1381]) }
+  cross_0 = cut(cross_0_plan, depth: 40)
+  sketch cross_1_plan on yz(20) { outline = circle(r: 2.1, center: [0, 1390]) }
+  cross_1 = cut(cross_1_plan, depth: 40)
+}

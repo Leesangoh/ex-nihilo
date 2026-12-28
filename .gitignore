@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+training/runs/
+training/.venv/
+training/.cache/
+tex/
+out/
+steady/
+MUJOCO_LOG.TXT
+.DS_Store

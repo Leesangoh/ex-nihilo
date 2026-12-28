@@ -1,0 +1,14 @@
+partdown 2
+part "끝 관절 고리" {
+  material "17-4PH stainless" (density: 0.00775 g/mm3)
+  color "#45474A"
+  made by machine then heat_treat then coat
+  or made by print(process: "DMLS"), material "17-4PH stainless" (density: 0.00775 g/mm3)
+  // 첫 마디에 붙어 끝 관절을 당기는 고리
+  sketch hook_plan on yz(1.0) { outline = ((circle(r: 10.0, center: [0.0, 0.0]) & polygon([[0.0, 0.0], [-9.793, 4.566], [-10.798, 0.377], [-10.087, -3.872], [-7.772, -7.506]])) - circle(r: 8.25, center: [0.0, 0.0])) + rect(2.1, 9, center: [-6.7, -10.3]) }
+  hook = extrude(hook_plan, 1.4)
+  sketch hook_pin_plan on yz(-0.6) { outline = circle(d: 1.6, center: [-8.741, 2.874]) }
+  hook_pin = extrude(hook_pin_plan, 3.0)
+  frame base = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+  frame link_a = place(origin: [0.0, -8.741, 2.874], z: [1, 0, 0], x: [0, 0, 1])
+}

@@ -1,0 +1,29 @@
+partdown 2
+part "손끝 패드" {
+  material "Silicone rubber" (density: 0.00115 g/mm3)
+  color "#33363A"
+  made by mold
+  or made by print, material "TPU" (density: 0.00121 g/mm3)
+  // 물건에 닿는 말랑한 면
+  let skin_z = [2.0, 11.76, 15.902, 19.769, 23.107, 25.695, 27.361, 27.995]
+  let skin_w = [9.75, 9.75, 9.43, 8.493, 7.001, 5.057, 2.803, 0.681]
+  let skin_f = [8.82, 8.82, 8.544, 7.734, 6.438, 4.735, 2.727, 0.745]
+  let skin_b = [8.95, 8.95, 8.655, 7.79, 6.414, 4.62, 2.54, 0.583]
+  let skin_q = [0.6, 0.536, 0.471, 0.407, 0.343, 0.279, 0.214, 0.15]
+  let skin_x = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+  let skin_y = [0.0, 0.0, -0.078, -0.292, -0.586, -0.884, -1.107, -1.199]
+  let skin_sq = formula(c, m, is: c * (1 - m + m * 1.01 / sqrt(abs(c) + 0.02)))
+  let skin_curves = plot(i, from: 0, to: 7, count: 8, at: plot(t, from: 0, to: 360, count: 29, at: [skin_x[i] + skin_w[i] * skin_sq(cos(t * 1 deg), skin_q[i]), skin_y[i] + max(0, skin_sq(sin(t * 1 deg), skin_q[i])) * skin_b[i] + min(0, skin_sq(sin(t * 1 deg), skin_q[i])) * skin_f[i], skin_z[i]]))
+  skin_body = sew([skin_curves])
+  sketch pad_plan on xz(30) { outline = ellipse(16.002, 21.18, center: [0, 16.24]) }
+  pad_shape = cut(pad_plan, outside: true)
+  // 살짝 납작한 앞면
+  flat = cut(below: xz(5.05))
+  face = cut(above: xz(8.32))
+  // 물이 빠지는 얕은 홈
+  sketch groove_plan on xz(8.32) { grooves = repeat(rect(19.4, 0.7, center: [0, 7.84]), at: row(from: [0, 0], to: [0, 16.8], count: 8)) }
+  grooves = cut(groove_plan, depth: 0.7)
+  sketch near_room_plan on yz { outline = circle(r: 8.15) + polygon([[0.0, 0.0], [20.521, -56.382], [-30.0, -60.0], [-30.0, 32.171]]) }
+  near_room = cut(near_room_plan)
+  frame base = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

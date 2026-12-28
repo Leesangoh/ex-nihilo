@@ -1,0 +1,17 @@
+partdown 2
+part "볼 베어링 30" {
+  material "4340 steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
+  color "#8C9196"
+  mass 26 g
+  bought
+  designation "6806, 30 x 42 x 7"
+  // rough: 구름알은 한 덩어리 고리로 그렸습니다
+  // 바깥 고리와 안쪽 고리
+  sketch outer_plan on xy(-3.5) { outer = circle(d: 42) - circle(d: 37.08) }
+  outer = extrude(outer_plan, 7)
+  sketch inner_plan on xy(-3.5) { inner = circle(d: 34.92) - circle(d: 30) }
+  inner = extrude(inner_plan, 7)
+  sketch rollers_plan on xy(-2.5) { rollers = circle(d: 37.20) - circle(d: 34.80) }
+  rollers = extrude(rollers_plan, 5)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
+}

@@ -1,0 +1,21 @@
+partdown 2
+part "연결봉 핀 고리" {
+  material "4340 steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
+  color "#5C6066"
+  mass 0.8 g
+  bought
+  designation "spacer 5 x 5.8 x 2, 4 pcs + E-clip DIN 6799-4, 2 pcs"
+  sketch spacer_a_plan on yz(3.15) { outline = circle(r: 2.78, center: [12.951, -1.133]) - circle(r: 2.52, center: [12.951, -1.133]) }
+  spacer_a = extrude(spacer_a_plan, 2.1)
+  sketch spacer2_a_plan on yz(11.35) { outline = circle(r: 2.78, center: [12.951, -1.133]) - circle(r: 2.52, center: [12.951, -1.133]) }
+  spacer2_a = extrude(spacer2_a_plan, 1.83)
+  sketch clip_a_plan on yz(13.22) { outline = circle(r: 4, center: [12.951, -1.133]) - circle(r: 2.02, center: [12.951, -1.133]) }
+  clip_a = extrude(clip_a_plan, 0.56)
+  sketch spacer_b_plan on yz(-5.25) { outline = circle(r: 2.78, center: [12.951, -1.133]) - circle(r: 2.52, center: [12.951, -1.133]) }
+  spacer_b = extrude(spacer_b_plan, 2.1)
+  sketch spacer2_b_plan on yz(-13.18) { outline = circle(r: 2.78, center: [12.951, -1.133]) - circle(r: 2.52, center: [12.951, -1.133]) }
+  spacer2_b = extrude(spacer2_b_plan, 1.83)
+  sketch clip_b_plan on yz(-13.78) { outline = circle(r: 4, center: [12.951, -1.133]) - circle(r: 2.02, center: [12.951, -1.133]) }
+  clip_b = extrude(clip_b_plan, 0.56)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
+}

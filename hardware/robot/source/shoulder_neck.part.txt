@@ -1,0 +1,22 @@
+partdown 2
+part "어깨 목 판" {
+  material "4340 steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
+  color "#8C9196"
+  made by turn then machine then heat_treat
+  // 모터 출력면에 M4 여덟 개와 핀 네 개로 붙고, 베어링 안쪽 고리를 끼웁니다. 어깨 공은 이 판에 답니다
+  frame shoulder = place(origin: [200, 0, 1290], z: [1, 0, 0], x: [0, -1, 0])
+  frame out = place(origin: [131, 0, 1290], z: [1, 0, 0], x: [0, -1, 0])
+  sketch disc_plan on yz(131) { outline = circle(r: 25, center: [0, 1290]) }
+  disc = extrude(disc_plan, 12.2)
+  sketch heads_plan on yz(150) { outline = repeat(circle(r: 3.7), at: [[-18.478, 1282.35], [-7.654, 1271.52], [7.654, 1271.52], [18.478, 1282.35], [18.478, 1297.65], [7.654, 1308.48], [-7.654, 1308.48], [-18.478, 1297.65]]) }
+  heads = cut(heads_plan, depth: 13)
+  sketch bolts_plan on yz(138) { outline = repeat(circle(r: 2.15), at: [[-18.478, 1282.35], [-7.654, 1271.52], [7.654, 1271.52], [18.478, 1282.35], [18.478, 1297.65], [7.654, 1308.48], [-7.654, 1308.48], [-18.478, 1297.65]]) }
+  bolts = cut(bolts_plan, depth: 8)
+  sketch pins_plan on yz(134.4) { outline = repeat(circle(r: 1.5), at: [[-14.142, 1275.86], [14.142, 1275.86], [14.142, 1304.14], [-14.142, 1304.14]]) }
+  pins = cut(pins_plan, depth: 3.9)
+  // 공의 턱이 물리는 홈
+  sketch groove_plan on yz(145) { outline = rect(29, 10.05, center: [0, 1290]) }
+  groove = cut(groove_plan, depth: 5.6)
+  sketch taps_plan on yz(145) { outline = repeat(circle(r: 2.1), at: [[-8, 1280.8], [-8, 1299.2], [8, 1280.8], [8, 1299.2]]) }
+  taps = cut(taps_plan, depth: 13.5)
+}

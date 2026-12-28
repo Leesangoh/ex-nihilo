@@ -1,0 +1,52 @@
+partdown 2
+part "어깨 갑옷판 뒤쪽" {
+  material "7075-T6"
+  color "#F0ECE5"
+  made by machine then coat
+  or made by cast, material "6061-T6"
+  // why: 어깨 벌림 축을 앞뒤로 잡는 판이라 플라스틱 대신 알루미늄을 씁니다. 안쪽 살을 덜어 낸 무게입니다
+  // 어깨를 덮는 둥근 판, 바깥쪽이 뾰족하게 내려옵니다
+  let plate_s = [1345.4, 1343, 1338, 1330, 1319, 1305, 1290, 1270, 1254, 1240, 1230, 1222, 1213, 1205, 1196]
+  let plate_w = [10.03, 18.99, 29.42, 39.62, 48.26, 54.26, 56.3, 54.7, 52.14, 50.6, 49.59, 48.85, 48.24, 47.9, 47.64]
+  let plate_f = [10.03, 18.99, 29.42, 39.62, 48.26, 54.26, 56.3, 55.39, 53.66, 51.9, 50.56, 49.55, 48.64, 48.1, 47.74]
+  let plate_b = [10.03, 18.99, 29.42, 39.62, 48.26, 54.26, 56.3, 55.58, 54.2, 52.4, 50.98, 49.85, 48.81, 48.2, 47.84]
+  let plate_q = [0, 0, 0, 0, 0, 0, 0.01, 0.02, 0.04, 0.04, 0.03, 0.03, 0.02, 0.01, 0]
+  let plate_t = [0, 11.25, 22.5, 33.75, 45, 56.25, 67.5, 78.75, 90, 101.25, 112.5, 123.75, 135, 146.25, 157.5, 168.75, 180, 191.25, 202.5, 213.75, 225, 236.25, 247.5, 258.75, 270, 281.25, 292.5, 303.75, 315, 326.25, 337.5, 348.75, 360]
+  let plate_x = [200, 200, 200, 200, 200, 200, 200, 201, 202.28, 201.9, 201.49, 201.05, 200.54, 200.2, 200.02]
+  let plate_curves = plot(i, from: 0, to: 14, count: 15, at: plot(j, from: 0, to: 32, count: 33, at: [plate_x[i] + (plate_w[i] + 1.4) * cos(plate_t[j] * 1 deg) * (1 + plate_q[i] * sin(plate_t[j] * 1 deg) * sin(plate_t[j] * 1 deg)), (max(0, sin(plate_t[j] * 1 deg)) * (plate_b[i] + 1.4) + min(0, sin(plate_t[j] * 1 deg)) * (plate_f[i] + 1.4)) * (1 + plate_q[i] * cos(plate_t[j] * 1 deg) * cos(plate_t[j] * 1 deg)), plate_s[i]]))
+  plate = sew([plate_curves])
+  // 어깨 공 자리
+  sketch socket_plan on xz { half = path([200, 1235.6], arc([200, 1344.4], through: [254.4, 1290])) }
+  socket = cut(socket_plan, axis: y, at: 200)
+  // 위팔의 흰 소매가 안에서 도는 자리
+  sketch sleeve_room_plan on xy(1234.6) { outline = circle(r: 47.6, center: [200, 0]) }
+  sleeve_room = cut(sleeve_room_plan, depth: 84.6)
+  // 위팔 윗통이 붙는 자리
+  sketch top_seat_plan on xy(1236.5) { outline = circle(r: 44.9, center: [200, 0]) }
+  top_seat = cut(top_seat_plan, depth: 6.5)
+  // 어깨 축이 지나가는 줄
+  sketch stripe_plan on xz(18.5) { outline = polygon([[200, 1290], [122.06, 1245.0], [110.05, 1293.14], [125.39, 1340.33], [163.39, 1372.22], [212.53, 1379.12], [257.85, 1358.94]]) }
+  stripe = cut(stripe_plan, depth: 37.0)
+  // 둥근 줄 끝
+  sketch stripe_end_plan on yz(262) { outline = circle(r: 18.5, center: [0, 1331]) }
+  stripe_end = cut(stripe_end_plan, depth: 57)
+  // 가슴 옆이 도는 자리
+  sketch notch_plan on xz { room = path([120, 1290], line([120, 1380]), line([148, 1373]), line([160, 1363]), line([174, 1353.5]), line([174, 1290])) - circle(r: 56.6, center: [200, 1290]) }
+  notch = cut(notch_plan, axis: x, at: 1290)
+  // 안쪽은 천으로 남깁니다
+  sketch front_view_plan on xz { outline = path([130, 1360], line([130, 1240]), line([174, 1231]), spline([[179, 1195], [184, 1150], [193, 1106]]), spline([[206, 1086], [220, 1067], [233, 1048], [243, 1030]]), line([270, 1030]), line([270, 1360])) }
+  front_view = cut(front_view_plan, outside: true)
+  // 바깥쪽이 더 내려오는 소매 끝
+  sketch sleeve_edge_plan on xz(80) { outline = path([110, 1236], line([160, 1236]), line([174, 1232]), spline([[200, 1221], [226, 1208], [250, 1199]]), line([262, 1195]), line([262, 1140]), line([110, 1140]), line([110, 1236])) }
+  sleeve_edge = cut(sleeve_edge_plan, depth: 160)
+  frame roll = place(origin: [200, 0, 1290], z: [0, -1, 0], x: [0, 0, 1])
+  sketch half_plan on xz(90) { outline = rect(400, 500, center: [200, 1250]) }
+  half = cut(half_plan, depth: 90.05)
+  // 뒤쪽 축, 베어링에 끼웁니다
+  sketch pin_b_plan on xz(-55) { outline = circle(r: 15, center: [200, 1290]) }
+  pin_b = extrude(pin_b_plan, 19)
+  sketch pin_hollow_plan on xz(-34) { outline = circle(r: 10, center: [200, 1290]) }
+  pin_hollow = cut(pin_hollow_plan, depth: 16)
+  sketch base_taps_plan on xy(1247) { outline = repeat(circle(r: 1.65), at: [[232.766, 22.943], [216.905, 36.252], [185.016, 37.087]]) }
+  base_taps = cut(base_taps_plan, depth: 11)
+}

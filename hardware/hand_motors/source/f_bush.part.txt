@@ -1,0 +1,10 @@
+partdown 2
+part "뒤쪽 미끄럼 부싱" {
+  material "Iglidur polymer" (density: 0.00146 g/mm3)
+  color "#d9c9a3"
+  made by machine
+  or made by print(process: "SLA")
+  sketch plan on xy(0.1) { outline = circle(r: 6.29) - circle(r: 5.92) }
+  bush = extrude(plan, 1)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

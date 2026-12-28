@@ -1,0 +1,33 @@
+partdown 2
+part "손목 쪽 받침" {
+  material "7075-T6"
+  color "#F1ECE4"
+  made by machine then coat
+  or made by print(process: "DMLS"), material "AlSi10Mg" (density: 0.00268 g/mm3)
+  // 손목 공, 엄지, 손바닥을 한 번에 잇는 알루미늄 바닥
+  sketch floor_plan on xy(10.8) {
+    base = spline([[24.594, 0.0], [24.006, 3.799], [22.268, 7.056], [19.46, 9.92], [15.709, 12.29], [11.173, 14.063], [6.015, 15.16], [0.0, 15.532], [-6.015, 15.16], [-11.173, 14.063], [-15.709, 12.29], [-19.46, 9.92], [-22.268, 7.056], [-24.006, 3.799], [-24.594, 0.0], [-24.006, -3.619], [-22.268, -6.723], [-19.46, -9.452], [-15.709, -11.71], [-11.173, -13.399], [-6.015, -14.445], [0.0, -14.799], [6.015, -14.445], [11.173, -13.399], [15.709, -11.71], [19.46, -9.452], [22.268, -6.723], [24.006, -3.619]])
+    arm = round(circle(r: 15.6, center: [-39.0, -28.0]) + polygon([[-11.0, -15.2], [-26.219, -36.945], [-39.0, -28.0], [-49.766, -16.711], [-27.0, 5.0]]), 6)
+    outline = base + arm }
+  floor = extrude(floor_plan, 2.5)
+  sketch holes_plan on xy(30) { cable = circle(r: 6.2, center: [6.2, -2.5])
+    screws = repeat(circle(d: 2.8), at: [[11.24, 11.24], [-11.24, 11.24], [-11.24, -11.24], [11.24, -11.24]])
+    pivot = circle(d: 9.1, center: [-39.0, -28.0]) }
+  holes = cut(holes_plan)
+  // 엄지 회전 모터와 새끼 벌림 모터 사이 벽
+  sketch wall_plan on xy(12.7) { outline = rect(1.6, 17, center: [6.5, -3.5]) }
+  wall = extrude(wall_plan, 18.2)
+  sketch back_plan on xy(12.7) { outline = rect(18, 1.3, center: [-1, 15.2]) + rect(2.0, 8, center: [6.3, 11.8]) }
+  back = extrude(back_plan, 17)
+  sketch back2_plan on xy(12.7) { outline = rect(16, 1.3, center: [-2, 15.2]) }
+  back2 = extrude(back2_plan, 24)
+  // 위쪽 뼈대와 이어지는 기둥
+  sketch mast_plan on xy(35.6) { outline = rect(5.6, 6.8, center: [0, 12.45]) }
+  mast = extrude(mast_plan, 13.4)
+  sketch block_plan on xy(12.7) { outline = rect(17, 11, center: [-19.6, -3.5]) }
+  block = extrude(block_plan, 2.15)
+  // 회전 막대가 지나는 길
+  sketch way_plan on xy(17.2) { outline = polygon([[-48.0, -40.0], [-9.0, -16.0], [5.0, -10.0], [5.0, 14.4], [-18.0, 14.4], [-40.0, 6.0]]) }
+  way = cut(way_plan, depth: 3.88)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

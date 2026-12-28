@@ -1,0 +1,20 @@
+partdown 2
+part "손목 앞뒤 축 핀" {
+  material "4340 steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
+  color "#8C9196"
+  made by grind then heat_treat
+  // 앞뒤 축 핀 두 개. 바깥은 머리가, 안쪽은 멈춤 고리(DIN 6799-4)가 막아서 빠지지 않습니다
+  sketch pin_a_plan on yz(4.3) { outline = circle(r: 2.48, center: [0, 770]) }
+  pin_a = extrude(pin_a_plan, 8.1)
+  sketch head_a_plan on yz(12.32) { outline = circle(r: 3.5, center: [0, 770]) }
+  head_a = extrude(head_a_plan, 0.88)
+  sketch clip_a_plan on yz(7.55) { outline = circle(r: 4, center: [0, 770]) }
+  clip_a = extrude(clip_a_plan, 0.6)
+  sketch pin_b_plan on yz(-12.4) { outline = circle(r: 2.48, center: [0, 770]) }
+  pin_b = extrude(pin_b_plan, 8.1)
+  sketch head_b_plan on yz(-13.2) { outline = circle(r: 3.5, center: [0, 770]) }
+  head_b = extrude(head_b_plan, 0.88)
+  sketch clip_b_plan on yz(-8.15) { outline = circle(r: 4, center: [0, 770]) }
+  clip_b = extrude(clip_b_plan, 0.6)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
+}

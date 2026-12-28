@@ -1,0 +1,23 @@
+partdown 2
+part "W 하우징" {
+  material "7075-T6"
+  color "#5E6368"
+  made by turn then machine then coat
+  // 바닥에 베어링, 위에 고정자가 들어가는 한 덩어리 통. 바깥 지름 25 mm
+  sketch tube_plan on xy(0) { outline = circle(r: 12.5, center: [0, 0]) }
+  tube = extrude(tube_plan, 46.4)
+  sketch bore_floor_plan on xy(3.5) { outline = circle(r: 8, center: [0, 0]) }
+  bore_floor = cut(bore_floor_plan, depth: 3.5)
+  sketch bore_bearing_plan on xy(13.6) { outline = circle(r: 10.5, center: [0, 0]) }
+  bore_bearing = cut(bore_bearing_plan, depth: 10.1)
+  sketch bore_ring_plan on xy(15.4) { outline = circle(r: 11, center: [0, 0]) }
+  bore_ring = cut(bore_ring_plan, depth: 1.85)
+  sketch bore_stator_plan on xy(46.4) { outline = circle(r: 11.5, center: [0, 0]) }
+  bore_stator = cut(bore_stator_plan, depth: 31.05)
+  sketch mount_plan on xy(3.5) { outline = circle(r: 1.05, center: [7.071, 7.071]) + circle(r: 1.05, center: [7.071, -7.071]) + circle(r: 1.05, center: [-7.071, 7.071]) + circle(r: 1.05, center: [-7.071, -7.071]) }
+  mount = cut(mount_plan, depth: 3.5)
+  // why: 바닥의 턱에 강철 멈춤판이 걸립니다. 피스톤이 끝까지 올라오면 돌지 않는 하우징이 먼저 받습니다
+  sketch stop_seat_plan on xy(1.4) { outline = circle(r: 8.45, center: [0, 0]) }
+  stop_seat = cut(stop_seat_plan, depth: 1.4)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

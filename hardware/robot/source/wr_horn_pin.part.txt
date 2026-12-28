@@ -1,0 +1,14 @@
+partdown 2
+part "손목 연결봉 핀 5" {
+  material "4340 steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
+  color "#8C9196"
+  made by grind then heat_treat
+  // 연결봉 핀. 양 끝을 멈춤 고리로 막고, 뿔과 공 사이에 고리를 둡니다
+  sketch pin_plan on yz(-14.4) { outline = circle(r: 2.48, center: [12.951, -1.133]) }
+  pin = extrude(pin_plan, 28.8)
+  sketch groove_a_plan on yz(13.8) { outline = circle(r: 4, center: [12.951, -1.133]) - circle(r: 2, center: [12.951, -1.133]) }
+  groove_a = cut(groove_a_plan, depth: 0.6)
+  sketch groove_b_plan on yz(-13.2) { outline = circle(r: 4, center: [12.951, -1.133]) - circle(r: 2, center: [12.951, -1.133]) }
+  groove_b = cut(groove_b_plan, depth: 0.6)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
+}

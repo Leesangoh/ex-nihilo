@@ -1,0 +1,21 @@
+partdown 3
+part "손목 나사봉 6x1" {
+  material "100Cr6 bearing steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1700 MPa)
+  color "#8C9196"
+  made by grind then heat_treat
+  // 볼 나사 6x1. 돌지 않고 위아래로만 움직입니다. 아래 끝은 피스톤에 꽂혀 핀으로 잠깁니다
+  sketch thread_plan on xy(13 mm) { outline = circle(r: 2.95 mm, center: [0, 0]) }
+  thread = extrude(thread_plan, 38.6 mm)
+  sketch end__plan on xy(6.9 mm) { outline = circle(r: 2.45 mm, center: [0, 0]) }
+  end_ = extrude(end__plan, 6.2 mm)
+  sketch key_hole_plan on place(origin: [0, -3 mm, 9.8 mm], z: [0, -1, 0], x: [1, 0, 0]) { outline = circle(r: 1.5 mm, center: [0, 0]) }
+  key_hole = cut(key_hole_plan, depth: 6 mm)
+  // rough: 나선 홈은 1 mm 간격 고리 홈으로 그렸습니다
+  sketch groove_plan on xz { outline = circle(r: 0.42 mm, center: [3.1 mm, 14.73 mm]) + circle(r: 0.42 mm, center: [3.1 mm, 15.73 mm]) + circle(r: 0.42 mm, center: [3.1 mm, 16.73 mm]) + circle(r: 0.42 mm, center: [3.1 mm, 17.73 mm]) + circle(r: 0.42 mm, center: [3.1 mm, 18.73 mm]) + circle(r: 0.42 mm, center: [3.1 mm, 19.73 mm]) + circle(r: 0.42 mm, center: [3.1 mm, 20.73 mm]) + circle(r: 0.42 mm, center: [3.1 mm, 21.73 mm]) + circle(r: 0.42 mm, center: [3.1 mm, 22.73 mm]) + circle(r: 0.42 mm, center: [3.1 mm, 23.73 mm]) + circle(r: 0.42 mm, center: [3.1 mm, 24.73 mm]) + circle(r: 0.42 mm, center: [3.1 mm, 25.73 mm]) + circle(r: 0.42 mm, center: [3.1 mm, 26.73 mm]) + circle(r: 0.42 mm, center: [3.1 mm, 27.73 mm]) + circle(r: 0.42 mm, center: [3.1 mm, 28.73 mm]) + circle(r: 0.42 mm, center: [3.1 mm, 29.73 mm]) + circle(r: 0.42 mm, center: [3.1 mm, 30.73 mm]) + circle(r: 0.42 mm, center: [3.1 mm, 31.73 mm]) + circle(r: 0.42 mm, center: [3.1 mm, 32.73 mm]) + circle(r: 0.42 mm, center: [3.1 mm, 33.73 mm]) + circle(r: 0.42 mm, center: [3.1 mm, 34.73 mm]) + circle(r: 0.42 mm, center: [3.1 mm, 35.73 mm]) + circle(r: 0.42 mm, center: [3.1 mm, 36.73 mm]) + circle(r: 0.42 mm, center: [3.1 mm, 37.73 mm]) + circle(r: 0.42 mm, center: [3.1 mm, 38.73 mm]) + circle(r: 0.42 mm, center: [3.1 mm, 39.73 mm]) + circle(r: 0.42 mm, center: [3.1 mm, 40.73 mm]) + circle(r: 0.42 mm, center: [3.1 mm, 41.73 mm]) + circle(r: 0.42 mm, center: [3.1 mm, 42.73 mm]) + circle(r: 0.42 mm, center: [3.1 mm, 43.73 mm]) + circle(r: 0.42 mm, center: [3.1 mm, 44.73 mm]) + circle(r: 0.42 mm, center: [3.1 mm, 45.73 mm]) + circle(r: 0.42 mm, center: [3.1 mm, 46.73 mm]) + circle(r: 0.42 mm, center: [3.1 mm, 47.73 mm]) + circle(r: 0.42 mm, center: [3.1 mm, 48.73 mm]) + circle(r: 0.42 mm, center: [3.1 mm, 49.73 mm]) + circle(r: 0.42 mm, center: [3.1 mm, 50.73 mm]) }
+  grooves = cut(groove_plan, axis: y)
+  // 나사가 끝까지 나갔을 때 멈춤 고리를 붙잡는 위쪽 목
+  // why: 멈춤이 없으면 나사봉이 허용 범위를 5 mm 넘어 나갈 때 볼에서 빠지고, 들고 있던 손목이 떨어진다
+  sketch neck_plan on thread.end { neck = circle(r: 2 mm) }
+  neck = extrude(neck_plan, 10.4 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
+}

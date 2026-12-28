@@ -1,0 +1,36 @@
+partdown 2
+part "사타구니 천" {
+  material "TPU" (density: 0.0012 g/mm3)
+  color "#383B3F"
+  mass 8 g
+  made by injection_mold then "knit cover"
+  or made by print, material "TPU" (density: 0.0012 g/mm3)
+  // 허벅지 안쪽 위를 메우는 천
+  let fill_s = [822, 806, 790, 777, 764.2]
+  let fill_w = [44.79, 47.31, 49.24, 50.75, 52.45]
+  let fill_f = [61.02, 63.05, 64.49, 65.38, 66.13]
+  let fill_b = [87.94, 87.86, 87.14, 86.17, 84.98]
+  let fill_q = [0.13, 0.16, 0.18, 0.2, 0.21]
+  let fill_t = [0, 11.25, 22.5, 33.75, 45, 56.25, 67.5, 78.75, 90, 101.25, 112.5, 123.75, 135, 146.25, 157.5, 168.75, 180, 191.25, 202.5, 213.75, 225, 236.25, 247.5, 258.75, 270, 281.25, 292.5, 303.75, 315, 326.25, 337.5, 348.75, 360]
+  let fill_x = [96.09, 94.88, 94.06, 93.57, 93.16]
+  let fill_curves = plot(i, from: 0, to: 4, count: 5, at: plot(j, from: 0, to: 32, count: 33, at: [fill_x[i] + (fill_w[i] - 0.8) * cos(fill_t[j] * 1 deg) * (1 + fill_q[i] * sin(fill_t[j] * 1 deg) * sin(fill_t[j] * 1 deg)), (max(0, sin(fill_t[j] * 1 deg)) * (fill_b[i] - 0.8) + min(0, sin(fill_t[j] * 1 deg)) * (fill_f[i] - 0.8)) * (1 + fill_q[i] * cos(fill_t[j] * 1 deg) * cos(fill_t[j] * 1 deg)), fill_s[i]]))
+  fill = sew([fill_curves])
+  // 골반 옆 좁은 자리만 남깁니다
+  sketch spot_plan on xz { outline = path([47.6, 764.2], line([51.6, 764.2]), line([64.6, 786]), line([57.6, 818]), line([47.6, 818])) }
+  spot = cut(spot_plan, outside: true)
+  sketch seat_room_plan on xz(-13.2) { outline = polygon([[40, 760], [120, 760], [120, 830], [40, 830]]) }
+  seat_room = cut(seat_room_plan, depth: 116.8)
+  sketch link_room_plan on yz(60) { outline = circle(r: 31, center: [18, 830]) }
+  link_room = cut(link_room_plan, depth: 13.3)
+  sketch fill_arm_room_plan on yz(55) { outline = circle(r: 51.5, center: [0, 830]) }
+  fill_arm_room = cut(fill_arm_room_plan, depth: 9)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
+  // 골반 모터 앞 고리 자리
+  sketch motor_ring_room_plan on yz(48.7) { outline = circle(r: 70.8, center: [0, 830]) }
+  motor_ring_room = cut(motor_ring_room_plan, depth: 4.7)
+  sketch crumb_plan on yz(51.5) { outline = rect(12, 30, center: [9.5, 775]) }
+  crumb = cut(crumb_plan, depth: 4.5)
+  // 다리 회전 통 자리
+  sketch tube_room_plan on xy(787) { outline = circle(r: 43.6, center: [92, 0]) }
+  tube_room = cut(tube_room_plan, depth: 37)
+}

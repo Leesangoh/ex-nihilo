@@ -1,0 +1,6 @@
+*.step linguist-vendored
+*.part.txt linguist-documentation
+*.wasm binary
+*.npz binary
+*.pt binary
+*.bin binary

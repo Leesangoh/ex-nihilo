@@ -1,0 +1,37 @@
+partdown 3
+part "XS 구동 회로 기판" {
+  material "FR4 board" (density: 0.0019 g/mm3)
+  color "#2e6b4f"
+  bought
+  designation "XS 맞춤 FOC 구동 기판, 규격은 부품표. 전원선은 +x 쪽 빨강이 플러스, 선 끝은 극이 정해진 커넥터"
+  // 회전자 앞쪽의 고리 모양 기판. 하우징과 닿는 곳은 나사 4개뿐이고, 구리 배선은 모든 금속에서 1 mm 넘게 떨어진다
+  // why: 전원 단자가 하우징에 닿으면 배터리가 합선된다
+  sketch pcb_plan on xy(42.9 mm) {
+    bosses = turn(spin(circle(r: 2.6 mm, center: [20.9 mm, 0]), count: 6), 15 deg)
+    outline = circle(r: 20.4 mm) - circle(r: 13.7 mm) - bosses - (rect(11.9 mm, 9 mm, center: [0, -20.8 mm]) - circle(r: 19.25 mm))
+  }
+  pcb = extrude(pcb_plan, 1.4 mm)
+  screws_a = hole(pcb.bottom, at: ring(center: [0, 0], d: 34 mm, count: 2, start: 30 deg), d: 1.8 mm, countersink_d: 3.208 mm)
+  screws_b = hole(pcb.bottom, at: ring(center: [0, 0], d: 34 mm, count: 2, start: 150 deg), d: 1.8 mm, countersink_d: 3.208 mm)
+  // 전력 스위치 6개는 절연 방열 시트를 거쳐 앞판으로 열을 뺀다
+  sketch fet_plan on pcb.top { fets = turn(rect(2 mm, 2 mm, center: [16.6 mm, 0]), 0 deg) + turn(rect(2 mm, 2 mm, center: [16.6 mm, 0]), 60 deg) + turn(rect(2 mm, 2 mm, center: [16.6 mm, 0]), 120 deg) + turn(rect(2 mm, 2 mm, center: [16.6 mm, 0]), 180 deg) + turn(rect(2 mm, 2 mm, center: [16.6 mm, 0]), 240 deg) + turn(rect(2 mm, 2 mm, center: [16.6 mm, 0]), 300 deg) }
+  fets = extrude(fet_plan, 1 mm)
+  sketch cap_plan on pcb.top { caps = turn(rect(1.6 mm, 1.6 mm, center: [18.3 mm, 0]), 45 deg) + turn(rect(1.6 mm, 1.6 mm, center: [18.3 mm, 0]), 105 deg) + turn(rect(1.6 mm, 1.6 mm, center: [18.3 mm, 0]), 165 deg) + turn(rect(1.6 mm, 1.6 mm, center: [18.3 mm, 0]), 225 deg) + turn(rect(1.6 mm, 1.6 mm, center: [18.3 mm, 0]), 345 deg) }
+  caps = extrude(cap_plan, 1.6 mm)
+  // 하우징 온도를 재는 센서. 방열 시트에 눌려 닿는다
+  sketch case_plan on pcb.top { case_sensor = turn(rect(1.6 mm, 0.8 mm, center: [15.3 mm, 0]), 135 deg) }
+  case_sensor = extrude(case_plan, 1 mm)
+  // 뒷면: 모터 각도 칩과 권선 단자 3개
+  sketch chip_plan on pcb.bottom { encoder = turn(rect(1.4 mm, 1.4 mm, center: [19.25 mm, 0]), -45 deg) }
+  encoder = extrude(chip_plan, 0.9 mm)
+  sketch phase_plan on pcb.bottom { phases = turn(spin(rect(2 mm, 1.8 mm, center: [15.3 mm, 0]), count: 3), 60 deg) }
+  phases = extrude(phase_plan, 0.35 mm)
+  color fets.end "#1f2226"
+  color caps.end "#b79a5a"
+  color case_sensor.end "#d8b04a"
+  color encoder.end "#1f2226"
+  color phases.end "#c0642c"
+  frame seats_a = spin(place(origin: [14.7224 mm, 8.5 mm, 42.9 mm], z: [0, 0, -1]), count: 2, about: z)
+  frame seats_b = spin(place(origin: [-14.7224 mm, 8.5 mm, 42.9 mm], z: [0, 0, -1]), count: 2, about: z)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

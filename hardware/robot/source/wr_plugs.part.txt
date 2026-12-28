@@ -1,0 +1,21 @@
+partdown 2
+part "아래팔 나사 마개" {
+  material "TPU" (density: 0.0012 g/mm3)
+  color "#383B3F"
+  made by injection_mold
+  or made by print, material "TPU" (density: 0.0012 g/mm3)
+  // 아래팔 벽 나사 구멍을 겉면과 나란히 막는 마개
+  sketch plug_0_plan on place(origin: [33.66, 0, 929.05], z: [1, 0, 0], x: [0, 0, 1]) { outline = circle(r: 2.95, center: [0, 0]) }
+  plug_0 = extrude(plug_0_plan, 1.6)
+  sketch plug_1_plan on place(origin: [16.972, 29.396, 929.05], z: [0.5, 0.866, 0], x: [0, 0, 1]) { outline = circle(r: 2.95, center: [0, 0]) }
+  plug_1 = extrude(plug_1_plan, 1.6)
+  sketch plug_2_plan on place(origin: [-16.646, 28.832, 929.05], z: [-0.5, 0.866, 0], x: [0, 0, 1]) { outline = circle(r: 2.95, center: [0, 0]) }
+  plug_2 = extrude(plug_2_plan, 1.6)
+  sketch plug_3_plan on place(origin: [-32.9, 0, 929.05], z: [-1, 0, 0], x: [0, 0, 1]) { outline = circle(r: 2.95, center: [0, 0]) }
+  plug_3 = extrude(plug_3_plan, 0.764)
+  sketch plug_4_plan on place(origin: [-16.515, -28.605, 929.05], z: [-0.5, -0.866, 0], x: [0, 0, 1]) { outline = circle(r: 2.95, center: [0, 0]) }
+  plug_4 = extrude(plug_4_plan, 1.6)
+  sketch plug_5_plan on place(origin: [16.836, -29.16, 929.05], z: [0.5, -0.866, 0], x: [0, 0, 1]) { outline = circle(r: 2.95, center: [0, 0]) }
+  plug_5 = extrude(plug_5_plan, 1.6)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
+}

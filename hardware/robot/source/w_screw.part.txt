@@ -1,0 +1,14 @@
+partdown 2
+part "손목 나사봉 6x1" {
+  material "100Cr6 bearing steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1700 MPa)
+  color "#8C9196"
+  made by grind then heat_treat
+  // 볼 나사 6x1. 돌지 않고 위아래로만 움직입니다. 아래 끝은 피스톤에 꽂혀 핀으로 잠깁니다
+  sketch thread_plan on xy(13) { outline = circle(r: 2.95, center: [0, 0]) }
+  thread = extrude(thread_plan, 38.2)
+  sketch end__plan on xy(6.9) { outline = circle(r: 2.45, center: [0, 0]) }
+  end_ = extrude(end__plan, 6.2)
+  sketch key_hole_plan on place(origin: [0, -3, 9.8], z: [0, -1, 0], x: [1, 0, 0]) { outline = circle(r: 1.5, center: [0, 0]) }
+  key_hole = cut(key_hole_plan, depth: 6)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
+}

@@ -1,0 +1,20 @@
+partdown 2
+part "M 1단 캐리어와 2단 태양 기어 25T" {
+  material "18CrNiMo7-6 case-hardened" (density: 0.00785 g/mm3, modulus: 207000 MPa, yield: 1000 MPa)
+  color "#9aa0a8"
+  made by machine then heat_treat then grind
+  or made by "power skiving" then heat_treat
+  // 1단 유성 기어의 핀과 2단 태양 기어가 한 덩어리
+  sketch plate_plan on xy(17.3) { plate = round(circle(r: 7.75) + spin(slot(from: [0, 0], to: [12.5, 0], width: 8.6), count: 4), 1.5) }
+  plate = extrude(plate_plan, 2.5)
+  sketch pin_plan on xy(8.7) { pins = spin(circle(d: 5, center: [12.5, 0]), count: 4) }
+  pins = extrude(pin_plan, 11)
+  sketch sun_plan on xy(19.5) { sun = gear(25, module: 0.5, turn: 0 deg, arcs: true) }
+  sun = extrude(sun_plan, 29.7)
+  sketch nose_plan on xy(48.1) { nose = circle(r: 2.5) }
+  nose = extrude(nose_plan, 4.2)
+  // 회전자 끝이 들어오는 자리
+  sketch pocket_plan on plate.bottom { pocket = circle(r: 4) }
+  pocket = cut(pocket_plan, depth: 3.15)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

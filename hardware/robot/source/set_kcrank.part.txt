@@ -1,0 +1,21 @@
+partdown 2
+part "무릎 크랭크 볼트 2개와 핀 4개" {
+  material "alloy steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
+  color "#5C6066"
+  mass 18.7 g
+  bought
+  designation "ISO 4762 M6x14 12.9, 2 pcs + ISO 8734 5x10 pins, 4 pcs"
+  sketch half_0_plan on place(origin: [-18.013, 22.727, 5.5], z: [0.783693, 0.621148, 0], x: [-0.621148, 0.783693, 0]) { half = polygon([[0, 6], [5, 6], [5, 0], [3, 0], [3, -14], [0, -14]]) }
+  one_0 = revolve(half_0_plan, axis: y, at: 0)
+  sketch half_1_plan on place(origin: [-28.808, 3.333, 5.5], z: [0.114937, 0.993373, 0], x: [-0.993373, 0.114937, 0]) { half = polygon([[0, 6], [5, 6], [5, 0], [3, 0], [3, -14], [0, -14]]) }
+  one_1 = revolve(half_1_plan, axis: y, at: 0)
+  sketch half_2_plan on place(origin: [27.89, 7.945, 2.6], z: [0.273959, -0.961741, 0], x: [0.961741, 0.273959, 0]) { half = polygon([[0, 0], [2.5, 0], [2.5, -10], [0, -10]]) }
+  one_2 = revolve(half_2_plan, axis: y, at: 0)
+  sketch half_3_plan on place(origin: [-7.945, 27.89, 3.3], z: [0.961741, 0.273959, 0], x: [-0.273959, 0.961741, 0]) { half = polygon([[0, 0], [2.5, 0], [2.5, -10], [0, -10]]) }
+  one_3 = revolve(half_3_plan, axis: y, at: 0)
+  sketch half_4_plan on place(origin: [-27.89, -7.945, 3.3], z: [-0.273959, 0.961741, 0], x: [-0.961741, -0.273959, 0]) { half = polygon([[0, 0], [2.5, 0], [2.5, -10], [0, -10]]) }
+  one_4 = revolve(half_4_plan, axis: y, at: 0)
+  sketch half_5_plan on place(origin: [7.945, -27.89, 2.6], z: [-0.961741, -0.273959, 0], x: [0.273959, -0.961741, 0]) { half = polygon([[0, 0], [2.5, 0], [2.5, -10], [0, -10]]) }
+  one_5 = revolve(half_5_plan, axis: y, at: 0)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

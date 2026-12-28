@@ -1,0 +1,31 @@
+partdown 2
+part "고관절 모터 뒤 지지 고리" {
+  material "7075-T6"
+  color "#383B3F"
+  made by turn then machine
+  // 모터를 넣은 뒤 몸통과 통 사이에 끼웁니다. 앞뒤 두 곳에서 모터를 잡아 기우는 힘을 받습니다
+  frame roll = place(origin: [92, 0, 830], z: [0, -1, 0], x: [0, 0, 1])
+  sketch sleeve_plan on xz(-60.2) { outline = circle(r: 42.25, center: [92, 830]) }
+  sleeve = extrude(sleeve_plan, 14.2)
+  sketch flange_plan on xz(-62.5) { outline = circle(r: 49, center: [92, 830]) }
+  flange = extrude(flange_plan, 2.45)
+  sketch can_bore_plan on xz(-40) { outline = circle(r: 40.35, center: [92, 830]) }
+  can_bore = cut(can_bore_plan, depth: 30)
+  sketch cable_plan on xz(-40) { outline = rect(15.2, 20, center: [92, 875]) }
+  cable = cut(cable_plan, depth: 30)
+  sketch side_plan on yz(48.7) { outline = rect(200, 200, center: [50, 830]) }
+  side = cut(side_plan, depth: 28.7)
+  sketch holes_0_plan on place(origin: [133.69, 62.5, 849.44], z: [0, 0, 1], x: [1, 0, 0]) { half = polygon([[0, 0.2], [3.3, 0.2], [3.2, 0], [1.7, -1.5], [1.7, -4], [0, -4]]) }
+  holes_0 = cut(holes_0_plan, axis: y, at: 0)
+  sketch holes_1_plan on place(origin: [111.44, 62.5, 871.69], z: [0, 0, 1], x: [1, 0, 0]) { half = polygon([[0, 0.2], [3.3, 0.2], [3.2, 0], [1.7, -1.5], [1.7, -4], [0, -4]]) }
+  holes_1 = cut(holes_1_plan, axis: y, at: 0)
+  sketch holes_2_plan on place(origin: [72.56, 62.5, 871.69], z: [0, 0, 1], x: [1, 0, 0]) { half = polygon([[0, 0.2], [3.3, 0.2], [3.2, 0], [1.7, -1.5], [1.7, -4], [0, -4]]) }
+  holes_2 = cut(holes_2_plan, axis: y, at: 0)
+  sketch holes_3_plan on place(origin: [50.31, 62.5, 849.44], z: [0, 0, 1], x: [1, 0, 0]) { half = polygon([[0, 0.2], [3.3, 0.2], [3.2, 0], [1.7, -1.5], [1.7, -4], [0, -4]]) }
+  holes_3 = cut(holes_3_plan, axis: y, at: 0)
+  sketch holes_4_plan on place(origin: [54.319, 62.5, 803.615], z: [0, 0, 1], x: [1, 0, 0]) { half = polygon([[0, 0.2], [3.3, 0.2], [3.2, 0], [1.7, -1.5], [1.7, -4], [0, -4]]) }
+  holes_4 = cut(holes_4_plan, axis: y, at: 0)
+  sketch holes_5_plan on place(origin: [129.681, 62.5, 803.615], z: [0, 0, 1], x: [1, 0, 0]) { half = polygon([[0, 0.2], [3.3, 0.2], [3.2, 0], [1.7, -1.5], [1.7, -4], [0, -4]]) }
+  holes_5 = cut(holes_5_plan, axis: y, at: 0)
+  frame screws = place(origin: [92, 62.5, 830], z: [0, 1, 0], x: [1, 0, 0])
+}

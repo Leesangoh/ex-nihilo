@@ -1,0 +1,96 @@
+partdown 2
+part "고관절 앞 받침" {
+  material "7075-T6"
+  color "#383B3F"
+  made by machine then coat
+  or made by cast, material "6061-T6"
+  // 허벅지 맨 위 겉면
+  let body_s = [893, 882, 868, 850, 830, 810, 790, 764]
+  let body_w = [23.06, 28.11, 33.31, 38.5, 43.22, 46.76, 49.24, 52.48]
+  let body_f = [32.28, 39.66, 47.07, 54.5, 59.66, 62.61, 64.49, 66.14]
+  let body_b = [51.22, 64.56, 75.8, 84, 87.55, 87.95, 87.14, 84.96]
+  let body_q = [0.03, 0.04, 0.06, 0.08, 0.11, 0.15, 0.18, 0.21]
+  let body_t = [0, 11.25, 22.5, 33.75, 45, 56.25, 67.5, 78.75, 90, 101.25, 112.5, 123.75, 135, 146.25, 157.5, 168.75, 180, 191.25, 202.5, 213.75, 225, 236.25, 247.5, 258.75, 270, 281.25, 292.5, 303.75, 315, 326.25, 337.5, 348.75, 360]
+  let body_x = [106.3, 104.99, 102.59, 99.5, 96.88, 95.14, 94.06, 93.15]
+  let body_curves = plot(i, from: 0, to: 7, count: 8, at: plot(j, from: 0, to: 32, count: 33, at: [body_x[i] + (body_w[i] - 4.8) * cos(body_t[j] * 1 deg) * (1 + body_q[i] * sin(body_t[j] * 1 deg) * sin(body_t[j] * 1 deg)), (max(0, sin(body_t[j] * 1 deg)) * (body_b[i] - 4.8) + min(0, sin(body_t[j] * 1 deg)) * (body_f[i] - 4.8)) * (1 + body_q[i] * cos(body_t[j] * 1 deg) * cos(body_t[j] * 1 deg)), body_s[i]]))
+  body = sew([body_curves])
+  // 엉덩이 받침이 도는 자리
+  sketch rear_plan on xz(-12.6) { outline = polygon([[0, 760], [220, 760], [220, 960], [0, 960]]) }
+  rear = cut(rear_plan, depth: 117.4)
+  // 골반 액추에이터를 비켜 갑니다
+  sketch mouth_plan on xz(90) { outline = polygon([[86, 960], [86, 893], [75, 872], [61, 848], [58, 826], [65, 786], [52, 764], [10, 764], [10, 960]]) }
+  mouth = cut(mouth_plan, depth: 180)
+  // 좌우 액추에이터 출력에 붙는 축
+  sketch hub_plan on xz(-13.1) { outline = circle(r: 20, center: [92, 830]) }
+  hub = extrude(hub_plan, 5.1)
+  // 다리 회전 액추에이터 자리
+  // 전선 턱이 지나가는 홈
+  sketch cable_2_plan on xy(781) { outline = polygon([[84.4, 0], [99.6, 0], [99.6, 36.6], [84.4, 36.6]]) }
+  cable_2 = cut(cable_2_plan, depth: 17)
+  // 반대편을 잡는 팔이 도는 틈
+  sketch finger_way_plan on xz(47.4) { outline = polygon([[101.6, 847], [45.6, 879], [38, 872], [36, 800], [94.7, 811]]) }
+  finger_way = cut(finger_way_plan, depth: 18.4)
+  sketch finger_eye_plan on xz(47.4) { outline = circle(r: 19.4, center: [92, 830]) }
+  finger_eye = cut(finger_eye_plan, depth: 18.4)
+  // 반대편 축 구멍
+  sketch pin_hole_plan on xz(70) { outline = circle(r: 7.5, center: [92, 830]) }
+  pin_hole = cut(pin_hole_plan, depth: 50)
+  // 다리 회전 베어링 안쪽 고리가 앉는 목
+  sketch plate_way_back_plan on xy(785) { outline = polygon([[112, 15], [182, 15], [182, 45], [112, 45]]) - circle(r: 48.5, center: [92, 0]) }
+  plate_way_back = cut(plate_way_back_plan, depth: 25)
+  frame roll_pin = place(origin: [92, -40, 830], z: [0, -1, 0], x: [0, 0, 1])
+  frame yaw_bearing = place(origin: [92, 0, 750], z: [0, 0, 1], x: [0, -1, 0])
+  // 다리를 돌릴 때 갑옷판이 지나가는 자리
+  sketch plate_way_plan on xy(822) { outline = polygon([[88, -90], [182, -90], [182, 16], [88, 16]]) - circle(r: 50, center: [92, 0]) }
+  plate_way = cut(plate_way_plan, depth: 62)
+  sketch plate_way_up_plan on xy(856) { outline = polygon([[105, -90], [182, -90], [182, 16], [105, 16]]) - circle(r: 48, center: [92, 0]) }
+  plate_way_up = cut(plate_way_up_plan, depth: 35)
+  // 골반 통을 비켜 갑니다
+  sketch pelvis_room_plan on yz(56.6) { outline = circle(r: 70.5, center: [0, 830]) }
+  pelvis_room = cut(pelvis_room_plan, depth: 16.6)
+  frame roll = place(origin: [92, 0, 830], z: [0, -1, 0], x: [0, 0, 1])
+  frame yaw = place(origin: [92, 0, 740], z: [0, 0, 1], x: [0, -1, 0])
+  frame yaw_motor = place(origin: [92, 0, 757.3], z: [0, 0, -1], x: [-1, 0, 0])
+  frame yaw_motor_r = place(origin: [92, 0, 757.3], z: [0, 0, -1], x: [1, 0, 0])
+  // 좌우 모터를 잡는 고리를 비켜 갑니다
+  sketch lip_room_plan on xz(-9.8) { outline = circle(r: 45, center: [92, 830]) - circle(r: 31.2, center: [92, 830]) }
+  lip_room = cut(lip_room_plan, depth: 4.2)
+  // 좌우 모터 출력면에 닿는 턱
+  sketch out_boss_plan on xz(-13.3) { outline = circle(r: 31.2, center: [92, 830]) }
+  out_boss = extrude(out_boss_plan, 5.3)
+  // 출력 볼트 여섯 개와 맞춤 핀 네 개
+  sketch bolt_heads_plan on xz(62) { outline = repeat(circle(r: 3.8), at: [[84.346, 811.522], [99.654, 811.522], [110.478, 822.346], [110.478, 837.654], [99.654, 848.478], [84.346, 848.478]]) }
+  bolt_heads = cut(bolt_heads_plan, depth: 69.3)
+  sketch bolt_holes_plan on xz(-7) { outline = repeat(circle(r: 2.15), at: [[84.346, 811.522], [99.654, 811.522], [110.478, 822.346], [110.478, 837.654], [99.654, 848.478], [84.346, 848.478]]) }
+  bolt_holes = cut(bolt_holes_plan, depth: 7)
+  sketch pin_holes_plan on xz(-9.9) { outline = repeat(circle(r: 1.5), at: [[77.858, 815.858], [106.142, 815.858], [106.142, 844.142], [77.858, 844.142]]) }
+  pin_holes = cut(pin_holes_plan, depth: 4.1)
+  // 다리 회전 통이 끼워지는 고리
+  sketch tube_socket_plan on xy(764) { outline = (circle(r: 42.5, center: [92, 0]) - circle(r: 34, center: [92, 0])) & rect(80, 90, center: [100, 0]) }
+  tube_socket = extrude(tube_socket_plan, 21)
+  // 다리 회전 통 자리
+  sketch tube_bore_plan on xy(786.8) { outline = circle(r: 35.1, center: [92, 0]) }
+  tube_bore = cut(tube_bore_plan, depth: 26.8)
+  tube_taps = hole(tube_socket.bottom, at: [[67.06, 29.723], [110.215, 34.258], [127.165, 16.398], [129.478, -10.042], [114.255, -31.783], [88.618, -38.652], [64.564, -27.436]], thread: "M4", depth: 10)
+  frame m_out = place(origin: [92, 13.3, 830], z: [0, -1, 0], x: [-1, 0, 0])
+  frame m_out_r = place(origin: [92, 13.3, 830], z: [0, -1, 0], x: [1, 0, 0])
+  // 다리를 안으로 모을 때 골반 통을 비켜 갑니다
+  sketch tube_way_0_plan on place(origin: [49.12139, 0.00000, 823.97380], z: [0.99027, 0.00000, 0.13917], x: [0.00000, -1.00000, 0.00000]) { outline = circle(r: 71.2) }
+  tube_way_0 = cut(tube_way_0_plan, depth: 60)
+  // 고무 멈춤 자리
+  sketch cup_in_seat_plan on xz(19.30) { outline = polygon([[54.00, 811.00], [63.00, 811.00], [66.50, 789.00], [62.50, 789.00], [62.50, 783.50], [50.00, 783.50], [50.00, 790.00], [57.82, 790.00]]) }
+  cup_in_seat = cut(cup_in_seat_plan, depth: 26.60)
+  // 고무 멈춤 자리
+  sketch cup_out_seat_plan on xz(12.30) { outline = polygon([[62.00, 858.00], [78.00, 858.00], [88.00, 881.00], [74.00, 885.00]]) }
+  cup_out_seat = cut(cup_out_seat_plan, depth: 13.60)
+  // why: 고무 멈춤이 눌리는 1도 동안에도 골반 고리에 닿지 않게 더 깎습니다
+  sketch tube_way_1_plan on place(origin: [49.23274, 0.00000, 823.22633], z: [0.98769, 0.00000, 0.15643], x: [0.00000, -1.00000, 0.00000]) { outline = circle(r: 71.2) }
+  tube_way_1 = cut(tube_way_1_plan, depth: 60)
+  // 고무가 눌리는 동안 고관절 받침이 닿지 않게
+  sketch stop_room_a_plan on xz(27.00) { outline = polygon([[63.00, 779.00], [63.00, 785.60], [58.00, 785.60], [58.00, 779.00]]) }
+  stop_room_a = cut(stop_room_a_plan, depth: 54.00)
+  // 얇게 남는 조각을 없앰
+  sketch stop_room_g_plan on xy(777.00) { outline = polygon([[59.50, 4.00], [59.50, 13.40], [56.50, 13.40], [56.50, 4.00]]) }
+  stop_room_g = cut(stop_room_g_plan, depth: 14.00)
+  frame stop_fit = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
+}

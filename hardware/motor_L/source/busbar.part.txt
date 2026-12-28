@@ -1,0 +1,14 @@
+partdown 2
+part "구리 띠 단자" {
+  material "C110 copper" (density: 0.00894 g/mm3)
+  color "#b8693a"
+  made by laser
+  or made by stamp
+
+  // 기판에 납땜해서 바깥 볼트 단자까지 잇는 구리 띠
+  sketch plan on xy(5.65) { bar = rect(8, 24, center: [0, -57.9]) }
+  bar = extrude(plan, 1.5)
+  bolt = hole(bar.bottom, at: [0, 66.6], d: 4.2)
+  frame bolt_seat = place(origin: [0, -66.6, 4.15], z: [0, 0, -1])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

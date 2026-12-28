@@ -1,0 +1,29 @@
+partdown 2
+part "목 구리선" {
+  material "C110 copper" (density: 0.0089 g/mm3)
+  color "#BC7A40"
+  mass 3 g
+  made by form
+  or made by print(process: "SLM"), material "C18150 copper" (density: 0.00889 g/mm3)
+  // 가는 구리선
+  let line_s = [1383, 1382.2, 1381.4]
+  let line_w = [39.86, 40.1, 40.34]
+  let line_f = [39.14, 39.35, 39.57]
+  let line_b = [39.7, 39.92, 40.13]
+  let line_q = [0.02, 0.02, 0.02]
+  let line_t = [0, 11.25, 22.5, 33.75, 45, 56.25, 67.5, 78.75, 90, 101.25, 112.5, 123.75, 135, 146.25, 157.5, 168.75, 180, 191.25, 202.5, 213.75, 225, 236.25, 247.5, 258.75, 270, 281.25, 292.5, 303.75, 315, 326.25, 337.5, 348.75, 360]
+  let line_y = [-2.71, -2.57, -2.43]
+  let line_curves = plot(i, from: 0, to: 2, count: 3, at: plot(j, from: 0, to: 32, count: 33, at: [0 + (line_w[i] + 0.5) * cos(line_t[j] * 1 deg) * (1 + line_q[i] * sin(line_t[j] * 1 deg) * sin(line_t[j] * 1 deg)), line_y[i] + (max(0, sin(line_t[j] * 1 deg)) * (line_b[i] + 0.5) + min(0, sin(line_t[j] * 1 deg)) * (line_f[i] + 0.5)) * (1 + line_q[i] * cos(line_t[j] * 1 deg) * cos(line_t[j] * 1 deg)), line_s[i]]))
+  line = sew([line_curves])
+  // 안쪽을 비워 얇은 판으로 만듭니다
+  let line_in_s = [1385, 1382.2, 1379.5]
+  let line_in_w = [39.28, 40.1, 40.91]
+  let line_in_f = [38.62, 39.35, 40.08]
+  let line_in_b = [39.18, 39.92, 40.65]
+  let line_in_q = [0.02, 0.02, 0.02]
+  let line_in_t = [0, 11.25, 22.5, 33.75, 45, 56.25, 67.5, 78.75, 90, 101.25, 112.5, 123.75, 135, 146.25, 157.5, 168.75, 180, 191.25, 202.5, 213.75, 225, 236.25, 247.5, 258.75, 270, 281.25, 292.5, 303.75, 315, 326.25, 337.5, 348.75, 360]
+  let line_in_y = [-3.08, -2.57, -2.1]
+  let line_in_curves = plot(i, from: 0, to: 2, count: 3, at: plot(j, from: 0, to: 32, count: 33, at: [0 + (line_in_w[i] - 1) * cos(line_in_t[j] * 1 deg) * (1 + line_in_q[i] * sin(line_in_t[j] * 1 deg) * sin(line_in_t[j] * 1 deg)), line_in_y[i] + (max(0, sin(line_in_t[j] * 1 deg)) * (line_in_b[i] - 1) + min(0, sin(line_in_t[j] * 1 deg)) * (line_in_f[i] - 1)) * (1 + line_in_q[i] * cos(line_in_t[j] * 1 deg) * cos(line_in_t[j] * 1 deg)), line_in_s[i]]))
+  line_in = cut(sew: [line_in_curves])
+  frame neck = place(origin: [0, 0, 1380], z: [0, 0, 1], x: [0, -1, 0])
+}

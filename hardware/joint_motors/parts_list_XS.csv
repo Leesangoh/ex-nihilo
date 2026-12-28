@@ -1,0 +1,53 @@
+﻿id,이름,수량,재료,구분,규격 또는 공정,개당 g,합계 g
+front,XS 앞 하우징,1,7075-T6,제작,machine,31.2,31.2
+cup,XS 뒤 하우징,1,7075-T6,제작,machine,26.7,26.7
+ring,XS 링 기어 57T,1,18CrNiMo7-6 case-hardened,제작,"""wire EDM"" then heat_treat then grind",23.2,23.2
+ring_snap,XS 링 기어 멈춤 링,1,Spring steel,구매,"DIN 472형 멈춤 링, 구멍 17.6 x 1",0.61,0.61
+core_snap,XS 고정자 멈춤 링,1,Spring steel,구매,"DIN 471형 멈춤 링, 축 20.8 x 0.8",0.75,0.75
+stator,XS 고정자 철심 12슬롯,1,Silicon steel 0.2 mm,제작,"stamp then ""laminate stacking""",71.2,71.2
+coils,XS 권선,1,"Copper winding, class 200 wire",제작,"200 °C급 에나멜선(폴리이미드), 이 12개에 이마다 24회, 병렬 1. 감는 순서: 이웃한 이 두 개씩 A, B, C를 되풀이하고 짝 안에서는 감는 방향이 반대. 슬롯마다 0.15 mm 아라미드 또는 폴리이미드 절연지, 양 끝 절연판",17.5,17.5
+main_bearing,XS 크로스 롤러 베어링,1,100Cr6 bearing steel,구매,크로스 롤러 20 x 31 x 5 (IKO CRBT205A),13.7,13.7
+trim,XS 앞 고정 링과 멈춤,1,"42CrMo4 steel, hardened",제작,laser then heat_treat then grind,12.1,12.1
+bumpers,XS 멈춤 완충 조각,1,Polyurethane 95A,제작,"""water jet"" then glue",0.02,0.02
+bearing_rear,XS 볼 베어링,1,100Cr6 bearing steel,구매,MR84 (4 x 8 x 3),0.59,0.59
+out_sensor,XS 출력 각도 센서와 연결 필름,1,Polyimide and silicon,구매,"자기식 각도 센서 칩, 연성 기판",0.01,0.01
+board,XS 구동 회로 기판,1,FR4 board,구매,"맞춤 제작 고리 기판. 입력 40~58 V, 스위치와 콘덴서 100 V급, 스위치 6개(높이 1.0 mm), 상전류 최대값 7 A(3초). 제어 신호가 끊기거나 한계를 넘으면 권선 세 상을 서로 이어 천천히 내려오게 하는 것이 목표. 상마다 I2t 전류 제한. 모터 각도, 출력 각도, 권선 온도, 하우징 온도 입력, CAN-FD. 부품이 실제로 다 들어가는지는 배치해 보지 않음",1.8,1.8
+heat_sheet,XS 절연 방열 시트,1,Ceramic filled silicone,제작,"""die cutting""",0.64,0.64
+power_tabs,XS 전원 단자와 신호 단자,1,"C110 copper, tinned",제작,stamp,0.27,0.27
+cable_exit,XS 전선 출구 블록,1,"PA66-GF30, V-0",제작,injection_mold,0.58,0.58
+cable_cover,XS 전선 고정 덮개,1,"PA66-GF30, V-0",제작,injection_mold,0.23,0.23
+rotor,XS 회전자 축과 1단 태양 기어 15T,1,18CrNiMo7-6 case-hardened,제작,machine then heat_treat then grind,2.4,2.4
+bell,XS 회전자 원판,1,7075-T6,제작,machine,6.2,6.2
+iron,XS 자석 뒤쪽 철 링,1,1018 steel,제작,turn then grind,57.9,57.9
+magnets,XS 자석 14개,1,NdFeB N42SH,구매,"NdFeB N42SH 28.9 x 6.8 x 1.8 mm, 곡면",37.1,37.1
+motor_scale,XS 모터 각도 자석 고리,1,NdFeB N42SH,구매,"다극 자석 고리 40.2 x 36.8 x 1, 두 줄 눈금",1.5,1.5
+carrier1,XS 1단 캐리어와 2단 태양 기어 21T,1,18CrNiMo7-6 case-hardened,제작,"""wire EDM"" then heat_treat then grind",5.9,5.9
+carrier2,XS 출력 캐리어,1,18Ni300 maraging steel,제작,machine then heat_treat,27.6,27.6
+clamp,XS 출력 고정판과 멈춤 돌기,1,"42CrMo4 steel, hardened",제작,laser then heat_treat then grind,4.8,4.8
+out_scale,XS 출력 각도 자석 고리,1,NdFeB N42SH,구매,"다극 자석 고리 15.8 x 13.44 x 1.4, 두 줄 눈금",0.53,0.53
+planet1,XS 1단 유성 기어 21T,4,18CrNiMo7-6 case-hardened,제작,"""wire EDM"" then heat_treat then grind",0.76,3.04
+planet2,XS 2단 유성 기어 18T,3,18CrNiMo7-6 case-hardened,제작,"""wire EDM"" then heat_treat then grind",1.6,4.8
+pin2,XS 유성 핀,3,100Cr6 bearing steel,구매,"ISO 8734 2.5 x 27.4, DLC 코팅",1.1,3.3
+sensor,XS 권선 온도 센서,4,Glass and epoxy,구매,"이 0, 2, 4(세 상에 하나씩)에 130 °C PTC, 네 번째 자리에 PT1000",0.01,0.03
+ring_pins,고정 핀,4,100Cr6 bearing steel,구매,ISO 8734 1.5 x 22,0.3,1.2
+case_screws,육각 렌치 볼트,6,Alloy steel,구매,ISO 4762 M2 x 8,0.34,2.04
+trim_screws,접시머리 볼트,6,Alloy steel,구매,ISO 10642 M1.6 x 5,0.09,0.53
+hold_screws,접시머리 볼트,3,Alloy steel,구매,ISO 10642 M1.6 x 4,0.07,0.22
+bell_screws,접시머리 볼트,6,Alloy steel,구매,ISO 10642 M1.4 x 2.3,0.03,0.2
+board_screws_a,접시머리 볼트,2,Alloy steel,구매,ISO 10642 M1.6 x 3.5,0.06,0.13
+board_screws_b,접시머리 볼트,2,Alloy steel,구매,ISO 10642 M1.6 x 3.5,0.06,0.13
+cover_screws,접시머리 볼트,2,Alloy steel,구매,ISO 10642 M1.6 x 5,0.09,0.18
+slot_liner,슬롯 절연지,12,,구매,"두께 0.15 mm, 180 °C 이상. 권선과 철심 사이. 무게에 포함 안 됨",,
+case_temp,하우징 온도 센서,1,,구매,"기판 앞면, 방열 시트에 닿음. 60 °C에서 전류를 줄임",,
+hot_label,뜨거운 표면 표시,1,,구매,하우징 옆면에 붙임,,
+fuse,전원 퓨즈,1,,구매,배터리 쪽 전선 끝에 둠. 직류 58 V 이상. 최대 토크 때 배터리 전류 약 4 A를 3초 견디고 단락에는 끊기는지 제조사 곡선으로 확인할 것,,
+tvs,서지 흡수 다이오드,1,,구매,"대기 전압 58 V급, 최대 약 94 V에서 잡아 100 V급 부품보다 낮음",,
+power_wire,전원 선 2가닥,2,,구매,바깥지름 1.9 mm 이하 실리콘 선. 고정 덮개로 눌러 잡음,,
+signal_wire,신호 선,1,,구매,"바깥지름 1.5 mm 이하, 4심",,
+adhesive,고온 구조용 에폭시,1,,구매,"자석과 철 링, 고정 축 베어링용. 120 °C 이상",,
+magnet_jig,자석 조립 지그,1,,제작,자석 링을 통에 넣을 때 끌려가지 않게 밀어 넣는 나사식 지그. 손으로 끼우면 손가락을 다칠 수 있음,,
+retaining,끼움 고정제,1,,구매,"고정자와 링 기어, 핀용",,
+threadlock,나사 풀림 방지제,1,,구매,"중강도, 모든 나사",,
+grease,기어 그리스,1,,구매,고하중 합성 그리스. 무게에 포함 안 됨,,
+stops_240deg,240도 멈춤 세트 (선택),1,강철과 우레탄,제작,"어깨 앞뒤(M), 어깨 비틀기(S), 손목 비틀기(XS)에서 trim, clamp, bumpers 대신 씀. stops_240deg_M_S_XS.step",,
+total,합계 (그려진 부품만),,,,,,360.8

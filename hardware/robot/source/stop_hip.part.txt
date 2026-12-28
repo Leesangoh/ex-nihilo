@@ -1,0 +1,10 @@
+partdown 2
+part "고관절 뒤 고무 멈춤" {
+  material "polyurethane 95A" (density: 0.0012 g/mm3)
+  color "#D9822B"
+  made by mold then glue
+  // why: 고관절이 뒤로 25도를 넘으면 0.5도 뒤에 닿습니다. 모터 앞 고리의 턱에 붙입니다. 앞으로 드는 쪽은 자리가 없어 모터 속 멈춤을 씁니다
+  sketch hip_up_plan on yz(48.60) { outline = polygon([[10.42, 902.25], [15.56, 901.32], [20.42, 900.09], [8.53, 894.39], [9.57, 902.34]]) }
+  hip_up = extrude(hip_up_plan, 7.80)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
+}

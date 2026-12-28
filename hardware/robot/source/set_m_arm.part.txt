@@ -1,0 +1,33 @@
+partdown 2
+part "어깨 좌우 출력 볼트" {
+  material "alloy steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
+  color "#5C6066"
+  mass 22.8 g
+  bought
+  designation "ISO 4762 M4x16 12.9, 8 pcs + ISO 8734 3x9 pins, 4 pcs"
+  sketch half_0_plan on place(origin: [18.478, 7.654, 6], z: [0.382683, -0.923880, 0], x: [0.923880, 0.382683, 0]) { half = polygon([[0, 4], [3.5, 4], [3.5, 0], [2, 0], [2, -16], [0, -16]]) }
+  one_0 = revolve(half_0_plan, axis: y, at: 0)
+  sketch half_1_plan on place(origin: [7.654, 18.478, 6], z: [0.923880, -0.382683, 0], x: [0.382683, 0.923880, 0]) { half = polygon([[0, 4], [3.5, 4], [3.5, 0], [2, 0], [2, -16], [0, -16]]) }
+  one_1 = revolve(half_1_plan, axis: y, at: 0)
+  sketch half_2_plan on place(origin: [-7.654, 18.478, 6], z: [0.923880, 0.382683, 0], x: [-0.382683, 0.923880, 0]) { half = polygon([[0, 4], [3.5, 4], [3.5, 0], [2, 0], [2, -16], [0, -16]]) }
+  one_2 = revolve(half_2_plan, axis: y, at: 0)
+  sketch half_3_plan on place(origin: [-18.478, 7.654, 6], z: [0.382683, 0.923880, 0], x: [-0.923880, 0.382683, 0]) { half = polygon([[0, 4], [3.5, 4], [3.5, 0], [2, 0], [2, -16], [0, -16]]) }
+  one_3 = revolve(half_3_plan, axis: y, at: 0)
+  sketch half_4_plan on place(origin: [-18.478, -7.654, 6], z: [-0.382683, 0.923880, 0], x: [-0.923880, -0.382683, 0]) { half = polygon([[0, 4], [3.5, 4], [3.5, 0], [2, 0], [2, -16], [0, -16]]) }
+  one_4 = revolve(half_4_plan, axis: y, at: 0)
+  sketch half_5_plan on place(origin: [-7.654, -18.478, 6], z: [-0.923880, 0.382683, 0], x: [-0.382683, -0.923880, 0]) { half = polygon([[0, 4], [3.5, 4], [3.5, 0], [2, 0], [2, -16], [0, -16]]) }
+  one_5 = revolve(half_5_plan, axis: y, at: 0)
+  sketch half_6_plan on place(origin: [7.654, -18.478, 6], z: [-0.923880, -0.382683, 0], x: [0.382683, -0.923880, 0]) { half = polygon([[0, 4], [3.5, 4], [3.5, 0], [2, 0], [2, -16], [0, -16]]) }
+  one_6 = revolve(half_6_plan, axis: y, at: 0)
+  sketch half_7_plan on place(origin: [18.478, -7.654, 6], z: [-0.382683, -0.923880, 0], x: [0.923880, -0.382683, 0]) { half = polygon([[0, 4], [3.5, 4], [3.5, 0], [2, 0], [2, -16], [0, -16]]) }
+  one_7 = revolve(half_7_plan, axis: y, at: 0)
+  sketch half_8_plan on place(origin: [14.142, 14.142, 3.2], z: [0.707107, -0.707107, 0], x: [0.707107, 0.707107, 0]) { half = polygon([[0, 0], [1.5, 0], [1.5, -9], [0, -9]]) }
+  one_8 = revolve(half_8_plan, axis: y, at: 0)
+  sketch half_9_plan on place(origin: [-14.142, 14.142, 3.2], z: [0.707107, 0.707107, 0], x: [-0.707107, 0.707107, 0]) { half = polygon([[0, 0], [1.5, 0], [1.5, -9], [0, -9]]) }
+  one_9 = revolve(half_9_plan, axis: y, at: 0)
+  sketch half_10_plan on place(origin: [-14.142, -14.142, 3.2], z: [-0.707107, 0.707107, 0], x: [-0.707107, -0.707107, 0]) { half = polygon([[0, 0], [1.5, 0], [1.5, -9], [0, -9]]) }
+  one_10 = revolve(half_10_plan, axis: y, at: 0)
+  sketch half_11_plan on place(origin: [14.142, -14.142, 3.2], z: [-0.707107, -0.707107, 0], x: [0.707107, -0.707107, 0]) { half = polygon([[0, 0], [1.5, 0], [1.5, -9], [0, -9]]) }
+  one_11 = revolve(half_11_plan, axis: y, at: 0)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

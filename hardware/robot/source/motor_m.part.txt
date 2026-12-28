@@ -1,0 +1,29 @@
+partdown 2
+part "관절 액추에이터 M" {
+  material "7075-T6"
+  color "#5E6368"
+  mass 1400 g
+  bought
+  designation "관절 액추에이터 M"
+  param turn = 0 deg in -180..180 deg "출력면이 돌아간 각도"
+  // why: 속 부품은 관절 액추에이터 설계에 따로 있고, 여기서는 바깥 모양과 무게만 씁니다
+  // 몸통, 실제로 그린 유닛의 바깥 크기와 같습니다
+  sketch can_plan on xy(-32.0) { outline = circle(d: 80.6) }
+  can = extrude(can_plan, 63)
+  soft = fillet(edges(can.bottom, can.sides), 3)
+  // 고정하는 앞 테두리
+  sketch rim_plan on xy(23.0) { outline = circle(d: 84) }
+  rim = extrude(rim_plan, 9)
+  // 도는 출력면과 테두리 사이의 틈
+  sketch gap_plan on xy(32.0) { outline = circle(d: 64.8) - circle(d: 63.8) }
+  gap = cut(gap_plan, depth: 1.2)
+  mount_holes = hole(rim.top, at: ring(center: [0, 0], d: 75.8, count: 6, start: 15 deg), d: 3.36, depth: 9)
+  mount_pins = hole(rim.top, at: ring(center: [0, 0], d: 73.6, count: 2, start: 30 deg), d: 3, depth: 7.2)  // 위치 핀 자리
+  link_holes = hole(rim.top, at: ring(center: [0, 0], d: 40, count: 8, start: 22.5 deg + turn), d: 3.36, depth: 8)
+  bore = hole(rim.top, at: [0, 0], d: 30, depth: 12)
+  // 전선이 나가는 턱, 실제 유닛의 전선 고정대는 10.7 mm까지 나와서 몸에 맞는 짧은 형이 필요합니다
+  sketch cable_plan on xy(15.0) { outline = rect(13, 14, center: [0, -36.8]) }
+  cable = extrude(cable_plan, 7.6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  link_pins = hole(rim.top, at: ring(center: [0, 0], d: 40, count: 4, start: 45 deg + turn), d: 3, depth: 6.2)  // 토크를 받는 핀 자리
+}

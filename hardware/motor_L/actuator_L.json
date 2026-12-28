@@ -1,0 +1,131 @@
+{
+ "name": "L",
+ "joint_use": [
+  "knee",
+  "hip"
+ ],
+ "all_figures_are": "calculated estimates, nothing measured",
+ "peak_torque_Nm": {
+  "value": 300,
+  "basis": "estimate: motor current and gear stress",
+  "limit_s_from_60C": 6.2,
+  "note": "winding heats about 11 C/s at 300 Nm"
+ },
+ "continuous_torque_Nm": {
+  "value": 90,
+  "basis": "estimate: lumped heat model, winding at most 120 C in 25 C air",
+  "condition": "only when bolted to an aluminium limb that adds about 0.10 m2 of surface",
+  "limit_with_that_limb_Nm": 117,
+  "limit_alone_in_still_air_Nm": 64
+ },
+ "max_speed_rad_s": {
+  "no_load": 15.7,
+  "at_90_Nm": 15.1,
+  "at_200_Nm": 13.8,
+  "at_300_Nm": 12.1,
+  "basis": "estimate at 48 V, no field weakening",
+  "torque_up_to_which_14_rad_s_holds_Nm": 185
+ },
+ "torque_speed_curve": [
+  [
+   0,
+   15.73
+  ],
+  [
+   50,
+   15.41
+  ],
+  [
+   100,
+   14.97
+  ],
+  [
+   150,
+   14.43
+  ],
+  [
+   200,
+   13.79
+  ],
+  [
+   250,
+   13.04
+  ],
+  [
+   300,
+   12.13
+  ]
+ ],
+ "mass_kg": {
+  "value": 2.8,
+  "basis": "from drawn volumes and catalogue densities, without wiring, grease and connectors"
+ },
+ "reduction": {
+  "value": 23.1111,
+  "basis": "exact, from tooth counts 18/24/66 and 21/31/83"
+ },
+ "reflected_inertia_kgm2": {
+  "value": 0.38,
+  "basis": "estimate from drawn masses"
+ },
+ "rotor_inertia_kgm2": 0.0007111,
+ "gearbox_efficiency": {
+  "value": 0.941,
+  "basis": "assumed"
+ },
+ "friction_torque_Nm": {
+  "coulomb": 1.5,
+  "basis": "guess, tune on a real unit"
+ },
+ "Kt_Nm_per_A_amplitude": 0.1086,
+ "phase_resistance_ohm_20C": 0.0162,
+ "pole_pairs": 21,
+ "bus_V": 48,
+ "current_A_amplitude": {
+  "at_300_Nm": 146,
+  "at_90_Nm": 38
+ },
+ "battery_current_A": {
+  "at_90_Nm_14_rad_s": 29,
+  "at_300_Nm_top_speed": 95,
+  "basis": "estimate at 48 V"
+ },
+ "torque_with_120_A_drive_Nm": 258,
+ "protection": {
+  "winding_derate_C": 110,
+  "winding_trip_C": 130,
+  "basis": "PT1000 for the controller, separate PTC trip in hardware",
+  "fuse": "60 A at the battery",
+  "bus_clamp_V": 58
+ },
+ "hard_stop_rad": [
+  -2.496,
+  0.052
+ ],
+ "hard_stop_static_Nm": 300,
+ "hard_stop_note": "not checked for impact; slow down before the stop",
+ "outer_size_mm": {
+  "over_lugs": 140,
+  "body": 117,
+  "over_bosses": 124,
+  "terminal_block_radius": 72,
+  "length": 92
+ },
+ "copper_loss_W": {
+  "at_300_Nm": 681,
+  "at_90_Nm": 47
+ },
+ "range_of_motion_rad": [
+  -2.443,
+  0.0
+ ],
+ "backdrivable": true,
+ "holds_when_power_is_off": false,
+ "targets": {
+  "peak 300 Nm": "met by calculation",
+  "continuous 90 Nm": "met only with the limb as heat sink",
+  "14 rad/s": "met up to about 185 Nm, not at full torque",
+  "2.5 kg": "missed",
+  "300 dollars": "not verified, no quotes"
+ }
+}

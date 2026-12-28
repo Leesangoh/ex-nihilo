@@ -1,0 +1,46 @@
+partdown 2
+part "출력 캐리어" {
+  material "7075-T6"
+  color "#a7adb5"
+  made by machine
+  or made by machine then heat_treat, material "42CrMo4 steel" (density: 0.00785 g/mm3)
+
+  param pin_d: length = 10 in 8..12 "핀 지름"
+  // 뒤판
+  sketch rear_plan on xy(56) { rear = circle(r: 39.3) }
+  rear = extrude(rear_plan, 3.4)
+  // 유성 기어가 놓이는 핀 자리
+  seats = hole(rear.top, at: ring(center: [0, 0], d: 52, count: 4), d: pin_d)
+  // 앞뒤 판을 잇는 기둥. 유성 기어 사이를 가득 채운다
+  sketch post_plan on xy(56) { posts = round(circle(r: 39.3) - circle(r: 23) - spin(circle(r: 17.3, center: [26, 0]), count: 4), 1.2) }
+  posts = extrude(post_plan, 20)
+  root = fillet(edges(rear.top, posts.sides), 0.55)
+  // 하우징의 멈춤에 닿는 돌기 2개
+  sketch stop_plan on xy(54.4) {
+    wedge = polygon([[20, -2.4557], [60, -7.3671], [60, 7.3671], [20, 2.4557]])
+    lugs = turn(spin(wedge, count: 2), 10 deg) & (circle(r: 45.1) - circle(r: 34.5))
+  }
+  stop_lugs = extrude(stop_plan, 4.4)
+  // 무릎 아래쪽 링크가 붙는 출력 허브
+  sketch hub_plan on xy(75) { hub = circle(d: 75) }
+  hub = extrude(hub_plan, 14.5)
+  // 베어링 안쪽 링이 닿는 턱
+  sketch step_plan on xy(75) { step = circle(d: 78.8) }
+  step = extrude(step_plan, 2)
+  sketch sun_plan on xy(56) { sun_room = circle(d: 24.5) }
+  sun_room = cut(sun_plan, depth: 4, from: -4)
+  // 태양 기어 끝 베어링 자리
+  sketch bearing_plan on xy(75) { seat = circle(d: 19) }
+  bearing_seat = cut(bearing_plan, depth: 6.5, from: -6.5)
+  // 핀 구멍. 양쪽 판이 핀을 잡는다
+  sketch pin_plan on xy(56) { holes = spin(circle(d: pin_d, center: [26, 0]), count: 4) }
+  pin_holes = cut(pin_plan, depth: 26, from: -26)
+  // 살 빼기와 링크 볼트
+  sketch relief_plan on hub.top { relief = circle(d: 44) }
+  relief = cut(relief_plan, depth: 6)
+  dowels = hole(hub.top, at: ring(center: [0, 0], d: 58, count: 4), d: 5, depth: 7)
+  taps = hole(hub.top, at: ring(center: [0, 0], d: 58, count: 8, start: 22.5 deg), thread: "M6", depth: 9)
+  soft = chamfer(edges(hub.top, hub.sides), 0.6)
+  frame pin_seats = axis(seats, at: rear.top)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

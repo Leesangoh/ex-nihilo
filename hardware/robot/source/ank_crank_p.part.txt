@@ -1,0 +1,43 @@
+partdown 2
+part "발목 앞뒤 크랭크" {
+  material "4340 steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
+  color "#8C9196"
+  made by machine then heat_treat
+  // 발목 앞뒤 모터 출력면에 M4 여섯 개와 핀 네 개로 붙습니다. 핀은 축에서 22 mm, 위아래 두 팔이 잡습니다
+  frame crank = place(origin: [92, 15, 358], z: [0, 0, 1], x: [1, 0, 0])
+  frame pin = place(origin: [114, 15, 373.2], z: [0, 0, 1], x: [1, 0, 0])
+  frame pin_seat = place(origin: [114, 15, 372], z: [0, 0, 1], x: [1, 0, 0])
+  frame pin_screw = place(origin: [114, 15, 358], z: [0, 0, -1], x: [1, 0, 0])
+  sketch plate_plan on xy(358) { outline = circle(r: 31.4, center: [92, 15]) }
+  plate = extrude(plate_plan, 5)
+  sketch link_way_plan on xy(364) { outline = rect(26, 28, center: [116, -10]) }
+  link_way = cut(link_way_plan, depth: 4.6)
+  sketch arm_low_plan on xy(361.6) { outline = (circle(r: 29, center: [92, 15]) & rect(20, 15, center: [106, 18.5])) + circle(r: 7, center: [114, 15]) }
+  arm_low = extrude(arm_low_plan, 7.2)
+  sketch arm_top_plan on xy(377.4) { outline = (circle(r: 29, center: [92, 15]) & rect(36, 15, center: [112, 18.5])) + circle(r: 7, center: [114, 15]) }
+  arm_top = extrude(arm_top_plan, 3.4)
+  sketch arm_back_plan on xy(363) { outline = (circle(r: 29, center: [92, 15]) & rect(10, 20, center: [98, 16.0])) }
+  arm_back = extrude(arm_back_plan, 17.8)
+  sketch bolts_0_plan on place(origin: [73.522, 7.346, 363], z: [0, -1, 0], x: [1, 0, 0]) { half = polygon([[0, 0.2], [4.2, 0.2], [4.1, 0], [2.15, -1.95], [2.15, -6], [0, -6]]) }
+  bolts_0 = cut(bolts_0_plan, axis: y, at: 0)
+  sketch bolts_1_plan on place(origin: [84.346, -3.478, 363], z: [0, -1, 0], x: [1, 0, 0]) { half = polygon([[0, 0.2], [4.2, 0.2], [4.1, 0], [2.15, -1.95], [2.15, -6], [0, -6]]) }
+  bolts_1 = cut(bolts_1_plan, axis: y, at: 0)
+  sketch bolts_2_plan on place(origin: [99.654, -3.478, 363], z: [0, -1, 0], x: [1, 0, 0]) { half = polygon([[0, 0.2], [4.2, 0.2], [4.1, 0], [2.15, -1.95], [2.15, -6], [0, -6]]) }
+  bolts_2 = cut(bolts_2_plan, axis: y, at: 0)
+  sketch bolts_3_plan on place(origin: [99.654, 33.478, 363], z: [0, -1, 0], x: [1, 0, 0]) { half = polygon([[0, 0.2], [4.2, 0.2], [4.1, 0], [2.15, -1.95], [2.15, -6], [0, -6]]) }
+  bolts_3 = cut(bolts_3_plan, axis: y, at: 0)
+  sketch bolts_4_plan on place(origin: [84.346, 33.478, 363], z: [0, -1, 0], x: [1, 0, 0]) { half = polygon([[0, 0.2], [4.2, 0.2], [4.1, 0], [2.15, -1.95], [2.15, -6], [0, -6]]) }
+  bolts_4 = cut(bolts_4_plan, axis: y, at: 0)
+  sketch bolts_5_plan on place(origin: [73.522, 22.654, 363], z: [0, -1, 0], x: [1, 0, 0]) { half = polygon([[0, 0.2], [4.2, 0.2], [4.1, 0], [2.15, -1.95], [2.15, -6], [0, -6]]) }
+  bolts_5 = cut(bolts_5_plan, axis: y, at: 0)
+  sketch heads_plan on xy(384) { outline = repeat(circle(r: 4.4), at: [[73.522, 7.346], [84.346, -3.478], [99.654, -3.478], [99.654, 33.478], [84.346, 33.478], [73.522, 22.654]]) }
+  heads = cut(heads_plan, depth: 21)
+  sketch pins_plan on xy(361) { outline = repeat(circle(r: 1.5), at: [[77.858, 0.858], [106.142, 0.858], [106.142, 29.142], [77.858, 29.142]]) }
+  pins = cut(pins_plan, depth: 4)
+  sketch pin_hole_plan on xy(384) { outline = circle(r: 4, center: [114, 15]) }
+  pin_hole = cut(pin_hole_plan, depth: 21)
+  sketch pin_screw_hole_0_plan on place(origin: [114, 15, 358], z: [-0, 1, 0], x: [1, 0, 0]) { half = polygon([[0, 0.2], [3.3, 0.2], [3.2, 0], [1.7, -1.5], [1.7, -8], [0, -8]]) }
+  pin_screw_hole_0 = cut(pin_screw_hole_0_plan, axis: y, at: 0)
+  frame m_out = place(origin: [92, 15, 358], z: [0, 0, 1], x: [-1, 0, 0])
+  frame m_out_r = place(origin: [92, 15, 358], z: [0, 0, 1], x: [1, 0, 0])
+}

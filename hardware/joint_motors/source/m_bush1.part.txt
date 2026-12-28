@@ -1,0 +1,10 @@
+partdown 2
+part "M 1단 무급유 부시" {
+  material "PTFE lined bronze" (density: 0.0062 g/mm3)
+  color "#a4835a"
+  bought
+  designation "MB0508 DU 부시"
+  sketch plan on xy(8.9) { outline = circle(d: 6.98) - circle(d: 5.04) }
+  bush = extrude(plan, 8)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

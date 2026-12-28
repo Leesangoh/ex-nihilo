@@ -1,0 +1,59 @@
+{
+ "title": "발목 기둥 좌우 48 N·m",
+ "format": "5.159",
+ "target": 1.5,
+ "body": "main.asm#ankle_post_l",
+ "inputs": [],
+ "partMaterial": "4340 steel",
+ "madeFor": {
+  "loads": "source=dzujeme2166136261@3;axis=z;parts=0b1e2,2,1 0lwhi,1,0 0qge7,7,0 0qv93,2,1 0ssku,2,0 0zhs5,2,0 0ziq7,1,0 1dmx3,2,0 1mq34,4,0 1o753,2,0 1pqae,1,0 1qewl,2,0 1qhc2,4,0 1sd26,2,0 22ceu,2,0 26rms,1,0 26z38,2,0 2ggma,2,0 2lc4n,1,0 2ogif,2,0 3l17s,2,0 3ndkd,2,0 3s138,1,0 3tqvy,2,0 3uqgc,2,0 3vkxz,1,0 3ya62,6,0 4cg5r,4,0 4ke4e,2,0 509mr,2,1 53cy8,2,0 54d4x,1,0 57vll,2,0 5n9k8,1,0 5qt6h,2,0 6at9x,4,0 6br8w,1,0 6e7hh,1,0 735hq,4,2 79amr,2,0 7k2s2,1,0 7tdh0,2,0 7wror,2,0 83p45,2,0 85ku9,2,1 8aypz,1,0 8ek0g,2,0 8lflc,4,0 8xbnv,4,0 8yjqc,2,0 8yvpj,2,0 93yxo,4,0 96h4a,2,0 9fzin,2,0 9wf2z,2,0 a4s0s,2,0 a8s5z,1,0 a928n,2,0 ae5aq,8,0 aieti,8,0 aj0ty,2,0 aqah0,14,0 asomw,2,0 axk34,10,0 b0w3u,1,0 b4vdc,2,0 b92cf,4,0 bjbkr,2,0 bohcj,2,0 bplig,2,0 by90d,4,0 c4g88,1,0 c6wne,2,0 ca66u,7,0 chy13,2,1 cie9w,2,1 cm19d,1,0 cotjd,2,0 cqnk6,2,0 csvho,1,0 cz8lg,4,0 d2oei,2,0 d9v3r,2,0 djgw9,2,0 do2o1,2,0 dxdgf,2,1 dxfbn,2,0 ea544,4,0 ed8sv,8,0 et1ld,2,0 et57y,2,0 evbnd,2,1 f352d,1,0 fdfbr,2,0 fk9zj,1,0 fvz52,10,0 g0pqa,2,0 gfhso,6,0 gfyqx,4,0 ggr0z,1,0 gk9z3,2,0 gv9tr,4,0 h3gtd,4,2 h6dvm,2,0 h6o5k,2,0 haffz,2,0 hepaa,2,0 hva9p,2,0 i3xa5,1,0 i5bmt,2,0 ikbxu,1,0 j24v0,2,0 j2adc,2,0 j8xg0,2,1 je83r,4,0 jkudz,2,0 jt5cd,2,0 ju112,2,0 jwaoz,1,0 jwzhg,2,0 k0vpp,2,0 kjari,1,0 km6a2,2,0 kuk3d,2,0 kvbm4,2,0 lbi5b,1,0 li1b2,2,0 lp25u,2,0 mpvj2,2,0 mwzz9,1,0 n58w3,8,0 negwv,2,0 of3f3,1,0 olazr,2,0 os1s0,2,0 osc9g,2,0 oxz1o,8,0 ozol6,2,0 p7mhh,2,0 pclms,2,0 pcw7o,4,0 pcwoz,2,0 pl2ht,2,0 pr7ab,2,0 q0vu0,1,0 q44p7,2,0 qf9xj,4,0 qiqib,2,0 qolwd,2,0 qqtkz,2,1 qrr82,2,0 qrrd9,3,0 rlq8f,2,0 rmzie,2,0 rp2ez,2,0 rpx63,4,0 rxwfh,2,0 s0bg3,2,1 s1z06,2,0 s75hc,1,0 s77sa,2,0 s7859,2,0 sarp3,6,0 sce4m,2,0 sfrdh,2,0 sfy7l,1,0 si8mq,2,0 sl3mi,2,0 sohim,2,0 ssfip,1,0 su0ho,2,0 su7kx,2,0 sx9bv,4,0 t0bd2,2,0 t1azy,2,0 t1etb,2,0 t74y1,1,0 td66g,2,0 tih0d,4,0 tn8g4,1,0 tww8n,1,0 tx2vf,2,0 u9274,2,0 uckas,2,0 ulswt,2,0 utq46,2,0 vdr3j,2,0 vkbv7,2,0 vsmze,1,0 vzxpb,1,0 w1w7n,2,0 wa21j,2,0 waafe,3,0 wisp4,2,0 wnt8t,2,0 wuaek,7,0 wz9ql,1,0 xdcu5,2,0 xj4ak,1,0 xlw96,2,0 xqj8q,4,0 y1d7t,3,0 y7wq4,2,1 ycevl,2,0 yssgo,1,0 yvsqu,2,0 yyor8,2,1 yzw49,2,0 z1hqx,2,0 zdbs4,4,0 zfqkm,2,0 zlyzl,2,0 znk91,2,0 zu3qt,11,0 zwba8,2,0;0b1e2:contact=71,122,71,116 -36,18,-36,18 20,99.2,20,20;0qv93:contact=71,122,87.3,96.7 -36,18,-30.8,-17.2 20,99.2,83.2,96.8;509mr:contact=71,122,80.6,103.4 -36,18,-28,-20 20,99.2,86,94;735hq:contact=71,122,85,85,99,99 -36,18,-14.1,7.5,-7.5,14.1 20,99.2,83,83,97,97;85ku9:contact=71,122,71,122 -36,18,-36,18 20,99.2,77.5,99.2;chy13:contact=71,122,90,114.9 -36,18,-12.2,7.3 20,99.2,82.7,99.2;cie9w:contact=71,122,71,122 -36,18,-36,18 20,99.2,20,74.1;dxdgf:contact=71,122,71,122 -36,18,-36,18 20,99.2,20,20.8;evbnd:contact=71,122,77,107 -36,18,-36,-13.8 20,99.2,78.2,99.2;h3gtd:contact=71,122,77.9,101.6,82.4,106.1 -36,18,-7.3,-7.3,7.3,7.3 20,99.2,82.7,82.7,97.3,97.3;j8xg0:contact=71,122,117.7,122 -36,18,-16.4,17.5 20,99.2,78.3,99.2;qqtkz:contact=71,122,72,112 -36,18,-35,17 20,99.2,20,26;s0bg3:contact=71,122,77.7,106.3 -36,18,-13.1,13.9 20,99.2,82,98;y7wq4:contact=71,122,71,122 -36,18,-36,18 20,99.2,79.5,99.2;yyor8:contact=71,122,71,117.2 -36,18,-35.3,18 20,99.2,70.5,99.2;cie9w:material=PA12;dxdgf:material=TPU;qqtkz:material=alloy steel;y7wq4:layout=83800,91.3,0,-0.2,291.3,51,54,79.2;85ku9:layout=72400,92.1,0,-15.2,266.6,51,54,79.2;s0bg3:layout=1540,92,0,0.4,90,51,54,79.2;chy13:layout=6370,102.5,0,-2.5,146.9,51,54,79.2;yyor8:layout=6850,90.7,0,-2.3,87.9,51,54,79.2;735hq:layout=783,92.6,0,0,90,51,54,79.2;#=kbmxlf",
+  "touches": "0=1;0:cie9w=1;0:dxdgf=0.27;0:qqtkz=1;1=1;1:y7wq4=1;1:85ku9=1;1:chy13=0.94;1:yyor8=1;2=1;2:y7wq4=1;2:85ku9=1;2:s0bg3=1;2:yyor8=1;2:735hq=1;3=1;3:y7wq4=1;3:85ku9=1;3:s0bg3=1;3:yyor8=1;3:735hq=1",
+  "strength": "formed=heat_treat;settings=1o5yncp;layers=;figures=473898886;yield=1080",
+  "answer": "source=d1f3zszq2166136261@3;axis=z;solid=2894816894;strength=975070020;up=[0,0,1];asked=894137377;seconds=5"
+ },
+ "partBox": [
+  [71,-36,20],
+  [122,18,99.2]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,0],
+ "clamps": [
+  {
+   "name": "볼트 구멍",
+   "faces": [
+    "taps hole [0,0,-1] from [74.9,-32.1,20] to [79.1,-27.9,26.5] 0t7z-kip0-314-qlin-ir8p-@3hh6",
+    "taps hole [0,0,-1] from [104.9,-32.1,20] to [109.1,-27.9,26.5] 0t7z-vbsd-314-725y-jv8g-@3js9",
+    "taps hole [0,0,-1] from [74.9,-11.1,20] to [79.1,-6.9,26.5] 0t7z-96x6-314-e9i9-jv8g-@t8jo",
+    "taps hole [0,0,-1] from [104.9,-11.1,20] to [109.1,-6.9,26.5] 0t7z-h147-314-ir8p-1zd2-@4pwb",
+    "taps hole [0,0,-1] from [74.9,9.9,20] to [79.1,14.1,26.5] 0t7z-qo1k-314-qlin-1zd2-@6grq",
+    "taps hole [0,0,-1] from [104.9,9.9,20] to [109.1,14.1,26.5] 0t7z-kach-314-725y-e9i9-@56o5"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "옆 공",
+   "faces": [
+    "ball curved [-0.15,0,0] from [108.05,-4.93,85.05] to [116.44,4.94,94.94] 0t7z-lpm3-266-@u6g0"
+   ],
+   "force": [0,0,"-2285.7 N"],
+   "supports": false
+  },
+  {
+   "name": "십자축 앞",
+   "faces": [
+    "roll_bore hole [0,1,0] from [85,-13.9,83] to [99,-7.4,97] 0t7z-m3x4-146-f2bv-@sjug"
+   ],
+   "force": [0,0,"1142.9 N"],
+   "supports": false
+  },
+  {
+   "name": "십자축 뒤",
+   "faces": [
+    "roll_bore hole [0,1,0] from [85,7.4,83] to [99,13.9,97] 0t7z-o4ff-146-f2bv-@sjug"
+   ],
+   "force": [0,0,"1142.9 N"],
+   "supports": false
+  }
+ ]
+}

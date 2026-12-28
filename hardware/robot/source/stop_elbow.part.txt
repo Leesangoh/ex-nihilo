@@ -1,0 +1,10 @@
+partdown 2
+part "팔꿈치 고무 멈춤" {
+  material "polyurethane 95A" (density: 0.0012 g/mm3)
+  color "#2B2D30"
+  made by mold then glue
+  // why: 팔꿈치가 120도보다 굽으면 0.5도 뒤에 닿습니다. 위팔 뼈대에 파인 자리에 붙입니다
+  sketch elbow_120_plan on yz(190.00) { outline = polygon([[-24.68, 1074.18], [-19.81, 1077.52], [-11.84, 1066.07], [-16.32, 1062.93], [-21.00, 1071.88]]) }
+  elbow_120 = extrude(elbow_120_plan, 11.00)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
+}

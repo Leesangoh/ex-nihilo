@@ -1,0 +1,25 @@
+partdown 2
+part "손목 십자축" {
+  material "4340 steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
+  color "#8C9196"
+  made by machine then heat_treat
+  // 손목 앞뒤 축과 좌우 축이 만나는 십자. 네 구멍에 미끄럼 부시가 들어갑니다
+  sketch along_x_plan on yz(-7.4) { outline = circle(r: 4.4, center: [0, 770]) }
+  along_x = extrude(along_x_plan, 14.8)
+  sketch along_y_plan on place(origin: [0, -7.4, 770], z: [0, 1, 0], x: [1, 0, 0]) { outline = circle(r: 4.7, center: [0, 0]) }
+  along_y = extrude(along_y_plan, 14.8)
+  sketch bore_x1_plan on yz(7.4) { outline = circle(r: 3.5, center: [0, 770]) }
+  bore_x1 = cut(bore_x1_plan, depth: 3.2)
+  sketch bore_x2_plan on yz(-4.2) { outline = circle(r: 3.5, center: [0, 770]) }
+  bore_x2 = cut(bore_x2_plan, depth: 3.2)
+  sketch way_y_plan on place(origin: [0, -7.5, 770], z: [0, -1, 0], x: [1, 0, 0]) { outline = circle(r: 2.6, center: [0, 0]) }
+  way_y = cut(way_y_plan, depth: 15)
+  sketch bore_y1_plan on place(origin: [0, 4.2, 770], z: [0, -1, 0], x: [1, 0, 0]) { outline = circle(r: 3.5, center: [0, 0]) }
+  bore_y1 = cut(bore_y1_plan, depth: 3.3)
+  sketch bore_y2_plan on place(origin: [0, -7.5, 770], z: [0, -1, 0], x: [1, 0, 0]) { outline = circle(r: 3.5, center: [0, 0]) }
+  bore_y2 = cut(bore_y2_plan, depth: 3.3)
+  frame wrist = place(origin: [0, 0, 770], z: [1, 0, 0], x: [0, -1, 0])
+  frame wrist_r = place(origin: [0, 0, 770], z: [-1, 0, 0], x: [0, -1, 0])
+  frame wrist_side = place(origin: [0, 0, 770], z: [0, -1, 0], x: [0, 0, 1])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
+}

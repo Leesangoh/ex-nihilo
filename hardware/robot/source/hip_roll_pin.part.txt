@@ -1,0 +1,12 @@
+partdown 2
+part "고관절 반대편 축" {
+  material "4340 steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
+  color "#383B3F"
+  mass 50 g
+  made by machine then heat_treat
+  or made by machine, material "17-4PH stainless"
+  sketch pin_plan on xy(-18) { outline = circle(r: 7.5, center: [0, 0]) }
+  pin = extrude(pin_plan, 36)
+  soft = chamfer(edges(pin.top, pin.sides), 0.8)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
+}

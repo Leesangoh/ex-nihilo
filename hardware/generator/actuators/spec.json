@@ -1,0 +1,412 @@
+{
+ "height_m": 1.6,
+ "mass_kg": 55,
+ "dof": 30,
+ "frame": "x forward, y left, z up, floor origin",
+ "joint_counts": {
+  "S": 7,
+  "M": 11,
+  "F": 3,
+  "XS": 7,
+  "L": 2
+ },
+ "actuator_mass_kg": 34.34,
+ "other_mass_kg": {
+  "battery": 4.5,
+  "computer_power": 2.0,
+  "hands": 1.2,
+  "structure_covers": 10.48
+ },
+ "battery": "48 V, about 1 kWh",
+ "foot_m": [
+  0.23,
+  0.1
+ ],
+ "actuators": {
+  "L": {
+   "peak": 300,
+   "cont": 90,
+   "vmax": 14,
+   "mass": 2.5,
+   "status": "new design target"
+  },
+  "M": {
+   "peak": 110,
+   "cont": 35,
+   "vmax": 13,
+   "mass": 1.35,
+   "status": "Kraft motor with 30:1 steel gearbox, estimate"
+  },
+  "S": {
+   "peak": 29.4,
+   "cont": 10,
+   "vmax": 40,
+   "mass": 0.73,
+   "status": "Kraft actuator, 29.4 Nm tested, continuous is a guess"
+  }
+ },
+ "joints": [
+  {
+   "name": "waist_yaw",
+   "act": "S",
+   "axis": "z",
+   "pos_m": [
+    0,
+    0,
+    0.93
+   ],
+   "lo_deg": -120,
+   "hi_deg": 120
+  },
+  {
+   "name": "waist_roll",
+   "act": "M",
+   "axis": "x",
+   "pos_m": [
+    0,
+    0,
+    0.97
+   ],
+   "lo_deg": -30,
+   "hi_deg": 30
+  },
+  {
+   "name": "waist_pitch",
+   "act": "F",
+   "axis": "y",
+   "pos_m": [
+    0,
+    0,
+    0.97
+   ],
+   "lo_deg": -20,
+   "hi_deg": 60
+  },
+  {
+   "name": "neck_yaw",
+   "act": "XS",
+   "axis": "z",
+   "pos_m": [
+    0,
+    0,
+    1.38
+   ],
+   "lo_deg": -70,
+   "hi_deg": 70
+  },
+  {
+   "name": "left_hip_pitch",
+   "act": "F",
+   "axis": "y",
+   "pos_m": [
+    0,
+    0.1,
+    0.83
+   ],
+   "lo_deg": -120,
+   "hi_deg": 30
+  },
+  {
+   "name": "left_hip_roll",
+   "act": "M",
+   "axis": "x",
+   "pos_m": [
+    0,
+    0.1,
+    0.83
+   ],
+   "lo_deg": -20,
+   "hi_deg": 45
+  },
+  {
+   "name": "left_hip_yaw",
+   "act": "S",
+   "axis": "z",
+   "pos_m": [
+    0,
+    0.1,
+    0.74
+   ],
+   "lo_deg": -40,
+   "hi_deg": 60
+  },
+  {
+   "name": "left_knee",
+   "act": "L",
+   "axis": "y",
+   "pos_m": [
+    0,
+    0.1,
+    0.46
+   ],
+   "lo_deg": 0,
+   "hi_deg": 140
+  },
+  {
+   "name": "left_ankle_pitch",
+   "act": "M",
+   "axis": "y",
+   "pos_m": [
+    0,
+    0.1,
+    0.09
+   ],
+   "lo_deg": -50,
+   "hi_deg": 35
+  },
+  {
+   "name": "left_ankle_roll",
+   "act": "S",
+   "axis": "x",
+   "pos_m": [
+    0,
+    0.1,
+    0.09
+   ],
+   "lo_deg": -20,
+   "hi_deg": 20
+  },
+  {
+   "name": "left_shoulder_pitch",
+   "act": "M",
+   "axis": "y",
+   "pos_m": [
+    0,
+    0.2,
+    1.29
+   ],
+   "lo_deg": -180,
+   "hi_deg": 60
+  },
+  {
+   "name": "left_shoulder_roll",
+   "act": "M",
+   "axis": "x",
+   "pos_m": [
+    0,
+    0.2,
+    1.29
+   ],
+   "lo_deg": -10,
+   "hi_deg": 150
+  },
+  {
+   "name": "left_shoulder_yaw",
+   "act": "S",
+   "axis": "z",
+   "pos_m": [
+    0,
+    0.2,
+    1.16
+   ],
+   "lo_deg": -90,
+   "hi_deg": 90
+  },
+  {
+   "name": "left_elbow",
+   "act": "M",
+   "axis": "y",
+   "pos_m": [
+    0,
+    0.2,
+    1.02
+   ],
+   "lo_deg": -140,
+   "hi_deg": 0
+  },
+  {
+   "name": "left_wrist_yaw",
+   "act": "XS",
+   "axis": "z",
+   "pos_m": [
+    0,
+    0.2,
+    0.88
+   ],
+   "lo_deg": -90,
+   "hi_deg": 90
+  },
+  {
+   "name": "left_wrist_pitch",
+   "act": "XS",
+   "axis": "y",
+   "pos_m": [
+    0,
+    0.2,
+    0.77
+   ],
+   "lo_deg": -60,
+   "hi_deg": 60
+  },
+  {
+   "name": "left_wrist_side",
+   "act": "XS",
+   "axis": "x",
+   "pos_m": [
+    0,
+    0.2,
+    0.77
+   ],
+   "lo_deg": -35,
+   "hi_deg": 35
+  },
+  {
+   "name": "right_hip_pitch",
+   "act": "F",
+   "axis": "y",
+   "pos_m": [
+    0,
+    -0.1,
+    0.83
+   ],
+   "lo_deg": -120,
+   "hi_deg": 30
+  },
+  {
+   "name": "right_hip_roll",
+   "act": "M",
+   "axis": "x",
+   "pos_m": [
+    0,
+    -0.1,
+    0.83
+   ],
+   "lo_deg": -45,
+   "hi_deg": 20
+  },
+  {
+   "name": "right_hip_yaw",
+   "act": "S",
+   "axis": "z",
+   "pos_m": [
+    0,
+    -0.1,
+    0.74
+   ],
+   "lo_deg": -60,
+   "hi_deg": 40
+  },
+  {
+   "name": "right_knee",
+   "act": "L",
+   "axis": "y",
+   "pos_m": [
+    0,
+    -0.1,
+    0.46
+   ],
+   "lo_deg": 0,
+   "hi_deg": 140
+  },
+  {
+   "name": "right_ankle_pitch",
+   "act": "M",
+   "axis": "y",
+   "pos_m": [
+    0,
+    -0.1,
+    0.09
+   ],
+   "lo_deg": -50,
+   "hi_deg": 35
+  },
+  {
+   "name": "right_ankle_roll",
+   "act": "S",
+   "axis": "x",
+   "pos_m": [
+    0,
+    -0.1,
+    0.09
+   ],
+   "lo_deg": -20,
+   "hi_deg": 20
+  },
+  {
+   "name": "right_shoulder_pitch",
+   "act": "M",
+   "axis": "y",
+   "pos_m": [
+    0,
+    -0.2,
+    1.29
+   ],
+   "lo_deg": -180,
+   "hi_deg": 60
+  },
+  {
+   "name": "right_shoulder_roll",
+   "act": "M",
+   "axis": "x",
+   "pos_m": [
+    0,
+    -0.2,
+    1.29
+   ],
+   "lo_deg": -150,
+   "hi_deg": 10
+  },
+  {
+   "name": "right_shoulder_yaw",
+   "act": "S",
+   "axis": "z",
+   "pos_m": [
+    0,
+    -0.2,
+    1.16
+   ],
+   "lo_deg": -90,
+   "hi_deg": 90
+  },
+  {
+   "name": "right_elbow",
+   "act": "M",
+   "axis": "y",
+   "pos_m": [
+    0,
+    -0.2,
+    1.02
+   ],
+   "lo_deg": -140,
+   "hi_deg": 0
+  },
+  {
+   "name": "right_wrist_yaw",
+   "act": "XS",
+   "axis": "z",
+   "pos_m": [
+    0,
+    -0.2,
+    0.88
+   ],
+   "lo_deg": -90,
+   "hi_deg": 90
+  },
+  {
+   "name": "right_wrist_pitch",
+   "act": "XS",
+   "axis": "y",
+   "pos_m": [
+    0,
+    -0.2,
+    0.77
+   ],
+   "lo_deg": -60,
+   "hi_deg": 60
+  },
+  {
+   "name": "right_wrist_side",
+   "act": "XS",
+   "axis": "x",
+   "pos_m": [
+    0,
+    -0.2,
+    0.77
+   ],
+   "lo_deg": -35,
+   "hi_deg": 35
+  }
+ ],
+ "actuators_status": "sizes and torques are being designed, see actuators_needed.json and later actuators_family.json; the old actuators table below is superseded",
+ "revision": "arms 7 joints each, elbows on M, family L F M S XS"
+}

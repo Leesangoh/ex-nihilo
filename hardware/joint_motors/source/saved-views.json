@@ -1,0 +1,25 @@
+{
+ "views": [
+  {
+   "name": "세로 단면",
+   "look": "right",
+   "section": {
+    "axis": "x",
+    "at": 0.32
+   }
+  },
+  {
+   "name": "가운데 단면",
+   "look": "top",
+   "section": {
+    "axis": "z",
+    "at": 0.5
+   }
+  },
+  {
+   "name": "펼친 모습",
+   "look": "home",
+   "explode": 0.6
+  }
+ ]
+}

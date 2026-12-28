@@ -1,0 +1,15 @@
+partdown 3
+part "L 멈춤 완충 조각" {
+  material "Polyurethane 95A" (density: 0.0012 g/mm3, modulus: 60 MPa, yield: 40 MPa)
+  color "#b8693a"
+  made by "water jet" then glue
+  or made by injection_mold
+  // 출력의 돌기가 하우징 멈춤에 닿기 전에 먼저 눌리는 우레탄 조각. 허용 각도를 1도 넘으면 닿는다
+  sketch plan on xy(54.2 mm) {
+    block = polygon([[30 mm, -5.29 mm], [60 mm, -10.58 mm], [60 mm, 10.58 mm], [30 mm, 5.29 mm]])
+    wide = polygon([[30 mm, -6.377 mm], [60 mm, -12.753 mm], [60 mm, 12.753 mm], [30 mm, 6.377 mm]])
+    pads = turn(spin(wide, count: 2) - spin(block, count: 2), 30 deg) & (circle(r: 45.3 mm) - circle(r: 40.3 mm))
+  }
+  pads = extrude(plan, 4.6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

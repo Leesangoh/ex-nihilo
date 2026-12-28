@@ -1,0 +1,14 @@
+partdown 2
+part "접시머리 나사" {
+  material "Alloy steel" (density: 0.00785 g/mm3)
+  color "#53585f"
+  bought
+  designation "ISO 10642 M{d} x {len}, 나사 고정제"
+  param d: length = 1.6 in 1..3 "나사 지름"
+  param len: length = 4 in 2..10 "길이"
+  let hr = d * 0.92
+  sketch half on xz { half = polygon([[0, 0], [hr, 0], [d / 2, d / 2 - hr], [d / 2, -len], [0, -len]]) }
+  body = revolve(half, axis: y)
+  socket = hole(body.top, at: [0, 0], d: d * 0.55, depth: d * 0.3)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

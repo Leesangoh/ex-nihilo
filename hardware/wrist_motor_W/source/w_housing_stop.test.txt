@@ -1,0 +1,64 @@
+{
+ "title": "하우징 끝 멈춤 1,500 N",
+ "format": "5.159",
+ "target": 1.5,
+ "body": "main.asm#w_housing",
+ "inputs": [],
+ "partMaterial": "7075-T6",
+ "madeFor": {
+  "loads": "source=d1ocgy142166136261;axis=z;parts=0kjdg,1,1 1yegc,1,0 28xje,1,1 2pwfe,1,1 38ker,1,0 3nlgg,1,1 3osho,1,1 423kc,1,1 4d6r1,1,1 58b46,1,1 7azh5,1,1 aa013,1,1 aij0e,1,1 btusy,1,1 gfjpk,1,1 iz6f9,1,1 n26zv,1,0 p1ou2,1,0 taxj8,1,1 zdbs4,1,1 zlspf,1,1;0kjdg:contact=-12.5,12.5,-5.9,5.9 -12.5,12.5,-5.9,5.9 0,46.4,0,0.1;28xje:contact=-12.5,12.5,-7.5,7.5 -12.5,12.5,-7.5,7.5 0,46.4,45.6,46.4;2pwfe:contact=-12.5,12.5,-8.4,8.4 -12.5,12.5,-8.4,8.4 0,46.4,0,1.4;3nlgg:contact=-12.5,12.5,-10.9,10.9 -12.5,12.5,-10.9,10.9 0,46.4,13.6,15.3;3osho:contact=-12.5,12.5,-12.5,12.5 -12.5,12.5,-12.5,12.5 0,46.4,45.3,46.4;423kc:contact=-12.5,12.5,-10.2,10.2 -12.5,12.5,-10.2,10.2 0,46.4,15.9,45.1;4d6r1:contact=-12.5,12.5,-3.5,3.5 -12.5,12.5,-3.5,3.5 0,46.4,0,0;58b46:contact=-12.5,12.5,-3.5,3.5 -12.5,12.5,-3.5,3.5 0,46.4,5.2,8.8;7azh5:contact=-12.5,12.5,-7,7 -12.5,12.5,-7,7 0,46.4,18,43;aa013:contact=-12.5,12.5,-8.8,9.8 -12.5,12.5,-5.6,8.8 0,46.4,44.5,45;aij0e:contact=-12.5,12.5,-7.5,7.6 -12.5,12.5,-7.5,7.5 0,46.4,1.6,3.3;btusy:contact=-12.5,12.5,-10.5,10.5 -12.5,12.5,-10.5,10.5 0,46.4,3.5,8.5;gfjpk:contact=-12.5,12.5,-6.7,6.8 -12.5,12.5,-6.7,6.7 0,46.4,1.6,46.4;iz6f9:contact=-12.5,12.5,-10.5,10.5 -12.5,12.5,-10.5,10.5 0,46.4,8.5,13.5;taxj8:contact=-12.5,12.5,-5.9,-4.1 -12.5,12.5,-0.5,0.5 0,46.4,1.6,9.4;zdbs4:contact=-12.5,12.5,-3,3 -12.5,12.5,-3,3 0,46.4,0,25;zlspf:contact=-12.5,12.5,-11.5,11.5 -12.5,12.5,-11.5,11.5 0,46.4,18.5,42.5;btusy:material=100Cr6 bearing steel;gfjpk:material=100Cr6 bearing steel;aij0e:material=4340 steel;2pwfe:material=100Cr6 bearing steel;btusy:layout=441,0,0,0,6,25,25,46.4;gfjpk:layout=653,0,0,0,25.8,25,25,46.4;aij0e:layout=228,0,0,0,2.5,25,25,46.4;2pwfe:layout=282,0,0,0,0.7,25,25,46.4;#=kja1un",
+  "touches": "0=1;0:btusy=0.28;0:gfjpk=0.4;0:aij0e=0.84;0:2pwfe=0.69;1=1;1:btusy=0.3;1:gfjpk=0.39;1:aij0e=0.82;1:2pwfe=0.67;2=1;2:btusy=0.29;2:gfjpk=0.4;2:aij0e=0.83;2:2pwfe=0.68;3=1;3:btusy=0.29;3:gfjpk=0.4;3:aij0e=0.83;3:2pwfe=0.68;4=1;4:gfjpk=0.56;4:aij0e=1;4:2pwfe=1;5=1;5:btusy=1;5:aij0e=0.5",
+  "strength": "formed=;settings=1o5yncp;layers=",
+  "answer": "source=d1ocgy142166136261;axis=z;solid=944701054;strength=1972152198;up=[0,0,1];asked=1253124879;seconds=10"
+ },
+ "partBox": [
+  [-12.5,-12.5,0],
+  [12.5,12.5,46.4]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,0],
+ "clamps": [
+  {
+   "name": "볼트 1",
+   "faces": [
+    "mount hole [0,0,-1] from [6.02,6.02,0] to [8.12,8.12,3.5] 0t7z-seke-314-0wmo-vwji-@pgjn"
+   ]
+  },
+  {
+   "name": "볼트 2",
+   "faces": [
+    "mount hole [0,0,-1] from [-8.12,6.02,0] to [-6.02,8.12,3.5] 0t7z-bkrc-314-g37z-u4o3-@91ux"
+   ]
+  },
+  {
+   "name": "볼트 3",
+   "faces": [
+    "mount hole [0,0,-1] from [-8.12,-8.12,0] to [-6.02,-6.02,3.5] 0t7z-lbb2-314-vwji-0wmo-@8njw"
+   ]
+  },
+  {
+   "name": "볼트 4",
+   "faces": [
+    "mount hole [0,0,-1] from [6.02,-8.12,0] to [8.12,-6.02,3.5] 0t7z-em1k-314-g37z-u4o3-@9g5y"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "멈춤판 턱",
+   "faces": [
+    "stop_seat flat [0,0,-1] from [-8.45,-8.45,1.4] to [8.45,8.45,1.4] 0t7z-lpm3-8-@7nz1"
+   ],
+   "force": [0,0,"1500 N"],
+   "supports": false
+  },
+  {
+   "name": "베어링 자리",
+   "faces": [
+    "bore_bearing flat [0,0,1] from [-10.5,-10.5,3.5] to [10.5,10.5,3.5] 0t7z-lpm3-30-@5zj2"
+   ],
+   "force": [0,0,"-1500 N"],
+   "supports": false
+  }
+ ]
+}

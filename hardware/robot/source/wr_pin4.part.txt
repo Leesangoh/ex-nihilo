@@ -1,0 +1,9 @@
+partdown 2
+part "연결봉 위쪽 핀 4" {
+  material "4340 steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
+  color "#8C9196"
+  made by grind
+  sketch pin_plan on place(origin: [-6.1, 0, 0], z: [1, 0, 0], x: [0, 1, 0]) { outline = circle(r: 1.98, center: [0, 0]) }
+  pin = extrude(pin_plan, 12.2)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
+}

@@ -1,0 +1,25 @@
+partdown 3
+part "권선" {
+  material "Copper winding" (density: 0.00896 g/mm3)
+  color "#c0642c"
+  made by "coil winding"
+  or made by "hairpin forming" then weld
+
+  // 이마다 감은 코일 36개. 한 이에 6번, 3상 2병렬
+  sketch coil_plan on xy(20.5 mm) {
+    coil = polygon([[38.3 mm, -3.2 mm], [46.9 mm, -3.85 mm], [46.9 mm, 3.85 mm], [38.3 mm, 3.2 mm]], corner: 1 mm)
+    outline = spin(coil, count: 36)
+  }
+  winding = extrude(coil_plan, 27 mm)
+  // 철심 이가 지나가는 자리와 절연 틈
+  sketch tooth_plan on xy(44.2 mm) { teeth = spin(rect(16 mm, 4.2 mm, center: [42 mm, 0]), count: 36) }
+  tooth_room = cut(tooth_plan, depth: 20.4 mm)
+  mass 157 g
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+  // 온도 센서 자리. 0, 2, 4번 이는 서로 다른 상이라 어느 상이 뜨거워져도 하나는 바로 느낀다
+  // why: 가만히 버틸 때는 두 상만 뜨거워질 수 있어, 한 상만 재면 과열을 놓친다
+  frame sensor_seat0 = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame sensor_seat1 = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0.939693, 0.342020, 0])
+  frame sensor_seat2 = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0.766044, 0.642788, 0])
+  frame sensor_seat3 = place(origin: [0, 0, 0], z: [0, 0, 1], x: [-0.984808, -0.173648, 0])
+}

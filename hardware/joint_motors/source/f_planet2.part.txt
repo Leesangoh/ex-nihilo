@@ -1,0 +1,10 @@
+partdown 2
+part "F 2단 유성 기어 27T" {
+  material "18CrNiMo7-6 case-hardened" (density: 0.00785 g/mm3, modulus: 207000 MPa, yield: 1000 MPa)
+  color "#b9bec5"
+  made by machine then heat_treat then grind
+  or made by "power skiving" then heat_treat
+  sketch gear_plan on xy(22.1) { outline = gear(27, module: 0.8, turn: 173.333 deg, backlash: 0.04, arcs: true) - circle(d: 11) }
+  gear_body = extrude(gear_plan, 10.9)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

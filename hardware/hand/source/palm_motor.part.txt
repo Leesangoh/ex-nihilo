@@ -1,0 +1,14 @@
+partdown 2
+part "손바닥 모터" {
+  material "7075-T6"
+  color "#45474A"
+  mass 47.2 g
+  made by machine then coat
+  // 속은 따로 설계한 모터와 감속기, 여기서는 겉모양만
+  sketch case_plan on yz { outline = circle(r: 9.98) }
+  case = extrude(case_plan, 27.549999999999997, both: true)
+  sketch neck_plan on xy(-16) { outline = rect(27, 13) }
+  neck = extrude(neck_plan, 11.0)
+  soft = fillet(edges(case, circular, convex), 0.6)
+  frame base = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

@@ -1,0 +1,13 @@
+partdown 2
+part "모터와 기어를 나누는 판" {
+  material "PEEK" (density: 0.00132 g/mm3, modulus: 3700 MPa, yield: 95 MPa)
+  color "#cbb891"
+  made by machine
+  or made by injection_mold
+  // 고정자와 몸통 턱 사이에 끼워 기어 그리스가 모터로 넘어가지 않게 한다
+  sketch disc_plan on xy(8.15) { disc = circle(r: 7.48) - circle(r: 1.6) }
+  disc = extrude(disc_plan, 0.35)
+  sketch lip_plan on xy(7.0) { lip = circle(r: 7.48) - circle(r: 6.95) }
+  lip_ring = extrude(lip_plan, 1.25)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

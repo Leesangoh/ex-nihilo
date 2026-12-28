@@ -1,0 +1,38 @@
+{
+ "title": "허리 연결봉 516 N·m",
+ "format": "5.159",
+ "target": 1.5,
+ "body": "main.asm#waist_rod",
+ "inputs": [],
+ "partMaterial": "18Ni300 maraging steel",
+ "madeFor": {
+  "loads": "source=d1ed7dka2166136261@3;axis=z;parts=0b1e2,2,0 0lwhi,1,1 0qge7,7,0 0qv93,2,0 0ssku,2,0 0zhs5,2,0 0ziq7,1,0 1dmx3,2,0 1mq34,4,0 1o753,2,0 1pqae,1,0 1qewl,2,0 1qhc2,4,0 1sd26,2,0 22ceu,2,0 26rms,1,0 26z38,2,0 2ggma,2,0 2lc4n,1,0 2ogif,2,0 3l17s,2,0 3ndkd,2,0 3tqvy,2,0 3uqgc,2,0 3vkxz,1,0 3ya62,6,0 4cg5r,4,0 4ke4e,2,0 509mr,2,0 53cy8,2,0 54d4x,1,0 57vll,2,0 5n9k8,1,0 5qt6h,2,0 6at9x,4,0 6br8w,1,0 6e7hh,1,0 735hq,4,0 77t03,2,0 79amr,2,0 7k2s2,1,0 7tdh0,2,0 7wror,2,0 83p45,2,0 85ku9,2,0 8aypz,1,0 8ek0g,2,0 8lflc,4,0 8xbnv,4,0 8yjqc,2,0 8yvpj,2,0 93yxo,4,0 96h4a,2,0 9fzin,2,0 9wf2z,2,0 a4s0s,2,0 a6403,2,0 a8s5z,1,1 a928n,2,0 ae5aq,8,0 aieti,8,0 aj0ty,2,0 aqah0,14,0 asomw,2,0 axk34,10,2 b0w3u,1,0 b4vdc,2,0 b92cf,4,0 bjbkr,2,0 bohcj,2,0 bplig,2,0 by90d,4,0 c4g88,1,1 c6wne,2,0 ca66u,7,0 chy13,2,0 cie9w,2,0 cm19d,1,0 cotjd,2,0 cqnk6,2,0 csvho,1,0 cz8lg,4,0 d2oei,2,0 d9v3r,2,0 djgw9,2,0 do2o1,2,0 duk8o,2,0 dx4lk,2,0 dxdgf,2,0 dxfbn,2,0 ea544,4,0 ed8sv,8,0 et1ld,2,0 et57y,2,0 evbnd,2,0 f352d,1,0 fdfbr,2,0 fk9zj,1,0 fvz52,10,2 g0pqa,2,0 gfhso,6,0 gfyqx,4,0 ggr0z,1,0 gk9z3,2,0 gv9tr,4,0 h3gtd,4,0 h6dvm,2,0 h6o5k,2,0 haffz,2,0 hepaa,2,0 hva9p,2,0 i3xa5,1,0 i5bmt,2,0 ikbxu,2,0 j24v0,2,0 j2adc,2,0 j8xg0,2,0 je83r,4,0 jhgp1,2,0 jkudz,2,0 jt5cd,2,0 ju112,2,0 jwaoz,1,0 jwzhg,2,0 k0vpp,2,0 kjari,1,0 km6a2,2,0 kuk3d,2,0 kvbm4,2,0 lbi5b,1,1 li1b2,2,0 lp25u,2,0 mpvj2,2,0 mwzz9,1,0 n58w3,8,0 negwv,2,0 of3f3,1,0 olazr,2,0 os1s0,2,0 osc9g,2,0 oxz1o,8,0 ozol6,2,0 p7mhh,2,0 pclms,2,0 pcw7o,4,0 pcwoz,2,0 pl2ht,2,0 pr7ab,2,0 q0vu0,1,0 q44p7,2,0 qf9xj,4,0 qiqib,2,0 qolwd,2,0 qqtkz,2,0 qrr82,2,0 qrrd9,3,0 rlq8f,2,0 rmzie,2,0 rp2ez,2,0 rpx63,4,0 rxwfh,2,0 s0bg3,2,0 s1z06,2,0 s75hc,1,0 s77sa,2,0 s7859,2,0 sarp3,6,2 sce4m,2,0 sfrdh,2,0 sfy7l,1,0 si8mq,2,0 sl3mi,2,0 sohim,2,0 ssfip,1,0 su0ho,2,0 su7kx,2,0 sx9bv,4,0 t0bd2,2,0 t1azy,2,0 t1etb,2,0 t74y1,1,0 td66g,2,0 tih0d,4,0 tn8g4,1,0 tww8n,1,1 tx2vf,2,0 u9274,2,0 uckas,2,0 ulswt,2,0 utq46,2,0 vdr3j,2,0 vkbv7,2,0 vqcfw,1,0 vsmze,1,0 vxre2,2,0 vzxpb,1,1 w1w7n,2,0 wa21j,2,0 waafe,3,0 wanms,1,0 wisp4,2,0 wnt8t,2,0 wuaek,7,0 wz9ql,1,0 xdcu5,2,0 xj4ak,1,0 xlw96,2,0 xqj8q,4,0 y1d7t,3,0 y4ygx,2,0 y7wq4,2,0 ycevl,2,0 yssgo,1,0 yvsqu,2,0 yyor8,2,0 yzw49,2,0 z1hqx,2,0 zdbs4,4,0 zfqkm,2,0 zjgn5,1,0 zlyzl,2,0 znk91,2,0 zu3qt,11,0 zwba8,2,0;0lwhi:contact=53.4,61.4,53.4,61.4 9.4,52.1,9.4,36 991.2,1160,1094,1160;a8s5z:contact=53.4,61.4,53.4,61.4 9.4,52.1,9.4,52.1 991.2,1160,991.2,1160;axk34:contact=53.4,61.4,60.3,60.3,61.4,61.4 9.4,52.1,12.4,26.1,35.4,49.1 991.2,1160,994.2,1134,1017.2,1157;c4g88:contact=53.4,61.4,53.4,60.7 9.4,52.1,9.4,46.5 991.2,1160,991.2,1054;fvz52:contact=53.4,61.4,53.4,53.4,61.4,61.4 9.4,52.1,19.9,33.6,27.9,41.6 991.2,1160,1001.7,1141.5,1009.7,1149.5;lbi5b:contact=53.4,61.4,53.4,61.4 9.4,52.1,9.4,51.6 991.2,1160,991.2,1026.9;sarp3:contact=53.4,61.4,53.4,53.4,61.4,61.4 9.4,52.1,14.9,28.6,32.9,46.6 991.2,1160,996.7,1136.5,1014.7,1154.5;tww8n:contact=53.4,61.4,53.4,61.4 9.4,52.1,41.6,52.1 991.2,1160,1086,1160;vzxpb:contact=53.4,61.4,53.4,61.4 9.4,52.1,9.4,52.1 991.2,1160,991.2,1063.6;a8s5z:material=7075-T6;sarp3:material=304 stainless;axk34:material=4340 steel;0lwhi:material=4340 steel;c4g88:layout=16000,0,-0.2,0,988.2,8,42.7,168.8;vzxpb:layout=32000,0,0,2.7,993.2,8,42.7,168.8;lbi5b:layout=14600,0,0,0.5,992,8,42.7,168.8;a8s5z:layout=121000,0,0,-1.2,1178.8,8,42.7,168.8;sarp3:layout=1940,193.6,19.1,7.2,795.2,8,42.7,168.8;axk34:layout=5290,184.9,12.3,-2.2,661.3,8,42.7,168.8;#=1uoagjk",
+  "touches": "0=1;0:a8s5z=1;0:sarp3=1;0:axk34=0.25;0:0lwhi=1;1=1;1:c4g88=1;1:vzxpb=1;1:lbi5b=1;1:a8s5z=1;1:sarp3=1;1:axk34=0.25",
+  "strength": "formed=heat_treat;settings=1o5yncp;layers=;figures=1194877779;yield=1600",
+  "answer": "source=d1ed7dka2166136261@3;axis=z;solid=2847531136;strength=2767715221;up=[0,0,1];asked=2641655029;seconds=1"
+ },
+ "partBox": [
+  [53.4,9.44,991.2],
+  [61.4,52.08,1159.96]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,0],
+ "clamps": [
+  {
+   "name": "위쪽 눈",
+   "faces": [
+    "eyes hole [-1,0,0] from [53.4,14.93,1136.48] to [61.4,32.93,1154.48] 0t7z-bt4j-139-wjn9-@b4eu"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "아래쪽 눈",
+   "faces": [
+    "eyes hole [-1,0,0] from [53.4,28.59,996.68] to [61.4,46.59,1014.68] 0t7z-o4ff-139-7xo9-@esfb"
+   ],
+   "force": [0,"1469.6 N","-15042.4 N"],
+   "supports": false
+  }
+ ]
+}

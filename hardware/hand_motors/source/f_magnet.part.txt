@@ -1,0 +1,10 @@
+partdown 2
+part "10극 링 자석" {
+  material "NdFeB N50H" (density: 0.0075 g/mm3)
+  color "#d5d8dc"
+  bought
+  designation "NdFeB N50H 10극 링 7.9 x 5.4 x 4.9 mm"
+  sketch plan on xy(2.3) { outline = circle(r: 3.95) - circle(r: 2.7) }
+  magnet = extrude(plan, 4.9)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

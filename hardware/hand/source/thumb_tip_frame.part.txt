@@ -1,0 +1,24 @@
+partdown 2
+part "끝마디 뼈대" {
+  material "Ti-6Al-4V" (density: 0.00443 g/mm3)
+  color "#45474A"
+  made by machine then coat
+  or made by print(process: "DMLS"), material "Ti-6Al-4V" (density: 0.00443 g/mm3)
+  // 모터 양 끝을 잡는 얇은 출력 판
+  sketch disc_l_plan on yz(-9.65) { outline = circle(r: 7.9) }
+  disc_l = extrude(disc_l_plan, 0.6)
+  sketch disc_r_plan on yz(9.05) { outline = circle(r: 7.9) }
+  disc_r = extrude(disc_r_plan, 0.6)
+  sketch arm_l_plan on yz(-9.65) { outline = rect(9.6, 14.4, center: [0, 7.2]) }
+  arm_l = extrude(arm_l_plan, 0.6)
+  sketch arm_r_plan on yz(9.05) { outline = rect(9.6, 14.4, center: [0, 7.2]) }
+  arm_r = extrude(arm_r_plan, 0.6)
+  sketch yoke_plan on yz(-9.65) { outline = rect(9.6, 5.2, center: [0, 11.8]) }
+  yoke = extrude(yoke_plan, 19.3)
+  // 속대와 힘 센서 받침
+  sketch stub_plan on xy(14.2) { outline = rect(14.8, 6, center: [0, 0.5]) }
+  stub = extrude(stub_plan, 4)
+  sketch sensor_plan on xz(-1) { outline = circle(d: 5.6, center: [0, 16.2]) }
+  sensor = extrude(sensor_plan, 5.9)
+  frame base = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+}

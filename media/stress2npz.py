@@ -1,0 +1,8 @@
+"""python stress2npz.py PROJECT_DIR : stress and shift of the drawn parts, as calculated in the design page -> stress_*.npz"""
+import sys,json,numpy as np; sys.path.insert(0,'.')
+from st2npz import get
+from scipy.spatial.transform import Rotation as Ro
+D=sys.argv[1]; z=lambda b:(lambda v:(v>>1)^-(v&1))(np.ascontiguousarray(np.frombuffer(b,np.uint8).reshape(4,-1).T).view('<u4').ravel().astype(np.int64)); c=lambda b:np.cumsum(z(b).reshape(-1,3),0)
+V=dict(knee_crank_300=(75,15,0),elbow_crank_158=(65,15,0),hip_link_pitch=(-35,12,0),shoulder_ball_158=(35,18,0),foot_frame_158=(40,22,0),waist_cross_516=(25,20,0),knee_lever_300=(60,12,0),wr_carrier_max=(35,18,0))
+for n,(az,el,ro) in V.items():
+    d,r=get(f'{D}/{n}.stress.txt'); a=d['answer']; x=c(r['answer.skin.xyz.bytes'])*a['skin']['xyz']['step']; u=c(r['answer.move.bytes'])*a['move']['step']; s=np.cumsum(z(r['answer.stress.bytes']))*a['stress']['step']; t=np.cumsum(z(r['answer.skin.tri.bytes'])).reshape(-1,3); y=json.loads(d['key'][:d['key'].index(']}]')+0]+']}]]') if 0 else None; import re; ys=float(re.search(r'yield_MPa\\?":([\d.]+)',d['key']).group(1)); L=np.linalg.norm(x.max(0)-x.min(0)); um=np.percentile(np.linalg.norm(u,axis=1),99.5); g=.055*L/um; g=float('%.1g'%g); R=(Ro.from_euler('x',el,degrees=True)*Ro.from_euler('z',az,degrees=True)).as_matrix(); np.savez_compressed(f'stress_{n}.npz',x=x.astype(np.float32),u=u.astype(np.float32),s=s.astype(np.float32),t=t.astype(np.int32),yield_=ys,gain=g,view=R,peak=a['peak'],sf=a['figures'][0]['value']); print(n,'yield',ys,'SF %.2f'%a['figures'][0]['value'],'check yield/peak %.2f'%(ys/a['peak']),'max shift %.3f mm'%um,'drawn x',g)

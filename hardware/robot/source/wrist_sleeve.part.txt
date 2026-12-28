@@ -1,0 +1,57 @@
+partdown 2
+part "손목 커프" {
+  material "Ti-6Al-4V" (density: 0.00443 g/mm3)
+  color "#383B3F"
+  made by machine then coat
+  // 손목 커프와 손목 앞뒤 축을 잡는 두 팔을 한 덩어리로
+  let body_s = [799, 790, 779, 765]
+  let body_w = [23.31, 22.57, 21.88, 21.2]
+  let body_f = [23.09, 22.22, 21.34, 20.4]
+  let body_b = [22.89, 22.03, 21.22, 20.4]
+  let body_q = [0.06, 0.06, 0.06, 0.06]
+  let body_t = [0, 11.25, 22.5, 33.75, 45, 56.25, 67.5, 78.75, 90, 101.25, 112.5, 123.75, 135, 146.25, 157.5, 168.75, 180, 191.25, 202.5, 213.75, 225, 236.25, 247.5, 258.75, 270, 281.25, 292.5, 303.75, 315, 326.25, 337.5, 348.75, 360]
+  let body_curves = plot(i, from: 0, to: 3, count: 4, at: plot(j, from: 0, to: 32, count: 33, at: [(body_w[i] - 0.8) * cos(body_t[j] * 1 deg) * (1 + body_q[i] * sin(body_t[j] * 1 deg) * sin(body_t[j] * 1 deg)), (max(0, sin(body_t[j] * 1 deg)) * (body_b[i] - 0.8) + min(0, sin(body_t[j] * 1 deg)) * (body_f[i] - 0.8)) * (1 + body_q[i] * cos(body_t[j] * 1 deg) * cos(body_t[j] * 1 deg)), body_s[i]]))
+  body = sew([body_curves])
+  sketch room_plan on xy(799.5) { outline = circle(r: 19.4, center: [0, 0]) }
+  room = cut(room_plan, depth: 35.5)
+  // 앞뒤는 높고 옆은 낮은 밑단
+  sketch wrist_hem_plan on yz(40) { outline = path([-50, 740], line([-50, 797]), spline([[-23, 790], [-11, 779], [0, 774.4], [11, 779], [23, 790], [50, 797]]), line([50, 740])) }
+  wrist_hem = cut(wrist_hem_plan, depth: 80)
+  sketch neck_plan on xy(796.5) { outline = circle(r: 19.6, center: [0, 0]) - circle(r: 16.4, center: [0, 0]) }
+  neck = extrude(neck_plan, 24.95)
+  sketch flange_plan on xy(815.3) { outline = circle(r: 19.6, center: [0, 0]) }
+  flange = extrude(flange_plan, 6.15)
+  sketch land_plan on xy(796.5) { outline = circle(r: 21.4, center: [0, 0]) - circle(r: 16.4, center: [0, 0]) }
+  land = extrude(land_plan, 2.5)
+  sketch arm_a_plan on yz(8.3) { outline = circle(r: 3.6, center: [0, 770]) + polygon([[0, 766.4], [3.4, 766.4], [9.3, 775.4], [9.3, 781], [1.4, 781], [1.4, 779.5], [-0.6, 775.6], [-3, 772]]) }
+  arm_a = extrude(arm_a_plan, 4)
+  sketch stem_a_plan on yz(8.3) { outline = polygon([[1.4, 779], [9.3, 779], [9.3, 816], [1.4, 816]]) }
+  stem_a = extrude(stem_a_plan, 7.7)
+  sketch root_a_plan on yz(8.3) { outline = polygon([[1.4, 798], [8.2, 798], [8.2, 816], [1.4, 816]]) }
+  root_a = extrude(root_a_plan, 9.3)
+  sketch arm_b_plan on yz(-12.3) { outline = circle(r: 3.6, center: [0, 770]) + polygon([[0, 766.4], [3.4, 766.4], [9.3, 775.4], [9.3, 781], [1.4, 781], [1.4, 779.5], [-0.6, 775.6], [-3, 772]]) }
+  arm_b = extrude(arm_b_plan, 4)
+  sketch stem_b_plan on yz(-16) { outline = polygon([[1.4, 779], [9.3, 779], [9.3, 816], [1.4, 816]]) }
+  stem_b = extrude(stem_b_plan, 7.7)
+  sketch root_b_plan on yz(-17.6) { outline = polygon([[1.4, 798], [8.2, 798], [8.2, 816], [1.4, 816]]) }
+  root_b = extrude(root_b_plan, 9.3)
+  sketch rod_ways_plan on xy(821.45) { outline = polygon([[7.3, -8.6], [12.6, -9.2], [14.8, -6.7], [14.8, 6.7], [10.7, 6.7], [10.7, 1.7], [7.4, 1.3]]) + polygon([[-7.3, -8.6], [-12.6, -9.2], [-14.8, -6.7], [-14.8, 6.7], [-10.7, 6.7], [-10.7, 1.7], [-7.4, 1.3]]) }
+  rod_ways = cut(rod_ways_plan, depth: 6.15)
+  sketch long_holes_plan on xy(821.45) { outline = circle(r: 1.6, center: [6.3, 12.7]) + circle(r: 1.6, center: [-6.3, 12.7]) + circle(r: 1.6, center: [0, -5.6]) }
+  long_holes = cut(long_holes_plan, depth: 6.15)
+  sketch head_way_plan on xy(815.3) { outline = circle(r: 2.85, center: [6.3, 12.7]) + circle(r: 2.85, center: [-6.3, 12.7]) }
+  head_way = cut(head_way_plan, depth: 16.3)
+  sketch cable_way_plan on xy(821.45) { outline = circle(r: 3.75, center: [0, 10.9]) }
+  cable_way = cut(cable_way_plan, depth: 6.15)
+  sketch pin_a_plan on xy(821.45) { outline = circle(r: 1.5, center: [0, -14.2]) }
+  pin_a = cut(pin_a_plan, depth: 3.95)
+  // 앞뒤 축 핀을 눌러 끼우는 구멍
+  sketch axle_a_plan on yz(16.1) { outline = circle(r: 2.5, center: [0, 770]) }
+  axle_a = cut(axle_a_plan, depth: 8.4)
+  sketch axle_b_plan on yz(-7.7) { outline = circle(r: 2.5, center: [0, 770]) }
+  axle_b = cut(axle_b_plan, depth: 8.4)
+  frame wrist_yaw = place(origin: [0, 0, 880], z: [0, 0, 1], x: [0, -1, 0])
+  frame wrist = place(origin: [0, 0, 770], z: [1, 0, 0], x: [0, -1, 0])
+  frame wrist_r = place(origin: [0, 0, 770], z: [-1, 0, 0], x: [0, -1, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
+}

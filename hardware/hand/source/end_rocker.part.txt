@@ -1,0 +1,18 @@
+partdown 2
+part "끝 관절 흔들대" {
+  material "17-4PH stainless" (density: 0.00775 g/mm3)
+  color "#45474A"
+  made by machine then heat_treat then coat
+  or made by print(process: "DMLS"), material "17-4PH stainless" (density: 0.00775 g/mm3)
+  sketch bar0_plan on yz(1.0) { outline = slot(from: [-1.224, 13.111], to: [0.933, 18.69], width: 2.2) }
+  bar0 = extrude(bar0_plan, 1.4)
+  sketch bar1_plan on yz(1.0) { outline = slot(from: [0.933, 18.69], to: [0.757, 16.594], width: 2.2) }
+  bar1 = extrude(bar1_plan, 1.4)
+  sketch pins_plan on yz(-0.6) { outline = circle(d: 1.5, center: [-1.224, 13.111]) + circle(d: 1.5, center: [0.757, 16.594]) }
+  pins = extrude(pins_plan, 3.0)
+  sketch axle_plan on yz(0.9) { outline = circle(d: 1.95, center: [0.933, 18.69]) }
+  axle = extrude(axle_plan, 4.3)
+  frame c = place(origin: [0.0, 0.933, 18.69], z: [1, 0, 0], x: [0, 0, 1])
+  frame b = place(origin: [0.0, -1.224, 13.111], z: [1, 0, 0], x: [0, 0, 1])
+  frame g = place(origin: [0.0, 0.757, 16.594], z: [1, 0, 0], x: [0, 0, 1])
+}

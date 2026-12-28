@@ -1,0 +1,15 @@
+partdown 2
+part "XS 자석 14개" {
+  material "NdFeB N42SH" (density: 0.0075 g/mm3)
+  color "#d5d8dc"
+  bought
+  designation "NdFeB N42SH 28.9 x 6.8 x 1.8 mm, 곡면"
+  // N극과 S극을 번갈아 붙이는 네오디뮴 자석
+  sketch magnet_plan on xy(8.6) {
+    band = circle(r: 18.4) - circle(r: 16.6)
+    bar = rect(5.8, 6.75, center: [17.5, 0])
+    outline = spin(bar, count: 14) & band
+  }
+  magnets = extrude(magnet_plan, 28.9)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

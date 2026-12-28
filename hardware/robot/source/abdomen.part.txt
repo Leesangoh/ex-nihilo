@@ -1,0 +1,98 @@
+partdown 2
+part "허리 받침" {
+  material "7075-T6"
+  color "#383B3F"
+  made by machine then coat
+  or made by cast, material "6061-T6"
+  // 허리를 굽힐 때 가슴 안쪽이 도는 공
+  sketch liner_plan on xz { half = path([0, 930], arc([0, 1054], through: [62, 992])) }
+  liner = revolve(liner_plan, axis: y, at: 0)
+  flat = cut(below: xy(949.2))
+  // 십자축이 움직이는 공간
+  sketch room_plan on xz(48) { outline = circle(r: 56.5, center: [0, 992]) }
+  room = cut(room_plan, depth: 59.5)
+  // 허리 좌우 액추에이터 앞쪽을 잡는 고리
+  sketch mount_plan on xz(19) { outline = circle(r: 57.5, center: [0, 992]) }
+  mount = extrude(mount_plan, 5.5)
+  sketch mount_front_plan on xz(24) { outline = circle(r: 54, center: [0, 992]) }
+  mount_front = extrude(mount_front_plan, 4)
+  // 허리 좌우 베어링을 감싸는 벽
+  sketch bearing_wall_plan on xz(27) { outline = circle(r: 47.6, center: [0, 992]) }
+  bearing_wall = extrude(bearing_wall_plan, 12)
+  sketch ring_seat_plan on xz(41) { outline = circle(r: 43, center: [0, 992]) }
+  ring_seat = cut(ring_seat_plan, depth: 10)
+  // 십자축 팔이 좌우로 움직이는 창
+  sketch window_l_plan on xz(41) { outline = polygon([[37.4, 959], [62, 959], [62, 1025], [37.4, 1025]]) }
+  window_l = cut(window_l_plan, depth: 23)
+  sketch window_r_plan on xz(41) { outline = polygon([[-38.4, 963], [-62, 959], [-62, 1025], [-38.4, 1021]]) }
+  window_r = cut(window_r_plan, depth: 23)
+  front = cut(above: xz(47))
+  // 허리 회전 베어링 바깥 고리를 감싸는 치마
+  sketch skirt_plan on xy(922.4) { outline = circle(r: 46.5, center: [0, 0]) }
+  skirt = extrude(skirt_plan, 26.5)
+  sketch bearing_seat_plan on xy(932) { outline = circle(r: 43, center: [0, 0]) }
+  bearing_seat = cut(bearing_seat_plan, depth: 12)
+  sketch motor_top_plan on xy(949.2) { outline = circle(r: 36.5, center: [0, 0]) }
+  motor_top = cut(motor_top_plan, depth: 18.2)
+  // 허리 축이 좌우로 움직이는 틈
+  sketch slot_l_plan on xz(10.5) { outline = polygon([[20, 984], [80, 944], [80, 1040], [20, 1000]]) }
+  slot_l = cut(slot_l_plan, depth: 21.0)
+  sketch slot_r_plan on xz(10.5) { outline = polygon([[-20, 984], [-80, 944], [-80, 1040], [-20, 1000]]) }
+  slot_r = cut(slot_r_plan, depth: 21.0)
+  frame yaw_bearing = place(origin: [0, 0, 928], z: [0, 0, 1], x: [0, -1, 0])
+  frame roll_bearing = place(origin: [0, -35, 992], z: [0, -1, 0], x: [0, 0, 1])
+  frame waist = place(origin: [0, 0, 930], z: [0, 0, 1], x: [0, -1, 0])
+  frame roll = place(origin: [0, 0, 992], z: [0, -1, 0], x: [0, 0, 1])
+  frame motor = place(origin: [0, 4.6, 992], z: [0, -1, 0], x: [0, 0, 1])
+  // 허리 회전 모터의 힘을 받는 바닥판
+  sketch floor_plan on xy(949.2) { outline = circle(r: 46.5, center: [0, 0]) & rect(94, 70, center: [0, 11]) }
+  floor = extrude(floor_plan, 8.8)
+  // 회전 모터 출력면에 닿는 둥근 턱
+  sketch yaw_boss_plan on xy(946.6) { outline = circle(r: 24.2, center: [0, 0]) }
+  yaw_boss = extrude(yaw_boss_plan, 9.4)
+  // 허리 좌우 모터 자리. 뒤에서 밀어 넣어 앞쪽 고리에 닿게 합니다
+  sketch roll_pocket_plan on xz(27.4) { outline = circle(r: 42.4, center: [0, 992]) }
+  roll_pocket = cut(roll_pocket_plan, depth: 91.4)
+  sketch roll_cable_plan on xz(19.5) { outline = rect(20, 15.6, center: [38.6, 992]) }
+  roll_cable = cut(roll_cable_plan, depth: 83.5)
+  sketch roll_out_way_plan on xz(31.5) { outline = circle(r: 32.4, center: [0, 992]) }
+  roll_out_way = cut(roll_out_way_plan, depth: 4.5)
+  sketch roll_lip_plan on xz(31.5) { outline = circle(r: 40.8, center: [0, 992]) }
+  roll_lip = cut(roll_lip_plan, depth: 1.3)
+  roll_screws = hole(roll_lip.floor, at: ring(center: [0, 992], d: 75.8, count: 6, start: 105 deg), d: 4.3, countersink_d: 8.4)
+  sketch yaw_heads_plan on xy(956) { outline = repeat(circle(r: 3.4), at: [[5.97, -14.413], [14.413, -5.97], [14.413, 5.97], [5.97, 14.413], [-5.97, 14.413], [-14.413, 5.97], [-14.413, -5.97], [-5.97, -14.413]]) }
+  yaw_heads = cut(yaw_heads_plan, depth: 6.4)
+  yaw_bolts = hole(yaw_heads.floor, at: [[5.97, -14.413], [14.413, -5.97], [14.413, 5.97], [5.97, 14.413], [-5.97, 14.413], [-14.413, 5.97], [-14.413, -5.97], [-5.97, -14.413]], d: 3.4, countersink_d: 6.4)
+  sketch yaw_pins_plan on xy(948.8) { outline = repeat(circle(r: 1), at: [[11.031, -11.031], [-11.031, 11.031]]) }
+  yaw_pins = cut(yaw_pins_plan, depth: 2.8)
+  frame waist_out = place(origin: [0, 0, 946.6], z: [0, 0, 1], x: [0, -1, 0])
+  // 허리 굽힘 연결봉과 팔이 움직이는 자리
+  sketch rocker_way_plan on xz(12.5) { outline = polygon([[40, 984], [34, 955], [34, 950], [66, 952], [66, 1060], [22, 1060], [31, 1012], [40, 1000]]) }
+  rocker_way = cut(rocker_way_plan, depth: 76.5)
+  sketch slot_wide_plan on xz(10.5) { outline = polygon([[30, 974], [80, 940], [80, 1044], [30, 1010]]) }
+  slot_wide = cut(slot_wide_plan, depth: 21)
+  // 고무 멈춤 자리
+  sketch low_l_seat_plan on xz(24.30) { outline = polygon([[44.50, 955.30], [44.50, 960.00], [37.80, 960.00], [37.80, 955.30]]) }
+  low_l_seat = cut(low_l_seat_plan, depth: 18.60)
+  // 허리 회전 멈춤 돌기
+  sketch yaw_lug_a_plan on xy(937.60) { outline = polygon([[55.32, -17.44], [55.40, -17.17], [55.48, -16.90], [55.57, -16.62], [55.65, -16.35], [55.73, -16.07], [55.81, -15.80], [55.88, -15.52], [55.96, -15.25], [56.03, -14.97], [56.11, -14.70], [56.18, -14.42], [56.25, -14.14], [56.32, -13.87], [56.39, -13.59], [56.45, -13.31], [56.52, -13.03], [56.58, -12.76], [56.64, -12.48], [56.70, -12.20], [56.76, -11.92], [56.82, -11.64], [56.88, -11.36], [56.93, -11.08], [56.99, -10.80], [57.04, -10.52], [57.09, -10.24], [57.14, -9.96], [57.19, -9.68], [57.23, -9.39], [57.28, -9.11], [57.32, -8.83], [57.37, -8.55], [57.41, -8.26], [57.45, -7.98], [57.49, -7.70], [57.52, -7.42], [57.56, -7.13], [57.59, -6.85], [57.63, -6.57], [45.21, -5.15], [45.18, -5.37], [45.15, -5.60], [45.13, -5.82], [45.10, -6.04], [45.07, -6.26], [45.04, -6.48], [45.00, -6.71], [44.97, -6.93], [44.94, -7.15], [44.90, -7.37], [44.86, -7.59], [44.82, -7.81], [44.79, -8.03], [44.75, -8.25], [44.70, -8.47], [44.66, -8.69], [44.62, -8.91], [44.57, -9.13], [44.53, -9.35], [44.48, -9.57], [44.43, -9.79], [44.39, -10.01], [44.34, -10.23], [44.29, -10.44], [44.23, -10.66], [44.18, -10.88], [44.13, -11.10], [44.07, -11.31], [44.01, -11.53], [43.96, -11.75], [43.90, -11.96], [43.84, -12.18], [43.78, -12.39], [43.72, -12.61], [43.66, -12.83], [43.59, -13.04], [43.53, -13.25], [43.46, -13.47], [43.39, -13.68]]) }
+  yaw_lug_a = extrude(yaw_lug_a_plan, 8.40)
+  sketch yaw_lug_b_plan on xy(937.60) { outline = polygon([[-57.63, -6.57], [-57.59, -6.85], [-57.56, -7.13], [-57.52, -7.42], [-57.49, -7.70], [-57.45, -7.98], [-57.41, -8.26], [-57.37, -8.55], [-57.32, -8.83], [-57.28, -9.11], [-57.23, -9.39], [-57.19, -9.68], [-57.14, -9.96], [-57.09, -10.24], [-57.04, -10.52], [-56.99, -10.80], [-56.93, -11.08], [-56.88, -11.36], [-56.82, -11.64], [-56.76, -11.92], [-56.70, -12.20], [-56.64, -12.48], [-56.58, -12.76], [-56.52, -13.03], [-56.45, -13.31], [-56.39, -13.59], [-56.32, -13.87], [-56.25, -14.14], [-56.18, -14.42], [-56.11, -14.70], [-56.03, -14.97], [-55.96, -15.25], [-55.88, -15.52], [-55.81, -15.80], [-55.73, -16.07], [-55.65, -16.35], [-55.57, -16.62], [-55.48, -16.90], [-55.40, -17.17], [-55.32, -17.44], [-43.39, -13.68], [-43.46, -13.47], [-43.53, -13.25], [-43.59, -13.04], [-43.66, -12.83], [-43.72, -12.61], [-43.78, -12.39], [-43.84, -12.18], [-43.90, -11.96], [-43.96, -11.75], [-44.01, -11.53], [-44.07, -11.31], [-44.13, -11.10], [-44.18, -10.88], [-44.23, -10.66], [-44.29, -10.44], [-44.34, -10.23], [-44.39, -10.01], [-44.43, -9.79], [-44.48, -9.57], [-44.53, -9.35], [-44.57, -9.13], [-44.62, -8.91], [-44.66, -8.69], [-44.70, -8.47], [-44.75, -8.25], [-44.79, -8.03], [-44.82, -7.81], [-44.86, -7.59], [-44.90, -7.37], [-44.94, -7.15], [-44.97, -6.93], [-45.00, -6.71], [-45.04, -6.48], [-45.07, -6.26], [-45.10, -6.04], [-45.13, -5.82], [-45.15, -5.60], [-45.18, -5.37], [-45.21, -5.15]]) }
+  yaw_lug_b = extrude(yaw_lug_b_plan, 8.40)
+  // 허리가 끝을 3도 넘어도 십자축이 닿지 않게
+  sketch stop_room_a_plan on xz(40.00) { outline = polygon([[38.20, 957.60], [38.20, 969.50], [34.60, 969.50], [34.60, 957.60]]) }
+  stop_room_a = cut(stop_room_a_plan, depth: 22.00)
+  sketch stop_room_b_plan on xz(40.00) { outline = polygon([[38.20, 1014.50], [38.20, 1026.40], [34.60, 1026.40], [34.60, 1014.50]]) }
+  stop_room_b = cut(stop_room_b_plan, depth: 22.00)
+  sketch stop_room_c_plan on xz(40.00) { outline = polygon([[-36.80, 962.00], [-36.80, 970.50], [-39.50, 970.50], [-39.50, 962.00]]) }
+  stop_room_c = cut(stop_room_c_plan, depth: 22.00)
+  sketch stop_room_d_plan on xz(40.00) { outline = polygon([[-36.80, 1013.50], [-36.80, 1023.00], [-39.50, 1023.00], [-39.50, 1013.50]]) }
+  stop_room_d = cut(stop_room_d_plan, depth: 22.00)
+  sketch stop_room_g_plan on xz(40.00) { outline = polygon([[47.60, 957.00], [47.60, 959.60], [40.50, 959.60], [40.50, 957.00]]) }
+  stop_room_g = cut(stop_room_g_plan, depth: 36.00)
+  sketch stop_room_e_plan on xz(6.20) { outline = polygon([[-47.70, 958.50], [-47.70, 965.30], [-56.00, 965.30], [-56.00, 958.50]]) }
+  stop_room_e = cut(stop_room_e_plan, depth: 12.40)
+  sketch stop_room_f_plan on xz(6.20) { outline = polygon([[-47.70, 1018.70], [-47.70, 1026.00], [-56.00, 1026.00], [-56.00, 1018.70]]) }
+  stop_room_f = cut(stop_room_f_plan, depth: 12.40)
+  frame stop_fit = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
+}

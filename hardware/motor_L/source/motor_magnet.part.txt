@@ -1,0 +1,11 @@
+partdown 3
+part "모터 엔코더 자석" {
+  material "NdFeB N42SH" (density: 0.0075 g/mm3)
+  color "#d5d8dc"
+  bought
+  designation "지름 6 x 2.5, 지름 방향 착자"
+
+  sketch plan on xy(7.8 mm) { disc = circle(d: 6 mm) }
+  disc = extrude(plan, 2.5 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

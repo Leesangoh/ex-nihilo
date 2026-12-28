@@ -1,0 +1,21 @@
+partdown 2
+part "고정자 철심" {
+  material "Silicon steel 0.2 mm" (density: 0.0076 g/mm3)
+  color "#7f858d"
+  made by stamp then "laminate stacking"
+  or made by laser then glue, material "Silicon steel 0.2 mm" (density: 0.0076 g/mm3)
+
+  param stack: length = 20 in 15..30 "적층 두께"
+  param tooth_w: length = 3.8 in 3..5 "이 폭"
+  // 0.2 mm 규소강판을 쌓은 36슬롯 철심
+  sketch lam_plan on xy(24) {
+    yoke = circle(r: 37.8) - circle(r: 35.3)
+    tooth = rect(11, tooth_w, center: [42.5, 0])
+    disc = circle(r: 49) - circle(r: 47.6)
+    shoe = polygon([[45, -3.9], [50, -3.9], [50, 3.9], [45, 3.9]])
+    key = circle(r: 2.25, center: [35.6, 0])
+    outline = yoke + spin(key, count: 3) + spin(tooth, count: 36) + (spin(shoe, count: 36) & disc)
+  }
+  core = extrude(lam_plan, stack)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

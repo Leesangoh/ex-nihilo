@@ -1,0 +1,30 @@
+partdown 2
+part "끝마디 뼈대" {
+  material "7075-T6"
+  color "#45474A"
+  made by machine then coat
+  or made by print(process: "DMLS"), material "AlSi10Mg" (density: 0.00268 g/mm3)
+  // 끝 관절 드럼의 바깥쪽
+  sketch plate_l_plan on yz(-8.6) { outline = circle(r: 6.4) }
+  plate_l = extrude(plate_l_plan, 3.1)
+  sketch arm_l_plan on yz(-8.6) { outline = rect(6.4, 13.2, center: [0.4, 6.6]) }
+  arm_l = extrude(arm_l_plan, 3.1)
+  sketch plate_r_plan on yz(5.5) { outline = circle(r: 6.4) }
+  plate_r = extrude(plate_r_plan, 3.1)
+  sketch arm_r_plan on yz(5.5) { outline = rect(6.4, 13.2, center: [0.4, 6.6]) }
+  arm_r = extrude(arm_r_plan, 3.1)
+  // 끝 관절을 굽히는 짧은 팔
+  sketch horn_plan on yz(1.0) { outline = slot(from: [0, 0], to: [4.988, -0.033], width: 2.8) + slot(from: [0, 0], to: [1.4, 9.4], width: 4) }
+  horn = extrude(horn_plan, 1.4)
+  sketch horn_pin_plan on yz(-0.6) { outline = circle(d: 1.45, center: [4.988, -0.033]) }
+  horn_pin = extrude(horn_pin_plan, 3.0)
+  sketch pin_plan on yz { outline = circle(d: 3) }
+  pin = cut(pin_plan)
+  // 속대와 힘 센서 받침
+  sketch stub_plan on xy(6.75) { outline = rect(12.6, 6, center: [0, 0.5]) }
+  stub = extrude(stub_plan, 6.4)
+  sketch sensor_plan on xz(-1) { outline = circle(d: 5.8, center: [0, 10.35]) }
+  sensor = extrude(sensor_plan, 4.3)
+  frame base = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+  frame hook = place(origin: [0.0, 4.988, -0.033], z: [1, 0, 0], x: [0, 0, 1])
+}

@@ -1,0 +1,97 @@
+partdown 2
+part "손바닥 뼈대" {
+  material "7075-T6"
+  color "#45474A"
+  made by machine then coat
+  or made by print(process: "DMLS"), material "AlSi10Mg" (density: 0.00268 g/mm3)
+  // 손가락 뿌리를 받치는 판
+  sketch deck_plan on xz(-20) { outline = path([-46, 88.3], spline([[-31.4, 92.3], [-10.5, 97.3], [10.4, 94.3], [31.3, 88.3], [46, 83.3]]), line([46, 81.8]), spline([[31.3, 86.8], [10.4, 92.8], [-10.5, 95.8], [-31.4, 90.8], [-46, 86.8]])) }
+  deck = extrude(deck_plan, 40)
+  // 손바닥 옆을 따라 내려가는 기둥
+  sketch strut_l_plan on xz(7) { outline = rect(2.8, 27, center: [-40.8, 76.05]) }
+  strut_l = extrude(strut_l_plan, 14, down: true)
+  sketch strut_r_plan on xz(7) { outline = rect(2.8, 27, center: [40.8, 71.1]) }
+  strut_r = extrude(strut_r_plan, 14, down: true)
+  // 모터 목을 마주 붙이는 가운데 판
+  sketch plate_l_plan on xy(62.55) { outline = rect(33.2, 15, center: [-25.4, 1.5]) }
+  plate_l = extrude(plate_l_plan, 1.5)
+  sketch plate_r_plan on xy(57.6) { outline = rect(33.2, 15, center: [25.4, 1.5]) }
+  plate_r = extrude(plate_r_plan, 2.4)
+  // 가운데 기둥
+  sketch spine_plan on xz(-6.4) { outline = rect(6.2, 50, center: [0, 70.2]) }
+  spine = extrude(spine_plan, 2.6, down: true)
+  sketch shelf_plan on xy(46.75) { outline = rect(6.2, 20.4, center: [0, -1.2]) }
+  shelf = extrude(shelf_plan, 2.5)
+  let lim_z = [44.0, 60.0, 76.0, 92.0, 100.0, 110.0]
+  let lim_w = [40.873, 42.332, 43.154, 43.916, 44.0, 44.0]
+  let lim_f = [16.747, 16.592, 16.382, 16.112, 15.83, 15.1]
+  let lim_b = [16.028, 16.0, 16.0, 15.887, 15.645, 14.9]
+  let lim_q = [0.83, 0.913, 0.954, 0.954, 0.942, 0.92]
+  let lim_x = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+  let lim_y = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+  let lim_sq = formula(c, m, is: c * (1 - m + m * 1.01 / sqrt(abs(c) + 0.02)))
+  let lim_curves = plot(i, from: 0, to: 5, count: 6, at: plot(t, from: 0, to: 360, count: 29, at: [lim_x[i] + lim_w[i] * lim_sq(cos(t * 1 deg), lim_q[i]), lim_y[i] + max(0, lim_sq(sin(t * 1 deg), lim_q[i])) * lim_b[i] + min(0, lim_sq(sin(t * 1 deg), lim_q[i])) * lim_f[i], lim_z[i]]))
+  limit = cut(sew: [lim_curves], outside: true)
+  sketch index_stem_plan on xz(2.4) { outline = circle(r: 3, center: [-32.2, 108.0]) + rect(4.8, 18, center: [-30.979, 99.083], turn: 7.8 deg) }
+  index_stem = extrude(index_stem_plan, 4.8, down: true)
+  sketch middle_stem_plan on xz(2.4) { outline = circle(r: 3, center: [-10.9, 113.0]) + rect(4.8, 18, center: [-10.507, 104.009], turn: 2.5 deg) }
+  middle_stem = extrude(middle_stem_plan, 4.8, down: true)
+  sketch ring_stem_plan on xz(2.4) { outline = circle(r: 3, center: [10.7, 110.0]) + rect(4.8, 18, center: [10.307, 101.009], turn: -2.5 deg) }
+  ring_stem = extrude(ring_stem_plan, 4.8, down: true)
+  sketch little_stem_plan on xz(2.4) { outline = circle(r: 3, center: [32.0, 104.0]) + rect(4.8, 18, center: [30.747, 95.088], turn: -8 deg) }
+  little_stem = extrude(little_stem_plan, 4.8, down: true)
+  // 벌림 축 구멍
+  sketch swing_plan on xz { index_pin = circle(d: 3, center: [-32.2, 108.0])
+    middle_pin = circle(d: 3, center: [-10.9, 113.0])
+    ring_pin = circle(d: 3, center: [10.7, 110.0])
+    little_pin = circle(d: 3, center: [32.0, 104.0]) }
+  swing_pins = cut(swing_plan)
+  // 미는 막대가 지나는 창
+  sketch index_rod_plan on xy(105) { outline = rect(6.4, 9, center: [-35.613, 8.6], corner: 1.5) }
+  index_rod = cut(index_rod_plan, depth: 21)
+  sketch index_foot_plan on xy(105) { outline = polygon([[-35.601, -20.0], [-16.801, -20.0], [-16.801, -2.5], [-35.601, -2.5]]) }
+  index_foot = cut(index_foot_plan, depth: 21)
+  sketch middle_rod_plan on xy(105) { outline = rect(6.4, 9, center: [-6.349, 8.6], corner: 1.5) }
+  middle_rod = cut(middle_rod_plan, depth: 21)
+  sketch middle_foot_plan on xy(105) { outline = polygon([[-16.399, -20.0], [2.401, -20.0], [2.401, -2.5], [-16.399, -2.5]]) }
+  middle_foot = cut(middle_foot_plan, depth: 21)
+  sketch ring_rod_plan on xy(105) { outline = rect(6.4, 9, center: [6.149, 8.6], corner: 1.5) }
+  ring_rod = cut(ring_rod_plan, depth: 21)
+  sketch ring_foot_plan on xy(105) { outline = polygon([[-2.601, -20.0], [16.199, -20.0], [16.199, -2.5], [-2.601, -2.5]]) }
+  ring_foot = cut(ring_foot_plan, depth: 21)
+  sketch little_rod_plan on xy(105) { outline = rect(6.4, 9, center: [35.359, 8.6], corner: 1.5) }
+  little_rod = cut(little_rod_plan, depth: 21)
+  sketch little_foot_plan on xy(105) { outline = polygon([[16.551, -20.0], [35.351, -20.0], [35.351, -2.5], [16.551, -2.5]]) }
+  little_foot = cut(little_foot_plan, depth: 21)
+  // 모터 몸통이 닿지 않게 파낸 자리
+  sketch index_motor_plan on yz(-7) { outline = circle(r: 10.25, center: [1.3, 80.1]) }
+  index_motor_way = cut(index_motor_plan, depth: 29.4)
+  sketch little_motor_plan on yz(36.4) { outline = circle(r: 10.25, center: [1.3, 76.0]) }
+  little_motor_way = cut(little_motor_plan, depth: 29.4)
+  frame index_swing = place(origin: [-32.2, 0.0, 108.0], z: [0, -1, 0], x: [-0.136, 0.0, 0.991])
+  frame index_bend_crank = place(origin: [-36.272, 1.3, 80.1], z: [1, 0, 0], x: [0, 0, 1])
+  frame index_bend_motor = place(origin: [-21.672, 1.3, 80.1], z: [1, 0, 0], x: [0, 0, 1])
+  frame index_spread_motor = place(origin: [-19.6, -3.5, 28.4], z: [0, -1, 0], x: [0.0, 0.0, 1.0])
+  frame index_spread_crank = place(origin: [-19.6, -13.3, 28.4], z: [0, -1, 0], x: [0, 0, 1])
+  frame middle_swing = place(origin: [-10.9, 0.0, 113.0], z: [0, -1, 0], x: [-0.044, 0.0, 0.999])
+  frame middle_bend_crank = place(origin: [-6.95, 1.3, 46.5], z: [1, 0, 0], x: [0, 0, 1])
+  frame middle_bend_motor = place(origin: [-21.55, 1.3, 46.5], z: [1, 0, 0], x: [0, 0, -1])
+  frame middle_spread_motor = place(origin: [0.0, -3.5, 79.0], z: [0, -1, 0], x: [0.0, 0.0, -1.0])
+  frame middle_spread_crank = place(origin: [0.0, -13.3, 79.0], z: [0, -1, 0], x: [0, 0, 1])
+  frame ring_swing = place(origin: [10.7, 0.0, 110.0], z: [0, -1, 0], x: [0.044, 0.0, 0.999])
+  frame ring_bend_crank = place(origin: [6.7, 1.3, 41.6], z: [1, 0, 0], x: [0, 0, 1])
+  frame ring_bend_motor = place(origin: [21.3, 1.3, 41.6], z: [1, 0, 0], x: [0, 0, -1])
+  frame ring_spread_motor = place(origin: [0.0, -3.5, 62.8], z: [0, -1, 0], x: [0.0, 0.0, 1.0])
+  frame ring_spread_crank = place(origin: [0.0, -13.3, 62.8], z: [0, -1, 0], x: [0, 0, 1])
+  frame little_swing = place(origin: [32.0, 0.0, 104.0], z: [0, -1, 0], x: [0.139, 0.0, 0.99])
+  frame little_bend_crank = place(origin: [36.299, 1.3, 76.0], z: [1, 0, 0], x: [0, 0, 1])
+  frame little_bend_motor = place(origin: [21.699, 1.3, 76.0], z: [1, 0, 0], x: [0, 0, 1])
+  frame little_spread_motor = place(origin: [20.9, -3.5, 23.6], z: [0, -1, 0], x: [1.0, 0.0, 0.0])
+  frame little_spread_crank = place(origin: [20.9, -13.3, 23.6], z: [0, -1, 0], x: [0, 0, 1])
+  frame turn_motor = place(origin: [-2.4, 1.0, 25.8], z: [0, 0, 1], x: [0, -1, 0])
+  frame turn_crank = place(origin: [-2.4, 1.0, 15.6], z: [0, 0, 1], x: [-0.813, 0.582, 0.0])
+  frame thumb_post = place(origin: [-32.0, -28.0, 33.0], z: [0, 0, 1], x: [-1, 0, 0])
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame camera = place(origin: [2, -13.9, 52], z: [0, -1, 0], x: [1, 0, 0])
+  frame ring_seat = place(origin: [2, -18.42, 52], z: [0, -1, 0], x: [1, 0, 0])
+}

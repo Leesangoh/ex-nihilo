@@ -1,0 +1,13 @@
+partdown 3
+part "M4 압착 단자" {
+  material "C110 copper" (density: 0.00894 g/mm3)
+  color "#c9ccd1"
+  bought
+  designation "맞춤 압착 단자, 구멍 4.2 mm, 선 10 mm2, 극별 홈"
+  param minus: count = 0 in 0..1 "마이너스 극이면 1"
+  // 배터리 선 끝의 단자. 플러스는 안쪽 모서리, 마이너스는 바깥쪽 모서리에 홈이 있어 서로 바꿔 끼울 수 없다. 뒤집어도 같다
+  let notch_y = [-63.4 mm, -69.8 mm][minus]
+  sketch plan on xy(4.15 mm) { tab = rect(9.4 mm, 9.2 mm, center: [0, -66.4 mm], corner: 0.8 mm) - circle(d: 4.2 mm, center: [0, -66.6 mm]) - circle(r: 1.1 mm, center: [4.7 mm, notch_y]) - circle(r: 1.1 mm, center: [-4.7 mm, notch_y]) }
+  tab = extrude(plan, 1.45 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

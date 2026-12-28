@@ -1,0 +1,35 @@
+partdown 2
+part "손목 손 쪽 받침" {
+  material "4340 steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
+  color "#6E7278"
+  made by machine then coat
+  // 손을 손목 십자축에 매다는 받침. 앞쪽 뿔을 연결봉 두 개가 밀고 당깁니다
+  sketch horn_plan on yz(-3.1) { outline = circle(r: 4.2, center: [12.951, -1.133]) + polygon([[7.6, -3.6], [12.951, -5.333], [17.151, -1.133], [16.351, 3.5], [13.6, 7.2], [7.6, 7.2]]) }
+  horn = extrude(horn_plan, 6.2)
+  sketch ear_front_plan on place(origin: [0, 7.6, 0], z: [0, 1, 0], x: [1, 0, 0]) { outline = circle(r: 4.5, center: [0, 0]) + rect(6.2, 7.2, center: [0, -3.6]) }
+  ear_front = extrude(ear_front_plan, 1.8)
+  sketch ear_back_plan on place(origin: [0, -12.4, 0], z: [0, 1, 0], x: [1, 0, 0]) { outline = circle(r: 4.6, center: [0, 0]) + rect(9.2, 7.2, center: [0, -3.6]) }
+  ear_back = extrude(ear_back_plan, 4.8)
+  sketch base_plate_plan on xy(6.9) { outline = polygon([[-3.1, 16.6], [3.1, 16.6], [12.4, 14.7], [12.4, 7.7], [4.6, 7.2], [4.6, -7.4], [12.4, -9], [12.4, -14.7], [4, -14.4], [-4, -14.4], [-12.4, -14.7], [-12.4, -9], [-4.6, -7.4], [-4.6, 7.2], [-12.4, 7.7], [-12.4, 14.7]]) + circle(r: 3.2, center: [11.24, 11.24]) + circle(r: 3.2, center: [-11.24, 11.24]) + circle(r: 3.2, center: [-11.24, -11.24]) + circle(r: 3.2, center: [11.24, -11.24]) }
+  base_plate = extrude(base_plate_plan, 3.7)
+  // 십자가 기울 때 지나는 자리
+  sketch cross_room_plan on xy(8.4) { outline = rect(18, 12, center: [0, 0]) }
+  cross_room = cut(cross_room_plan, depth: 3.4)
+  // 십자축 핀, 연결봉 핀, 손 나사 자리
+  sketch axle_front_plan on place(origin: [0, 7.5, 0], z: [0, -1, 0], x: [1, 0, 0]) { outline = circle(r: 2.5, center: [0, 0]) }
+  axle_front = cut(axle_front_plan, depth: 1.9)
+  sketch axle_back_plan on place(origin: [0, -12.5, 0], z: [0, -1, 0], x: [1, 0, 0]) { outline = circle(r: 2.5, center: [0, 0]) }
+  axle_back = cut(axle_back_plan, depth: 5)
+  sketch plug_way_plan on place(origin: [0, -12.5, 0], z: [0, -1, 0], x: [1, 0, 0]) { outline = circle(r: 2.85, center: [0, 0]) }
+  plug_way = cut(plug_way_plan, depth: 1.9)
+  sketch horn_pin_plan on yz(4) { outline = circle(r: 2.5, center: [12.951, -1.133]) }
+  horn_pin = cut(horn_pin_plan, depth: 8)
+  sketch taps_plan on xy(10.6) { outline = circle(r: 1.05, center: [11.24, 11.24]) + circle(r: 1.05, center: [-11.24, 11.24]) + circle(r: 1.05, center: [-11.24, -11.24]) + circle(r: 1.05, center: [11.24, -11.24]) }
+  taps = cut(taps_plan, depth: 3.7)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame wrist = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+  frame base_flip = place(origin: [0, 0, 0], z: [-0, -0, -1], x: [1, 0, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
+  frame eye_p = place(origin: [8.3, 12.951, -1.133], z: [0, 0, -1], x: [0, 1, 0])
+  frame eye_m = place(origin: [-8.3, 12.951, -1.133], z: [0, 0, -1], x: [0, 1, 0])
+}

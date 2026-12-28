@@ -1,0 +1,11 @@
+partdown 2
+part "둥근 베어링 속 공 10, 구멍 5" {
+  material "440C stainless" (density: 0.00775 g/mm3, modulus: 200000 MPa, yield: 1900 MPa)
+  color "#B9BEC4"
+  mass 1.9 g
+  bought
+  designation "loader slot spherical bearing ball 5 x 10 x 6, 58 HRC, MoS2 dry film, greased"
+  sketch half_plan on xy { half = path([-3, 2.5], line([-3, 4]), arc([3, 4], through: [0, 5]), line([3, 2.5])) }
+  ball = revolve(half_plan, axis: x, at: 0)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
+}

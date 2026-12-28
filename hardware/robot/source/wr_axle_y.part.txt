@@ -1,0 +1,12 @@
+partdown 2
+part "손목 좌우 축 핀" {
+  material "4340 steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
+  color "#8C9196"
+  made by grind then heat_treat
+  // 좌우 축 핀. 뒤에서 끼우고 나사 마개로 막습니다
+  sketch pin_plan on place(origin: [0, -10.55, 0], z: [0, 1, 0], x: [1, 0, 0]) { outline = circle(r: 2.48, center: [0, 0]) }
+  pin = extrude(pin_plan, 19.9)
+  sketch plug_plan on place(origin: [0, -12.35, 0], z: [0, 1, 0], x: [1, 0, 0]) { outline = circle(r: 2.8, center: [0, 0]) }
+  plug = extrude(plug_plan, 1.75)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
+}

@@ -1,0 +1,38 @@
+partdown 2
+part "발목 좌우 크랭크" {
+  material "4340 steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
+  color "#8C9196"
+  made by machine then heat_treat
+  // 발목 좌우 모터 출력면에 M3 여섯 개와 핀 두 개로 붙습니다. 핀은 축에서 20 mm
+  frame crank = place(origin: [92, 9, 235.5], z: [0, 0, 1], x: [1, 0, 0])
+  frame pin = place(origin: [92, -11, 224], z: [0, 0, 1], x: [1, 0, 0])
+  frame cap = place(origin: [92, -11, 217.6], z: [0, 0, -1], x: [1, 0, 0])
+  sketch plate_plan on xy(230.5) { outline = circle(r: 20.5, center: [92, 9]) + circle(r: 7, center: [92, -11]) }
+  plate = extrude(plate_plan, 5)
+  sketch stud_plan on xy(218.9) { outline = circle(r: 4, center: [92, -11]) }
+  stud = extrude(stud_plan, 12.1)
+  sketch bolts_0_plan on place(origin: [106.413, 3.03, 230.5], z: [-0, 1, 0], x: [1, 0, 0]) { half = polygon([[0, 0.2], [3.3, 0.2], [3.2, 0], [1.7, -1.5], [1.7, -6], [0, -6]]) }
+  bolts_0 = cut(bolts_0_plan, axis: y, at: 0)
+  sketch bolts_1_plan on place(origin: [77.587, 3.03, 230.5], z: [-0, 1, 0], x: [1, 0, 0]) { half = polygon([[0, 0.2], [3.3, 0.2], [3.2, 0], [1.7, -1.5], [1.7, -6], [0, -6]]) }
+  bolts_1 = cut(bolts_1_plan, axis: y, at: 0)
+  sketch bolts_2_plan on place(origin: [77.587, 14.97, 230.5], z: [-0, 1, 0], x: [1, 0, 0]) { half = polygon([[0, 0.2], [3.3, 0.2], [3.2, 0], [1.7, -1.5], [1.7, -6], [0, -6]]) }
+  bolts_2 = cut(bolts_2_plan, axis: y, at: 0)
+  sketch bolts_3_plan on place(origin: [86.03, 23.413, 230.5], z: [-0, 1, 0], x: [1, 0, 0]) { half = polygon([[0, 0.2], [3.3, 0.2], [3.2, 0], [1.7, -1.5], [1.7, -6], [0, -6]]) }
+  bolts_3 = cut(bolts_3_plan, axis: y, at: 0)
+  sketch bolts_4_plan on place(origin: [97.97, 23.413, 230.5], z: [-0, 1, 0], x: [1, 0, 0]) { half = polygon([[0, 0.2], [3.3, 0.2], [3.2, 0], [1.7, -1.5], [1.7, -6], [0, -6]]) }
+  bolts_4 = cut(bolts_4_plan, axis: y, at: 0)
+  sketch bolts_5_plan on place(origin: [106.413, 14.97, 230.5], z: [-0, 1, 0], x: [1, 0, 0]) { half = polygon([[0, 0.2], [3.3, 0.2], [3.2, 0], [1.7, -1.5], [1.7, -6], [0, -6]]) }
+  bolts_5 = cut(bolts_5_plan, axis: y, at: 0)
+  sketch pins_plan on xy(236) { outline = repeat(circle(r: 1), at: [[103.031, -2.031], [80.969, -2.031], [80.969, 20.031], [103.031, 20.031]]) }
+  pins = cut(pins_plan, depth: 2.7)
+  // 팔 끝은 모터 나사 머리 밑으로 지나갑니다
+  sketch tip_low_plan on xy(236) { outline = rect(80, 80, center: [92, 9]) - circle(r: 25, center: [92, 9]) }
+  tip_low = cut(tip_low_plan, depth: 3.6)
+  sketch keep_plan on xy(228) { outline = circle(r: 1.25, center: [92, -11]) }
+  keep = cut(keep_plan, depth: 10)
+  // 뚜껑이 풀리지 않게 하는 평평한 면
+  sketch flat_plan on xy(219.9) { outline = rect(4, 10, center: [97, -11]) }
+  flat = cut(flat_plan, depth: 1.9)
+  frame m_out = place(origin: [92, 9, 235.5], z: [0, 0, -1], x: [1, 0, 0])
+  frame m_out_r = place(origin: [92, 9, 235.5], z: [0, 0, -1], x: [-1, 0, 0])
+}

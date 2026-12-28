@@ -1,0 +1,18 @@
+partdown 2
+part "XS 절연 방열 시트" {
+  material "Ceramic filled silicone" (density: 0.0024 g/mm3)
+  color "#8fa3ad"
+  made by "die cutting"
+  or made by laser
+  // 전력 스위치의 열은 앞판으로 보내고 전기는 막는다. 두께 0.5 mm, 눌러 끼운다
+  sketch plan on xy(45.3) {
+    bosses = turn(spin(circle(r: 2.5, center: [20.9, 0]), count: 6), 15 deg)
+    stands = turn(spin(circle(r: 2.1, center: [17, 0]), count: 2), 30 deg) + turn(spin(circle(r: 2.1, center: [17, 0]), count: 2), 150 deg)
+    caps = turn(rect(3.6, 3.6, center: [18.3, 0]), 45 deg) + turn(rect(3.6, 3.6, center: [18.3, 0]), 105 deg) + turn(rect(3.6, 3.6, center: [18.3, 0]), 165 deg) + turn(rect(3.6, 3.6, center: [18.3, 0]), 225 deg) + turn(rect(3.6, 3.6, center: [18.3, 0]), 345 deg)
+    sensor = rect(4, 8, center: [0, 13.7])
+    outlet = rect(11.9, 10.2, center: [0, -20.5])
+    outline = circle(r: 20.3) - circle(r: 13) - bosses - stands - caps - sensor - outlet
+  }
+  sheet = extrude(plan, 0.5)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

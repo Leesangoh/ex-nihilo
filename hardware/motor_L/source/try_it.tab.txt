@@ -1,0 +1,662 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "3.154",
+ "physics": 8,
+ "result": "simulated",
+ "place": "factory",
+ "scaleProp": false,
+ "design": {
+  "at": [
+   0,
+   0,
+   500
+  ],
+  "fixed": true,
+  "standIns": {
+   "ports": [],
+   "badge": [],
+   "board": [],
+   "mid": [],
+   "stator": [],
+   "coils": [],
+   "rotor": [],
+   "bell": [],
+   "back_iron": [],
+   "magnets": [],
+   "motor_magnet": [],
+   "ring1": [],
+   "planet1": [],
+   "needle1": [],
+   "carrier1": [],
+   "ring2": [],
+   "planet2": [],
+   "needle2": [],
+   "pin2": [],
+   "bearing_rear": [],
+   "bearing_mid": [],
+   "bearing_nose1": [],
+   "bearing_nose2": [],
+   "output_magnet": [],
+   "output_encoder": [],
+   "case_screws": [],
+   "cover_screws": [],
+   "trim_screws": [],
+   "busbar_a": [],
+   "busbar_b": [],
+   "nut_a": [],
+   "nut_b": [],
+   "terminal_a": [],
+   "terminal_b": [],
+   "port_screw_a": [],
+   "port_screw_b": [],
+   "port_cap": [],
+   "can_port": [],
+   "strip": [],
+   "wire_guide": [],
+   "temp_sensor": [],
+   "ring1_pins": [],
+   "ring2_pins": [],
+   "retainer": [],
+   "retainer_screws": [],
+   "spacer": [],
+   "bell_screws": []
+  },
+  "flexible": [
+   "ports",
+   "badge",
+   "board",
+   "mid",
+   "stator",
+   "coils",
+   "rotor",
+   "bell",
+   "back_iron",
+   "magnets",
+   "motor_magnet",
+   "ring1",
+   "planet1",
+   "needle1",
+   "carrier1",
+   "ring2",
+   "planet2",
+   "needle2",
+   "pin2",
+   "bearing_rear",
+   "bearing_mid",
+   "bearing_nose1",
+   "bearing_nose2",
+   "output_magnet",
+   "output_encoder",
+   "case_screws",
+   "cover_screws",
+   "trim_screws",
+   "busbar_a",
+   "busbar_b",
+   "nut_a",
+   "nut_b",
+   "terminal_a",
+   "terminal_b",
+   "port_screw_a",
+   "port_screw_b",
+   "port_cap",
+   "can_port",
+   "strip",
+   "wire_guide",
+   "temp_sensor",
+   "ring1_pins",
+   "ring2_pins",
+   "retainer",
+   "retainer_screws",
+   "spacer",
+   "bell_screws",
+   "output_bearing",
+   "trim",
+   "front",
+   "body",
+   "cover",
+   "carrier2"
+  ]
+ },
+ "joints": {
+  "output": {
+   "sound": "motor",
+   "friction": "1.5 N·m"
+  }
+ },
+ "props": {
+  "stand": {
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "fixed": true,
+   "material": "Aluminium",
+   "shapes": [
+    {
+     "box": [
+      16,
+      44,
+      250
+     ],
+     "round": 4,
+     "at": [
+      -72,
+      -30,
+      685
+     ],
+     "color": "#e7e2d8"
+    },
+    {
+     "box": [
+      16,
+      44,
+      250
+     ],
+     "round": 4,
+     "at": [
+      72,
+      -30,
+      685
+     ],
+     "color": "#e7e2d8"
+    },
+    {
+     "box": [
+      160,
+      44,
+      36
+     ],
+     "round": 6,
+     "at": [
+      0,
+      -30,
+      810
+     ],
+     "color": "#e7e2d8"
+    },
+    {
+     "box": [
+      70,
+      150,
+      36
+     ],
+     "round": 6,
+     "at": [
+      0,
+      40,
+      810
+     ],
+     "color": "#2c2e33"
+    },
+    {
+     "box": [
+      70,
+      60,
+      828
+     ],
+     "round": 6,
+     "at": [
+      0,
+      85,
+      414.0
+     ],
+     "color": "#2c2e33"
+    },
+    {
+     "box": [
+      420,
+      520,
+      24
+     ],
+     "round": 8,
+     "at": [
+      0,
+      -40,
+      12
+     ],
+     "color": "#2c2e33"
+    }
+   ]
+  },
+  "shin": {
+   "on": "carrier2",
+   "at": [
+    0,
+    0,
+    0
+   ],
+   "grams": "900 g",
+   "material": "Aluminium",
+   "shapes": [
+    {
+     "cylinder": [
+      82,
+      12
+     ],
+     "at": [
+      0,
+      0,
+      95.7
+     ],
+     "color": "#2c2e33"
+    },
+    {
+     "cylinder": [
+      52,
+      3
+     ],
+     "at": [
+      0,
+      0,
+      103.2
+     ],
+     "color": "#b5622f"
+    },
+    {
+     "prism": [
+      [
+       -33,
+       0
+      ],
+      [
+       33,
+       0
+      ],
+      [
+       24,
+       -150
+      ],
+      [
+       20,
+       -385
+      ],
+      [
+       -20,
+       -385
+      ],
+      [
+       -24,
+       -150
+      ]
+     ],
+     "width": 14,
+     "turn": [
+      -90,
+      0,
+      0
+     ],
+     "at": [
+      0,
+      0,
+      95.7
+     ],
+     "color": "#e7e2d8"
+    }
+   ]
+  },
+  "weight": {
+   "on": "carrier2",
+   "at": [
+    0,
+    -360,
+    0
+   ],
+   "grams": "load",
+   "material": "Cast iron",
+   "shapes": [
+    {
+     "cylinder": [
+      190,
+      26
+     ],
+     "at": [
+      0,
+      0,
+      72
+     ],
+     "color": "#2c2e33"
+    },
+    {
+     "cylinder": [
+      190,
+      26
+     ],
+     "at": [
+      0,
+      0,
+      119
+     ],
+     "color": "#2c2e33"
+    },
+    {
+     "cylinder": [
+      28,
+      86
+     ],
+     "at": [
+      0,
+      0,
+      96
+     ],
+     "color": "#c9ccd1"
+    },
+    {
+     "cylinder": [
+      60,
+      4
+     ],
+     "at": [
+      0,
+      0,
+      134
+     ],
+     "color": "#b5622f"
+    }
+   ]
+  }
+ },
+ "camera": {
+  "from": [
+   -28,
+   10
+  ],
+  "at": [
+   -150,
+   -60,
+   455
+  ],
+  "span": 920
+ },
+ "scenes": [
+  {
+   "title": "무릎으로 들기",
+   "seconds": 9,
+   "expect": [
+    "joint of output under -80 deg"
+   ],
+   "inputs": [
+    "abs(carrier2.ysize - 33.5 mm) < 4 mm"
+   ],
+   "sliders": [
+    {
+     "name": "발목 무게",
+     "id": "load",
+     "range": [
+      "5 kg",
+      "100 kg"
+     ],
+     "value": "60 kg",
+     "step": "5 kg",
+     "shownAs": "mass (kg)",
+     "on": "weight"
+    }
+   ],
+   "electronics": {
+    "sensors": {
+     "eff": {
+      "effort": "output"
+     }
+    },
+    "loop": {
+     "nm": "smooth(abs(eff) / (1 N·m), 0.08)",
+     "amps": "nm / 23.111 / 0.941 / 0.1086",
+     "watts": "1.5 * 0.0213 * amps^2",
+     "rise": "max(0, rise + dt * (watts / 60.5 - rise / 75))",
+     "limit": "if(35 + rise > 125, 1, if(35 + rise < 90, 0, limit))"
+    },
+    "outputs": [
+     {
+      "motor": "output",
+      "to": "-95 * up",
+      "speed": 170,
+      "most": "if(limit, 90 N·m, 300 N·m)"
+     },
+     {
+      "noise": "whine",
+      "spinSpeed": "400 rpm * min(1, nm / 150)",
+      "count": 18,
+      "level": "min(0.35, nm / 900)"
+     },
+     {
+      "mark": "무릎 토크",
+      "at": [
+       "carrier2",
+       0,
+       0,
+       110
+      ],
+      "torque": "nm * (1 N·m)",
+      "toward": [
+       0,
+       1,
+       0
+      ],
+      "most": "300 N·m",
+      "color": "#b5622f"
+     },
+     {
+      "mark": "권선 온도",
+      "at": [
+       "cover",
+       0,
+       0,
+       0
+      ],
+      "text": "{35 + rise} °C"
+     }
+    ]
+   },
+   "steps": [
+    {
+     "t": 0.6,
+     "for": 0.1,
+     "set": "up",
+     "to": 1,
+     "button": "무릎 접어 들기"
+    },
+    {
+     "t": 4.5,
+     "for": 0.1,
+     "set": "up",
+     "to": 0,
+     "button": "천천히 내리기"
+    },
+    {
+     "t": 7,
+     "for": 0.1,
+     "set": "up",
+     "to": 1,
+     "button": "다시 들기"
+    }
+   ]
+  },
+  {
+   "title": "속 들여다보기",
+   "seconds": 10,
+   "expect": [],
+   "inputs": [
+    "abs(carrier2.ysize - 33.5 mm) < 4 mm"
+   ],
+   "props": {
+    "shin": null,
+    "weight": null
+   },
+   "camera": {
+    "from": [
+     -32,
+     14
+    ],
+    "at": [
+     0,
+     -45,
+     570
+    ],
+    "span": 260
+   },
+   "steps": [
+    {
+     "t": 0.5,
+     "for": 1,
+     "change": "cover",
+     "opacity": 0.1,
+     "button": "껍데기 비우기"
+    },
+    {
+     "t": 0.5,
+     "for": 1,
+     "change": "body",
+     "opacity": 0.1
+    },
+    {
+     "t": 0.5,
+     "for": 1,
+     "change": "badge",
+     "opacity": 0.1
+    },
+    {
+     "t": 0.5,
+     "for": 1,
+     "change": "mid",
+     "opacity": 0.1
+    },
+    {
+     "t": 0.5,
+     "for": 1,
+     "change": "case_screws",
+     "opacity": 0.1
+    },
+    {
+     "t": 0.5,
+     "for": 1,
+     "change": "cover_screws",
+     "opacity": 0.1
+    },
+    {
+     "t": 0.5,
+     "for": 1,
+     "change": "trim_screws",
+     "opacity": 0.1
+    },
+    {
+     "t": 0.5,
+     "for": 1,
+     "change": "ports",
+     "opacity": 0.1
+    },
+    {
+     "t": 0.5,
+     "for": 1,
+     "change": "port_cap",
+     "opacity": 0.1
+    },
+    {
+     "t": 0.5,
+     "for": 1,
+     "change": "strip",
+     "opacity": 0.1
+    },
+    {
+     "t": 0.5,
+     "for": 1,
+     "change": "wire_guide",
+     "opacity": 0.1
+    },
+    {
+     "t": 0.5,
+     "for": 1,
+     "change": "can_port",
+     "opacity": 0.1
+    },
+    {
+     "t": 0.5,
+     "for": 1,
+     "change": "port_screw_a",
+     "opacity": 0.1
+    },
+    {
+     "t": 0.5,
+     "for": 1,
+     "change": "port_screw_b",
+     "opacity": 0.1
+    },
+    {
+     "t": 0.5,
+     "for": 1,
+     "change": "terminal_a",
+     "opacity": 0.1
+    },
+    {
+     "t": 0.5,
+     "for": 1,
+     "change": "terminal_b",
+     "opacity": 0.1
+    },
+    {
+     "t": 0.5,
+     "for": 1,
+     "change": "nut_a",
+     "opacity": 0.1
+    },
+    {
+     "t": 0.5,
+     "for": 1,
+     "change": "nut_b",
+     "opacity": 0.1
+    },
+    {
+     "t": 0.5,
+     "for": 1,
+     "change": "retainer",
+     "opacity": 0.1
+    },
+    {
+     "t": 0.5,
+     "for": 1,
+     "change": "retainer_screws",
+     "opacity": 0.1
+    },
+    {
+     "t": 0.5,
+     "for": 1,
+     "change": "front",
+     "opacity": 0.07
+    },
+    {
+     "t": 0.5,
+     "for": 1,
+     "change": "trim",
+     "opacity": 0.25
+    },
+    {
+     "t": 0.5,
+     "for": 1,
+     "change": "output_bearing",
+     "opacity": 0.06
+    },
+    {
+     "t": 0.5,
+     "for": 1,
+     "change": "carrier2",
+     "opacity": 0.1
+    },
+    {
+     "t": 0.5,
+     "for": 1,
+     "change": "ring2",
+     "opacity": 0.3
+    },
+    {
+     "t": 2,
+     "for": 7,
+     "drive": "output",
+     "to": -100,
+     "hand": false,
+     "most": "50 N·m",
+     "button": "기어 돌리기"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+partdown 2
+part "M 모터 각도 자석 고리" {
+  material "NdFeB N42SH" (density: 0.0075 g/mm3)
+  color "#5a5f66"
+  bought
+  designation "다극 자석 고리 74.2 x 71.2 x 1, 두 줄 눈금"
+  // 회전자 앞 끝에 붙어 기판의 칩이 바로 읽는다
+  sketch plan on xy(46.9) { outline = circle(r: 37.1) - circle(r: 35.6) }
+  scale = extrude(plan, 1)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

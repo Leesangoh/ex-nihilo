@@ -1,0 +1,37 @@
+partdown 2
+part "가운데 마디 뼈대" {
+  material "Ti-6Al-4V" (density: 0.00443 g/mm3)
+  color "#45474A"
+  made by machine then coat
+  or made by print(process: "DMLS"), material "Ti-6Al-4V" (density: 0.00443 g/mm3)
+  // 모터 양 끝을 잡는 얇은 출력 판
+  sketch disc_l_plan on yz(-9.65) { outline = circle(r: 7.9) }
+  disc_l = extrude(disc_l_plan, 0.6)
+  sketch disc_r_plan on yz(9.05) { outline = circle(r: 7.9) }
+  disc_r = extrude(disc_r_plan, 0.6)
+  sketch arm_l_plan on yz(-9.65) { outline = rect(9.6, 14.4, center: [0, 7.2]) }
+  arm_l = extrude(arm_l_plan, 0.6)
+  sketch arm_r_plan on yz(9.05) { outline = rect(9.6, 14.4, center: [0, 7.2]) }
+  arm_r = extrude(arm_r_plan, 0.6)
+  sketch yoke_plan on yz(-9.65) { outline = rect(9.6, 5.2, center: [0, 11.8]) }
+  yoke = extrude(yoke_plan, 19.3)
+  // 끝 관절까지 이어지는 뼈대
+  sketch spine_plan on yz(-5.3) { outline = rect(8, 13.0, center: [0, 20.5]) }
+  spine = extrude(spine_plan, 10.6)
+  // 끝 관절 드럼
+  sketch drum_plan on yz(-5.4) { outline = circle(r: 6.4, center: [0, 27]) }
+  drum = extrude(drum_plan, 10.8)
+  // 손끝 비늘이 지나는 자리
+  sketch lip_room_plan on yz { outline = (circle(r: 7.7, center: [0, 27]) - circle(r: 6.4, center: [0, 27])) & polygon([[1.7, 18.0], [9.0, 18.0], [9.0, 36.0], [1.7, 36.0]]) }
+  lip_room = cut(lip_room_plan)
+  // 끝 관절 연결대가 지나는 창
+  sketch window_plan on yz(2.7) { outline = rect(30, 60, center: [0, 38.0]) - rect(6, 4.8, center: [-5.7, 15.8]) }
+  window = cut(window_plan, depth: 3.7)
+  sketch drum_pin_plan on yz { outline = circle(d: 3, center: [0, 27]) + circle(d: 2, center: [0.933, 18.69]) }
+  drum_pin = cut(drum_pin_plan)
+  frame base = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+  frame tip = place(origin: [0.0, 0.0, 27.0], z: [1, 0, 0], x: [0, 0, 1])
+  frame rocker = place(origin: [0.0, 0.933, 18.69], z: [1, 0, 0], x: [0, 0, 1])
+  frame base_flip = place(origin: [0, 0, 0], z: [-1, -0, -0], x: [0, 0, 1])
+  frame tip_flip = place(origin: [0.0, 0.0, 27.0], z: [-1, -0, -0], x: [0, 0, 1])
+}

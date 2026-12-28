@@ -1,0 +1,17 @@
+partdown 3
+part "배선 안내 홈통" {
+  material "PA66-GF30, V-0" (density: 0.00137 g/mm3)
+  color "#2b2e33"
+  made by injection_mold
+  or made by machine, material "PEI, V-0" (density: 0.00127 g/mm3)
+
+  // 선을 회전자 끝에서 2.5 mm 띄워 잡고 모서리에 쓸리지 않게 한다
+  sketch floor_plan on xy(47.7 mm) { floor_plate = rect(12.8 mm, 10.3 mm, center: [0, 52.75 mm]) }
+  floor_plate = extrude(floor_plan, 0.8 mm)
+  sketch wall_plan on xy(47.7 mm) { walls = rect(0.7 mm, 10.3 mm, center: [-6.05 mm, 52.75 mm]) + rect(0.7 mm, 10.3 mm, center: [6.05 mm, 52.75 mm]) }
+  walls = extrude(wall_plan, 4.2 mm)
+  // 바깥으로 빠지지 않게 하우징 안쪽 벽에 걸리는 턱
+  sketch stop_plan on xy(47.7 mm) { stops = rect(1.9 mm, 1.6 mm, center: [-7 mm, 55 mm]) + rect(1.9 mm, 1.6 mm, center: [7 mm, 55 mm]) }
+  stops = extrude(stop_plan, 2.2 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

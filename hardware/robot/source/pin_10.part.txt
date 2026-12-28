@@ -1,0 +1,14 @@
+partdown 2
+part "축 10x20" {
+  material "4340 steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
+  color "#8C9196"
+  made by turn then heat_treat
+  // 양 끝에 빠짐 방지 고리(DIN 471)를 끼우는 축
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  sketch pin_plan on xy(-10) { outline = circle(r: 5, center: [0, 0]) }
+  pin = extrude(pin_plan, 20)
+  sketch ring_0_plan on xy(-8.25) { outline = circle(r: 10, center: [0, 0]) - circle(r: 4.65, center: [0, 0]) }
+  ring_0 = cut(ring_0_plan, depth: 0.9)
+  sketch ring_1_plan on xy(9.15) { outline = circle(r: 10, center: [0, 0]) - circle(r: 4.65, center: [0, 0]) }
+  ring_1 = cut(ring_1_plan, depth: 0.9)
+}

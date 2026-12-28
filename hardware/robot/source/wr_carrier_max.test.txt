@@ -1,0 +1,148 @@
+{
+ "title": "손목 도는 틀 최대",
+ "format": "5.159",
+ "target": 1.5,
+ "body": "main.asm#wr_carrier[0]",
+ "inputs": [],
+ "partMaterial": "7075-T6",
+ "madeFor": {
+  "loads": "source=d1ed7dka2166136261@3;axis=z;parts=0b1e2,2,0 0lwhi,1,0 0qge7,7,0 0qv93,2,0 0ssku,2,0 0zhs5,2,0 0ziq7,1,0 1dmx3,2,0 1mq34,4,0 1o753,2,0 1pqae,1,0 1qewl,2,0 1qhc2,4,0 1sd26,2,0 22ceu,2,1 26rms,1,0 26z38,2,0 2ggma,2,0 2lc4n,1,0 2ogif,2,0 3l17s,2,0 3ndkd,2,0 3s138,1,0 3tqvy,2,1 3uqgc,2,0 3vkxz,1,0 3ya62,6,0 4cg5r,4,0 4ke4e,2,1 509mr,2,0 53cy8,2,0 54d4x,1,0 57vll,2,0 5n9k8,1,0 5qt6h,2,0 6at9x,4,0 6br8w,1,0 6e7hh,1,0 735hq,4,0 77t03,2,0 79amr,2,0 7k2s2,1,0 7tdh0,2,0 7wror,2,0 83p45,2,0 85ku9,2,0 8aypz,1,0 8ek0g,2,0 8lflc,4,0 8xbnv,4,2 8yjqc,2,0 8yvpj,2,0 93yxo,4,0 96h4a,2,0 9fzin,2,0 9wf2z,2,0 a4s0s,2,0 a6403,2,0 a8s5z,1,0 a928n,2,0 ae5aq,8,0 aieti,8,0 aj0ty,2,0 aqah0,14,0 asomw,2,0 axk34,10,0 b0w3u,1,0 b4vdc,2,0 b92cf,4,0 bjbkr,2,0 bohcj,2,0 bplig,2,0 by90d,4,0 c4g88,1,0 c6wne,2,0 ca66u,7,0 chy13,2,0 cie9w,2,0 cm19d,1,0 cotjd,2,0 cqnk6,2,1 csvho,1,0 cz8lg,4,0 d2oei,2,0 d9v3r,2,1 djgw9,2,0 do2o1,2,1 duk8o,2,0 dx4lk,2,0 dxdgf,2,0 dxfbn,2,0 ea544,4,0 ed8sv,8,0 et1ld,2,0 et57y,2,0 evbnd,2,0 f352d,1,0 fdfbr,2,0 fk9zj,1,0 fvz52,10,0 g0pqa,2,0 gfhso,6,0 gfyqx,4,0 ggr0z,1,0 gk9z3,2,0 gv9tr,4,0 h3gtd,4,0 h6dvm,1,0 h6o5k,2,0 haffz,2,0 hepaa,2,0 hva9p,2,0 i3xa5,1,0 i5bmt,2,0 ikbxu,2,0 j24v0,2,0 j2adc,2,0 j8xg0,2,0 je83r,4,0 jhgp1,2,1 jkudz,2,0 jt5cd,2,0 ju112,2,0 jwaoz,1,0 jwzhg,2,0 k0vpp,2,0 kjari,1,0 km6a2,2,0 kuk3d,2,0 kvbm4,2,0 lbi5b,1,0 li1b2,2,0 lp25u,2,0 mpvj2,2,1 mwzz9,1,0 n58w3,8,0 negwv,2,1 of3f3,1,0 olazr,2,0 os1s0,2,0 osc9g,2,0 oxz1o,8,0 ozol6,2,0 p7mhh,2,0 pclms,2,0 pcw7o,4,0 pcwoz,2,0 pl2ht,2,0 pr7ab,2,0 q0vu0,1,0 q44p7,2,0 qf9xj,4,0 qiqib,2,0 qolwd,2,0 qqtkz,2,0 qrr82,2,0 qrrd9,3,0 rlq8f,2,0 rmzie,2,0 rp2ez,2,0 rpx63,4,0 rxwfh,2,0 s0bg3,2,0 s1z06,2,0 s75hc,1,0 s77sa,2,0 s7859,2,0 sarp3,6,0 sce4m,2,1 sfrdh,2,0 sfy7l,1,0 si8mq,2,0 sl3mi,2,0 sohim,2,0 ssfip,1,0 su0ho,2,0 su7kx,2,0 sx9bv,4,0 t0bd2,2,0 t1azy,2,0 t1etb,2,0 t74y1,1,0 td66g,2,0 tih0d,4,0 tn8g4,1,0 tww8n,1,0 tx2vf,2,0 u9274,2,0 uckas,2,0 ulswt,2,0 utq46,2,0 vdr3j,2,0 vkbv7,2,0 vqcfw,1,0 vsmze,1,0 vxre2,2,0 vzxpb,1,0 w1w7n,2,0 wa21j,2,0 waafe,3,0 wanms,1,0 wisp4,2,0 wnt8t,2,0 wuaek,7,0 wz9ql,1,0 xdcu5,2,0 xj4ak,1,0 xlw96,2,0 xqj8q,4,0 y1d7t,3,1 y4ygx,2,0 y7wq4,2,0 ycevl,2,0 yssgo,1,0 yvsqu,2,0 yyor8,2,0 yzw49,2,0 z1hqx,2,0 zdbs4,4,2 zfqkm,2,0 zjgn5,1,0 zlyzl,2,1 znk91,2,0 zu3qt,11,0 zwba8,2,0;22ceu:contact=-25.3,25.3,-15.5,15.5 -25.3,25.3,-18.3,-14.4 866,931.8,872.5,914;3tqvy:contact=-25.3,25.3,-25.3,25.3 -25.3,25.3,-25.3,25.3 866,931.8,926.3,931.8;4ke4e:contact=-25.3,25.3,-25.3,25.3 -25.3,25.3,-25.3,25.3 866,931.8,926.5,931.8;8xbnv:contact=-25.3,25.3,-25.2,0.2,-0.2,25.2 -25.3,25.3,-15.3,-15.3,12.5,12.5 866,931.8,871,871,922.5,922.5;cqnk6:contact=-25.3,25.3,-21.5,21.5 -25.3,25.3,-21.5,21.5 866,931.8,866,866;d9v3r:contact=-25.3,25.3,-9,9.1 -25.3,25.3,-15.7,15.4 866,931.8,866,870.3;do2o1:contact=-25.3,25.3,-25.3,25.3 -25.3,25.3,-25.3,25.3 866,931.8,926.1,931.8;jhgp1:contact=-25.3,25.3,-18.8,18.8 -25.3,25.3,-5.9,5.9 866,931.8,866,871;mpvj2:contact=-25.3,25.3,-25.3,25.3 -25.3,25.3,-25.3,25.3 866,931.8,866,931.8;negwv:contact=-25.3,25.3,-25.3,25.3 -25.3,25.3,-25.3,25.3 866,931.8,866,931.8;sce4m:contact=-25.3,25.3,-22,22 -25.3,25.3,-16.7,9.5 866,931.8,866,931.8;y1d7t:contact=-25.3,25.3,-25.3,25.3 -25.3,25.3,-25.3,25.3 866,931.8,931.8,931.8;zdbs4:contact=-25.3,25.3,-15.7,9.7,-9.7,15.7 -25.3,25.3,-3,-3,3,3 866,931.8,866,866,896,896;zlyzl:contact=-25.3,25.3,-25.3,25.3 -25.3,25.3,-25.3,25.3 866,931.8,926.3,931.8;mpvj2:material=7075-T6;negwv:material=PA12;3tqvy:material=7075-T6;sce4m:material=alloy steel;4ke4e:material=alloy steel;zlyzl:material=alloy steel;do2o1:material=TPU;mpvj2:layout=29500,221.4,-64.5,209.5,922.9,50.6,50.6,65.8;negwv:layout=30200,231.2,-64.7,209.3,924.5,50.6,50.6,65.8;sce4m:layout=8820,225.1,-66.8,210.2,910.3,50.6,50.6,65.8;d9v3r:layout=3610,226.5,-67.2,215,864.4,50.6,50.6,65.8;jhgp1:layout=3300,225.6,-67,214.2,872,50.6,50.6,65.8;8xbnv:layout=5720,222.4,-65.9,209.5,919.4,50.6,50.6,65.8;#=1n46tf",
+  "touches": "0=1;0:mpvj2=1;0:negwv=1;0:3tqvy=1;0:sce4m=1;0:4ke4e=0.98;0:zlyzl=1;0:do2o1=1;1=1;1:mpvj2=1;1:negwv=1;1:3tqvy=1;1:sce4m=1;1:4ke4e=0.99;1:zlyzl=1;1:do2o1=1;2=1;2:mpvj2=1;2:negwv=1;2:3tqvy=1;2:sce4m=1;2:4ke4e=0.99;2:zlyzl=1;2:do2o1=1;3=1;3:mpvj2=1;3:negwv=1;3:3tqvy=1;3:sce4m=1;3:4ke4e=0.98;3:zlyzl=1;3:do2o1=1;4=1;4:mpvj2=1;4:negwv=1;4:3tqvy=1;4:sce4m=1;4:4ke4e=0.99;4:zlyzl=1;4:do2o1=1;5=1;5:mpvj2=1;5:negwv=1;5:3tqvy=1;5:sce4m=1;5:4ke4e=0.98;5:zlyzl=1;5:do2o1=1;6=1;6:mpvj2=1;6:negwv=1;6:sce4m=1;6:8xbnv=0.41;7=1;7:mpvj2=1;7:negwv=1;7:sce4m=1;7:8xbnv=0.41;8=1;8:mpvj2=1;8:negwv=1;8:sce4m=1;8:d9v3r=1;8:jhgp1=0.54;8:8xbnv=0.48;9=1;9:mpvj2=1;9:negwv=1;9:sce4m=1;9:d9v3r=1;9:jhgp1=0.47;9:8xbnv=0.41;10=1;10:mpvj2=1;10:negwv=1;10:sce4m=1;10:d9v3r=1;10:jhgp1=0.55;10:8xbnv=0.56;11=1;11:mpvj2=1;11:negwv=1;11:sce4m=1;11:d9v3r=1;11:jhgp1=0.47;11:8xbnv=0.41;12=1;12:mpvj2=1;12:negwv=1;12:sce4m=1;12:8xbnv=0.41;13=1;13:mpvj2=1;13:negwv=1;13:sce4m=1;13:8xbnv=0.41;14=1;14:mpvj2=1;14:negwv=1;14:d9v3r=1;15=1;15:mpvj2=1;15:negwv=1;15:d9v3r=1;16=1;16:mpvj2=1;16:negwv=1;16:sce4m=1;16:d9v3r=1;16:jhgp1=1",
+  "strength": "formed=;settings=1o5yncp;layers=",
+  "answer": "source=d1ed7dka2166136261@3;axis=z;solid=1060026307;strength=1972152198;up=[-0.137,-0.148,0.979];asked=2607919731;seconds=7"
+ },
+ "partBox": [
+  [-25.3,-25.3,866],
+  [25.3,25.3,931.8]
+ ],
+ "partUp": [-0.137,-0.148,0.979],
+ "down": [0,0,0],
+ "clamps": [
+  {
+   "name": "XS 볼트 1",
+   "faces": [
+    "xs_bolts hole [0,0,-1] from [4.97,2.3,925.4] to [7.67,5,931.8] 0t7z-f1jl-314-luwx-lxd0-@21we"
+   ]
+  },
+  {
+   "name": "XS 볼트 2",
+   "faces": [
+    "xs_bolts hole [0,0,-1] from [-1.35,5.95,925.4] to [1.35,8.65,931.8] 0t7z-ek6p-314-4k7p-be7k-@ixkf"
+   ]
+  },
+  {
+   "name": "XS 볼트 3",
+   "faces": [
+    "xs_bolts hole [0,0,-1] from [-7.67,2.3,925.4] to [-4.97,5,931.8] 0t7z-rn25-314-0lwy-lxd0-@jbvg"
+   ]
+  },
+  {
+   "name": "XS 볼트 4",
+   "faces": [
+    "xs_bolts hole [0,0,-1] from [-7.67,-5,925.4] to [-4.97,-2.3,931.8] 0t7z-mj7b-314-4k7p-cdv1-@jq6h"
+   ]
+  },
+  {
+   "name": "XS 볼트 5",
+   "faces": [
+    "xs_bolts hole [0,0,-1] from [-1.35,-8.65,925.4] to [1.35,-5.95,931.8] 0t7z-c87e-314-0lwy-luwx-@k4hi"
+   ]
+  },
+  {
+   "name": "XS 볼트 6",
+   "faces": [
+    "xs_bolts hole [0,0,-1] from [4.97,-5,925.4] to [7.67,-2.3,931.8] 0t7z-htor-314-be7k-cdv1-@kisj"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "모터 볼트 1",
+   "faces": [
+    "w_bolts hole [0,0,-1] from [18.42,5.72,868.6] to [21.12,8.42,871] 0t7z-gplw-279-fmxc-7tsf-@xbps"
+   ],
+   "force": [0,0,"218 N"],
+   "supports": false
+  },
+  {
+   "name": "모터 볼트 2",
+   "faces": [
+    "w_bolts hole [0,0,-1] from [18.42,-8.42,868.6] to [21.12,-5.72,871] 0t7z-66t4-279-4rfz-9ots-@trmp"
+   ],
+   "force": [0,0,"218 N"],
+   "supports": false
+  },
+  {
+   "name": "모터 볼트 3",
+   "faces": [
+    "w_bolts hole [0,0,-1] from [4.28,5.72,868.6] to [6.98,8.42,871] 0t7z-lawa-224-6f7n-4rfz-@u5xq"
+   ],
+   "force": [0,0,"218 N"],
+   "supports": false
+  },
+  {
+   "name": "모터 볼트 4",
+   "faces": [
+    "w_bolts hole [0,0,-1] from [4.28,-8.42,868.6] to [6.98,-5.72,871] 0t7z-6bge-279-item-fmxc-@sz0n"
+   ],
+   "force": [0,0,"218 N"],
+   "supports": false
+  },
+  {
+   "name": "모터 볼트 5",
+   "faces": [
+    "w_bolts hole [0,0,-1] from [-6.98,5.72,868.6] to [-4.28,8.42,871] 0t7z-6jzs-224-fmxc-item-@tdbo"
+   ],
+   "force": [0,0,"218 N"],
+   "supports": false
+  },
+  {
+   "name": "모터 볼트 6",
+   "faces": [
+    "w_bolts hole [0,0,-1] from [-6.98,-8.42,868.6] to [-4.28,-5.72,871] 0t7z-d0tg-279-4rfz-6f7n-@s6el"
+   ],
+   "force": [0,0,"218 N"],
+   "supports": false
+  },
+  {
+   "name": "모터 볼트 7",
+   "faces": [
+    "w_bolts hole [0,0,-1] from [-21.12,5.72,868.6] to [-18.42,8.42,871] 0t7z-pvfi-279-6f7n-cpmq-@skpm"
+   ],
+   "force": [0,0,"218 N"],
+   "supports": false
+  },
+  {
+   "name": "모터 볼트 8",
+   "faces": [
+    "w_bolts hole [0,0,-1] from [-21.12,-8.42,868.6] to [-18.42,-5.72,871] 0t7z-jq2y-279-3p3b-item-@xqoz"
+   ],
+   "force": [0,0,"218 N"],
+   "supports": false
+  },
+  {
+   "name": "긴 볼트 1",
+   "faces": [
+    "long_taps hole [0,0,-1] from [5.05,11.45,866] to [7.55,13.95,870.5] 0t7z-xghk-314-vjk6-334u-@2crr"
+   ],
+   "force": ["-263 N","130 N","-266 N"],
+   "supports": false
+  },
+  {
+   "name": "긴 볼트 2",
+   "faces": [
+    "long_taps hole [0,0,-1] from [-7.55,11.45,866] to [-5.05,13.95,870.5] 0t7z-nq4e-314-ai8l-334u-@zhi2"
+   ],
+   "force": ["-263 N","-130 N","-266 N"],
+   "supports": false
+  },
+  {
+   "name": "긴 볼트 3",
+   "faces": [
+    "long_taps hole [0,0,-1] from [-1.25,-6.85,866] to [1.25,-4.35,870.5] 0t7z-rmna-314-vjk6-ai8l-@z371"
+   ],
+   "force": ["293 N",0,"-1210 N"],
+   "supports": false
+  }
+ ]
+}

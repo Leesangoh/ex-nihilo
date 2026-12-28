@@ -1,0 +1,37 @@
+partdown 2
+part "엄지 끝 겉면" {
+  material "PA12-CF" (density: 0.00115 g/mm3)
+  color "#F1ECE4"
+  made by injection_mold then coat
+  or made by machine, material "7075-T6"
+  or made by print(process: "SLS"), material "PA12"
+  // 둥근 손끝
+  let skin_z = [2.0, 11.76, 15.902, 19.769, 23.107, 25.695, 27.361, 27.995]
+  let skin_w = [9.7, 9.7, 9.38, 8.443, 6.951, 5.007, 2.753, 0.631]
+  let skin_f = [7.92, 7.92, 7.659, 6.894, 5.676, 4.088, 2.248, 0.516]
+  let skin_b = [8.95, 8.95, 8.655, 7.79, 6.414, 4.62, 2.54, 0.583]
+  let skin_q = [0.6, 0.536, 0.471, 0.407, 0.343, 0.279, 0.214, 0.15]
+  let skin_x = [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0]
+  let skin_y = [0.0, 0.0, -0.078, -0.292, -0.586, -0.884, -1.107, -1.199]
+  let skin_sq = formula(c, m, is: c * (1 - m + m * 1.01 / sqrt(abs(c) + 0.02)))
+  let skin_curves = plot(i, from: 0, to: 7, count: 8, at: plot(t, from: 0, to: 360, count: 29, at: [skin_x[i] + skin_w[i] * skin_sq(cos(t * 1 deg), skin_q[i]), skin_y[i] + max(0, skin_sq(sin(t * 1 deg), skin_q[i])) * skin_b[i] + min(0, skin_sq(sin(t * 1 deg), skin_q[i])) * skin_f[i], skin_z[i]]))
+  skin_body = sew([skin_curves])
+  // 앞 마디 아래로 들어가는 얇은 비늘
+  sketch lip_plan on yz(-9.1) { outline = circle(r: 8.95, center: [0.0, 0.0]) & polygon([[0.0, 0.0], [6.773, -7.014], [9.04, -3.652], [9.744, 0.34], [8.763, 4.274], [6.267, 7.469]]) }
+  lip = extrude(lip_plan, 18.2)
+  sketch near_room_plan on yz { outline = circle(r: 8.15) + polygon([[0.0, 0.0], [41.68, -43.16], [-30.0, -60.0], [-30.0, 32.171]]) }
+  near_room = cut(near_room_plan)
+  // 곧게 폈을 때 앞 마디 비늘이 덮는 자리
+  sketch hood_room_plan on yz { outline = (circle(r: 11.0, center: [0.0, 0.0]) & polygon([[0.0, 0.0], [11.615, -1.632], [11.569, 1.936], [10.451, 5.325]])) - circle(r: 8.93) }
+  hood_room = cut(hood_room_plan)
+  sketch fork_room_plan on yz { outline = rect(10.4, 15.5, center: [0, 7.75]) }
+  fork_room = cut(fork_room_plan)
+  // 뼈대가 들어가는 홈
+  sketch core_plan on xy(19.1) { outline = rect(15.0, 9, center: [0, -0.6]) }
+  core_room = cut(core_plan, depth: 19.1)
+  // 잡는 쪽 타원 패드 자리
+  sketch pad_plan on xz(30) { outline = ellipse(16.102, 21.28, center: [0, 16.24]) }
+  pad_room = cut(pad_plan, depth: 25.7)
+  frame base = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+  frame base_flip = place(origin: [0, 0, 0], z: [-1, -0, -0], x: [0, 0, 1])
+}

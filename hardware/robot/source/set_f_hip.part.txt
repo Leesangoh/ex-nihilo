@@ -1,0 +1,24 @@
+partdown 2
+part "고관절 앞뒤 출력 볼트 6개와 핀 4개" {
+  material "alloy steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
+  color "#5C6066"
+  mass 29.0 g
+  bought
+  designation "ISO 4762 M5x14 12.9, 6 pcs at 9.5 N m + ISO 8734 4x12 pins, 4 pcs"
+  sketch half_0_plan on place(origin: [22.825, 7.416, 3.5], z: [0.309017, -0.951057, 0], x: [0.951057, 0.309017, 0]) { half = polygon([[0, 5], [4.25, 5], [4.25, 0], [2.5, 0], [2.5, -14], [0, -14]]) }
+  one_0 = revolve(half_0_plan, axis: y, at: 0)
+  sketch half_1_plan on place(origin: [14.107, 19.416, 3.5], z: [0.809017, -0.587785, 0], x: [0.587785, 0.809017, 0]) { half = polygon([[0, 5], [4.25, 5], [4.25, 0], [2.5, 0], [2.5, -14], [0, -14]]) }
+  one_1 = revolve(half_1_plan, axis: y, at: 0)
+  sketch half_2_plan on place(origin: [0, 24, 3.5], z: [1.000000, -0.000000, 0], x: [0.000000, 1.000000, 0]) { half = polygon([[0, 5], [4.25, 5], [4.25, 0], [2.5, 0], [2.5, -14], [0, -14]]) }
+  one_2 = revolve(half_2_plan, axis: y, at: 0)
+  sketch half_3_plan on place(origin: [-0, -24, 3.5], z: [-1.000000, 0.000000, 0], x: [-0.000000, -1.000000, 0]) { half = polygon([[0, 5], [4.25, 5], [4.25, 0], [2.5, 0], [2.5, -14], [0, -14]]) }
+  one_3 = revolve(half_3_plan, axis: y, at: 0)
+  sketch half_4_plan on place(origin: [14.107, -19.416, 3.5], z: [-0.809017, -0.587785, 0], x: [0.587785, -0.809017, 0]) { half = polygon([[0, 5], [4.25, 5], [4.25, 0], [2.5, 0], [2.5, -14], [0, -14]]) }
+  one_4 = revolve(half_4_plan, axis: y, at: 0)
+  sketch half_5_plan on place(origin: [22.825, -7.416, 3.5], z: [-0.309017, -0.951057, 0], x: [0.951057, -0.309017, 0]) { half = polygon([[0, 5], [4.25, 5], [4.25, 0], [2.5, 0], [2.5, -14], [0, -14]]) }
+  one_5 = revolve(half_5_plan, axis: y, at: 0)
+  // 최대 토크 210 N·m는 핀이 받습니다. 볼트는 누르기만 합니다
+  sketch pins_plan on xy(-7) { outline = circle(r: 1.98, center: [19.416, 14.107]) + circle(r: 1.98, center: [-7.416, 22.825]) + circle(r: 1.98, center: [-7.416, -22.825]) + circle(r: 1.98, center: [19.416, -14.107]) }
+  pins = extrude(pins_plan, 12)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

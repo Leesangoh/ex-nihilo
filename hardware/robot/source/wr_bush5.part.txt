@@ -1,0 +1,17 @@
+partdown 2
+part "미끄럼 부시 5 네 개" {
+  material "304 stainless"
+  color "#C9A46A"
+  mass 1.8 g
+  bought
+  designation "PTFE lined plain bush 5 x 7, cut to 3.1 mm, 4 pcs"
+  sketch bx1_plan on place(origin: [4.25, 0, 770], z: [1, 0, 0], x: [0, 1, 0]) { outline = circle(r: 3.5, center: [0, 0]) - circle(r: 2.5, center: [0, 0]) }
+  bx1 = extrude(bx1_plan, 3.1)
+  sketch bx2_plan on place(origin: [-7.35, 0, 770], z: [1, 0, 0], x: [0, 1, 0]) { outline = circle(r: 3.5, center: [0, 0]) - circle(r: 2.5, center: [0, 0]) }
+  bx2 = extrude(bx2_plan, 3.1)
+  sketch by1_plan on place(origin: [0, 4.25, 770], z: [0, 1, 0], x: [1, 0, 0]) { outline = circle(r: 3.5, center: [0, 0]) - circle(r: 2.5, center: [0, 0]) }
+  by1 = extrude(by1_plan, 3.1)
+  sketch by2_plan on place(origin: [0, -7.35, 770], z: [0, 1, 0], x: [1, 0, 0]) { outline = circle(r: 3.5, center: [0, 0]) - circle(r: 2.5, center: [0, 0]) }
+  by2 = extrude(by2_plan, 3.1)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
+}

@@ -1,0 +1,30 @@
+partdown 2
+part "엄지 가운데 마디 겉면" {
+  material "7075-T6"
+  color "#F1ECE4"
+  made by machine then coat
+  or made by print(process: "DMLS"), material "AlSi10Mg" (density: 0.00268 g/mm3)
+  param half_w: length = 9.7 "반폭"
+  // 옆에서 본 매끈한 마디
+  sketch side_plan on yz { outline = path([-8.6, 0], line([-8.5, 34]), arc([10.15, 34], through: [0.825, 43.325]), arc([8.95, 0], through: [9.4, 17.0]), arc([-8.6, 0], through: [0.175, -8.775])) }
+  body = extrude(side_plan, 2 * half_w, both: true)
+  soft = fillet(edges(body.start) + edges(body.end), 4.5)
+  // 속을 비워 뼈대와 전선이 지나는 길
+  sketch channel_plan on xy(54.0) { outline = rect(17.3, 11.2, center: [0.0, 0.0], corner: 0.3) }
+  channel = cut(channel_plan, depth: 54.0)
+  // 다음 마디 비늘이 미끄러져 들어가는 자리
+  sketch far_room_plan on yz { outline = circle(r: 9.1, center: [0, 34]) + polygon([[0.0, 34.0], [54.378, 59.357], [30.0, 94.0], [-30.0, 94.0], [-30.0, 1.829]]) }
+  far_room = cut(far_room_plan)
+  // 앞 관절을 덮는 얇은 비늘
+  sketch near_room_plan on yz { outline = circle(r: 8.15) + polygon([[0.0, 0.0], [41.68, -43.16], [-30.0, -60.0], [-30.0, 32.171]]) }
+  near_room = cut(near_room_plan)
+  sketch hood_room_plan on yz { outline = (circle(r: 11.5, center: [0.0, 0.0]) & polygon([[0.0, 0.0], [12.116, -1.703], [12.068, 2.019], [10.902, 5.555]])) - circle(r: 8.93) }
+  hood_room = cut(hood_room_plan)
+  sketch fork_room_plan on yz { outline = rect(10, 14.9, center: [0, 7.45]) }
+  fork_room = cut(fork_room_plan)
+  // 다음 모터 목을 붙이는 자리
+  sketch seat_plan on yz(-8.8) { outline = rect(11.4, 2.4, center: [0, 19.25]) }
+  seat = extrude(seat_plan, 17.6)
+  frame base = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+  frame tip = place(origin: [0, 0, 34], z: [1, 0, 0], x: [0, 0, 1])
+}

@@ -1,0 +1,22 @@
+partdown 3
+part "권선 12개" {
+  material "Copper winding" (density: 0.00896 g/mm3)
+  color "#b8693a"
+  made by "coil winding"
+  sketch coil_plan on xy(2.05 mm) {
+    coil = polygon([[6.07 mm, -1.5565 mm], [8.129999999999999 mm, -2.1084 mm], [8.129999999999999 mm, 2.1084 mm], [6.07 mm, 1.5565 mm]], corner: 0.35 mm)
+    outline = spin(coil, count: 12)
+  }
+  winding = extrude(coil_plan, 9.5 mm)
+  // 철심 이와 절연지 자리
+  sketch tooth_plan on xy(10.4 mm) { teeth = spin(rect(8 mm, 1.49 mm, center: [8.45 mm, 0]), count: 12) }
+  tooth_room = cut(tooth_plan, depth: 7.200000000000001 mm)
+  // 권선 온도 센서 자리 하나와, 상마다 하나씩 놓는 차단 센서 자리 셋 (1, 2, 4번 이)
+  sketch probe_plan on xy(2.5999999999999996 mm) { probe = rect(1.2 mm, 0.7 mm, center: [0, 7.1 mm]) + turn(rect(1.2 mm, 0.7 mm, center: [0, 7.1 mm]), -60 deg) + turn(rect(1.2 mm, 0.7 mm, center: [0, 7.1 mm]), -30 deg) + turn(rect(1.2 mm, 0.7 mm, center: [0, 7.1 mm]), 30 deg) }
+  probe_seat = cut(probe_plan, depth: 1 mm)
+  mass 3.2 g
+  frame cutoff_seat0 = place(origin: [6.1488 mm, 3.5500 mm, 2.08 mm], z: [0, 0, 1], x: [0.500000, -0.866025, 0])
+  frame cutoff_seat1 = place(origin: [3.5500 mm, 6.1488 mm, 2.08 mm], z: [0, 0, 1], x: [0.866025, -0.500000, 0])
+  frame cutoff_seat2 = place(origin: [-3.5500 mm, 6.1488 mm, 2.08 mm], z: [0, 0, 1], x: [0.866025, 0.500000, 0])
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

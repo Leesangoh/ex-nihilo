@@ -1,0 +1,78 @@
+partdown 3
+part "M 앞 하우징" {
+  material "7075-T6"
+  color "#ece7dd"
+  made by machine
+  or made by cast then machine as "Die casting", material "ADC12" (density: 0.0027 g/mm3), warning "주조 합금은 항복 강도가 가공재보다 낮아 강도를 다시 시험해야 합니다"
+  param sleeve_wall: length = 2 mm in 1..4 mm "기어 통 두께"
+  // 다리나 팔에 붙는 앞판과 테두리
+  sketch rim_plan on xy(47.3 mm) {
+    cases = turn(spin(circle(r: 2.7 mm, center: [39.9 mm, 0]), count: 6), 45 deg)
+    mounts = turn(spin(circle(r: 3.8 mm, center: [37.9 mm, 0]), count: 6), 15 deg)
+    outline = round(circle(r: 39.4 mm) + cases + mounts, 1.5 mm)
+  }
+  rim = extrude(rim_plan, 14.5 mm)
+  // 기판이 들어가는 고리 모양 방. 전선은 회전자 앞에서 끝나 회전하는 부품을 지나지 않는다
+  sketch bay_plan on xy(52.2 mm) {
+    bosses = turn(spin(circle(r: 3.4 mm, center: [37.9 mm, 0]), count: 6), 15 deg)
+    bay = circle(r: 37.9 mm) - bosses
+  }
+  bay = cut(bay_plan, depth: 4.9 mm)
+  // 볼트 자리 밑에서 회전자가 지나갈 틈
+  sketch clear_plan on xy(48.7 mm) { clear_room = circle(r: 37.9 mm) }
+  clear_room = cut(clear_plan, depth: 1.4 mm)
+  // 콘덴서가 들어가는 얕은 자리
+  sketch cap_plan on xy(53.3 mm) { caps = turn(rect(5 mm, 5 mm, center: [35 mm, 0]), 45 deg) + turn(rect(5 mm, 5 mm, center: [35 mm, 0]), 105 deg) + turn(rect(5 mm, 5 mm, center: [35 mm, 0]), 165 deg) + turn(rect(5 mm, 5 mm, center: [35 mm, 0]), 225 deg) + turn(rect(5 mm, 5 mm, center: [35 mm, 0]), 285 deg) + turn(rect(5 mm, 5 mm, center: [35 mm, 0]), 345 deg) }
+  cap_seats = cut(cap_plan, depth: 1.1 mm)
+  // 기판을 띄워 잡는 기둥 4개. 그 위에 절연 방열 시트와 기판이 놓인다
+  // why: 기판이 움직여 하우징에 닿으면 전원이 바로 합선된다
+  sketch stand_plan on xy(50.7 mm) { stands = turn(spin(circle(r: 1.9 mm, center: [32.4 mm, 0]), count: 2), 30 deg) + turn(spin(circle(r: 1.9 mm, center: [32.4 mm, 0]), count: 2), 150 deg) }
+  stands = extrude(stand_plan, 1.7 mm)
+  stand_taps_a = hole(stands.bottom, at: ring(center: [0, 0], d: 64.8 mm, count: 2, start: 30 deg), thread: "M2", depth: 2.7 mm)
+  stand_taps_b = hole(stands.bottom, at: ring(center: [0, 0], d: 64.8 mm, count: 2, start: 150 deg), thread: "M2", depth: 2.7 mm)
+  // 고정자와 링 기어를 함께 잡는 통. 권선의 열이 앞판으로 빠지는 길
+  sketch sleeve_plan on xy(7.6 mm) { sleeve = circle(r: 23 mm + sleeve_wall) }
+  sleeve = extrude(sleeve_plan, 54.2 mm)
+  // 고정자가 닿는 턱
+  sketch collar_plan on xy(43.3 mm) { collar = circle(r: 26.8 mm) }
+  collar = extrude(collar_plan, 4.2 mm)
+  // 출력 베어링 벽
+  sketch wall_plan on xy(48.7 mm) { bearing_wall = circle(r: 28.1 mm) }
+  bearing_wall = extrude(wall_plan, 5.1 mm)
+  sketch bore_plan on rim.top { bore = circle(r: 23 mm) }
+  bore = cut(bore_plan, depth: 53.2 mm)
+  sketch lip_plan on rim.top { lip_hole = circle(r: 21.5 mm) }
+  lip_hole = cut(lip_plan, depth: 55.2 mm)
+  // 출력 베어링 자리
+  sketch seat_plan on rim.top { seat = circle(r: 33 mm) }
+  seat = cut(seat_plan, depth: 8 mm)
+  // 출력축 턱이 도는 자리
+  sketch scale_plan on xy(53.8 mm) { scale_room = circle(r: 26.8 mm) }
+  scale_room = cut(scale_plan, depth: 1.1 mm)
+  // 고정자가 돌지 못하게 거는 홈 3개와 뒤를 막는 멈춤 링 홈
+  sketch key_plan on xy(43.3 mm) { keys = turn(spin(circle(r: 0.9 mm, center: [25 mm, 0]), count: 3), 30 deg) }
+  key_ways = cut(key_plan, depth: 35.7 mm)
+  sketch groove_plan on xy(9.65 mm) { groove = circle(r: 28 mm) - circle(r: 24.45 mm) }
+  snap_groove = cut(groove_plan, depth: 1.1 mm)
+  // 링 기어가 돌지 못하게 잡는 핀 자리. 절반은 여기, 절반은 기어에 있다
+  // why: 핀이 없으면 최대 토크에서 링 기어가 헛돌아 관절이 풀린다
+  sketch pin_plan on xy(53.8 mm) { pins = turn(spin(circle(r: 1 mm, center: [23 mm, 0]), count: 8), 2.1687 deg) }
+  pin_ways = cut(pin_plan, depth: 38.5 mm)
+  sketch ring_groove_plan on xy(50.55 mm) { ring_groove = circle(r: 23.5 mm) }
+  ring_groove = cut(ring_groove_plan, depth: 1.05 mm)
+  // 출력 각도 센서 칩과 연결 필름이 지나는 틈
+  sketch chip_plan on xy(52.2 mm) { chip_slot = rect(4.6 mm, 7.1 mm, center: [0, 25.55 mm]) }
+  chip_slot = cut(chip_plan, depth: 1.5 mm)
+  // 전원선과 통신선이 나가는 자리
+  sketch exit_plan on xy(52.7 mm) { wire_exit = rect(13.2 mm, 14.5 mm, center: [0, -40.15 mm]) }
+  wire_exit = cut(exit_plan, depth: 5.4 mm)
+  cases = hole(rim.top, at: ring(center: [0, 0], d: 79.8 mm, count: 6, start: 45 deg), d: 2.8 mm, counterbore_d: 4.9 mm, counterbore_depth: 9.3 mm)
+  mounts = hole(rim.top, at: ring(center: [0, 0], d: 75.8 mm, count: 6, start: 15 deg), thread: "M4", depth: 8 mm)
+  trim_taps = hole(rim.top, at: ring(center: [0, 0], d: 73.6 mm, count: 6, start: 0 deg), thread: "M2.5", depth: 7 mm)
+  // 팔다리와 중심을 맞추는 핀 자리 2곳
+  locate = hole(rim.top, at: ring(center: [0, 0], d: 73.6 mm, count: 2, start: 30 deg), d: 3 mm, depth: 5 mm)
+  edge = chamfer(edges(rim.top, rim.sides), 0.4 mm)
+  frame case_seats = spin(place(origin: [28.2136 mm, 28.2136 mm, 52.5 mm], z: [0, 0, 1]), count: 6, about: z)
+  frame pin_seats = spin(place(origin: [22.9835 mm, 0.8704 mm, 15.4 mm], z: [0, 0, 1]), count: 8, about: z)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

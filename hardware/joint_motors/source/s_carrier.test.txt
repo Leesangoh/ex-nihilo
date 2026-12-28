@@ -1,0 +1,122 @@
+{
+ "title": "S 캐리어 48 Nm",
+ "format": "3.154",
+ "target": 2,
+ "body": "s.carrier2",
+ "inputs": [
+  "s.pin2[0].grams"
+ ],
+ "partMaterial": "18Ni300 maraging steel",
+ "madeFor": {
+  "loads": "source=d19cc73p2166136261;axis=z;parts=06qi2,1,0 08r4g,1,0 08yhe,1,0 0ahf2,4,0 0jho3,1,1 0kjkx,1,0 0xkzo,1,0 1bnv8,1,0 1ojgn,3,3 1r0hb,1,0 1rb0x,1,0 24vmz,1,0 26dn6,1,0 29phc,1,0 2g6v3,1,0 363yu,1,0 3t1m6,1,0 41wgc,1,1 4m0mc,3,3 5ake9,1,0 5gzy5,1,0 5kd12,1,0 5mxzz,1,0 5uttd,4,0 6x2i4,1,1 7g8gt,4,0 7jfa3,1,0 7mzac,1,0 819aj,1,0 81koo,1,0 864u9,1,0 8dxkl,1,0 8goal,1,1 8l5wm,1,0 8mng8,1,0 8n60p,1,0 8vdoh,1,0 8vvve,1,0 8yo8i,1,0 aa2xj,1,0 aq43m,4,0 awzpa,1,0 axtjq,1,1 azs47,1,0 bahuj,1,0 bd7e7,1,0 be7ne,1,0 bmtj2,1,0 bulq4,1,0 cduxa,1,1 ci4er,26,6 cq497,1,0 czyni,24,2 dokij,4,0 duh8o,1,1 e0w9j,1,0 ea10f,1,0 enh1z,1,0 f01hz,1,0 f0956,4,0 f25do,1,1 fi6yn,1,0 g884a,4,0 gzcxs,1,0 h2b37,1,0 h7exw,1,0 h9kqx,1,0 hd61v,1,0 horxu,1,0 hsym2,1,0 hzkpo,1,1 i0b9s,1,0 i8hhd,1,0 i96gu,1,0 iyavl,1,0 jnotk,1,1 juxk8,1,0 k3q1k,1,0 k5c68,5,0 k5efn,1,0 kfh5h,1,0 ki182,1,0 l7t85,1,0 mbdcm,1,1 mnh01,1,0 modrc,94,12 nbbtm,1,0 nhpfg,1,1 nmltx,1,1 nr7vy,3,0 o6sfa,1,0 oj93b,4,0 p2aib,3,0 p6io7,1,1 p7k8y,1,0 pbiet,1,1 pcl8p,1,0 pk9od,5,0 pmqqc,4,4 pwg8c,5,0 pwm8l,1,0 qle42,1,0 r3g6k,4,0 r5bb7,1,0 rbepz,1,0 ryckc,1,0 s3thw,1,0 sfdjg,1,0 sin4t,1,0 sni9z,1,0 t7fop,1,1 t87xq,1,0 usn43,1,0 v0l6w,1,1 v4ism,1,0 vdw99,4,0 vew0x,1,0 vq48o,1,0 vsowt,1,1 wlytt,1,0 wt7pv,1,0 wu55c,1,0 wxx66,1,0 x1w3p,1,0 x49q5,4,0 xfmjr,1,1 xr3vy,1,0 xu4mt,1,0 xzuzv,4,0 zdtgd,1,0 zfb4v,1,1 zzhlg,1,1;0jho3:contact=-21,21,-14.5,14.5 -21,21,-14.5,14.5 17.5,56,48.1,49.4;1ojgn:contact=-21,21,-7.4,-7.4,6.9,-1.6,-1.6,11.1 -21,21,-10.7,-2.1,4.9,-4.9,2.1,10.7 17.5,56,17.6,17.6,17.6,50.6,50.6,50.6;41wgc:contact=-21,21,-11.4,11.4 -21,21,-11.4,11.4 17.5,56,17.5,17.5;4m0mc:contact=-21,21,-8.7,-8.7,4.8,-0.3,-0.3,13.3 -21,21,-12,-4.2,3.6,-3.6,4.2,12 17.5,56,20.9,20.9,20.9,46.4,46.4,46.4;6x2i4:contact=-21,21,-21,21 -21,21,-21,21 17.5,56,49,49.5;8goal:contact=-21,21,-21,21 -21,21,-21,21 17.5,56,17.5,41.8;axtjq:contact=-21,21,-3,3 -21,21,-3,3 17.5,56,46.8,49.2;cduxa:contact=-21,21,-21,21 -21,21,-21,21 17.5,56,56,56;ci4er:contact=-21,21,-16.4,-9.9,-8.2,5.5,7.1,14.4,-14.4,-7.1,-5.5,8.2,9.9,16.4 -21,21,-15.2,-14.2,-1.9,0,11.5,12.4,-12.4,-11.5,0,1.9,14.2,15.2 17.5,56,18.7,18.7,18.7,18.7,18.7,18.7,46.7,46.7,46.7,46.7,46.7,46.7;czyni:contact=-21,21,-21,20.3,-20.3,21 -21,21,-21,20.3,-20.3,21 17.5,56,41.5,41.5,51.5,51.5;duh8o:contact=-21,21,-21,21 -21,21,-21,21 17.5,56,45.7,49.6;f25do:contact=-21,21,-21,21 -21,21,-3.4,3.4 17.5,56,56,56;hzkpo:contact=-21,21,-21,21 -21,21,-21,21 17.5,56,17.5,44.6;jnotk:contact=-21,21,-21,21 -21,21,-21,21 17.5,56,17.5,45.2;mbdcm:contact=-21,21,-21,21 -21,21,-21,21 17.5,56,51,56;modrc:contact=-21,21,-21,-1.5,1.5,21 -21,21,-21,-1.1,1.1,21 17.5,56,46.6,50.7,54.1,56;nhpfg:contact=-21,21,-21,21 -21,21,-21,21 17.5,56,17.5,44.2;nmltx:contact=-21,21,-21,21 -21,21,-21,21 17.5,56,56,56;p6io7:contact=-21,21,-1.8,1.8 -21,21,15.1,21 17.5,56,48,49.4;pbiet:contact=-21,21,-21,21 -21,21,-21,21 17.5,56,17.5,56;pmqqc:contact=-21,21,-21,9,16.8,20.1,-19.1,12.6,20.6,21 -21,21,-7.1,-1.2,9,16.8,-4,1.2,12.6,20.6 17.5,56,44.5,44.5,44.5,44.5,45.2,45.2,45.2,45.2;t7fop:contact=-21,21,-2.5,2.5 -21,21,-2.5,2.5 17.5,56,17.5,17.5;v0l6w:contact=-21,21,-21,21 -21,21,-21,21 17.5,56,44.2,45.2;vsowt:contact=-21,21,-15.7,15.8 -21,21,-15.8,15.8 17.5,56,46.8,47.8;xfmjr:contact=-21,21,-11.6,11.6 -21,21,-11.6,11.6 17.5,56,17.5,49.1;zfb4v:contact=-21,21,-21,21 -21,21,-21,21 17.5,56,17.5,41.3;zzhlg:contact=-21,21,-15.4,15.4 -21,21,-15.4,15.4 17.5,56,17.5,46.8;pbiet:material=7075-T6;mbdcm:material=100Cr6 bearing steel;s.pin2[0].grams=3.570701;making=iyvxux;weighed=110udom,xvdnbs;#=10vrg3x",
+  "touches": "0=1;0:pbiet=1;0:mbdcm=1;1=1;1:pbiet=1;1:mbdcm=1;2=1;2:pbiet=1;2:mbdcm=1;3=1;3:pbiet=1;3:mbdcm=1;4=1;4:pbiet=1;4:mbdcm=1;5=1;5:pbiet=1;5:mbdcm=1;6=1;6:pbiet=1;6:mbdcm=1;7=1;7:pbiet=1;7:mbdcm=1;8=1;8:pbiet=1;8:hzkpo=1;8:zzhlg=1;8:zfb4v=1;8:jnotk=1;8:41wgc=0.31;8:nhpfg=1;8:8goal=1;8:xfmjr=1;8:1ojgn=1;9=1;9:pbiet=1;9:vsowt=0.48;9:duh8o=0.99;9:6x2i4=0.68;9:xfmjr=0.86;9:0jho3=0.89;9:1ojgn=1;10=1;10:pbiet=1;10:hzkpo=1;10:zzhlg=1;10:zfb4v=1;10:jnotk=1;10:41wgc=0.29;10:nhpfg=1;10:8goal=1;10:xfmjr=1;10:1ojgn=1;11=1;11:pbiet=1;11:vsowt=0.5;11:duh8o=0.97;11:6x2i4=0.69;11:xfmjr=0.83;11:0jho3=0.89;11:1ojgn=1;12=1;12:pbiet=1;12:hzkpo=1;12:zzhlg=1;12:zfb4v=1;12:jnotk=1;12:41wgc=0.29;12:nhpfg=1;12:8goal=1;12:xfmjr=1;12:1ojgn=1;13=1;13:pbiet=1;13:vsowt=0.5;13:duh8o=0.97;13:6x2i4=0.69;13:xfmjr=0.83;13:0jho3=0.89;13:1ojgn=1",
+  "strength": "formed=heat_treat;settings=1o5yncp;layers=;figures=1194877779;yield=1600",
+  "answer": "source=d19cc73p2166136261;axis=z;solid=3934043932;strength=2767715221;up=[0,1,0];asked=152223953;seconds=24"
+ },
+ "partBox": [
+  [-21,-21,17.5],
+  [21,21,56]
+ ],
+ "partUp": [0,1,0],
+ "down": [0,-1,0],
+ "clamps": [
+  {
+   "name": "볼트 1",
+   "faces": [
+    "taps_0 hole [0,0,-1] from [13.16,4.72,50.8] to [15.66,7.22,56] 0t7z-gplw-314-1u5q-qt6h-@t8rw"
+   ]
+  },
+  {
+   "name": "볼트 2",
+   "faces": [
+    "taps_0 hole [0,0,-1] from [4.72,13.16,50.8] to [7.22,15.66,56] 0t7z-ukzo-314-lpls-37rx-@zn8z"
+   ]
+  },
+  {
+   "name": "볼트 3",
+   "faces": [
+    "taps_0 hole [0,0,-1] from [-7.22,13.16,50.8] to [-4.72,15.66,56] 0t7z-swpq-314-73rz-1u5q-@nje2"
+   ]
+  },
+  {
+   "name": "볼트 4",
+   "faces": [
+    "taps_0 hole [0,0,-1] from [-15.66,4.72,50.8] to [-13.16,7.22,56] 0t7z-pvfi-314-7rc0-37rx-@sqip"
+   ]
+  },
+  {
+   "name": "볼트 5",
+   "faces": [
+    "taps_0 hole [0,0,-1] from [-15.66,-7.22,50.8] to [-13.16,-4.72,56] 0t7z-9zj8-314-0ze0-73rz-@8ry0"
+   ]
+  },
+  {
+   "name": "볼트 6",
+   "faces": [
+    "taps_0 hole [0,0,-1] from [-7.22,-15.66,50.8] to [-4.72,-13.16,56] 0t7z-d0tg-314-7rc0-x32p-@1qnj"
+   ]
+  },
+  {
+   "name": "볼트 7",
+   "faces": [
+    "taps_0 hole [0,0,-1] from [4.72,-15.66,50.8] to [7.22,-13.16,56] 0t7z-6bge-314-qt6h-0ze0-@1mxi"
+   ]
+  },
+  {
+   "name": "볼트 8",
+   "faces": [
+    "taps_0 hole [0,0,-1] from [13.16,-7.22,50.8] to [15.66,-4.72,56] 0t7z-wli6-314-x32p-lpls-@58st"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "핀 1 뒤",
+   "faces": [
+    "pin_holes hole [0,0,1] from [6.9,-2.1,17.5] to [11.1,2.1,20.5] 0t7z-mzem-224-k4pm-cilz-@p97o"
+   ],
+   "newtons": [0,1111.1,0],
+   "supports": false
+  },
+  {
+   "name": "핀 1 앞",
+   "faces": [
+    "pin_holes hole [0,0,1] from [6.9,-2.1,47] to [11.1,2.1,50.7] 0t7z-69ar-276-cilz-k4pm-@p97o"
+   ],
+   "newtons": [0,1111.1,0],
+   "supports": false
+  },
+  {
+   "name": "핀 2 뒤",
+   "faces": [
+    "pin_holes hole [0,0,1] from [-6.6,5.69,17.5] to [-2.4,9.89,20.5] 0t7z-qo1k-224-k4pm-elu4-@grhe"
+   ],
+   "newtons": [-673.6,-388.9,0],
+   "supports": false
+  },
+  {
+   "name": "핀 2 앞",
+   "faces": [
+    "pin_holes hole [0,0,1] from [-6.6,5.69,47] to [-2.4,9.89,50.7] 0t7z-543l-276-elu4-k4pm-@grhe"
+   ],
+   "newtons": [-673.6,-388.9,0],
+   "supports": false
+  },
+  {
+   "name": "핀 3 뒤",
+   "faces": [
+    "pin_holes hole [0,0,1] from [-6.6,-9.89,17.5] to [-2.4,-5.69,20.5] 0t7z-kip0-224-cilz-elu4-@gm6j"
+   ],
+   "newtons": [673.6,-388.9,0],
+   "supports": false
+  },
+  {
+   "name": "핀 3 앞",
+   "faces": [
+    "pin_holes hole [0,0,1] from [-6.6,-9.89,47] to [-2.4,-5.69,50.7] 0t7z-tpxp-276-cilz-elu4-@gm6j"
+   ],
+   "newtons": [673.6,-388.9,0],
+   "supports": false
+  }
+ ]
+}

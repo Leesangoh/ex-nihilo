@@ -1,0 +1,15 @@
+partdown 2
+part "깊이 카메라" {
+  material "PC-ABS" (density: 0.00115 g/mm3)
+  color "#1B1D20"
+  mass 14 g
+  bought
+  designation "24 x 24 mm global shutter camera"
+  // 카메라 몸체
+  sketch body_plan on xz(-6) { body = rect(24, 24, corner: 1.5) }
+  body = extrude(body_plan, 14)
+  // 렌즈 통
+  sketch barrel_plan on xz(8) { barrel = circle(d: 13) }
+  barrel = extrude(barrel_plan, 6)
+  frame seat = place(origin: [0, -14, 0], z: [0, 0, 1], x: [0, -1, 0])
+}

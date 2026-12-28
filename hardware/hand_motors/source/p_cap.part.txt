@@ -1,0 +1,35 @@
+partdown 2
+part "뒤 덮개와 고정 축" {
+  material "Ti-6Al-4V" (density: 0.00443 g/mm3, modulus: 114000 MPa, yield: 880 MPa)
+  color "#b9b4aa"
+  made by machine
+  or made by print(process: "SLM") then machine
+  sketch flange_plan on xy {
+    neck = polygon([[-3, -7.6], [-11, -6.5], [-16, -6.5], [-16, 6.5], [-11, 6.5], [-3, 7.6]], corner: [0, 1, 0.8, 0.8, 1, 0])
+    outline = circle(r: 10) + neck
+  }
+  flange = extrude(flange_plan, 1.9)
+  soft = fillet(edges(flange.bottom, flange.sides), 0.7)
+  sketch room_plan on flange.top { room = circle(r: 8.25) }
+  room = cut(room_plan, depth: 1.15)
+  // 고정자를 눌러 잡는 테
+  sketch press_plan on xy(1.9) { press = circle(r: 9.370000000000001) - circle(r: 8.8) }
+  press = extrude(press_plan, 1.4)
+  // 회전자 베어링 두 개를 끼우는 움직이지 않는 축
+  sketch boss_plan on xy(0.5) { boss = circle(r: 1.9) }
+  boss = extrude(boss_plan, 0.9)
+  sketch post_plan on xy(0.5) { post = circle(r: 1) }
+  post = extrude(post_plan, 8.9)
+  post_tap = hole(post.top, at: [0, 0], d: 0.75, depth: 2.5)
+  // 전선이 나가는 홈
+  sketch notch_plan on xy(3.3) { notch = rect(14, 4.5, center: [-14.2, 0]) }
+  notch = cut(notch_plan, depth: 2.5)
+  // 식히고 가볍게 하는 고리 홈
+  sketch line_plan on flange.bottom { line_ring = circle(r: 6.4) - circle(r: 5.6) }
+  line_ring = cut(line_plan, depth: 0.35)
+  screws = hole(flange.bottom, at: [[-12.5, 4.2], [-12.5, -4.2]], d: 2.2, countersink_d: 3.9)
+  frame screw_seats = axis(screws, at: flange.bottom)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame rotor_seat_a = place(origin: [0, 0, 3.4], z: [0, 0, 1])
+  frame rotor_seat_b = place(origin: [0, 0, 7.9], z: [0, 0, 1])
+}

@@ -1,0 +1,11 @@
+partdown 2
+part "M 멈춤 완충 조각" {
+  material "Polyurethane 95A" (density: 0.0012 g/mm3, modulus: 60 MPa, yield: 40 MPa)
+  color "#b8693a"
+  made by "water jet" then glue
+  or made by injection_mold
+  // 돌기가 금속에 닿기 전에 먼저 눌리는 우레탄 완충 조각
+  sketch plan on xy(61.8) { outline = (spin(polygon([[20.0000, -2.8108], [35.0000, -4.9189], [35.0000, 4.9189], [20.0000, 2.8108]]), count: 2) - spin(polygon([[20.0000, -1.8106], [35.0000, -3.1686], [35.0000, 3.1686], [20.0000, 1.8106]]), count: 2)) & (circle(r: 32.18) - circle(r: 28.12)) }
+  pads = extrude(plan, 2.1)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

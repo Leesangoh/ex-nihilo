@@ -1,0 +1,2 @@
+from bowl import *
+B=dict(sq=.05,pitch=.2,fwd=.32,dz=0.); R=[tb_run(dict(B,seed=s)) for s in range(6)]; print('held',sum(r['ok'] for r in R),'of 6'); r,p,q2=tb_run(dict(B,seed=[r['seed'] for r in R if r['ok']][0],keep=True)); import bowl; m=bowl._b; X,L=poses(m,p,128); ny,nd=head_smooth(q2); ix=np.clip(np.arange(-1,129),0,127); X=head(X,L,ny[ix],nd[ix]); np.savez_compressed('WORK/dir/rec/actors_F.npz',meta=json.dumps([dict(kind='bowl',slot='5,8',links=L,mirror=False)]),x0=X)

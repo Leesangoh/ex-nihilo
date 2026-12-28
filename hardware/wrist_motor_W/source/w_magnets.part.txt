@@ -1,0 +1,15 @@
+partdown 2
+part "W 자석 10개" {
+  material "NdFeB N42SH" (density: 0.0075 g/mm3)
+  color "#d5d8dc"
+  bought
+  designation "NdFeB N42SH 25 x 3.6 x 2 mm, 곡면, 10개"
+  // N극과 S극을 번갈아 붙입니다
+  sketch magnet_plan on xy(18) {
+    band = circle(r: 7) - circle(r: 5.02)
+    bar = rect(4, 3.6, center: [6.2, 0])
+    outline = spin(bar, count: 10) & band
+  }
+  magnets = extrude(magnet_plan, 25)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

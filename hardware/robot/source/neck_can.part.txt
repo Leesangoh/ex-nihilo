@@ -1,0 +1,21 @@
+partdown 2
+part "목 모터 통" {
+  material "7075-T6"
+  color "#383B3F"
+  made by turn then machine then coat
+  // 목 모터를 아래에서 끼워 위 턱에 M2.5 여섯 개로 조이고, 통째로 가슴 위에 M4 여덟 개로 답니다
+  frame neck = place(origin: [0, 0, 1380], z: [0, 0, 1], x: [0, -1, 0])
+  sketch can_plan on xy(1352) { outline = circle(r: 27.2, center: [0, 0]) }
+  can = extrude(can_plan, 19.3)
+  sketch flange_plan on xy(1352.1) { outline = circle(r: 38.5, center: [0, 0]) }
+  flange = extrude(flange_plan, 3.9)
+  sketch bore_plan on xy(1369) { outline = circle(r: 24.6, center: [0, 0]) }
+  bore = cut(bore_plan, depth: 19)
+  sketch out_way_plan on xy(1372) { outline = circle(r: 15, center: [0, 0]) }
+  out_way = cut(out_way_plan, depth: 4)
+  sketch cable_plan on xy(1365.8) { outline = rect(15.2, 14, center: [0, 24]) }
+  cable = cut(cable_plan, depth: 15.8)
+  motor_screws = hole(can.top, at: ring(center: [0, 0], d: 41.8, count: 6, start: -165 deg), d: 2.8, countersink_d: 5.2)
+  sketch bolt_holes_plan on xy(1358) { outline = repeat(circle(r: 2.15), at: [[31.95, 11.629], [14.369, 30.814], [-14.369, 30.814], [-31.95, 11.629], [-30.814, -14.369], [-11.629, -31.95], [11.629, -31.95], [30.814, -14.369]]) }
+  bolt_holes = cut(bolt_holes_plan, depth: 8)
+}

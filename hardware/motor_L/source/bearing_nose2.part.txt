@@ -1,0 +1,17 @@
+partdown 2
+part "볼 베어링 61800" {
+  material "100Cr6 bearing steel" (density: 0.00781 g/mm3)
+  color "#c9ccd1"
+  bought
+  designation "61800 (10 x 19 x 5)"
+
+  sketch section on xz {
+    inner = rect(1.35, 5, center: [5.675, 78.5])
+    outer = rect(1.35, 5, center: [8.825, 78.5])
+    outline = inner + outer - circle(d: 2.8, center: [7.25, 78.5])
+  }
+  rings = revolve(section, axis: y)
+  sketch cage_plan on xy(77.9) { cage = circle(r: 8.65) - circle(r: 5.85) }
+  cage = extrude(cage_plan, 1.2)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

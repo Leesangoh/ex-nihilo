@@ -1,0 +1,10 @@
+partdown 2
+part "축 8x45.5" {
+  material "4340 steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
+  color "#8C9196"
+  made by turn then heat_treat
+  // 나사로 막아 빠지지 않는 축
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  sketch pin_plan on xy(-22.75) { outline = circle(r: 4, center: [0, 0]) }
+  pin = extrude(pin_plan, 45.5)
+}

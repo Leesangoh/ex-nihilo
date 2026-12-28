@@ -1,0 +1,10 @@
+partdown 3
+part "W 전선 출구" {
+  material "PA66-GF30, V-0" (density: 0.00137 g/mm3)
+  color "#2b2e33"
+  made by injection_mold
+  or made by machine, material "PEI, V-0" (density: 0.00127 g/mm3)
+  sketch plug_plan on place(origin: [2.95 mm, -11 mm, 49.75 mm], z: [0, 0, 1], x: [0.966, 0.259, 0]) { outline = rect(5.6 mm, 3.4 mm, center: [0, -1.9 mm]) }
+  plug = extrude(plug_plan, 1.1 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

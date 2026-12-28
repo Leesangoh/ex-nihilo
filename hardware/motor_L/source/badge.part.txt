@@ -1,0 +1,11 @@
+partdown 2
+part "뒤 커버 구리색 링" {
+  material "6061-T6"
+  color "#b8693a"
+  made by machine
+  or made by cast then machine as "Die casting", material "ADC12" (density: 0.0027 g/mm3)
+
+  sketch plan on xy(-2) { outline = circle(r: 21.95) - circle(r: 19.55) }
+  badge = extrude(plan, 0.8)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,13 @@
+partdown 2
+part "M 링 기어 멈춤 링" {
+  material "Spring steel" (density: 0.00785 g/mm3)
+  color "#3b3f45"
+  bought
+  designation "DIN 472형 멈춤 링, 구멍 46 x 1"
+  sketch plan on xy(49.52) {
+    gap = rect(23, 5.06, center: [-23, 0])
+    outline = circle(r: 23.42) - circle(r: 21.9) - gap
+  }
+  snap_ring = extrude(plan, 1)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

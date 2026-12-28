@@ -1,0 +1,18 @@
+partdown 2
+part "W 나사 볼" {
+  material "100Cr6 bearing steel" (density: 0.00781 g/mm3, modulus: 205000 MPa, yield: 1700 MPa)
+  color "#B9BEC4"
+  mass 0.2 g
+  bought
+  designation "G10 볼 0.8 mm, 100개 (나사 홈 약 95개, 되돌림 길 약 5개, 빈 틈 1개에서 2개 남김)"
+  // rough: 볼 한 바퀴를 23개씩 네 줄로 그렸습니다
+  sketch row_0_plan on xy(5.22) { outline = spin(circle(r: 0.38, center: [3.1, 0]), count: 23) }
+  row_0 = extrude(row_0_plan, 0.56)
+  sketch row_1_plan on xy(6.22) { outline = spin(circle(r: 0.38, center: [3.1, 0]), count: 23) }
+  row_1 = extrude(row_1_plan, 0.56)
+  sketch row_2_plan on xy(7.22) { outline = spin(circle(r: 0.38, center: [3.1, 0]), count: 23) }
+  row_2 = extrude(row_2_plan, 0.56)
+  sketch row_3_plan on xy(8.22) { outline = spin(circle(r: 0.38, center: [3.1, 0]), count: 23) }
+  row_3 = extrude(row_3_plan, 0.56)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

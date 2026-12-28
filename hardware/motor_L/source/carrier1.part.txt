@@ -1,0 +1,29 @@
+partdown 2
+part "1단 캐리어와 2단 태양 기어" {
+  material "20CrMnTi case-hardened steel" (density: 0.00785 g/mm3, modulus: 207000 MPa, yield: 850 MPa)
+  color "#9aa0a8"
+  made by machine then heat_treat then grind
+  or made by "powder sintering" then heat_treat, material "Sintered steel" (density: 0.007 g/mm3), warning "소결 기어는 최대 토크를 견디지 못할 수 있습니다"
+
+  // 유성 기어 3개의 핀을 잡는 판
+  sketch plate_plan on xy(38) { plate = round(circle(r: 14) + spin(circle(r: 6.5, center: [16.8, 0]), count: 3), 5) }
+  plate = extrude(plate_plan, 4.5)
+  sketch pin_plan on xy(25.5) { pins = spin(circle(d: 7, center: [16.8, 0]), count: 3) }
+  pins = extrude(pin_plan, 14)
+  // 1단 태양 기어 끝을 받치는 베어링 자리
+  sketch journal_plan on xy(42) { journal = circle(d: 25) }
+  journal = extrude(journal_plan, 11)
+  sketch pocket_plan on xy(38) { pocket = circle(d: 16) }
+  pocket = cut(pocket_plan, depth: 5.2, from: -5.2)
+  // 2단 태양 기어
+  sketch sun_plan on xy(52) { sun = gear(21, module: 1, arcs: true) }
+  sun = extrude(sun_plan, 23)
+  sketch nose_plan on xy(74) { nose = circle(d: 10) }
+  nose = extrude(nose_plan, 7.5)
+  // 속을 비운 축
+  bore = hole(nose.end, at: [0, 0], d: 5)
+  sketch hollow_plan on xy(43) { hollow = circle(d: 12) }
+  hollow = cut(hollow_plan, depth: 28, from: -28)
+  frame pin_seats = spin(place(origin: [16.8, 0, 0], z: [0, 0, 1], x: [1, 0, 0]), count: 3, about: z)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

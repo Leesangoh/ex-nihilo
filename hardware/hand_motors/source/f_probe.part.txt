@@ -1,0 +1,10 @@
+partdown 2
+part "권선 온도 센서" {
+  material "Ceramic" (density: 0.005 g/mm3)
+  color "#2b2f36"
+  bought
+  designation "NTC 0402 10k, 권선에 열전도 접착"
+  sketch plan on xy(1.7300000000000002) { bead = rect(1.05, 0.55, center: [0, 5.65]) }
+  bead = extrude(plan, 0.5)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,16 @@
+partdown 2
+part "구리색 고정 링" {
+  material "6061-T6"
+  color "#3b3f45"
+  made by machine
+  or made by print(process: "SLM"), material "AlSi10Mg" (density: 0.00267 g/mm3)
+
+  // 출력 베어링을 눌러 잡는 링
+  sketch ring_plan on xy(87) { outline = circle(d: 104) - circle(d: 80) }
+  trim = extrude(ring_plan, 3)
+  soft = chamfer(edges(trim.top, trim.sides), 0.45)
+  color soft "#b8693a"
+  bolts = hole(trim.top, at: ring(center: [0, 0], d: 98.4, count: 12), d: 2.7, countersink_d: 5)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame trim_seats = spin(place(origin: [49.2, 0, 90], z: [0, 0, 1]), count: 12, about: z)
+}

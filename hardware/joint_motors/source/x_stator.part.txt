@@ -1,0 +1,19 @@
+partdown 2
+part "XS 고정자 철심 12슬롯" {
+  material "Silicon steel 0.2 mm" (density: 0.0076 g/mm3)
+  color "#7f858d"
+  made by stamp then "laminate stacking"
+  or made by laser then glue, material "Silicon steel 0.2 mm" (density: 0.0076 g/mm3)
+  param stack: length = 27.9 in 5..60 "적층 두께"
+  // 0.2 mm 규소강판을 쌓은 철심
+  sketch lam_plan on xy(9.1) {
+    key = turn(circle(r: 0.55, center: [10.4, 0]), 30 deg)
+    yoke = circle(r: 12.1) - circle(r: 10.4)
+    tooth = rect(4.3, 3.8, center: [13.75, 0])
+    face = circle(r: 16) - circle(r: 15.1)
+    shoe = rect(3.8, 7.0776, center: [16, 0])
+    outline = yoke + spin(key, count: 3) + spin(tooth, count: 12) + (spin(shoe, count: 12) & face)
+  }
+  core = extrude(lam_plan, stack)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

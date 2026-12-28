@@ -1,0 +1,41 @@
+{
+ "title": "나사봉 870 N",
+ "format": "5.159",
+ "target": 1.5,
+ "body": "main.asm#w_screw",
+ "inputs": [],
+ "partMaterial": "100Cr6 bearing steel",
+ "madeFor": {
+  "loads": "source=d1ocgy142166136261;axis=z;parts=0kjdg,1,1 1yegc,1,0 28xje,1,0 2pwfe,1,1 38ker,1,0 3nlgg,1,1 3osho,1,0 423kc,1,1 4d6r1,1,1 58b46,1,1 7azh5,1,1 809h1,1,1 aa013,1,0 aij0e,1,1 btusy,1,1 gfjpk,1,1 iz6f9,1,1 n26zv,1,0 p1ou2,1,0 taxj8,1,0 zlspf,1,1;0kjdg:contact=-2.95,2.95,-2.95,2.95 -2.95,2.95,-2.95,2.95 6.9,51.2,23.78,26.31;2pwfe:contact=-2.95,2.95,-2.95,2.95 -2.95,2.95,-2.95,2.95 6.9,51.2,26.23,27.63;3nlgg:contact=-2.95,2.95,-2.95,2.95 -2.95,2.95,-2.95,2.95 6.9,51.2,39.78,41.53;423kc:contact=-2.95,2.95,-2.95,2.95 -2.95,2.95,-2.95,2.95 6.9,51.2,42.13,51.2;4d6r1:contact=-2.95,2.95,-2.95,2.95 -2.95,2.95,-2.95,2.95 6.9,51.2,25.18,26.18;58b46:contact=-2.95,2.95,-2.95,2.95 -2.95,2.95,-2.95,2.95 6.9,51.2,31.45,35.01;7azh5:contact=-2.95,2.95,-2.95,2.95 -2.95,2.95,-2.95,2.95 6.9,51.2,44.23,51.2;809h1:contact=-2.95,2.95,-2.95,2.95 -2.95,2.95,-2.95,2.95 6.9,51.2,26.23,51.2;aij0e:contact=-2.95,2.95,-2.95,2.95 -2.95,2.95,-2.95,2.95 6.9,51.2,27.83,29.58;btusy:contact=-2.95,2.95,-2.95,2.95 -2.95,2.95,-2.95,2.95 6.9,51.2,29.73,34.73;gfjpk:contact=-2.95,2.95,-2.95,2.95 -2.95,2.95,-2.95,2.95 6.9,51.2,27.83,51.2;iz6f9:contact=-2.95,2.95,-2.95,2.95 -2.95,2.95,-2.95,2.95 6.9,51.2,34.73,39.73;zlspf:contact=-2.95,2.95,-2.95,2.95 -2.95,2.95,-2.95,2.95 6.9,51.2,44.73,51.2;809h1:material=7075-T6;btusy:material=100Cr6 bearing steel;iz6f9:material=100Cr6 bearing steel;gfjpk:material=100Cr6 bearing steel;58b46:material=100Cr6 bearing steel;#=l1hu4k",
+  "touches": "0=1;0:809h1=1;0:btusy=1;0:iz6f9=0.39;0:gfjpk=1;0:58b46=1;1=0",
+  "strength": "formed=heat_treat;settings=1o5yncp;layers=;figures=2595398778;yield=1700",
+  "answer": "source=d1ocgy142166136261;axis=z;solid=2685363777;strength=1162490169;up=[0,0,1];asked=1464834180;seconds=5"
+ },
+ "partBox": [
+  [-2.95,-2.95,6.9],
+  [2.95,2.95,51.2]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,0],
+ "clamps": [
+  {
+   "name": "너트 볼 자리",
+   "faces": [
+    "grooves curved [0,0,0] from [-2.95,-2.95,31.34] to [2.95,2.95,32.12] 0t7z-u0mj-51-7ts5-a4e9-@a0k7",
+    "grooves curved [0,0,0] from [-2.95,-2.95,32.34] to [2.95,2.95,33.12] 0t7z-42us-51-9czv-b4cv-@aev8",
+    "grooves curved [0,0,0] from [-2.95,-2.95,33.34] to [2.95,2.95,34.12] 0t7z-qpfl-51-ex19-a4e9-@h3es",
+    "grooves curved [0,0,0] from [-2.95,-2.95,34.34] to [2.95,2.95,35.12] 0t7z-dvcx-51-9czv-kg98-@gp3r"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "멈춤 핀",
+   "faces": [
+    "key_hole hole [0,1,0] from [-1.5,-2.45,8.3] to [1.5,2.45,11.3] 0t7z-lpm3-283-@ikw2"
+   ],
+   "force": [0,0,"-870 N"],
+   "supports": false
+  }
+ ]
+}

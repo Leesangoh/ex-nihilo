@@ -1,0 +1,39 @@
+{
+ "title": "멈춤판 1,500 N",
+ "format": "5.159",
+ "target": 1.5,
+ "body": "main.asm#w_stop",
+ "inputs": [],
+ "partMaterial": "100Cr6 bearing steel",
+ "madeFor": {
+  "loads": "source=dwxoqn12166136261;axis=z;parts=0kjdg,1,1 1yegc,1,0 28xje,1,0 38ker,1,0 3nlgg,1,0 3osho,1,0 423kc,1,0 4d6r1,1,1 58b46,1,0 7azh5,1,0 809h1,1,1 aa013,1,0 aij0e,1,1 btusy,1,0 gfjpk,1,1 iz6f9,1,0 n26zv,1,0 p1ou2,1,0 taxj8,1,1 zdbs4,1,1 zlspf,1,0;0kjdg:contact=-8.392,8.4,-5.895,5.9 -8.398,8.398,-5.899,5.899 0,1.4,0,0.08;4d6r1:contact=-8.392,8.4,-3.55,3.55 -8.398,8.398,-3.55,3.55 0,1.4,0,0;809h1:contact=-8.392,8.4,-8.392,8.4 -8.398,8.398,-8.398,8.398 0,1.4,0,1.4;aij0e:contact=-8.392,8.4,-7.543,7.55 -8.398,8.398,-7.548,7.548 0,1.4,1.4,1.4;gfjpk:contact=-8.392,8.4,-6.734,6.75 -8.398,8.398,-6.746,6.746 0,1.4,1.4,1.4;taxj8:contact=-8.392,8.4,-5.95,-4.06 -8.398,8.398,-0.54,0.54 0,1.4,1.4,1.4;zdbs4:contact=-8.392,8.4,-2.95,2.95 -8.398,8.398,-2.95,2.95 0,1.4,0,1.4;809h1:material=7075-T6;gfjpk:material=100Cr6 bearing steel;aij0e:material=4340 steel;809h1:layout=1160,0,0,0,23.2,16.8,16.8,1.4;4d6r1:layout=50.4,0,0,0,-0.5,16.8,16.8,1.4;0kjdg:layout=139,0,0,0,-1.2,16.8,16.8,1.4;zdbs4:layout=261,0,0,0,2.8,16.8,16.8,1.4;#=il5s4f",
+  "touches": "0=1;0:809h1=1;0:gfjpk=0.58;0:aij0e=1;1=1;1:809h1=1;1:4d6r1=0.56;1:0kjdg=1;1:zdbs4=0.32",
+  "strength": "formed=heat_treat;settings=1o5yncp;layers=;figures=2595398778;yield=1700",
+  "answer": "source=dwxoqn12166136261;axis=z;solid=654234209;strength=1162490169;up=[0,0,1];asked=1738593061;seconds=12"
+ },
+ "partBox": [
+  [-8.4,-8.4,0],
+  [8.4,8.4,1.4]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,0],
+ "clamps": [
+  {
+   "name": "하우징 턱",
+   "faces": [
+    "plate flat [0,0,1] from [-8.4,-8.4,1.4] to [8.4,8.4,1.4] 0t7z-lpm3-7-@69vo"
+   ],
+   "rests": true
+  }
+ ],
+ "forces": [
+  {
+   "name": "고무",
+   "faces": [
+    "pad_seat flat [0,0,-1] from [-5.95,-5.95,0.1] to [5.95,5.95,0.1] 0t7z-lpm3-50-@g6ok"
+   ],
+   "force": [0,0,"1500 N"],
+   "supports": false
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+partdown 2
+part "피스톤 멈춤 핀" {
+  material "4340 steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
+  color "#8C9196"
+  made by turn
+  // 나사봉을 피스톤에 잠그고, 안내 통의 홈에 걸려 회전을 막습니다. 머리 쪽에 위치 자석이 들어 있습니다
+  sketch pin_plan on place(origin: [0, -8.7, 9.8], z: [0, 1, 0], x: [1, 0, 0]) { outline = circle(r: 1.47, center: [0, 0]) }
+  pin = extrude(pin_plan, 12.8)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
+}

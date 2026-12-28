@@ -1,0 +1,19 @@
+partdown 2
+part "센서 기판" {
+  material "Polyimide FR4" (density: 0.0019 g/mm3)
+  color "#2e6b4f"
+  bought
+  designation "센서 기판, 홀 센서 3개"
+  // 회전자 각도를 읽는 홀 센서 3개와 꼬리 선
+  sketch pcb_plan on xy(1.45) {
+    tail = rect(14, 3.8, center: [-9.0, 0])
+    outline = circle(r: 8.0) + tail - circle(r: 1.25)
+  }
+  pcb = extrude(pcb_plan, 0.45)
+  sketch hall_plan on xy(1.9) { halls = spin(rect(1, 1.3, center: [4.3, 0]), count: 3, step: 96 deg) }
+  halls = extrude(hall_plan, 0.5)
+  color halls.end "#1f2226"
+  color halls.sides "#1f2226"
+  mass 1.0 g
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

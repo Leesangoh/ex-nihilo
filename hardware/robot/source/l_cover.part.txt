@@ -1,0 +1,47 @@
+partdown 2
+part "뒤 커버" {
+  material "6061-T6"
+  color "#ece7dd"
+  mass 120 g
+  made by machine
+  or made by cast then machine as "Die casting", material "ADC12" (density: 0.0027 g/mm3)
+
+  // 기판을 덮고 스위치의 열을 받는 뚜껑
+  sketch cover_plan on xy(-2) {
+    ear = turn(circle(d: 8, center: [58.2, 0]), 15 deg)
+    outline = round(circle(d: 113) + spin(ear, count: 12) + rect(20, 10, center: [0, 58.4]), 1.5)
+  }
+  cap = extrude(cover_plan, 12)
+  soft = fillet(edges(cap.bottom, cap.sides), 1.5)
+  sketch room_plan on cap.top { room = circle(d: 109) }
+  room = cut(room_plan, depth: 10)
+  // 전력 스위치가 닿는 열전달 단
+  sketch pad_plan on room.floor { pad = circle(r: 46) - circle(r: 38) }
+  pad = extrude(pad_plan, 2.6)
+  // 소용돌이 모양 냉각 홈
+  sketch groove_plan on cap.bottom {
+    vane = stroke([26, 0], arc([49, 16], radius: 40, way: ccw), width: 2.2)
+    grooves = spin(vane, count: 24)
+  }
+  grooves = cut(groove_plan, depth: 1.1)
+  // 구리색 링이 들어가는 자리와 글자
+  sketch badge_plan on cap.bottom { badge = circle(r: 22) - circle(r: 19.5) }
+  badge_seat = cut(badge_plan, depth: 0.8)
+  sketch label_plan on cap.bottom { words = turn(text("300 Nm", height: 5, font: bold, at: [0, 1.2], align: center) + text("48 V  23:1", height: 3, font: sans, at: [0, -5.6], align: center), 180 deg) }
+  label = cut(label_plan, depth: 0.4)
+  // 권선 선이 통로에서 기판으로 들어오는 자리
+  sketch wire_plan on cap.top { wires = rect(13, 9.6, center: [0, 57]) }
+  wire_room = cut(wire_plan, depth: 10)
+  // 전원 단자와 CAN 단자가 지나가는 자리
+  sketch port_plan on cap.top { ports = rect(22.4, 8, center: [0, -56]) }
+  port_gap = cut(port_plan, depth: 6.4)
+  sketch can_plan on cap.top { can = rect(8, 9.4, center: [56, 0]) }
+  can_gap = cut(can_plan, depth: 4.5)
+  bolts = hole(cap.top, at: ring(center: [0, 0], d: 117.4, count: 12, start: 15 deg), d: 3.3)
+  sinks = hole(cap.bottom, at: ring(center: [0, 0], d: 117.4, count: 12, start: 15 deg), d: 5.8, depth: 3.2)
+  // why: 허벅지에 들어가도록 고정 귀를 깎았습니다. 고정은 앞통 둘레 나사로 다시 정해야 합니다
+  sketch slim_plan on xy(-20) { outline = circle(r: 61.2) }
+  slim = cut(slim_plan, outside: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+  frame cover_seats = spin(place(origin: [56.69985, 15.19268, 1.2], z: [0, 0, -1]), count: 12, about: z)
+}

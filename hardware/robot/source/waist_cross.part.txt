@@ -1,0 +1,62 @@
+partdown 2
+part "허리 십자축" {
+  material "18Ni300 maraging steel" (density: 0.008 g/mm3, modulus: 190000 MPa, yield: 1600 MPa)
+  color "#383B3F"
+  // why: 허리를 뒤로 20도 젖히면 모터 최대 힘에서 관절에 516 Nm가 걸려, 더 강한 강을 씁니다
+  made by machine then heat_treat
+  // 액추에이터 출력에 붙고 베어링 안쪽 고리를 끼우는 원판
+  sketch hub_plan on xz(30.8) { outline = circle(r: 34.9, center: [0, 992]) }
+  hub = extrude(hub_plan, 8.7)
+  // 양옆 팔
+  sketch bar_plan on xz(39.4) { bar = rect(98, 16, center: [0, 992], corner: 4) }
+  bar = extrude(bar_plan, 6)
+  sketch arm_plan on xz(-8.5) { left = rect(8, 16, center: [48.2, 992])
+    right = rect(8, 16, center: [-48.2, 992]) }
+  arms = extrude(arm_plan, 48)
+  sketch pin_l_plan on yz(48) { outline = circle(r: 8.5, center: [0, 992]) }
+  pin_l = extrude(pin_l_plan, 23.5)
+  sketch pin_r_plan on yz(-71.5) { outline = circle(r: 8.5, center: [0, 992]) }
+  pin_r = extrude(pin_r_plan, 23.5)
+  frame roll = place(origin: [0, 0, 992], z: [0, -1, 0], x: [0, 0, 1])
+  frame pitch = place(origin: [0, 0, 992], z: [1, 0, 0], x: [0, -1, 0])
+  // 좌우 모터 출력면에 닿는 턱
+  sketch out_boss_plan on xz(27.4) { outline = circle(r: 31.4, center: [0, 992]) }
+  out_boss = extrude(out_boss_plan, 3.6)
+  // 출력 볼트 네 개와 맞춤 핀 네 개
+  sketch bolt_heads_plan on xz(46) { outline = repeat(circle(r: 3.8), at: [[-7.654, 1010.48], [-7.654, 973.522], [7.654, 973.522], [7.654, 1010.48]]) }
+  bolt_heads = cut(bolt_heads_plan, depth: 12.6)
+  sketch bolt_holes_plan on xz(34) { outline = repeat(circle(r: 2.15), at: [[-7.654, 1010.48], [-7.654, 973.522], [7.654, 973.522], [7.654, 1010.48]]) }
+  bolt_holes = cut(bolt_holes_plan, depth: 7)
+  sketch pin_holes_plan on xz(30.8) { outline = repeat(circle(r: 1.5), at: [[-14.142, 1006.14], [-14.142, 977.858], [14.142, 977.858], [14.142, 1006.14]]) }
+  pin_holes = cut(pin_holes_plan, depth: 3.8)
+  frame m_out = place(origin: [0, -27.4, 992], z: [0, -1, 0], x: [0, 0, 1])
+  // 왼쪽 팔은 허리 굽힘 토크를 받으므로 더 높습니다
+  sketch arm_strong_plan on xz(-8.5) { outline = rect(8, 29, center: [48.2, 992]) }
+  arm_strong = extrude(arm_strong_plan, 48.1)
+  sketch bar_strong_plan on xy(973) { outline = polygon([[0, -39.4], [52.2, -39.4], [52.2, -43.5], [44, -49], [34, -50.5], [0, -50.5]]) }
+  bar_strong = extrude(bar_strong_plan, 38)
+  // 연결봉이 미는 팔, 허리 축에서 40 mm
+  sketch rocker_plan on yz(44.2) { outline = slot(from: [0, 992], to: [37.588, 1005.68], width: 28) }
+  rocker = extrude(rocker_plan, 8)
+  sketch foot_q_plan on yz(51) { outline = circle(r: 11.2, center: [37.588, 1005.68]) }
+  foot_q = extrude(foot_q_plan, 2.1)
+  sketch pin_q_plan on yz(51) { outline = circle(r: 8, center: [37.588, 1005.68]) }
+  pin_q = extrude(pin_q_plan, 10.5)
+  neck_q = fillet(edges(foot_q.end, pin_q.sides), 1.6)
+  // 핀 끝: 뚜껑의 턱이 물리는 홈과 M4 나사 구멍
+  sketch lock_q_plan on yz(61.5) { outline = circle(r: 5.55, center: [37.588, 1005.68]) & rect(11.2, 11.2, center: [36.638, 1005.68]) }
+  lock_q = cut(lock_q_plan, depth: 1.2)
+  sketch tap_q_plan on yz(61.5) { outline = circle(r: 1.65, center: [37.588, 1005.68]) }
+  tap_q = cut(tap_q_plan, depth: 13)
+  sketch bolt_heads_b_plan on xz(52) { outline = repeat(circle(r: 3.8), at: [[-7.654, 1010.48], [-7.654, 973.522], [7.654, 973.522], [7.654, 1010.48]]) }
+  bolt_heads_b = cut(bolt_heads_b_plan, depth: 18.6)
+  frame rod_pin = place(origin: [57.4, 37.588, 1005.68], z: [1, 0, 0], x: [0, -1, 0])
+  // why: 왼쪽 팔 뿌리에 힘이 몰려 바깥쪽에 살을 붙였습니다. 안쪽은 베어링 고리가 있어 비워 둡니다
+  sketch arm_root_plan on xy(977.5) { outline = polygon([[44.3, -50.5], [50, -47], [55.6, -41], [55.6, -26], [52, -14], [44.3, -14]]) }
+  arm_root = extrude(arm_root_plan, 29)
+  // why: 더 무거운 강으로 바꾼 만큼 양옆 축 속을 비워 무게를 맞췄습니다
+  sketch bore_l_plan on yz(71.5) { outline = circle(r: 4.5, center: [0, 992]) }
+  bore_l = cut(bore_l_plan, depth: 21.5)
+  sketch bore_r_plan on yz(-50) { outline = circle(r: 4.5, center: [0, 992]) }
+  bore_r = cut(bore_r_plan, depth: 21.5)
+}

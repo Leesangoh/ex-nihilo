@@ -1,0 +1,25 @@
+partdown 3
+part "M 회전자 원판" {
+  material "7075-T6"
+  color "#3b3f45"
+  made by machine
+  or made by cast then machine as "Die casting", material "ADC12" (density: 0.0027 g/mm3), warning "주조 합금은 항복 강도가 가공재보다 낮아 강도를 다시 시험해야 합니다"
+  // 자석 통과 축을 잇는 가벼운 원판
+  sketch disc_plan on xy(2.4 mm) { disc = circle(r: 37.1 mm) - circle(r: 9.4 mm) }
+  disc = extrude(disc_plan, 1.8 mm)
+  sketch window_plan on disc.top { windows = spin(slot(from: [17.7 mm, 0], to: [26.7 mm, 0], width: 5 mm, end_width: 13 mm), count: 7) }
+  windows = cut(window_plan)
+  // 철 링이 앉는 받침, 중심을 잡는 단차, 헛돌지 않게 거는 돌기 3개
+  sketch base_plan on disc.top { base = circle(r: 37.1 mm) - circle(r: 34 mm) }
+  base = extrude(base_plan, 1 mm)
+  sketch pilot_plan on disc.top { pilot = circle(r: 35.57 mm) - circle(r: 34 mm) }
+  pilot = extrude(pilot_plan, 3.6 mm)
+  sketch key_plan on disc.top {
+    band = circle(r: 37.1 mm) - circle(r: 35.1 mm)
+    keys = spin(rect(6 mm, 3.94 mm, center: [37.1 mm, 0]), count: 3) & band
+  }
+  keys = extrude(key_plan, 2.2 mm)
+  screws = hole(disc.bottom, at: ring(center: [0, 0], d: 23.4 mm, count: 6), d: 2.2 mm, countersink_d: 3.96 mm)
+  frame screw_seats = spin(place(origin: [11.7 mm, 0, 2.4 mm], z: [0, 0, -1]), count: 6, about: z)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

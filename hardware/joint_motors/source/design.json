@@ -1,0 +1,28 @@
+{
+ "v": 1,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-24T07:40:00Z"
+ },
+ "title": "휴머노이드 관절 모터 4종",
+ "units": "engineering",
+ "couldInjure": true,
+ "risks": [
+  "injury"
+ ],
+ "suggest": [
+  {
+   "title": "Try it",
+   "about": "네 모터가 각자 관절의 무게를 들기"
+  },
+  {
+   "title": "Estimate heat",
+   "about": "Estimate 토크별로 버티는 시간"
+  },
+  {
+   "title": "Compare motors",
+   "about": "Estimate 같은 크기 시판 모터와 비교"
+  }
+ ],
+ "safetyCheck": {"risks":["injury"],"outcome":"done","at":"2026-12-24T10:03:42.206Z"}
+}

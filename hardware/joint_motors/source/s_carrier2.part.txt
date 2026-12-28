@@ -1,0 +1,35 @@
+partdown 2
+part "S 출력 캐리어" {
+  material "18Ni300 maraging steel" (density: 0.008 g/mm3, modulus: 190000 MPa, yield: 1600 MPa)
+  color "#a7adb5"
+  made by machine then heat_treat
+  // 뒤판과 앞 허브가 핀을 양쪽에서 잡는다
+  sketch rear_plan on xy(17.5) { rear = circle(r: 12) }
+  rear = extrude(rear_plan, 3)
+  sketch post_plan on xy(17.5) { posts = round(circle(r: 11.3) - circle(r: 6.39) - spin(circle(r: 4.6, center: [9, 0]), count: 3), 1) }
+  posts = extrude(post_plan, 30)
+  sketch neck_plan on xy(47) { neck = circle(r: 13.1) }
+  neck = extrude(neck_plan, 4)
+  // 기둥 양 끝을 둥글려 힘이 한곳에 몰리지 않게 한다
+  root = fillet(edges(rear.top, posts.sides) + edges(neck.bottom, posts.sides), 0.6)
+  // 출력 베어링 안쪽 링이 닿는 턱
+  sketch step_plan on xy(50.2) { step = circle(r: 21) }
+  step = extrude(step_plan, 0.8)
+  sketch hub_plan on xy(50.2) { hub = circle(r: 20) }
+  hub = extrude(hub_plan, 5.8)
+  // 핀 앞쪽을 비워 무게를 줄인다
+  sketch light_plan on hub.top { light_room = circle(r: 11.5) }
+  light_room = cut(light_plan, depth: 3.7)
+  // 태양 기어와 앞 끝이 들어오는 자리
+  sketch sun_plan on rear.bottom { sun_room = circle(r: 5.95) }
+  sun_room = cut(sun_plan, depth: 29.2)
+  sketch nose_plan on rear.bottom { nose_seat = circle(r: 3) }
+  nose_seat = cut(nose_plan, depth: 31.8)
+  pin_holes = hole(rear.bottom, at: ring(center: [0, 0], d: 18, count: 3), d: 4.2, depth: 33.2)
+  taps_0 = hole(hub.top, at: ring(center: [0, 0], d: 31.2, count: 8, start: 22.5 deg), thread: "M3", depth: 5.2)
+  // 링크와 함께 맞춤 핀을 꽂는 자리. 볼트 마찰만으로 모자랄 때 토크를 받는다
+  dowel_seats = hole(hub.top, at: ring(center: [0, 0], d: 31.2, count: 2, start: 45 deg), d: 2, depth: 4)
+  hold_taps = hole(hub.top, at: ring(center: [0, 0], d: 31.2, count: 4), thread: "M2", depth: 4)
+  frame pin_seats = spin(place(origin: [9, 0, 17.6], z: [0, 0, 1]), count: 3, about: z)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

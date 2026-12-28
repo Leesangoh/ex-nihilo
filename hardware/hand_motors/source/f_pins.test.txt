@@ -1,0 +1,58 @@
+{
+ "title": "손가락 축 1.1 Nm",
+ "format": "3.154",
+ "target": 2,
+ "body": "finger.hub",
+ "inputs": [
+  "finger.hub.pin_r"
+ ],
+ "partMaterial": "18Ni300 maraging steel",
+ "madeFor": {
+  "loads": "source=d173sve92166136261;axis=z;parts=05e2d,1,0 06v3z,1,0 0xkzo,1,1 14syj,1,0 1r1iq,2,0 36er3,1,0 3kzb0,1,1 4f203,1,0 51p9g,3,0 774jl,1,0 8mng8,1,0 8n60p,1,1 9c3kf,1,0 axfjy,1,0 bqdes,2,0 c09gi,1,0 c5y7t,1,0 ccwwt,1,1 drrrq,1,0 e959b,1,0 efm2x,1,0 f0956,3,3 ffch3,1,0 g0plj,1,0 hake5,1,1 iprsk,1,0 iyavl,1,0 jl9g7,1,1 kfg27,1,0 modrc,16,4 ndn0h,1,0 nk77q,1,0 oy93a,1,0 p2unc,1,0 pdlug,1,0 pk9od,3,3 qgn58,1,0 sjk66,1,0 wsb4e,1,0 yfjmz,3,0 zdtgd,1,0;0xkzo:contact=-5.494,5.5,-5.494,5.5 -5.499,5.499,-5.499,5.499 10.35,18.1,10.35,13.7;3kzb0:contact=-5.494,5.5,-5.494,5.5 -5.499,5.499,-5.499,5.499 10.35,18.1,17.2,18;8n60p:contact=-5.494,5.5,-4.831,4.833 -5.499,5.499,-4.834,4.83 10.35,18.1,10.35,10.35;ccwwt:contact=-5.494,5.5,-5.494,5.5 -5.499,5.499,-5.499,5.499 10.35,18.1,14.2,17.2;f0956:contact=-5.494,5.5,-5.494,-2.838,-0.832,0.506,5.291,5.5 -5.499,5.499,-5.499,-3.535,-0.519,0.358,5.113,5.499 10.35,18.1,10.35,10.35,10.35,10.35,10.35,10.35;hake5:contact=-5.494,5.5,-5.494,5.5 -5.499,5.499,-5.499,5.499 10.35,18.1,10.35,17.2;jl9g7:contact=-5.494,5.5,-5.494,5.5 -5.499,5.499,-5.499,5.499 10.35,18.1,10.35,18.1;modrc:contact=-5.494,5.5,-5.494,-4.672,0.128,0.128,-5.494,-1.728,3.072,3.072 -5.499,5.499,-5.499,-4.241,-1.47,1.301,-5.499,-1.301,1.47,4.241 10.35,18.1,14.4,15.3,15.3,15.3,18,18.1,18.1,18.1;pk9od:contact=-5.494,5.5,-5.494,-5.168,-0.369,1.268,2.221,5.5 -5.499,5.499,-5.499,-4.266,0.151,0.789,4.266,5.499 10.35,18.1,10.35,10.35,10.35,13.7,13.7,13.7;hake5:material=Ti-6Al-4V;ccwwt:material=100Cr6 bearing steel;3kzb0:material=Ti-6Al-4V;jl9g7:material=7075-T6;modrc:material=Alloy steel;finger.hub.pin_r=1;#=wsar65",
+  "touches": "0=1;0:hake5=1;0:ccwwt=1;0:3kzb0=0.6;0:jl9g7=1;0:modrc=1;1=1;1:hake5=1;1:0xkzo=1;1:jl9g7=1;1:pk9od=1;2=1;2:hake5=1;2:0xkzo=1;2:jl9g7=1;2:pk9od=1;3=1;3:hake5=1;3:0xkzo=1;3:jl9g7=1;3:pk9od=1",
+  "strength": "formed=heat_treat;settings=1o5yncp;layers=;figures=1194877779;yield=1600",
+  "answer": "source=d173sve92166136261;axis=z;solid=4089934668;strength=2767715221;up=[0.906,0.423,0];asked=1294747240;seconds=39"
+ },
+ "partBox": [
+  [-5.5,-5.5,10.35],
+  [5.5,5.5,18.1]
+ ],
+ "partUp": [0.906,0.423,0],
+ "down": [-1,0,0],
+ "clamps": [
+  {
+   "name": "링크 나사 자리",
+   "faces": [
+    "taps hole [0,0,-1] from [0.98,2.15,14.9] to [2.23,3.4,18.1] 0t7z-eww0-314-54lk-lkzt-@2h3r",
+    "taps hole [0,0,-1] from [-3.83,-0.63,14.9] to [-2.58,0.63,18.1] 0t7z-nq4e-314-lkzt-4zh4-@6cg0",
+    "taps hole [0,0,-1] from [0.98,-3.4,14.9] to [2.23,-2.15,18.1] 0t7z-rmna-314-54lk-4zh4-@duz9"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "핀 1",
+   "faces": [
+    "pins convex [0,0,1] from [2.9,-1,10.35] to [4.9,1,13.72] 0t7z-xghk-314-1h5c-x2kz-@eh1b"
+   ],
+   "newtons": [0,112.8,0],
+   "supports": false
+  },
+  {
+   "name": "핀 2",
+   "faces": [
+    "pins convex [0,0,1] from [-2.95,2.38,10.35] to [-0.95,4.38,13.72] 0t7z-b6gb-314-i6p7-1h5c-@tis2"
+   ],
+   "newtons": [-73.3,-42.3,0],
+   "supports": false
+  },
+  {
+   "name": "핀 3",
+   "faces": [
+    "pins convex [0,0,1] from [-2.95,-4.38,10.35] to [-0.95,-2.38,13.72] 0t7z-kx01-314-i6p7-x2kz-@t4h1"
+   ],
+   "newtons": [73.3,-42.3,0],
+   "supports": false
+  }
+ ]
+}

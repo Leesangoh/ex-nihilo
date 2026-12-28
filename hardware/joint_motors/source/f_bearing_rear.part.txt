@@ -1,0 +1,16 @@
+partdown 2
+part "F 볼 베어링" {
+  material "100Cr6 bearing steel" (density: 0.00781 g/mm3)
+  color "#c9ccd1"
+  bought
+  designation "61800 (10 x 19 x 5)"
+  sketch section on xz {
+    inner = rect(1.35, 5, center: [5.675, 5.1])
+    outer = rect(1.35, 5, center: [8.825, 5.1])
+    outline = inner + outer - circle(d: 2.8, center: [7.25, 5.1])
+  }
+  rings = revolve(section, axis: y)
+  sketch cage_plan on xy(4.6) { cage = circle(r: 8.65) - circle(r: 5.85) }
+  cage = extrude(cage_plan, 1)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,15 @@
+partdown 2
+part "S 전원 단자와 신호 단자" {
+  material "C110 copper, tinned" (density: 0.00894 g/mm3)
+  color "#c0642c"
+  made by stamp
+  or made by laser
+  // 기판에 납땜한 납작한 구리 단자. 선은 하우징 밖에서 이 끝에 붙어, 회전하는 부품 쪽으로 들어오지 않는다
+  // why: 굵은 선이 안으로 들어오면 도는 자석 링에 피복이 벗겨진다
+  sketch plan on xy(48) {
+    power = rect(2, 10.58, center: [3.25, -30.99], corner: 0.4) + rect(2, 10.58, center: [-3.25, -30.99], corner: 0.4)
+    signal = rect(1.26, 10.58, center: [0, -30.99], corner: 0.3)
+  }
+  tabs = extrude(plan, 0.8)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

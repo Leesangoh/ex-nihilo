@@ -1,0 +1,23 @@
+partdown 2
+part "위팔 윗부분 볼트 7개" {
+  material "alloy steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
+  color "#5C6066"
+  mass 21.0 g
+  bought
+  designation "ISO 4762 M4x20 12.9, 7 pcs"
+  sketch half_0_plan on place(origin: [32.766, 22.943, 0], z: [0.573576, -0.819152, 0], x: [0.819152, 0.573576, 0]) { half = polygon([[0, 4], [3.5, 4], [3.5, 0], [2, 0], [2, -20], [0, -20]]) }
+  one_0 = revolve(half_0_plan, axis: y, at: 0)
+  sketch half_1_plan on place(origin: [16.905, 36.252, 0], z: [0.906308, -0.422618, 0], x: [0.422618, 0.906308, 0]) { half = polygon([[0, 4], [3.5, 4], [3.5, 0], [2, 0], [2, -20], [0, -20]]) }
+  one_1 = revolve(half_1_plan, axis: y, at: 0)
+  sketch half_2_plan on place(origin: [-3.486, 39.848, 0], z: [0.996195, 0.087156, 0], x: [-0.087156, 0.996195, 0]) { half = polygon([[0, 4], [3.5, 4], [3.5, 0], [2, 0], [2, -20], [0, -20]]) }
+  one_2 = revolve(half_2_plan, axis: y, at: 0)
+  sketch half_3_plan on place(origin: [-18.779, 35.318, 0], z: [0.882948, 0.469472, 0], x: [-0.469472, 0.882948, 0]) { half = polygon([[0, 4], [3.5, 4], [3.5, 0], [2, 0], [2, -20], [0, -20]]) }
+  one_3 = revolve(half_3_plan, axis: y, at: 0)
+  sketch half_4_plan on place(origin: [32.766, -22.943, 0], z: [-0.573576, -0.819152, 0], x: [0.819152, -0.573576, 0]) { half = polygon([[0, 4], [3.5, 4], [3.5, 0], [2, 0], [2, -20], [0, -20]]) }
+  one_4 = revolve(half_4_plan, axis: y, at: 0)
+  sketch half_5_plan on place(origin: [16.905, -36.252, 0], z: [-0.906308, -0.422618, 0], x: [0.422618, -0.906308, 0]) { half = polygon([[0, 4], [3.5, 4], [3.5, 0], [2, 0], [2, -20], [0, -20]]) }
+  one_5 = revolve(half_5_plan, axis: y, at: 0)
+  sketch half_6_plan on place(origin: [-14.984, -37.087, 0], z: [-0.927184, 0.374607, 0], x: [-0.374607, -0.927184, 0]) { half = polygon([[0, 4], [3.5, 4], [3.5, 0], [2, 0], [2, -20], [0, -20]]) }
+  one_6 = revolve(half_6_plan, axis: y, at: 0)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,21 @@
+partdown 2
+part "무릎 연결봉" {
+  material "4340 steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
+  color "#8C9196"
+  made by machine then heat_treat
+  or made by forge then machine
+  // 두 눈 중심을 곧게 잇는 연결봉이라 힘이 봉을 따라 똑바로 지나갑니다
+  sketch rod_plan on yz(33.00) { shape = round(circle(r: 15, center: [-8.922, 676.404]) + circle(r: 14.5, center: [-11.922, 481.404]) + polygon([[-14.422, 676.404], [-3.422, 676.404], [-6.422, 481.404], [-17.422, 481.404]]), 5) }
+  rod = extrude(rod_plan, 28.50)
+  sketch lean_plan on xz { lean = polygon([[58.5, 464.904], [58.5, 495.904], [56.529, 507.904], [45.971, 649.904], [44.0, 661.904], [44.0, 693.904], [36.0, 693.904], [36.0, 661.904], [37.971, 649.904], [48.529, 507.904], [50.5, 495.904], [50.5, 464.904]]) }
+  lean = cut(lean_plan, outside: true)
+  // 미끄럼 부시 자리
+  sketch top_seat_plan on yz(49.0) { outline = circle(r: 9.0, center: [-8.922, 676.404]) }
+  top_seat = cut(top_seat_plan, depth: 18.0)
+  sketch low_seat_plan on yz(63.5) { outline = circle(r: 8.5, center: [-11.922, 481.404]) }
+  low_seat = cut(low_seat_plan, depth: 18.0)
+  frame pin_top = place(origin: [40.0, -8.922, 676.404], z: [1, 0, 0], x: [0, -1, 0])
+  frame pin_top_r = place(origin: [40.0, -8.922, 676.404], z: [-1, 0, 0], x: [0, -1, 0])
+  frame pin_low = place(origin: [54.5, -11.922, 481.404], z: [1, 0, 0], x: [0, -1, 0])
+  frame pin_low_r = place(origin: [54.5, -11.922, 481.404], z: [-1, 0, 0], x: [0, -1, 0])
+}

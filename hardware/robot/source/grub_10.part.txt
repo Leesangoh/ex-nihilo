@@ -1,0 +1,13 @@
+partdown 2
+part "막음 나사 M10" {
+  material "4340 steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
+  color "#383B3F"
+  bought
+  designation "DIN 913 M10x6, thread lock"
+  // 축이 빠지지 않게 막는 나사
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  sketch body_plan on xy(0) { outline = circle(r: 4.25, center: [0, 0]) }
+  body = extrude(body_plan, 6)
+  sketch key_plan on xy(6) { outline = circle(r: 2.20) }
+  key = cut(key_plan, depth: 4)
+}

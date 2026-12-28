@@ -1,0 +1,28 @@
+partdown 2
+part "손목 회전 모터 받침 고리" {
+  material "7075-T6"
+  color "#8E9399"
+  made by turn then machine
+  // XS를 아래에서 볼트로 잡고, 아래팔 벽에서 들어오는 나사 6개로 고정되는 고리
+  sketch ring_plan on xy(926.3) { outline = circle(r: 25.7, center: [0, 0]) - circle(r: 15.4, center: [0, 0]) }
+  ring = extrude(ring_plan, 5.5)
+  sketch xs_holes_plan on xy(931.8) { outline = circle(r: 1.35, center: [14.779, 14.779]) + circle(r: 1.35, center: [-5.409, 20.188]) + circle(r: 1.35, center: [-20.188, 5.409]) + circle(r: 1.35, center: [-14.779, -14.779]) + circle(r: 1.35, center: [5.409, -20.188]) + circle(r: 1.35, center: [20.188, -5.409]) }
+  xs_holes = cut(xs_holes_plan, depth: 5.5)
+  sketch xs_heads_plan on xy(929) { outline = circle(r: 2.4, center: [14.779, 14.779]) + circle(r: 2.4, center: [-5.409, 20.188]) + circle(r: 2.4, center: [-20.188, 5.409]) + circle(r: 2.4, center: [-14.779, -14.779]) + circle(r: 2.4, center: [5.409, -20.188]) + circle(r: 2.4, center: [20.188, -5.409]) }
+  xs_heads = cut(xs_heads_plan, depth: 2.7)
+  sketch pin_holes_plan on xy(931.8) { outline = circle(r: 1, center: [16.195, -9.35]) + circle(r: 1, center: [-16.195, 9.35]) }
+  pin_holes = cut(pin_holes_plan, depth: 5.5)
+  sketch wall_tap_0_plan on place(origin: [25.8, 0, 929.05], z: [1, 0, 0], x: [0, 0, 1]) { outline = circle(r: 1.25, center: [0, 0]) }
+  wall_tap_0 = cut(wall_tap_0_plan, depth: 5.8)
+  sketch wall_tap_1_plan on place(origin: [12.9, 22.343, 929.05], z: [0.5, 0.866, 0], x: [0, 0, 1]) { outline = circle(r: 1.25, center: [0, 0]) }
+  wall_tap_1 = cut(wall_tap_1_plan, depth: 5.8)
+  sketch wall_tap_2_plan on place(origin: [-12.9, 22.343, 929.05], z: [-0.5, 0.866, 0], x: [0, 0, 1]) { outline = circle(r: 1.25, center: [0, 0]) }
+  wall_tap_2 = cut(wall_tap_2_plan, depth: 5.8)
+  sketch wall_tap_3_plan on place(origin: [-25.8, 0, 929.05], z: [-1, 0, 0], x: [0, 0, 1]) { outline = circle(r: 1.25, center: [0, 0]) }
+  wall_tap_3 = cut(wall_tap_3_plan, depth: 5.8)
+  sketch wall_tap_4_plan on place(origin: [-12.9, -22.343, 929.05], z: [-0.5, -0.866, 0], x: [0, 0, 1]) { outline = circle(r: 1.25, center: [0, 0]) }
+  wall_tap_4 = cut(wall_tap_4_plan, depth: 5.8)
+  sketch wall_tap_5_plan on place(origin: [12.9, -22.343, 929.05], z: [0.5, -0.866, 0], x: [0, 0, 1]) { outline = circle(r: 1.25, center: [0, 0]) }
+  wall_tap_5 = cut(wall_tap_5_plan, depth: 5.8)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
+}

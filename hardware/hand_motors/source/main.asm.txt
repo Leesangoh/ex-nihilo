@@ -1,0 +1,10 @@
+partdown 2
+assembly "로봇 손 모터 2종" {
+  use finger = assembly("finger.asm")
+  use palm = assembly("palm.asm")
+  // 두 모터의 출력 축이 앞(-Y)을 본다. 목은 아래, 움직이는 쪽은 위
+  frame finger_place = place(origin: [-19, 9, 13.5], z: [0, -1, 0], x: [0, 0, 1])
+  frame palm_place = place(origin: [17, 13, 16], z: [0, -1, 0], x: [0, 0, 1])
+  joint finger_stand = fixed(finger_place, finger.body.o, same_way: true)
+  joint palm_stand = fixed(palm_place, palm.body.o, same_way: true)
+}

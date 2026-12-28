@@ -1,0 +1,14 @@
+partdown 2
+part "접시머리 볼트" {
+  material "Alloy steel" (density: 0.00785 g/mm3)
+  color "#53585f"
+  bought
+  designation "ISO 10642 M2.5 x {len}"
+
+  param len: length = 9 in 3..20 "길이"
+  // 머리 윗면이 링과 같은 높이에 온다
+  sketch half on xz { half = polygon([[0, 0], [2.35, 0], [1.25, -1.1], [1.25, -len], [0, -len]]) }
+  body = revolve(half, axis: y)
+  socket = hole(body.top, at: [0, 0], d: 1.5, depth: 1)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

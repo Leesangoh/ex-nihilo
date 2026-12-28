@@ -1,0 +1,18 @@
+partdown 2
+part "W 위 베어링" {
+  material "100Cr6 bearing steel" (density: 0.00781 g/mm3, modulus: 205000 MPa, yield: 1700 MPa)
+  color "#B9BEC4"
+  mass 1.4 g
+  bought
+  designation "6700 (10 x 15 x 3)"
+  sketch section on xz {
+    ring_in = rect(0.8, 3, center: [5.4, 47.1])
+    ring_out = rect(0.8, 3, center: [7.1, 47.1])
+    race = circle(r: 0.675, center: [6.25, 47.1])
+    outline = ring_in + ring_out - race
+  }
+  rings = revolve(section, axis: y)
+  sketch cage_plan on xy(46.7) { outline = spin(circle(r: 0.625, center: [6.25, 0]), count: 18) + (circle(r: 6.55) - circle(r: 5.95)) }
+  balls = extrude(cage_plan, 0.8)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

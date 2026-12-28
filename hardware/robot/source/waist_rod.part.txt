@@ -1,0 +1,14 @@
+partdown 2
+part "허리 연결봉" {
+  material "18Ni300 maraging steel" (density: 0.008 g/mm3, modulus: 190000 MPa, yield: 1600 MPa)
+  color "#8C9196"
+  // why: 허리를 뒤로 20도 젖히면 모터 최대 힘에서 관절에 516 Nm가 걸려, 더 강한 강을 씁니다
+  made by machine then heat_treat
+  // 크랭크 핀과 허리 십자축의 핀을 곧게 잇는 봉. 두 눈에 PTFE 미끄럼 부시를 끼웁니다
+  frame top = place(origin: [57.4, 23.929, 1145.48], z: [1, 0, 0], x: [0, -1, 0])
+  frame low = place(origin: [57.4, 37.588, 1005.68], z: [1, 0, 0], x: [0, -1, 0])
+  sketch bar_plan on yz(53.4) { outline = round(circle(r: 14.5, center: [23.929, 1145.48]) + circle(r: 14.5, center: [37.588, 1005.68]) + polygon([[31.891, 1146.26], [15.967, 1144.7], [29.626, 1004.9], [45.55, 1006.46]]), 5) }
+  bar = extrude(bar_plan, 8)
+  sketch eyes_plan on yz(65) { outline = circle(r: 9, center: [23.929, 1145.48]) + circle(r: 9, center: [37.588, 1005.68]) }
+  eyes = cut(eyes_plan, depth: 15)
+}

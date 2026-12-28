@@ -1,0 +1,25 @@
+{
+ "views": [
+  {
+   "name": "펼친 모습",
+   "look": "home",
+   "explode": 0.75
+  },
+  {
+   "name": "가로 단면",
+   "look": "right",
+   "section": {
+    "axis": "x",
+    "at": 0.5
+   }
+  },
+  {
+   "name": "모터와 1단 기어",
+   "look": "front",
+   "section": {
+    "axis": "y",
+    "at": 0.55
+   }
+  }
+ ]
+}

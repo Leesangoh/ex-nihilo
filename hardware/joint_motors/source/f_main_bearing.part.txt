@@ -1,0 +1,18 @@
+partdown 2
+part "F 크로스 롤러 베어링" {
+  material "100Cr6 bearing steel" (density: 0.00781 g/mm3)
+  color "#c9ccd1"
+  bought
+  designation "크로스 롤러 60 x 76 x 8 (IKO CRBS608V, 꽉 찬 롤러)"
+  // 팔다리의 무게와 휘는 힘을 받는 출력 베어링
+  sketch section on xz {
+    inner = rect(3.36, 8, center: [31.68, 40.8], corner: 0.3)
+    outer = rect(3.36, 8, center: [36.32, 40.8], corner: 0.3)
+    race = turn(rect(3.52, 3.52), 45 deg)
+    outline = inner + outer - move(race, by: [34, 40.8])
+  }
+  rings = revolve(section, axis: y)
+  sketch roller_plan on xy(39.6) { rollers = spin(circle(d: 2.4, center: [34, 0]), count: 71) }
+  rollers = extrude(roller_plan, 2.4)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

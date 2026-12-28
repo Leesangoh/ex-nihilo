@@ -1,0 +1,19 @@
+partdown 2
+part "W 권선" {
+  material "Copper winding, class 200 wire" (density: 0.00896 g/mm3)
+  color "#c0642c"
+  mass 13.5 g
+  made by "coil winding"
+  or made by "hairpin forming" then weld
+  // 이마다 0.33 mm 선을 21번 감은 코일 12개. 위아래로 나온 부분까지 29 mm
+  sketch coil_plan on xy(15.9) {
+    coil = polygon([[8.2, -2.077], [10.22, -2.618], [10.22, 2.618], [8.2, 2.077]], corner: 0.3)
+    outline = spin(coil, count: 12)
+  }
+  winding = extrude(coil_plan, 29.2)
+  sketch tooth_plan on xy(43.0) { teeth = spin(rect(3.4, 1.874, center: [9.4, 0]), count: 12) }
+  tooth_room = cut(tooth_plan, depth: 25)
+  sketch bead_plan on winding.end { beads = turn(rect(1.0, 1.7, center: [9.3, 0]), 0 deg) + turn(rect(1.0, 1.7, center: [9.3, 0]), 60 deg) + turn(rect(1.0, 1.7, center: [9.3, 0]), 120 deg) + turn(rect(1.0, 1.7, center: [9.3, 0]), 210 deg) }
+  beads = cut(bead_plan, depth: 0.6)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

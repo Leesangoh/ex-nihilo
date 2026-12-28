@@ -1,0 +1,27 @@
+partdown 2
+part "손목 주름천" {
+  material "TPU" (density: 0.0012 g/mm3)
+  color "#2B2D30"
+  mass 3 g
+  made by injection_mold then "knit cover"
+  or made by print, material "TPU" (density: 0.0012 g/mm3)
+  // 손목 주름천. 커프 아랫단과 손 사이를 덮고, 손목이 움직이면 접힙니다
+  let out_s = [792, 786, 778, 770, 764, 759.6]
+  let out_w = [20.9, 21, 21.3, 21.5, 21.4, 21.2]
+  let out_f = [22.3, 22.8, 22.9, 22.9, 22, 21]
+  let out_b = [21.8, 21.4, 20.9, 20.6, 20.8, 21]
+  let out_t = [0, 11.25, 22.5, 33.75, 45, 56.25, 67.5, 78.75, 90, 101.25, 112.5, 123.75, 135, 146.25, 157.5, 168.75, 180, 191.25, 202.5, 213.75, 225, 236.25, 247.5, 258.75, 270, 281.25, 292.5, 303.75, 315, 326.25, 337.5, 348.75, 360]
+  let out_curves = plot(i, from: 0, to: 5, count: 6, at: plot(j, from: 0, to: 32, count: 33, at: [out_w[i] * cos(out_t[j] * 1 deg), max(0, sin(out_t[j] * 1 deg)) * out_b[i] + min(0, sin(out_t[j] * 1 deg)) * out_f[i], out_s[i]]))
+  out = sew([out_curves])
+  let inn_s = [793, 786, 778, 770, 764, 759]
+  let inn_w = [20.2, 20.3, 20.6, 20.8, 20.7, 20.5]
+  let inn_f = [21.6, 22.1, 22.2, 22.2, 21.3, 20.3]
+  let inn_b = [21.1, 20.7, 20.2, 19.9, 20.1, 20.3]
+  let inn_t = [0, 11.25, 22.5, 33.75, 45, 56.25, 67.5, 78.75, 90, 101.25, 112.5, 123.75, 135, 146.25, 157.5, 168.75, 180, 191.25, 202.5, 213.75, 225, 236.25, 247.5, 258.75, 270, 281.25, 292.5, 303.75, 315, 326.25, 337.5, 348.75, 360]
+  let inn_curves = plot(i, from: 0, to: 5, count: 6, at: plot(j, from: 0, to: 32, count: 33, at: [inn_w[i] * cos(inn_t[j] * 1 deg), max(0, sin(inn_t[j] * 1 deg)) * inn_b[i] + min(0, sin(inn_t[j] * 1 deg)) * inn_f[i], inn_s[i]]))
+  inn = cut(sew: [inn_curves])
+  // 커프 밑단을 따라 자릅니다
+  sketch hem_plan on yz(240) { outline = path([-50, 830], line([-50, 796.7]), spline([[-23, 789.7], [-11, 778.7], [0, 774.1], [11, 778.7], [23, 789.7], [50, 796.7]]), line([50, 830])) }
+  hem = cut(hem_plan, depth: 480)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
+}

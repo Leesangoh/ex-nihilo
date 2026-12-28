@@ -1,0 +1,16 @@
+partdown 2
+part "S 볼 베어링" {
+  material "100Cr6 bearing steel" (density: 0.00781 g/mm3)
+  color "#c9ccd1"
+  bought
+  designation "MR52 (2 x 5 x 2.3)"
+  sketch section on xz {
+    inner = rect(0.45, 2.2, center: [1.225, 16.3])
+    outer = rect(0.45, 2.2, center: [2.275, 16.3])
+    outline = inner + outer - circle(d: 0.85, center: [1.75, 16.3])
+  }
+  rings = revolve(section, axis: y)
+  sketch cage_plan on xy(16.08) { cage = circle(r: 2.175) - circle(r: 1.325) }
+  cage = extrude(cage_plan, 0.44)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

@@ -1,0 +1,20 @@
+partdown 2
+part "출력 크랭크" {
+  material "7075-T6"
+  color "#4a4e53"
+  made by machine
+  or made by print(process: "SLM") then machine
+  // 손가락 뿌리를 미는 막대가 걸리는 크랭크
+  sketch plate_plan on xy(27.75) {
+    outline = circle(r: 9.6) + slot(from: [0, 0], to: [12.5, 0], width: 14, end_width: 7)
+  }
+  plate = extrude(plate_plan, 2)
+  soft = fillet(edges(plate.top, plate.sides), 0.5)
+  sketch tab_plan on xy(27) { tab = turn(path([7.5258, -1.5311], arc([7.5258, 1.5311], through: [7.68, 0]), line([8.6429, 1.7584]), arc([8.6429, -1.7584], through: [8.82, 0])), 52.5 deg) }
+  tab = extrude(tab_plan, 0.85)
+  bolts = hole(plate.top, at: ring(center: [0, 0], d: 7.6, count: 3, start: 60 deg), d: 2.2, countersink_d: 3.9)
+  pins = hole(plate.top, at: ring(center: [0, 0], d: 7.6, count: 3), d: 2)
+  rod_eye = hole(plate.top, at: [12.5, 0], d: 3)
+  frame bolt_seats = axis(bolts, at: plate.top)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

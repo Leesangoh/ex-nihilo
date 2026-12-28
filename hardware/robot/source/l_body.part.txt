@@ -1,0 +1,47 @@
+partdown 2
+part "모터 하우징" {
+  material "6061-T6"
+  color "#3b3f45"
+  mass 650 g
+  made by machine
+  or made by cast then machine as "Die casting", material "ADC12" (density: 0.0027 g/mm3)
+
+  param od: length = 117 in 114..124 "바깥지름"
+  param wall: length = 2 in 2..4 "벽 두께"
+  param fins: count = 48 in 0..60 "냉각핀 수"
+  // 회전자를 감싸는 통과 냉각핀
+  sketch shell_plan on xy(10) {
+    fin = rect(3.4, 1.4, center: [od / 2 + 1.2, 0])
+    ear = turn(circle(d: 8, center: [58.2, 0]), 15 deg)
+    outline = round(circle(d: od) + spin(ear, count: 12) + rect(20, 8.4, center: [0, 59.2]), 1.5) + spin(fin, count: fins) - spin(circle(d: 9, center: [63.1, 0]), count: 6)
+  }
+  shell_body = extrude(shell_plan, 40)
+  // 앞에서 회전자가 들어가는 공간
+  sketch room_plan on shell_body.top { room = circle(d: od - 2 * wall) }
+  room = cut(room_plan, depth: 37.5)
+  // 뒤쪽 베어링 자리
+  sketch seat_plan on xy(10) { seat = circle(d: 33) }
+  seat = extrude(seat_plan, 6)
+  sketch bearing_plan on xy(16) { bore = circle(d: 26) }
+  bearing_seat = cut(bearing_plan, depth: 5)
+  sketch neck_plan on xy(16) { neck = circle(d: 21) }
+  neck = cut(neck_plan, depth: 8)
+  // 뒤판을 가볍게 하는 창
+  sketch window_plan on xy(16) { windows = spin(slot(from: [25, 0], to: [40, 0], width: 14, end_width: 25), count: 7) }
+  windows = cut(window_plan, depth: 8)
+  // 권선에서 나온 굵은 선 3가닥이 회전자 밖으로 돌아가는 홈
+  // why: 회전자와 하우징 틈이 2.24 mm라 선이 안쪽으로 지나가면 갈린다
+  sketch channel_plan on xy(50) { channel = rect(13, 8, center: [0, 62]) }
+  channel = cut(channel_plan, depth: 40)
+  sketch rail_plan on xy(50) { rail = rect(15, 1.2, center: [0, 61.6]) }
+  rail = cut(rail_plan, depth: 40)
+  sketch exit_plan on xy(50) { wire_exit = rect(13, 4, center: [0, 57]) }
+  wire_exit = cut(exit_plan, depth: 2.4)
+  // 앞쪽 볼트 구멍
+  bolts = hole(shell_body.top, at: ring(center: [0, 0], d: 117.4, count: 12, start: 15 deg), thread: "M3", depth: 9)
+  rear_bolts = hole(shell_body.bottom, at: ring(center: [0, 0], d: 117.4, count: 12, start: 15 deg), thread: "M3", depth: 7)
+  // why: 허벅지에 들어가도록 고정 귀를 깎았습니다. 고정은 앞통 둘레 나사로 다시 정해야 합니다
+  sketch slim_plan on xy(-20) { outline = circle(r: 61.6) }
+  slim = cut(slim_plan, outside: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

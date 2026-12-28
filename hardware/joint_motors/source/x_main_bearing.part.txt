@@ -1,0 +1,18 @@
+partdown 2
+part "XS 크로스 롤러 베어링" {
+  material "100Cr6 bearing steel" (density: 0.00781 g/mm3)
+  color "#c9ccd1"
+  bought
+  designation "크로스 롤러 20 x 31 x 5 (IKO CRBT205A)"
+  // 팔다리의 무게와 휘는 힘을 받는 출력 베어링
+  sketch section on xz {
+    inner = rect(2.31, 5, center: [11.155, 49.7], corner: 0.3)
+    outer = rect(2.31, 5, center: [14.345, 49.7], corner: 0.3)
+    race = turn(rect(2.2, 2.2), 45 deg)
+    outline = inner + outer - move(race, by: [12.75, 49.7])
+  }
+  rings = revolve(section, axis: y)
+  sketch roller_plan on xy(48.95) { rollers = spin(circle(d: 1.5, center: [12.75, 0]), count: 42) }
+  rollers = extrude(roller_plan, 1.5)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

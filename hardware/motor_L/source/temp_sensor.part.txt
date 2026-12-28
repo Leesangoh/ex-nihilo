@@ -1,0 +1,12 @@
+partdown 3
+part "권선 온도 센서" {
+  material "Glass and epoxy" (density: 0.0022 g/mm3)
+  color "#d8b04a"
+  bought
+  designation "PTC 130 °C (DIN 44081) 3개 직렬, PT1000 1개"
+
+  // 코일 끝에 붙이는 센서. 3개는 상마다 하나씩 직렬로 이어 제어기와 따로 전류를 끊고, 1개는 온도를 잰다
+  sketch plan on xy(47.55 mm) { bead = rect(3 mm, 4.4 mm, center: [42.6 mm, 0], corner: 0.8 mm) }
+  bead = extrude(plan, 1.6 mm)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

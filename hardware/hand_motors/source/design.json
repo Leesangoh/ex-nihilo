@@ -1,0 +1,25 @@
+{
+ "v": 1,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-24T07:10:00Z"
+ },
+ "title": "로봇 손 모터 2종",
+ "units": "engineering",
+ "couldInjure": true,
+ "risks": [],
+ "suggest": [
+  {
+   "title": "Try it",
+   "about": "손끝으로 저울을 눌러 힘 보기"
+  },
+  {
+   "title": "Estimate heat",
+   "about": "Estimate 토크별 권선 온도와 시간"
+  },
+  {
+   "title": "Compare gears",
+   "about": "Estimate 감속비별 되밀림과 힘"
+  }
+ ]
+}

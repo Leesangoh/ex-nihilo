@@ -1,0 +1,175 @@
+{
+ "status": "final",
+ "all_figures_are": "calculated estimates, nothing measured",
+ "units": "mm, Nm, rad/s, g, C",
+ "frame": "z along the joint axis from the rear face (z 0) to the output face; the mounting neck points to -x; the moving side is +x at joint 0 and turns -105 to 0 deg",
+ "finger": {
+  "use": "middle joint of each finger, thumb end joint; also fits side swing",
+  "body_od": 16,
+  "length_motor": 18.0,
+  "length_with_output_fork": 19.3,
+  "mounting": {
+   "face": "flat neck end at x -13.5, 11 wide (y) x 17.2 long (z)",
+   "holes": "4 x M2 at y +-3.5, z 6.0 and 13.3, 3.4 deep; locating pocket y +-2.1, z 3.95 to 15.35, 4.6 deep",
+   "wires": "exit through the neck end at y 0, z 1.2 to 3.5, 3.6 wide"
+  },
+  "output": {
+   "fork": "x 9 to 14.4, 9.6 wide (y), z 0.05 to 19.3; 4 x M2 on the face x 14.4 at y +-2.8, z 5 and 14",
+   "keep_clear_radius": 16.0
+  },
+  "stops_deg": [
+   -105,
+   0
+  ],
+  "joint_angle_sensor": "built in, absolute",
+  "mass_g": 23.8,
+  "million_cycle_torque_Nm": {
+   "value": 0.63,
+   "basis": "ISO 6336 style tooth surface estimate, case-hardened steel 1500 MPa, 10 % stress margin, 1 million bend-and-return cycles of 105 deg"
+  },
+  "ratio": 75.11,
+  "torque_Nm": {
+   "continuous_in_hand": {
+    "value": 0.18,
+    "basis": "heat estimate: case 48 C in 30 C air, and the hand structure must carry away 0.02 W/K"
+   },
+   "continuous_motor_alone": {
+    "value": 0.11,
+    "basis": "heat estimate: still air only"
+   },
+   "ten_seconds": {
+    "value": 0.95,
+    "basis": "from a 40 C start; heat allows about 1.1; above the million-cycle torque the gears wear out sooner"
+   },
+   "peak_1s": {
+    "value": 1.1,
+    "basis": "rare use only: tooth surface about 1990 MPa (finger) or 1770 MPa (palm); output pin test passes with a factor above 2"
+   }
+  },
+  "speed_rad_s": {
+   "no_load": 28.4,
+   "at_goal_torque": 17.5
+  },
+  "goal": {
+   "torque_Nm": 0.77,
+   "copper_loss_W": 9.5,
+   "winding_C_after_10s": 72,
+   "case_C_after_10s": 49,
+   "phase_current_A_amplitude": 1.29
+  },
+  "Kt_Nm_per_A_amplitude": 0.00876,
+  "phase_resistance_ohm_100C": 3.826,
+  "pole_pairs": 5,
+  "bus_V": 24,
+  "reflected_inertia_kgm2": 8.03e-05,
+  "pushback_torque_Nm": {
+   "value": 0.018,
+   "basis": "guess for friction and cogging, tune on a real unit"
+  },
+  "gearbox_efficiency": {
+   "value": 0.93,
+   "basis": "assumed"
+  },
+  "current_limit_A_amplitude": 1.8,
+  "winding_limit_C": 115,
+  "backdrivable": true,
+  "holds_when_power_is_off": false
+ },
+ "palm": {
+  "use": "finger base bend, thumb root joints",
+  "body_od": 20,
+  "length_motor": 27.65,
+  "length_with_output_crank": 29.75,
+  "mounting": {
+   "face": "flat neck end at x -16, 13 wide (y) x 27.6 long (z)",
+   "holes": "4 x M2.5 at y +-4.2, z 7 and 20, 4 deep; locating pocket y +-2.8, z 5.25 to 21.75, 4.9 deep",
+   "wires": "exit through the neck end at y 0, z 0.8 to 4.6, 4.5 wide"
+  },
+  "output": {
+   "crank": "2 mm plate at z 27.75 to 29.75, rod eye 3 mm at radius 12.5, can be replaced by any arm on 3 x M2 and 3 x 2 mm pins on a 7.6 mm circle"
+  },
+  "stops_deg": [
+   -105,
+   0
+  ],
+  "joint_angle_sensor": "built in, absolute",
+  "mass_g": 47.2,
+  "million_cycle_torque_Nm": {
+   "value": 1.59,
+   "basis": "ISO 6336 style tooth surface estimate, case-hardened steel 1500 MPa, 10 % stress margin, 1 million bend-and-return cycles of 105 deg"
+  },
+  "ratio": 75.11,
+  "torque_Nm": {
+   "continuous_in_hand": {
+    "value": 0.61,
+    "basis": "heat estimate: case 48 C in 30 C air, and the hand structure must carry away 0.05 W/K"
+   },
+   "continuous_motor_alone": {
+    "value": 0.34,
+    "basis": "heat estimate: still air only"
+   },
+   "ten_seconds": {
+    "value": 2.0,
+    "basis": "from a 40 C start; heat allows about 3.4; above the million-cycle torque the gears wear out sooner"
+   },
+   "peak_1s": {
+    "value": 2.2,
+    "basis": "rare use only: tooth surface about 1990 MPa (finger) or 1770 MPa (palm); output pin test passes with a factor above 2"
+   }
+  },
+  "speed_rad_s": {
+   "no_load": 23.4,
+   "at_goal_torque": 18.9
+  },
+  "goal": {
+   "torque_Nm": 1.43,
+   "copper_loss_W": 7.1,
+   "winding_C_after_10s": 51,
+   "case_C_after_10s": 43,
+   "phase_current_A_amplitude": 1.96
+  },
+  "Kt_Nm_per_A_amplitude": 0.01067,
+  "phase_resistance_ohm_100C": 1.233,
+  "pole_pairs": 5,
+  "bus_V": 24,
+  "reflected_inertia_kgm2": 0.0003073,
+  "pushback_torque_Nm": {
+   "value": 0.03,
+   "basis": "guess for friction and cogging, tune on a real unit"
+  },
+  "gearbox_efficiency": {
+   "value": 0.93,
+   "basis": "assumed"
+  },
+  "current_limit_A_amplitude": 2.95,
+  "winding_limit_C": 115,
+  "backdrivable": true,
+  "holds_when_power_is_off": false
+ },
+ "side_swing": {
+  "use": "finger motor without the output fork, rear ring, bush and ring magnet",
+  "mass_g": 20.0,
+  "note": "a shorter special version would save only about 2.5 g each and share no motor parts, so it is not worth making"
+ },
+ "sensors_and_heat": "NTC in each winding, stop at 115 C; keep the case under 48 C where a person can touch it",
+ "continuous_torque_sensitivity_Nm": {
+  "finger": {
+   "몸통 온도 48 -> 60도 허용": 0.24,
+   "손가락 외피 전체로 열을 뺌 (열 길 3배)": 0.28,
+   "구리 채움률 0.38 -> 0.50": 0.21,
+   "감속비 75 -> 100": 0.24,
+   "철심 1 mm 길게": 0.21,
+   "지금": 0.18
+  },
+  "palm": {
+   "몸통 온도 48 -> 60도 허용": 0.79,
+   "손가락 외피 전체로 열을 뺌 (열 길 3배)": 0.94,
+   "구리 채움률 0.38 -> 0.50": 0.7,
+   "감속비 75 -> 100": 0.81,
+   "철심 1 mm 길게": 0.67,
+   "지금": 0.61
+  }
+ },
+ "count_for_16_joints": "7 palm (4 base bends, 3 thumb), 5 finger with fork, 4 finger without fork",
+ "mass_for_16_joints_g": 529
+}

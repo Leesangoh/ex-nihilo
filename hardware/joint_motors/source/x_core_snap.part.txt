@@ -1,0 +1,13 @@
+partdown 2
+part "XS 고정자 멈춤 링" {
+  material "Spring steel" (density: 0.00785 g/mm3)
+  color "#3b3f45"
+  bought
+  designation "DIN 471형 멈춤 링, 축 20.8 x 0.8"
+  sketch plan on xy(8.1) {
+    gap = rect(6, 1.664, center: [11.4, 0])
+    outline = circle(r: 11.7) - circle(r: 9.9) - turn(gap, 90 deg)
+  }
+  snap_ring = extrude(plan, 0.8)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

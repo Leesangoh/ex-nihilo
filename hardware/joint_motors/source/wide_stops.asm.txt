@@ -1,0 +1,25 @@
+partdown 2
+assembly "240도 멈춤 세트 (M, S, XS)" {
+  // 어깨 앞뒤(M), 어깨 비틀기(S), 손목 비틀기(XS)에서 앞 고정 링, 출력 고정판, 완충 조각을 이 세트로 바꾼다
+  use m_trim240 = part("m_trim240.part")
+  use m_clamp240 = part("m_clamp240.part")
+  use m_bumpers240 = part("m_bumpers240.part")
+  frame m_place = place(origin: [0, 0, 0], z: [0, 0, 1])
+  joint m_trim240_joint = fixed(m_place, m_trim240.o, same_way: true)
+  joint m_clamp240_joint = fixed(m_place, m_clamp240.o, same_way: true)
+  joint m_bumpers240_joint = fixed(m_place, m_bumpers240.o, same_way: true)
+  use s_trim240 = part("s_trim240.part")
+  use s_clamp240 = part("s_clamp240.part")
+  use s_bumpers240 = part("s_bumpers240.part")
+  frame s_place = place(origin: [95, 0, 0], z: [0, 0, 1])
+  joint s_trim240_joint = fixed(s_place, s_trim240.o, same_way: true)
+  joint s_clamp240_joint = fixed(s_place, s_clamp240.o, same_way: true)
+  joint s_bumpers240_joint = fixed(s_place, s_bumpers240.o, same_way: true)
+  use x_trim240 = part("x_trim240.part")
+  use x_clamp240 = part("x_clamp240.part")
+  use x_bumpers240 = part("x_bumpers240.part")
+  frame x_place = place(origin: [170, 0, 0], z: [0, 0, 1])
+  joint x_trim240_joint = fixed(x_place, x_trim240.o, same_way: true)
+  joint x_clamp240_joint = fixed(x_place, x_clamp240.o, same_way: true)
+  joint x_bumpers240_joint = fixed(x_place, x_bumpers240.o, same_way: true)
+}

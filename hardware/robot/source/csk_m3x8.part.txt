@@ -1,0 +1,13 @@
+partdown 2
+part "접시머리 M3x8" {
+  material "alloy steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 940 MPa)
+  color "#5C6066"
+  mass 0.5 g
+  bought
+  designation "ISO 10642 M3x8 10.9, thread lock"
+  sketch half_plan on xz { half = polygon([[0, 0], [3.0, 0], [3.0, -0.2], [1.5, -1.7], [1.5, -8], [0, -8]]) }
+  body = revolve(half_plan, axis: y, at: 0)
+  sketch key_plan on xy(0) { key = polygon([[1.155, 0.0], [0.577, 1.0], [-0.577, 1.0], [-1.155, 0.0], [-0.577, -1.0], [0.577, -1.0]]) }
+  key = cut(key_plan, depth: 0.85)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

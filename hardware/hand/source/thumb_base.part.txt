@@ -1,0 +1,31 @@
+partdown 2
+part "엄지 첫 마디" {
+  material "7075-T6"
+  color "#F1ECE4"
+  made by machine then coat
+  or made by print(process: "DMLS"), material "AlSi10Mg" (density: 0.00268 g/mm3)
+  param half_w: length = 9.7 "반폭"
+  // 옆에서 본 매끈한 마디
+  sketch side_plan on yz { outline = path([-8.3, 0], line([-8.5, 38]), arc([10.15, 38], through: [0.825, 47.325]), spline([[9.4, 19.0], [8.4, 0]], smooth: both), arc([-8.3, 0], through: [0.05, -8.35])) }
+  body = extrude(side_plan, 2 * half_w, both: true)
+  soft = fillet(edges(body.start) + edges(body.end), 4.5)
+  // 속을 비워 뼈대와 전선이 지나는 길
+  sketch channel_plan on xy(58.0) { outline = rect(17.3, 14.2, center: [0.0, 0.6], corner: 1.6) }
+  channel = cut(channel_plan, depth: 58.0)
+  // 다음 마디 비늘이 미끄러져 들어가는 자리
+  sketch far_room_plan on yz { outline = circle(r: 9.1, center: [0, 38]) + polygon([[0.0, 38.0], [54.378, 63.357], [30.0, 98.0], [-30.0, 98.0], [-30.0, 5.829]]) }
+  far_room = cut(far_room_plan)
+  // 뿌리 축을 잡는 속심
+  sketch hub_plan on yz(-9.2) { outline = circle(r: 7.6) }
+  hub = extrude(hub_plan, 18.4)
+  sketch hub_bore_plan on yz { outline = circle(d: 6) }
+  hub_bore = cut(hub_bore_plan)
+  // 다음 모터 목을 붙이는 자리
+  sketch seat_plan on yz(-8.8) { outline = rect(11.4, 3, center: [0, 22.95]) }
+  seat = extrude(seat_plan, 17.6)
+  sketch seat_wire_plan on yz(-5.2) { outline = rect(3.4, 8, center: [0, 23.0]) }
+  seat_wire = cut(seat_wire_plan, depth: 3.2)
+  frame gear = place(origin: [13.5, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+  frame base = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+  frame tip = place(origin: [0, 0, 38], z: [1.0, 0.0, 0.0], x: [0, 0, 1])
+}

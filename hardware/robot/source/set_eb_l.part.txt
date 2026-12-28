@@ -1,0 +1,19 @@
+partdown 2
+part "팔꿈치 모터 고정 나사" {
+  material "alloy steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
+  color "#5C6066"
+  mass 7.7 g
+  bought
+  designation "ISO 10642 M4x10 12.9, 5 pcs"
+  sketch half_0_plan on place(origin: [36.609, 9.809, 0], z: [0.258819, -0.965926, 0], x: [0.965926, 0.258819, 0]) { half = polygon([[0, 0], [4, 0], [4, -0.15], [2, -2.3], [2, -10], [0, -10]]) }
+  one_0 = revolve(half_0_plan, axis: y, at: 0)
+  sketch half_1_plan on place(origin: [9.809, 36.609, 0], z: [0.965926, -0.258819, 0], x: [0.258819, 0.965926, 0]) { half = polygon([[0, 0], [4, 0], [4, -0.15], [2, -2.3], [2, -10], [0, -10]]) }
+  one_1 = revolve(half_1_plan, axis: y, at: 0)
+  sketch half_2_plan on place(origin: [-36.609, -9.809, 0], z: [-0.258819, 0.965926, 0], x: [-0.965926, -0.258819, 0]) { half = polygon([[0, 0], [4, 0], [4, -0.15], [2, -2.3], [2, -10], [0, -10]]) }
+  one_2 = revolve(half_2_plan, axis: y, at: 0)
+  sketch half_3_plan on place(origin: [-9.809, -36.609, 0], z: [-0.965926, 0.258819, 0], x: [-0.258819, -0.965926, 0]) { half = polygon([[0, 0], [4, 0], [4, -0.15], [2, -2.3], [2, -10], [0, -10]]) }
+  one_3 = revolve(half_3_plan, axis: y, at: 0)
+  sketch half_4_plan on place(origin: [26.799, -26.799, 0], z: [-0.707107, -0.707107, 0], x: [0.707107, -0.707107, 0]) { half = polygon([[0, 0], [4, 0], [4, -0.15], [2, -2.3], [2, -10], [0, -10]]) }
+  one_4 = revolve(half_4_plan, axis: y, at: 0)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

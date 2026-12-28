@@ -1,0 +1,35 @@
+partdown 2
+part "엄지 밑동 겉면" {
+  material "PA12-CF" (density: 0.00115 g/mm3)
+  color "#F1ECE4"
+  made by injection_mold then coat
+  or made by machine, material "7075-T6"
+  or made by print(process: "SLS"), material "PA12"
+  // 모터를 통째로 감싸는 조약돌 모양
+  sketch side_plan on xz(-20.6) { outline = path([8.949, -9.152], line([21.675, 3.292]), arc([3.292, 21.675], through: [21.779, 21.779]), line([-9.152, 8.949]), arc([8.949, -9.152], through: [-9.051, -9.051])) }
+  body = extrude(side_plan, 36.3)
+  soft = fillet(edges(body.start), 5)
+  soft_end = fillet(edges(body.end), 7.5)
+  // 바닥까지 내려오는 둥근 치마
+  sketch skirt_plan on xy(-17.9) { outline = circle(r: 17.2) }
+  skirt = extrude(skirt_plan, 17.9)
+  soft_skirt = fillet(edges(skirt.end, skirt.sides), 4)
+  sketch skirt_room_plan on xy(-6) { outline = circle(r: 16.1) }
+  skirt_room = cut(skirt_room_plan, depth: 20)
+  // 모터 자리
+  sketch motor_plan on xz(14.65) { outline = circle(r: 10.3) }
+  motor_room = cut(motor_plan, depth: 28.3)
+  sketch neck_plan on xy(-6) { outline = rect(13.4, 28.2, center: [0, -0.6]) }
+  neck_room = cut(neck_plan, depth: 20)
+  // 기어 한 쌍이 도는 자리
+  sketch gear_plan on xz(-13.0) { body_in = offset(path([8.949, -9.152], line([21.675, 3.292]), arc([3.292, 21.675], through: [21.779, 21.779]), line([-9.152, 8.949]), arc([8.949, -9.152], through: [-9.051, -9.051])), -1.3)
+    reach = circle(r: 7.6) + circle(r: 13.7, center: [13.294, 13.294])
+    outline = body_in & reach }
+  gear_room = cut(gear_plan, depth: 5.2)
+  sketch hub_way_plan on xz(-9) { outline = circle(r: 6.4, center: [13.294, 13.294]) }
+  hub_way = cut(hub_way_plan, depth: 6)
+  // 첫 마디 뿌리가 도는 자리
+  sketch link_plan on xz(10.4) { outline = circle(r: 9.0, center: [13.294, 13.294]) + polygon([[9.294, 4.094], [53.294, -1.706], [53.294, 53.294], [-1.706, 53.294], [4.094, 9.294]]) }
+  link_room = cut(link_plan, depth: 20.799999999999997)
+  frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,13 @@
+partdown 2
+part "미끄럼 부시 16" {
+  material "304 stainless"
+  color "#8C9196"
+  mass 3.4 g
+  bought
+  designation "PTFE lined plain bush 16 x 18 x 8"
+  // why: 봉이 도는 각이 작고 느려서, 눈의 살을 두껍게 남기는 얇은 부시를 씁니다
+  // 핀 뿌리의 둥근 자리를 피해 안쪽 양 끝을 깎았습니다
+  sketch half_plan on xz { half = polygon([[8, -2.4], [8.8, -4], [9, -4], [9, 4], [8.8, 4], [8, 2.4]]) }
+  ring = revolve(half_plan, axis: y, at: 0)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
+}

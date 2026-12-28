@@ -1,0 +1,56 @@
+﻿모터,id,이름,수량,재료,구분,규격 또는 공정,개당 g,STEP 파일
+손가락 모터,body,손가락 모터 몸통과 링 기어,1,Ti-6Al-4V,제작,machine then heat_treat then coat,5.5,step_parts/finger_body.step
+손가락 모터,cap,뒤 덮개와 고정 축,1,Ti-6Al-4V,제작,machine,0.89,step_parts/finger_cap.step
+손가락 모터,board,센서 기판,1,Polyimide FR4,구매,"센서 기판, 홀 센서 3개, 3 x 3 mm 자기 각도 칩",0.35,
+손가락 모터,stator,고정자 철심,1,Silicon steel 0.1 mm,제작,wire EDM then laminate stacking,2.2,step_parts/finger_stator.step
+손가락 모터,coils,권선 12개,1,Copper winding,제작,coil winding,1.4,
+손가락 모터,probe,권선 온도 센서,1,Ceramic,구매,"NTC 0402 10k, 권선에 열전도 접착",0.0014,
+손가락 모터,divider,모터와 기어를 나누는 판,1,PEEK,제작,machine,0.11,step_parts/finger_divider.step
+손가락 모터,output_bearing,출력 베어링,1,100Cr6 bearing steel,구매,6700 (10 x 15 x 3),1.4,
+손가락 모터,stop_ring,구리색 고정 링과 멈춤 턱,1,Ti-6Al-4V,제작,machine then coat,0.55,step_parts/finger_stop_ring.step
+손가락 모터,rotor,회전자 축과 1단 태양 기어 9T,1,18CrNiMo7-6 case-hardened,제작,gear hobbing then heat_treat then grind,0.63,step_parts/finger_rotor.step
+손가락 모터,magnet,10극 링 자석,1,NdFeB N50H,구매,NdFeB N50H 10극 링 7.9 x 5.4 x 4.9 mm,0.96,
+손가락 모터,post_washer,축 끝 와셔와 M1 나사,1,Alloy steel,구매,"M1 x 1.6 와셔 머리 나사, 나사 고정제",0.023,
+손가락 모터,carrier1,1단 캐리어와 2단 태양 기어 9T,1,18CrNiMo7-6 case-hardened,제작,gear hobbing then heat_treat then grind,0.41,step_parts/finger_carrier1.step
+손가락 모터,hub,2단 캐리어와 출력 축,1,18Ni300 maraging steel,제작,machine then heat_treat then grind,2.6,step_parts/finger_hub.step
+손가락 모터,arm,가운데 마디가 붙는 포크,1,7075-T6,제작,machine,3.1,step_parts/finger_arm.step
+손가락 모터,ring_magnet,관절 각도용 링 자석,1,NdFeB N42,구매,지름 방향 착자 링 14.7 x 12.6 x 1 mm,0.33,
+손가락 모터,rear_arm,뒤쪽 받침 링,1,7075-T6,제작,machine,0.27,step_parts/finger_rear_arm.step
+손가락 모터,bush,뒤쪽 미끄럼 부싱,1,Iglidur polymer,제작,machine,0.021,
+손가락 모터,rotor_bearing_a,회전자 베어링,1,100Cr6 bearing steel,구매,672 (2 x 4 x 1.2),0.061,
+손가락 모터,rotor_bearing_b,회전자 베어링,1,100Cr6 bearing steel,구매,672 (2 x 4 x 1.2),0.061,
+손가락 모터,planet1,1단 유성 기어 30T,3,18CrNiMo7-6 case-hardened,제작,gear hobbing then heat_treat then grind,0.19,step_parts/finger_planet1.step
+손가락 모터,planet2,2단 유성 기어 30T,3,18CrNiMo7-6 case-hardened,제작,gear hobbing then heat_treat then grind,0.59,step_parts/finger_planet2.step
+손가락 모터,cap_screws,접시머리 나사,2,Alloy steel,구매,"ISO 10642 M1.6 x 4, 나사 고정제",0.072,
+손가락 모터,ring_screws,접시머리 나사,2,Alloy steel,구매,"ISO 10642 M1.6 x 3.6, 나사 고정제",0.066,
+손가락 모터,hub_screws,접시머리 나사,3,Alloy steel,구매,"ISO 10642 M1.6 x 4, 나사 고정제",0.072,
+손가락 모터,rear_screws,접시머리 나사,2,Alloy steel,구매,"ISO 10642 M1.6 x 4.5, 나사 고정제",0.08,
+손바닥 모터,body,손바닥 모터 몸통과 링 기어,1,Ti-6Al-4V,제작,machine then heat_treat then coat,11.4,step_parts/palm_body.step
+손바닥 모터,cap,뒤 덮개와 고정 축,1,Ti-6Al-4V,제작,machine,2.3,step_parts/palm_cap.step
+손바닥 모터,board,센서 기판,1,Polyimide FR4,구매,"센서 기판, 홀 센서 3개",1.0,
+손바닥 모터,stator,고정자 철심,1,Silicon steel 0.1 mm,제작,wire EDM then laminate stacking,5.7,step_parts/palm_stator.step
+손바닥 모터,coils,권선 12개,1,Copper winding,제작,coil winding,3.2,
+손바닥 모터,probe,권선 온도 센서,1,Ceramic,구매,"NTC 0402 10k, 권선에 열전도 접착",0.0014,
+손바닥 모터,divider,모터와 기어를 나누는 판,1,PEEK,제작,machine,0.23,step_parts/palm_divider.step
+손바닥 모터,output_bearing,출력 베어링,1,100Cr6 bearing steel,구매,6701 (12 x 18 x 4),2.6,
+손바닥 모터,stop_ring,구리색 고정 링과 멈춤 턱,1,Ti-6Al-4V,제작,machine then coat,2.2,step_parts/palm_stop_ring.step
+손바닥 모터,angle_chip,출력 각도 칩,1,Electronics,구매,"3 x 3 mm 자기 각도 칩, 링 자석 옆에서 읽음",0.027,
+손바닥 모터,rotor,회전자 축과 1단 태양 기어 9T,1,18CrNiMo7-6 case-hardened,제작,gear hobbing then heat_treat then grind,1.3,step_parts/palm_rotor.step
+손바닥 모터,magnet,10극 링 자석,1,NdFeB N50H,구매,NdFeB N50H 10극 링 9.9 x 6.7 x 7.6 mm,2.4,
+손바닥 모터,post_washer,축 끝 와셔와 M1 나사,1,Alloy steel,구매,"M1 x 1.6 와셔 머리 나사, 나사 고정제",0.023,
+손바닥 모터,carrier1,1단 캐리어와 2단 태양 기어 9T,1,18CrNiMo7-6 case-hardened,제작,gear hobbing then heat_treat then grind,0.95,step_parts/palm_carrier1.step
+손바닥 모터,hub,2단 캐리어와 출력 축,1,18Ni300 maraging steel,제작,machine then heat_treat then grind,6.3,step_parts/palm_hub.step
+손바닥 모터,arm,출력 크랭크,1,7075-T6,제작,machine,1.7,step_parts/palm_arm.step
+손바닥 모터,ring_magnet,출력 각도용 링 자석,1,NdFeB N42,구매,지름 방향 착자 링 14.4 x 12 x 1.2 mm,0.44,
+손바닥 모터,rotor_bearing_a,회전자 베어링,1,100Cr6 bearing steel,구매,682 (2 x 5 x 1.5),0.13,
+손바닥 모터,rotor_bearing_b,회전자 베어링,1,100Cr6 bearing steel,구매,682 (2 x 5 x 1.5),0.13,
+손바닥 모터,planet1,1단 유성 기어 30T,3,18CrNiMo7-6 case-hardened,제작,gear hobbing then heat_treat then grind,0.44,step_parts/palm_planet1.step
+손바닥 모터,planet2,2단 유성 기어 30T,3,18CrNiMo7-6 case-hardened,제작,gear hobbing then heat_treat then grind,1.4,step_parts/palm_planet2.step
+손바닥 모터,cap_screws,접시머리 나사,2,Alloy steel,구매,"ISO 10642 M2 x 5, 나사 고정제",,
+손바닥 모터,ring_screws,접시머리 나사,2,Alloy steel,구매,"ISO 10642 M2 x 6, 나사 고정제",,
+손바닥 모터,hub_screws,접시머리 나사,3,Alloy steel,구매,"ISO 10642 M2 x 6, 나사 고정제",,
+손가락 모터,glue_1,"철심, 자석, 출력 베어링 바깥 링 접착제",1,에폭시 120°C 등급,구매,"고정자와 자석 접착, 베어링은 고정용 접착제",,
+공통,grease,미세 기어용 그리스,1,PAO 합성 그리스,구매,두 단 기어에 얇게,,
+공통,driver,구동 회로,1,,구매,"24 V 3상 FOC, 손가락 1.8 A, 손바닥 3.0 A(진폭) 전류 제한, 과열과 통신 끊김 때 정지, 손바닥 기판에 둠. 특정 제품은 아직 고르지 않음",,
+손가락 모터,cutoff,권선 과열 차단 센서,3,Ceramic,구매,"PTC 0402 120 °C, 3개 직렬, 제어기와 따로 전류를 끊음",,step_parts/cutoff.step
+손바닥 모터,cutoff,권선 과열 차단 센서,3,Ceramic,구매,"PTC 0402 120 °C, 3개 직렬, 제어기와 따로 전류를 끊음",,step_parts/cutoff.step

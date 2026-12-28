@@ -1,0 +1,16 @@
+partdown 2
+part "출력 베어링" {
+  material "100Cr6 bearing steel" (density: 0.00781 g/mm3)
+  color "#c9ccd1"
+  bought
+  designation "6701 (12 x 18 x 4)"
+  sketch section on xz {
+    inner = rect(0.81, 4, center: [6.405, 2])
+    outer = rect(0.81, 4, center: [8.595, 2])
+    outline = inner + outer - circle(d: 1.6, center: [7.5, 2])
+  }
+  rings = revolve(section, axis: y)
+  sketch cage_plan on xy(1.8) { cage = circle(r: 8.3) - circle(r: 6.7) }
+  cage = extrude(cage_plan, 0.4)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

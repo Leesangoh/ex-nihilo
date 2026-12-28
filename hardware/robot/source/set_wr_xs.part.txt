@@ -1,0 +1,37 @@
+partdown 2
+part "손목 회전 모터 볼트" {
+  material "alloy steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
+  color "#5C6066"
+  mass 4.3 g
+  bought
+  designation "ISO 4762 M2.5x8 12.9, 6 pcs + pin 2x12, 2 pcs"
+  sketch shank_0_plan on place(origin: [14.779, 14.779, 937], z: [0, 0, -1], x: [1, 0, 0]) { outline = circle(r: 1.25, center: [0, 0]) }
+  shank_0 = extrude(shank_0_plan, 8.05)
+  sketch head_0_plan on place(origin: [14.779, 14.779, 929], z: [0, 0, -1], x: [1, 0, 0]) { outline = circle(r: 2.25, center: [0, 0]) }
+  head_0 = extrude(head_0_plan, 2.5)
+  sketch shank_1_plan on place(origin: [-5.409, 20.188, 937], z: [0, 0, -1], x: [1, 0, 0]) { outline = circle(r: 1.25, center: [0, 0]) }
+  shank_1 = extrude(shank_1_plan, 8.05)
+  sketch head_1_plan on place(origin: [-5.409, 20.188, 929], z: [0, 0, -1], x: [1, 0, 0]) { outline = circle(r: 2.25, center: [0, 0]) }
+  head_1 = extrude(head_1_plan, 2.5)
+  sketch shank_2_plan on place(origin: [-20.188, 5.409, 937], z: [0, 0, -1], x: [1, 0, 0]) { outline = circle(r: 1.25, center: [0, 0]) }
+  shank_2 = extrude(shank_2_plan, 8.05)
+  sketch head_2_plan on place(origin: [-20.188, 5.409, 929], z: [0, 0, -1], x: [1, 0, 0]) { outline = circle(r: 2.25, center: [0, 0]) }
+  head_2 = extrude(head_2_plan, 2.5)
+  sketch shank_3_plan on place(origin: [-14.779, -14.779, 937], z: [0, 0, -1], x: [1, 0, 0]) { outline = circle(r: 1.25, center: [0, 0]) }
+  shank_3 = extrude(shank_3_plan, 8.05)
+  sketch head_3_plan on place(origin: [-14.779, -14.779, 929], z: [0, 0, -1], x: [1, 0, 0]) { outline = circle(r: 2.25, center: [0, 0]) }
+  head_3 = extrude(head_3_plan, 2.5)
+  sketch shank_4_plan on place(origin: [5.409, -20.188, 937], z: [0, 0, -1], x: [1, 0, 0]) { outline = circle(r: 1.25, center: [0, 0]) }
+  shank_4 = extrude(shank_4_plan, 8.05)
+  sketch head_4_plan on place(origin: [5.409, -20.188, 929], z: [0, 0, -1], x: [1, 0, 0]) { outline = circle(r: 2.25, center: [0, 0]) }
+  head_4 = extrude(head_4_plan, 2.5)
+  sketch shank_5_plan on place(origin: [20.188, -5.409, 937], z: [0, 0, -1], x: [1, 0, 0]) { outline = circle(r: 1.25, center: [0, 0]) }
+  shank_5 = extrude(shank_5_plan, 8.05)
+  sketch head_5_plan on place(origin: [20.188, -5.409, 929], z: [0, 0, -1], x: [1, 0, 0]) { outline = circle(r: 2.25, center: [0, 0]) }
+  head_5 = extrude(head_5_plan, 2.5)
+  sketch shank_6_plan on place(origin: [16.195, -9.35, 938.6], z: [0, 0, -1], x: [1, 0, 0]) { outline = circle(r: 1, center: [0, 0]) }
+  shank_6 = extrude(shank_6_plan, 12)
+  sketch shank_7_plan on place(origin: [-16.195, 9.35, 938.6], z: [0, 0, -1], x: [1, 0, 0]) { outline = circle(r: 1, center: [0, 0]) }
+  shank_7 = extrude(shank_7_plan, 12)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
+}

@@ -1,0 +1,17 @@
+partdown 2
+part "교차 롤러 베어링 70" {
+  material "4340 steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
+  color "#8C9196"
+  mass 100 g
+  bought
+  designation "crossed roller ring 70 x 86 x 8"
+  // rough: 구름알은 한 덩어리 고리로 그렸습니다
+  // 바깥 고리와 안쪽 고리
+  sketch outer_plan on xy(-4) { outer = circle(d: 86) - circle(d: 79.44) }
+  outer = extrude(outer_plan, 8)
+  sketch inner_plan on xy(-4) { inner = circle(d: 76.56) - circle(d: 70) }
+  inner = extrude(inner_plan, 8)
+  sketch rollers_plan on xy(-3) { rollers = circle(d: 79.60) - circle(d: 76.40) }
+  rollers = extrude(rollers_plan, 6)
+  frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
+}

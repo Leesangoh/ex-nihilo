@@ -1,0 +1,20 @@
+partdown 2
+part "S 출력 고정판과 멈춤 돌기" {
+  material "42CrMo4 steel, hardened" (density: 0.00785 g/mm3, modulus: 207000 MPa, yield: 1000 MPa)
+  color "#a7adb5"
+  made by laser then heat_treat then grind
+  or made by machine then heat_treat
+  // 베어링 안쪽 링을 누르고, 돌기 2개가 멈춤에 닿아 더 돌지 못하게 한다
+  sketch plan on xy(56) {
+    wedge = polygon([[16, -1.9646], [27.5, -3.3766], [27.5, 3.3766], [16, 1.9646]])
+    lugs = turn(spin(wedge, count: 2), 90 deg) & circle(r: 24.4)
+    outline = circle(r: 21.8) + lugs - circle(r: 11)
+  }
+  plate = extrude(plan, 2)
+  bolts_0 = hole(plate.top, at: ring(center: [0, 0], d: 31.2, count: 8, start: 22.5 deg), d: 3.3)
+  // 링크와 함께 맞춤 핀을 꽂는 자리. 볼트 마찰만으로 모자랄 때 토크를 받는다
+  dowel_seats = hole(plate.top, at: ring(center: [0, 0], d: 31.2, count: 2, start: 45 deg), d: 2)
+  holds = hole(plate.top, at: ring(center: [0, 0], d: 31.2, count: 4), d: 2.2, countersink_d: 3.96)
+  frame hold_seats = spin(place(origin: [15.6, 0, 58], z: [0, 0, 1]), count: 4, about: z)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

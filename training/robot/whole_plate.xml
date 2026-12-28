@@ -1,0 +1,469 @@
+<mujoco model="reach">
+  <compiler angle="radian" boundmass="0.0001" />
+
+  <option timestep="0.005" impratio="4" integrator="implicitfast" iterations="20" ls_iterations="20" />
+
+  <size memory="32M" />
+
+  <statistic extent="2.2" center="0 0 0.8" />
+
+  <visual>
+    <global offwidth="960" offheight="720" />
+    <quality shadowsize="2048" />
+    <headlight ambient="0.45 0.45 0.45" diffuse="0.5 0.5 0.5" />
+    <map znear="0.02" shadowclip="1.5" />
+  </visual>
+
+  <default>
+    <joint damping="0.05" limited="true" />
+    <default class="body">
+      <geom contype="0" friction="0.6" rgba="0.3 0.32 0.36 1" />
+    </default>
+    <default class="foot">
+      <geom contype="0" priority="1" friction="0.8" rgba="0.12 0.13 0.15 1" />
+    </default>
+    <default class="p">
+      <joint damping="0" limited="auto" />
+      <geom conaffinity="4" condim="4" friction="0.5 0.006" solref="0.01" solimp="0.9 0.95 0.002" mass="0.008" />
+
+      <equality solref="0.01" solimp="0.95 0.99" />
+    </default>
+    <default class="f">
+      <joint damping="0" limited="auto" />
+      <geom conaffinity="4" condim="4" friction="0.5 0.006" solref="0.01" solimp="0.9 0.95 0.002" mass="0.008" />
+
+      <equality solref="0.01" solimp="0.95 0.99" />
+    </default>
+    <default class="t">
+      <joint damping="0" limited="auto" />
+      <geom conaffinity="4" condim="4" friction="0.5 0.006" solref="0.01" solimp="0.9 0.95 0.002" mass="0.008" />
+
+      <equality solref="0.01" solimp="0.95 0.99" />
+    </default>
+    <default class="arm">
+      <joint damping="0" limited="auto" />
+      <geom contype="0" conaffinity="4" condim="4" friction="0.5 0.006" solref="0.01" solimp="0.9 0.95 0.002" mass="0" />
+
+      <equality solref="0.01" solimp="0.95 0.99" />
+    </default>
+    <default class="o">
+      <joint damping="0" limited="auto" />
+      <geom contype="2" conaffinity="5" condim="4" friction="0.5 0.006" solref="0.01" solimp="0.9 0.95 0.002" rgba="0.9 0.5 0.3 1" mass="0.008" />
+
+      <equality solref="0.01" solimp="0.95 0.99" />
+    </default>
+    <default class="fix">
+      <joint damping="0" limited="auto" />
+      <geom contype="4" conaffinity="0" friction="0.5 0.006" solref="0.01" solimp="0.9 0.95 0.002" rgba="0.8 0.8 0.78 1" mass="0.008" />
+
+      <equality solref="0.01" solimp="0.95 0.99" />
+    </default>
+    </default>
+
+  <asset>
+    <texture type="2d" colorspace="auto" name="grid" builtin="checker" rgb1="0.86 0.87 0.88" rgb2="0.78 0.79 0.81" width="300" height="300" />
+    <texture type="skybox" colorspace="auto" name="sky" builtin="gradient" rgb1="0.93 0.94 0.96" rgb2="0.8 0.84 0.9" width="64" height="384" />
+    <material name="grid" texture="grid" texrepeat="2 2" texuniform="true" />
+  </asset>
+
+  <worldbody>
+    <geom name="floor" size="0 0 0.05" type="plane" contype="12" conaffinity="0" friction="0.8" material="grid" />
+    <geom name="door" size="0.36 0.3 0.015" pos="-0.36 -0.36 0.115" type="box" contype="4" conaffinity="0" friction="0.5 0.006" solref="0.01" solimp="0.9 0.95 0.002" rgba="0.8 0.8 0.78 1" />
+    <geom name="rackfloor" size="0.235 0.262 0.006" pos="-0.155 -0.36 0.184" type="box" contype="4" conaffinity="0" friction="0.5 0.006" solref="0.01" solimp="0.9 0.95 0.002" rgba="0.8 0.8 0.78 1" />
+    <geom name="rackfront" size="0.004 0.262 0.055" pos="-0.392 -0.36 0.245" type="box" contype="4" conaffinity="0" friction="0.5 0.006" solref="0.01" solimp="0.9 0.95 0.002" rgba="0.8 0.8 0.78 1" />
+    <geom name="rackside1" size="0.235 0.004 0.055" pos="-0.155 -0.098 0.245" type="box" contype="4" conaffinity="0" friction="0.5 0.006" solref="0.01" solimp="0.9 0.95 0.002" rgba="0.8 0.8 0.78 1" />
+    <geom name="rackside2" size="0.235 0.004 0.055" pos="-0.155 -0.622 0.245" type="box" contype="4" conaffinity="0" friction="0.5 0.006" solref="0.01" solimp="0.9 0.95 0.002" rgba="0.8 0.8 0.78 1" />
+    <geom name="tine0_0" size="0.003 0.047" pos="-0.325 -0.595 0.237" quat="0 1 0 0" type="capsule" contype="4" conaffinity="0" friction="0.5 0.006" solref="0.01" solimp="0.9 0.95 0.002" rgba="0.8 0.8 0.78 1" />
+    <geom name="tine0_1" size="0.003 0.047" pos="-0.325 -0.553 0.237" quat="0 1 0 0" type="capsule" contype="4" conaffinity="0" friction="0.5 0.006" solref="0.01" solimp="0.9 0.95 0.002" rgba="0.8 0.8 0.78 1" />
+    <geom name="tine0_2" size="0.003 0.047" pos="-0.325 -0.511 0.237" quat="0 1 0 0" type="capsule" contype="4" conaffinity="0" friction="0.5 0.006" solref="0.01" solimp="0.9 0.95 0.002" rgba="0.8 0.8 0.78 1" />
+    <geom name="tine0_3" size="0.003 0.047" pos="-0.325 -0.469 0.237" quat="0 1 0 0" type="capsule" contype="4" conaffinity="0" friction="0.5 0.006" solref="0.01" solimp="0.9 0.95 0.002" rgba="0.8 0.8 0.78 1" />
+    <geom name="tine0_4" size="0.003 0.047" pos="-0.325 -0.427 0.237" quat="0 1 0 0" type="capsule" contype="4" conaffinity="0" friction="0.5 0.006" solref="0.01" solimp="0.9 0.95 0.002" rgba="0.8 0.8 0.78 1" />
+    <geom name="tine0_5" size="0.003 0.047" pos="-0.325 -0.385 0.237" quat="0 1 0 0" type="capsule" contype="4" conaffinity="0" friction="0.5 0.006" solref="0.01" solimp="0.9 0.95 0.002" rgba="0.8 0.8 0.78 1" />
+    <geom name="tine0_6" size="0.003 0.047" pos="-0.325 -0.343 0.237" quat="0 1 0 0" type="capsule" contype="4" conaffinity="0" friction="0.5 0.006" solref="0.01" solimp="0.9 0.95 0.002" rgba="0.8 0.8 0.78 1" />
+    <geom name="tine0_7" size="0.003 0.047" pos="-0.325 -0.301 0.237" quat="0 1 0 0" type="capsule" contype="4" conaffinity="0" friction="0.5 0.006" solref="0.01" solimp="0.9 0.95 0.002" rgba="0.8 0.8 0.78 1" />
+    <geom name="tine1_0" size="0.003 0.047" pos="-0.235 -0.595 0.237" quat="0 1 0 0" type="capsule" contype="4" conaffinity="0" friction="0.5 0.006" solref="0.01" solimp="0.9 0.95 0.002" rgba="0.8 0.8 0.78 1" />
+    <geom name="tine1_1" size="0.003 0.047" pos="-0.235 -0.553 0.237" quat="0 1 0 0" type="capsule" contype="4" conaffinity="0" friction="0.5 0.006" solref="0.01" solimp="0.9 0.95 0.002" rgba="0.8 0.8 0.78 1" />
+    <geom name="tine1_2" size="0.003 0.047" pos="-0.235 -0.511 0.237" quat="0 1 0 0" type="capsule" contype="4" conaffinity="0" friction="0.5 0.006" solref="0.01" solimp="0.9 0.95 0.002" rgba="0.8 0.8 0.78 1" />
+    <geom name="tine1_3" size="0.003 0.047" pos="-0.235 -0.469 0.237" quat="0 1 0 0" type="capsule" contype="4" conaffinity="0" friction="0.5 0.006" solref="0.01" solimp="0.9 0.95 0.002" rgba="0.8 0.8 0.78 1" />
+    <geom name="tine1_4" size="0.003 0.047" pos="-0.235 -0.427 0.237" quat="0 1 0 0" type="capsule" contype="4" conaffinity="0" friction="0.5 0.006" solref="0.01" solimp="0.9 0.95 0.002" rgba="0.8 0.8 0.78 1" />
+    <geom name="tine1_5" size="0.003 0.047" pos="-0.235 -0.385 0.237" quat="0 1 0 0" type="capsule" contype="4" conaffinity="0" friction="0.5 0.006" solref="0.01" solimp="0.9 0.95 0.002" rgba="0.8 0.8 0.78 1" />
+    <geom name="tine1_6" size="0.003 0.047" pos="-0.235 -0.343 0.237" quat="0 1 0 0" type="capsule" contype="4" conaffinity="0" friction="0.5 0.006" solref="0.01" solimp="0.9 0.95 0.002" rgba="0.8 0.8 0.78 1" />
+    <geom name="tine1_7" size="0.003 0.047" pos="-0.235 -0.301 0.237" quat="0 1 0 0" type="capsule" contype="4" conaffinity="0" friction="0.5 0.006" solref="0.01" solimp="0.9 0.95 0.002" rgba="0.8 0.8 0.78 1" />
+    <geom name="tine2_0" size="0.003 0.047" pos="-0.075 -0.595 0.237" quat="0 1 0 0" type="capsule" contype="4" conaffinity="0" friction="0.5 0.006" solref="0.01" solimp="0.9 0.95 0.002" rgba="0.8 0.8 0.78 1" />
+    <geom name="tine2_1" size="0.003 0.047" pos="-0.075 -0.553 0.237" quat="0 1 0 0" type="capsule" contype="4" conaffinity="0" friction="0.5 0.006" solref="0.01" solimp="0.9 0.95 0.002" rgba="0.8 0.8 0.78 1" />
+    <geom name="tine2_2" size="0.003 0.047" pos="-0.075 -0.511 0.237" quat="0 1 0 0" type="capsule" contype="4" conaffinity="0" friction="0.5 0.006" solref="0.01" solimp="0.9 0.95 0.002" rgba="0.8 0.8 0.78 1" />
+    <geom name="tine2_3" size="0.003 0.047" pos="-0.075 -0.469 0.237" quat="0 1 0 0" type="capsule" contype="4" conaffinity="0" friction="0.5 0.006" solref="0.01" solimp="0.9 0.95 0.002" rgba="0.8 0.8 0.78 1" />
+    <geom name="tine2_4" size="0.003 0.047" pos="-0.075 -0.427 0.237" quat="0 1 0 0" type="capsule" contype="4" conaffinity="0" friction="0.5 0.006" solref="0.01" solimp="0.9 0.95 0.002" rgba="0.8 0.8 0.78 1" />
+    <geom name="tine2_5" size="0.003 0.047" pos="-0.075 -0.385 0.237" quat="0 1 0 0" type="capsule" contype="4" conaffinity="0" friction="0.5 0.006" solref="0.01" solimp="0.9 0.95 0.002" rgba="0.8 0.8 0.78 1" />
+    <geom name="tine2_6" size="0.003 0.047" pos="-0.075 -0.343 0.237" quat="0 1 0 0" type="capsule" contype="4" conaffinity="0" friction="0.5 0.006" solref="0.01" solimp="0.9 0.95 0.002" rgba="0.8 0.8 0.78 1" />
+    <geom name="tine2_7" size="0.003 0.047" pos="-0.075 -0.301 0.237" quat="0 1 0 0" type="capsule" contype="4" conaffinity="0" friction="0.5 0.006" solref="0.01" solimp="0.9 0.95 0.002" rgba="0.8 0.8 0.78 1" />
+    <geom name="tine3_0" size="0.003 0.047" pos="0.015 -0.595 0.237" quat="0 1 0 0" type="capsule" contype="4" conaffinity="0" friction="0.5 0.006" solref="0.01" solimp="0.9 0.95 0.002" rgba="0.8 0.8 0.78 1" />
+    <geom name="tine3_1" size="0.003 0.047" pos="0.015 -0.553 0.237" quat="0 1 0 0" type="capsule" contype="4" conaffinity="0" friction="0.5 0.006" solref="0.01" solimp="0.9 0.95 0.002" rgba="0.8 0.8 0.78 1" />
+    <geom name="tine3_2" size="0.003 0.047" pos="0.015 -0.511 0.237" quat="0 1 0 0" type="capsule" contype="4" conaffinity="0" friction="0.5 0.006" solref="0.01" solimp="0.9 0.95 0.002" rgba="0.8 0.8 0.78 1" />
+    <geom name="tine3_3" size="0.003 0.047" pos="0.015 -0.469 0.237" quat="0 1 0 0" type="capsule" contype="4" conaffinity="0" friction="0.5 0.006" solref="0.01" solimp="0.9 0.95 0.002" rgba="0.8 0.8 0.78 1" />
+    <geom name="tine3_4" size="0.003 0.047" pos="0.015 -0.427 0.237" quat="0 1 0 0" type="capsule" contype="4" conaffinity="0" friction="0.5 0.006" solref="0.01" solimp="0.9 0.95 0.002" rgba="0.8 0.8 0.78 1" />
+    <geom name="tine3_5" size="0.003 0.047" pos="0.015 -0.385 0.237" quat="0 1 0 0" type="capsule" contype="4" conaffinity="0" friction="0.5 0.006" solref="0.01" solimp="0.9 0.95 0.002" rgba="0.8 0.8 0.78 1" />
+    <geom name="tine3_6" size="0.003 0.047" pos="0.015 -0.343 0.237" quat="0 1 0 0" type="capsule" contype="4" conaffinity="0" friction="0.5 0.006" solref="0.01" solimp="0.9 0.95 0.002" rgba="0.8 0.8 0.78 1" />
+    <geom name="tine3_7" size="0.003 0.047" pos="0.015 -0.301 0.237" quat="0 1 0 0" type="capsule" contype="4" conaffinity="0" friction="0.5 0.006" solref="0.01" solimp="0.9 0.95 0.002" rgba="0.8 0.8 0.78 1" />
+    <geom name="counter" size="0.33 0.82 0.45" pos="0.3 0 0.45" type="box" contype="4" conaffinity="0" friction="0.5 0.006" solref="0.01" solimp="0.9 0.95 0.002" rgba="0.8 0.8 0.78 1" />
+    <camera name="side" quat="0.681659 0.69707 0.158964 0.155449" pos="1.3 -2.7 0.95" mode="trackcom" />
+    <light name="sun" pos="1.5 -2 4" dir="-0.304061 0.390935 -0.868744" mode="trackcom" type="directional" />
+    <body name="pelvis" pos="0 0 0.83">
+      <inertial pos="-0.00041 4e-05 0.0193" quat="0.707222 0.00478424 0.00614319 0.706948" mass="5.3523" diaginertia="0.0162481 0.0154927 0.00937041" />
+      <joint name="root" type="free" damping="0" />
+      <geom name="pelvis_0" class="body" size="0.0825 0.1139 0.0909" pos="-0.0092 0 0.0277" type="box" conaffinity="12" />
+      <site name="imu" />
+      <body name="waist_yaw" pos="0 0 0.1">
+        <inertial pos="-0.00234 -0.00277 0.05638" quat="0.990671 0.0904292 -0.0205285 -0.0998606" mass="2.297" diaginertia="0.00402636 0.00364985 0.00313598" />
+        <joint name="waist_yaw" range="-1.309 1.309" armature="0.022" />
+        <geom name="waist_yaw_0" class="body" size="0.0933" pos="-0.0013 0 0.0632" conaffinity="12" />
+        <body name="waist_roll" pos="0 0 0.062">
+          <inertial pos="0.02308 0.01121 0.00123" quat="0.429247 0.62772 -0.37194 0.532331" mass="0.8269" diaginertia="0.00144621 0.00116589 0.000543907" />
+          <joint name="waist_roll" range="-0.349066 0.349066" armature="0.18" axis="1 0 0" />
+          <body name="waist_pitch">
+            <inertial pos="0.00222 0.00412 0.23108" quat="0.995999 0.0890101 0.00561481 0.00568299" mass="13.9722" diaginertia="0.1773 0.13238 0.0990957" />
+            <joint name="waist_pitch" range="-0.349066 1.0472" armature="0.6789" axis="0 1 0" />
+            <geom name="waist_pitch_0" class="body" size="0.0962 0.152 0.0948" pos="0.001 0 0.2872" type="box" conaffinity="12" />
+            <geom name="waist_pitch_1" class="body" size="0.0899 0.1148 0.0961" pos="0.0023 -0.0028 0.088" type="box" conaffinity="12" />
+            <body name="neck_yaw" pos="0 0 0.388">
+              <inertial pos="0.01275 0 0.11356" quat="0.706637 -0.0257626 -0.0257626 0.706637" mass="0.8444" diaginertia="0.0038283 0.00315843 0.00204037" />
+              <joint name="neck_yaw" range="-1.22173 1.22173" armature="0.011" />
+              <geom name="neck_yaw_0" class="body" size="0.0809 0.0374" pos="0.0056 0.0001 0.1017" quat="0 1 0 0" type="capsule" conaffinity="12" />
+            </body>
+            <body name="left_shoulder_pitch" pos="0 0.18 0.298">
+              <inertial pos="-0.00391 -0.00578 0" quat="0.706802 0.707009 0.0168868 0.0168634" mass="2.1846" diaginertia="0.00301978 0.0026536 0.00197492" />
+              <joint name="left_shoulder_pitch" range="-3.14159 1.0472" armature="0.18" axis="0 1 0" />
+              <geom name="left_shoulder_pitch_0" class="body" size="0.0555" pos="0.0008 -0.0022 0" conaffinity="12" />
+              <body name="left_shoulder_roll">
+                <inertial pos="0.00121 0.00502 -0.06263" quat="0.737026 -0.0137842 0.0808935 0.670864" mass="1.9294" diaginertia="0.00438404 0.00400144 0.00250203" />
+                <joint name="left_shoulder_roll" range="0.0523599 1.91986" armature="0.18" axis="1 0 0" />
+                <geom name="left_shoulder_roll_0" class="body" size="0.0557 0.0317" pos="0.0014 0.0033 -0.0338" quat="0 1 0 0" type="capsule" conaffinity="12" />
+                <body name="left_shoulder_yaw" pos="0 0 -0.13">
+                  <inertial pos="-0.00109 -0.00194 -0.04334" quat="0.999065 0.0233549 0.00665246 -0.0357626" mass="2.1573" diaginertia="0.00407889 0.00399864 0.00199987" />
+                  <joint name="left_shoulder_yaw" range="-1.5708 1.5708" armature="0.022" />
+                  <geom name="left_shoulder_yaw_0" class="body" size="0.0486 0.0724" pos="-0.0005 0.0002 -0.0474" quat="0 1 0 0" type="capsule" conaffinity="12" />
+                  <body name="left_elbow" pos="0 0 -0.14">
+                    <inertial pos="-0.0005 0.00183 -0.05469" quat="0.99995 0.00865497 -0.00416545 0.0029448" mass="1.0498" diaginertia="0.00282586 0.00278767 0.000543169" />
+                    <joint name="left_elbow" range="-2.0944 0" armature="0.18" axis="0 1 0" />
+                    <geom name="left_elbow_0" class="body" size="0.0378 0.0877" pos="-0.0005 0.0027 -0.0945" quat="0 1 0 0" type="capsule" conaffinity="12" />
+                    <body name="left_wrist_yaw" pos="0 0 -0.14">
+                      <inertial pos="0.00024 0 -0.01521" quat="0.999999 0 0.00126915 0" mass="0.5691" diaginertia="0.00112031 0.0010767 0.000135394" />
+                      <joint name="left_wrist_yaw" range="-1.5708 1.5708" armature="0.011" />
+                      <geom name="left_wrist_yaw_0" class="body" size="0.0218 0.0671" pos="0.0006 0 -0.0315" quat="0 1 0 0" type="capsule" conaffinity="12" />
+                      <body name="left_wrist_pitch" pos="0 0 -0.11">
+                        <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.011" diaginertia="5e-07 5e-07 2e-07" />
+                        <joint name="left_wrist_pitch" range="-1.0472 1.0472" armature="0.0161" axis="0 1 0" />
+                        <body name="left_wrist_side">
+                          <inertial pos="-0.00576096 -0.0123182 -0.0761019" quat="0.987501 0.106091 -0.041707 -0.108844" mass="0.9598" diaginertia="0.00350482 0.00247509 0.00122584" />
+                          <joint name="left_wrist_side" range="-0.610865 0.610865" armature="0.0063" axis="1 0 0" />
+                          <geom name="left_wrist_side_0" class="body" size="0.0289 0.0446 0.0521" pos="-0.0116 -0.0009 -0.0583" type="box" conaffinity="12" />
+                          <geom name="left_wrist_side_fingers" class="body" size="0.04305 0.066125 0.094115" pos="-0.02955 -0.015575 -0.102915" type="box" conaffinity="12" />
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+            <body name="right_shoulder_pitch" pos="0 -0.18 0.298">
+              <inertial pos="-0.00391 0.00578 0" quat="0.706802 0.707009 -0.0168868 -0.0168634" mass="2.1846" diaginertia="0.00301978 0.0026536 0.00197492" />
+              <joint name="right_shoulder_pitch" range="-3.14159 1.0472" armature="0.18" axis="0 1 0" />
+              <geom name="right_shoulder_pitch_0" class="body" size="0.0555" pos="0.0008 0.0022 0" conaffinity="8" />
+              <body name="right_shoulder_roll">
+                <inertial pos="0.00121 -0.00502 -0.06262" quat="0.671069 0.0808746 -0.013782 0.736841" mass="1.9294" diaginertia="0.0043842 0.00400166 0.00250205" />
+                <joint name="right_shoulder_roll" range="-1.91986 -0.0523599" armature="0.18" axis="1 0 0" />
+                <geom name="right_shoulder_roll_0" class="body" size="0.0557 0.0317" pos="0.0014 -0.0032 -0.0338" quat="0 1 0 0" type="capsule" conaffinity="8" />
+                <body name="right_shoulder_yaw" pos="0 0 -0.13">
+                  <inertial pos="-0.00109 0.00196 -0.04332" quat="0.999068 -0.0231613 0.00664952 0.035807" mass="2.1557" diaginertia="0.00407649 0.00399646 0.00199834" />
+                  <joint name="right_shoulder_yaw" range="-1.5708 1.5708" armature="0.022" />
+                  <geom name="right_shoulder_yaw_0" class="body" size="0.0487 0.0723" pos="-0.0004 -0.0002 -0.0474" quat="0 1 0 0" type="capsule" conaffinity="8" />
+                  <body name="right_elbow" pos="0 0 -0.14">
+                    <inertial pos="-0.0005 -0.00182 -0.05469" quat="0.999945 -0.00864932 -0.0041764 -0.00425374" mass="1.0498" diaginertia="0.00282586 0.00278767 0.000543169" />
+                    <joint name="right_elbow" range="-2.0944 0" armature="0.18" axis="0 1 0" />
+                    <geom name="right_elbow_0" class="body" size="0.0379 0.0876" pos="-0.0005 -0.0027 -0.0945" quat="0 1 0 0" type="capsule" conaffinity="12" />
+                    <body name="right_wrist_yaw" pos="0 0 -0.14">
+                      <inertial pos="0.00024 0 -0.01521" quat="0.999999 0 0.00126915 0" mass="0.5691" diaginertia="0.00112031 0.0010767 0.000135394" />
+                      <joint name="right_wrist_yaw" range="-1.5708 1.5708" armature="0.011" />
+                      <geom name="right_wrist_yaw_0" class="body" size="0.0218 0.0671" pos="0.0006 0 -0.0315" quat="0 1 0 0" type="capsule" conaffinity="12" />
+                      <body name="right_wrist_pitch" pos="0 0 -0.11">
+                        <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.011" diaginertia="5e-07 5e-07 2e-07" />
+                        <joint name="right_wrist_pitch" range="-1.0472 1.0472" armature="0.0161" axis="0 1 0" />
+                        <body name="right_wrist_side">
+                          <inertial pos="-0.00087 0.001 -0.05104" quat="0.999269 -0.0159285 -0.0257374 0.023362" mass="0.5107" diaginertia="0.000606851 0.000430389 0.000254233" />
+                          <joint name="right_wrist_side" range="-0.610865 0.610865" armature="0.0063" axis="1 0 0" />
+                          <body name="hand" quat="0 0 1 0">
+                            <geom name="palm" class="p" size="0.0185 0.043 0.045" pos="0.001 0 0.06" type="box" />
+                            <geom name="camrim" class="p" size="0.001 0.03 0.03" pos="0.019 0 0.06" type="box" />
+                            <body name="t0" pos="0.028 0.032 0.033">
+                              <joint name="t_opp" range="0.698132 1.95477" armature="0.0005" damping="0.03" axis="0 0 -1" limited="auto" />
+                              <geom name="t_m" class="t" size="0.0142 0.014" pos="0 0 0.01" quat="0 1 0 0" type="capsule" />
+                              <geom name="t_n0" class="t" size="0.0134 0.0055" pos="0 0.006 0.0005" quat="0 1 0 0" type="capsule" />
+                              <body name="t1" pos="0 0 0.026">
+                                <joint name="t_flex" range="0.349066 1.22173" armature="0.0005" damping="0.03" axis="1 0 0" limited="auto" />
+                                <geom name="t_a" class="t" size="0.0086 0.0165" pos="0 0.0215 0" quat="0.707107 0.707107 0 0" type="capsule" />
+                                <body name="t2" pos="0 0.044 0">
+                                  <joint name="t_mcp" range="0 1.39626" armature="0.0005" damping="0.03" axis="1 0 0" limited="auto" />
+                                  <geom name="t_b" class="t" size="0.0086 0.011" pos="0 0.017 0" quat="0.707107 0.707107 0 0" type="capsule" />
+                                  <body name="t3" pos="0 0.034 0">
+                                    <joint name="t_ip" range="0 1.48353" armature="0.0005" damping="0.03" axis="1 0 0" limited="auto" />
+                                    <geom name="t_c" class="t" size="0.0076 0.01 0.0028" pos="0 0.01624 0.0058" type="box" />
+                                    <geom name="t_n" class="t" size="0.0076 0.00750417" pos="0 0.0125 -0.00075" quat="0.695228 0.718789 0 0" type="capsule" />
+                                    <site name="tip0" pos="0 0.01624 0.0084" />
+                                  </body>
+                                </body>
+                              </body>
+                            </body>
+                            <body name="index0" pos="0 0.0322 0.108" quat="0.997684 -0.0680153 0 0">
+                              <body name="index1">
+                                <joint name="index_abd" range="-0.174533 0.174533" armature="0.0005" damping="0.03" axis="-1 0 0" limited="auto" />
+                                <joint name="index_mcp" range="0 1.48353" armature="0.0005" damping="0.03" axis="0 1 0" limited="auto" />
+                                <geom name="index_a" class="f" size="0.0086 0.0145" pos="0 0 0.0205" quat="0 1 0 0" type="capsule" />
+                                <body name="index2" pos="0 0 0.041">
+                                  <joint name="index_pip" range="0 1.5708" armature="0.0005" damping="0.03" axis="0 1 0" limited="auto" />
+                                  <geom name="index_b" class="f" size="0.008 0.008" pos="0 0 0.013" quat="0 1 0 0" type="capsule" />
+                                  <body name="index3" pos="0 0 0.025">
+                                    <joint name="index_dip" range="0 1.0821" armature="0.0005" damping="0.03" axis="0 1 0" limited="auto" />
+                                    <geom name="index_c" class="f" size="0.0026 0.0068 0.009" pos="0.0046 0 0.0145" type="box" />
+                                    <geom name="index_n" class="f" size="0.0066 0.00700446" pos="-0.00075 0 0.011" quat="0.0178486 0 -0.999841 0" type="capsule" />
+                                    <site name="tip1" pos="0.0072 0 0.0145" />
+                                  </body>
+                                </body>
+                              </body>
+                            </body>
+                            <body name="middle0" pos="0 0.0109 0.113" quat="0.999762 -0.0218149 0 0">
+                              <body name="middle1">
+                                <joint name="middle_abd" range="-0.174533 0.174533" armature="0.0005" damping="0.03" axis="-1 0 0" limited="auto" />
+                                <joint name="middle_mcp" range="0 1.48353" armature="0.0005" damping="0.03" axis="0 1 0" limited="auto" />
+                                <geom name="middle_a" class="f" size="0.0086 0.016" pos="0 0 0.022" quat="0 1 0 0" type="capsule" />
+                                <body name="middle2" pos="0 0 0.044">
+                                  <joint name="middle_pip" range="0 1.5708" armature="0.0005" damping="0.03" axis="0 1 0" limited="auto" />
+                                  <geom name="middle_b" class="f" size="0.008 0.009" pos="0 0 0.014" quat="0 1 0 0" type="capsule" />
+                                  <body name="middle3" pos="0 0 0.027">
+                                    <joint name="middle_dip" range="0 1.0821" armature="0.0005" damping="0.03" axis="0 1 0" limited="auto" />
+                                    <geom name="middle_c" class="f" size="0.0026 0.0068 0.009" pos="0.0046 0 0.0145" type="box" />
+                                    <geom name="middle_n" class="f" size="0.0066 0.00700446" pos="-0.00075 0 0.011" quat="0.0178486 0 -0.999841 0" type="capsule" />
+                                    <site name="tip2" pos="0.0072 0 0.0145" />
+                                  </body>
+                                </body>
+                              </body>
+                            </body>
+                            <body name="ring0" pos="0 -0.0107 0.11" quat="0.999762 0.0218149 0 0">
+                              <body name="ring1">
+                                <joint name="ring_abd" range="-0.174533 0.174533" armature="0.0005" damping="0.03" axis="-1 0 0" limited="auto" />
+                                <joint name="ring_mcp" range="0 1.48353" armature="0.0005" damping="0.03" axis="0 1 0" limited="auto" />
+                                <geom name="ring_a" class="f" size="0.0086 0.0145" pos="0 0 0.0205" quat="0 1 0 0" type="capsule" />
+                                <body name="ring2" pos="0 0 0.041">
+                                  <joint name="ring_pip" range="0 1.5708" armature="0.0005" damping="0.03" axis="0 1 0" limited="auto" />
+                                  <geom name="ring_b" class="f" size="0.008 0.008" pos="0 0 0.013" quat="0 1 0 0" type="capsule" />
+                                  <body name="ring3" pos="0 0 0.025">
+                                    <joint name="ring_dip" range="0 1.0821" armature="0.0005" damping="0.03" axis="0 1 0" limited="auto" />
+                                    <geom name="ring_c" class="f" size="0.0026 0.0068 0.009" pos="0.0046 0 0.0145" type="box" />
+                                    <geom name="ring_n" class="f" size="0.0066 0.00700446" pos="-0.00075 0 0.011" quat="0.0178486 0 -0.999841 0" type="capsule" />
+                                    <site name="tip3" pos="0.0072 0 0.0145" />
+                                  </body>
+                                </body>
+                              </body>
+                            </body>
+                            <body name="little0" pos="0 -0.032 0.104" quat="0.997564 0.0697565 0 0">
+                              <body name="little1">
+                                <joint name="little_abd" range="-0.174533 0.174533" armature="0.0005" damping="0.03" axis="-1 0 0" limited="auto" />
+                                <joint name="little_mcp" range="0 1.48353" armature="0.0005" damping="0.03" axis="0 1 0" limited="auto" />
+                                <geom name="little_a" class="f" size="0.0086 0.01" pos="0 0 0.016" quat="0 1 0 0" type="capsule" />
+                                <body name="little2" pos="0 0 0.032">
+                                  <joint name="little_pip" range="0 1.5708" armature="0.0005" damping="0.03" axis="0 1 0" limited="auto" />
+                                  <geom name="little_b" class="f" size="0.008 0.007" pos="0 0 0.012" quat="0 1 0 0" type="capsule" />
+                                  <body name="little3" pos="0 0 0.023">
+                                    <joint name="little_dip" range="0 1.0821" armature="0.0005" damping="0.03" axis="0 1 0" limited="auto" />
+                                    <geom name="little_c" class="f" size="0.0026 0.0068 0.009" pos="0.0046 0 0.0145" type="box" />
+                                    <geom name="little_n" class="f" size="0.0066 0.00700446" pos="-0.00075 0 0.011" quat="0.0178486 0 -0.999841 0" type="capsule" />
+                                    <site name="tip4" pos="0.0072 0 0.0145" />
+                                  </body>
+                                </body>
+                              </body>
+                            </body>
+                          </body>
+                        </body>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="left_hip_pitch" pos="0 0.092 0">
+        <inertial pos="-0.03846 -0.00368 0.00217" quat="0.613579 0.602455 0.272201 0.431827" mass="1.9449" diaginertia="0.00268672 0.00250735 0.00208623" />
+        <joint name="left_hip_pitch" range="-2.00713 0.436332" armature="0.29" axis="0 1 0" />
+        <geom name="left_hip_pitch_0" class="body" size="0.0401 0.0466 0.0661" pos="-0.0535 0.0022 0.0019" type="box" conaffinity="12" />
+        <body name="left_hip_roll">
+          <inertial pos="0.00775 0.00403 -0.03776" quat="0.853749 -0.00557243 0.0831446 0.513973" mass="2.1305" diaginertia="0.0048681 0.0047677 0.0016459" />
+          <joint name="left_hip_roll" range="-0.139626 0.523599" armature="0.18" axis="1 0 0" />
+          <body name="left_hip_yaw" pos="0 0 -0.09">
+            <inertial pos="-0.00198 -0.00669 -0.10212" quat="0.673095 -0.0319465 0.0218114 0.738544" mass="4.3514" diaginertia="0.0226089 0.0212337 0.0078909" />
+            <joint name="left_hip_yaw" range="-0.523599 0.436332" armature="0.022" />
+            <geom name="left_hip_yaw_0" class="body" size="0.0783 0.1746" pos="-0.0048 -0.0003 -0.0839" quat="0 1 0 0" type="capsule" conaffinity="12" />
+            <body name="left_knee" pos="0 0 -0.28">
+              <inertial pos="-0.0034 -0.00225 -0.14769" quat="0.751788 0.0105873 -0.0221076 0.658949" mass="4.7808" diaginertia="0.0365565 0.0359795 0.00431225" />
+              <joint name="left_knee" range="0 2.0944" armature="0.38" axis="0 1 0" />
+              <geom name="left_knee_0" class="body" size="0.0481 0.16265" pos="-0.004 -0.0009 -0.16975" quat="0 1 0 0" type="capsule" conaffinity="12" />
+              <body name="left_ankle_pitch" pos="0 0 -0.37">
+                <inertial pos="-0.00019 0 0" quat="0.5 0.5 -0.5 0.5" mass="0.0505" diaginertia="3.9e-06 2.9e-06 2.6e-06" />
+                <joint name="left_ankle_pitch" range="-0.698132 0.610865" armature="0.18" axis="0 1 0" />
+                <body name="left_ankle_roll">
+                  <inertial pos="0.02482 0.00089 -0.05192" quat="0.495322 0.505034 0.584944 0.396784" mass="0.9365" diaginertia="0.00253702 0.00234041 0.000698067" />
+                  <joint name="left_ankle_roll" range="-0.349066 0.349066" armature="0.022" axis="1 0 0" />
+                  <geom name="left_ankle_roll_0" class="foot" size="0.1165 0.0449 0.0371" pos="0.0505 -0.0017 -0.0529" type="box" conaffinity="12" />
+                  <site name="left_sole" pos="0.0505 -0.0017 -0.09" rgba="0 0 0 0" />
+                  <site name="left_pad" size="0.1265 0.0549 0.02" pos="0.0505 -0.0017 -0.09" type="box" rgba="0 0 0 0" />
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+      <body name="right_hip_pitch" pos="0 -0.092 0">
+        <inertial pos="-0.03846 0.00368 0.00217" quat="0.431085 0.272979 0.602425 0.613785" mass="1.9449" diaginertia="0.00268658 0.00250741 0.00208631" />
+        <joint name="right_hip_pitch" range="-2.00713 0.436332" armature="0.29" axis="0 1 0" />
+        <geom name="right_hip_pitch_0" class="body" size="0.0401 0.0466 0.0661" pos="-0.0535 -0.0022 0.0019" type="box" conaffinity="12" />
+        <body name="right_hip_roll">
+          <inertial pos="0.00775 -0.00403 -0.03776" quat="0.514445 0.0831523 -0.00552845 0.853464" mass="2.1305" diaginertia="0.00486794 0.00476787 0.00164589" />
+          <joint name="right_hip_roll" range="-0.523599 0.139626" armature="0.18" axis="1 0 0" />
+          <body name="right_hip_yaw" pos="0 0 -0.09">
+            <inertial pos="-0.00198 0.00669 -0.10231" quat="0.738512 0.0215032 -0.0316609 0.673153" mass="4.3514" diaginertia="0.0225735 0.0212006 0.00789307" />
+            <joint name="right_hip_yaw" range="-0.436332 0.523599" armature="0.022" />
+            <geom name="right_hip_yaw_0" class="body" size="0.0783 0.1746" pos="-0.0048 0.0003 -0.0839" quat="0 1 0 0" type="capsule" conaffinity="12" />
+            <body name="right_knee" pos="0 0 -0.28">
+              <inertial pos="-0.0034 0.00225 -0.14771" quat="0.659249 -0.0221752 0.0106212 0.751523" mass="4.7808" diaginertia="0.0365548 0.0359779 0.00431158" />
+              <joint name="right_knee" range="0 2.0944" armature="0.38" axis="0 1 0" />
+              <geom name="right_knee_0" class="body" size="0.0481 0.16265" pos="-0.0039 0.0009 -0.16975" quat="0 1 0 0" type="capsule" conaffinity="12" />
+              <body name="right_ankle_pitch" pos="0 0 -0.37">
+                <inertial pos="-0.00019 0 0" quat="0.5 0.5 -0.5 0.5" mass="0.0505" diaginertia="3.9e-06 2.9e-06 2.6e-06" />
+                <joint name="right_ankle_pitch" range="-0.698132 0.610865" armature="0.18" axis="0 1 0" />
+                <body name="right_ankle_roll">
+                  <inertial pos="0.02482 -0.00089 -0.05192" quat="0.396802 0.584926 0.505028 0.495335" mass="0.9365" diaginertia="0.00253702 0.00234038 0.000698105" />
+                  <joint name="right_ankle_roll" range="-0.349066 0.349066" armature="0.022" axis="1 0 0" />
+                  <geom name="right_ankle_roll_0" class="foot" size="0.1165 0.0449 0.0371" pos="0.0505 0.0017 -0.0529" type="box" conaffinity="12" />
+                  <site name="right_sole" pos="0.0505 0.0017 -0.09" rgba="0 0 0 0" />
+                  <site name="right_pad" size="0.1265 0.0549 0.02" pos="0.0505 0.0017 -0.09" type="box" rgba="0 0 0 0" />
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+    <body name="bar" pos="0 0 -3" mocap="true">
+      <geom name="bar" size="0.36 0.32 0.035" type="box" conaffinity="12" friction="0.5" />
+    </body>
+    <body name="plate" pos="0 0 -3" mocap="true">
+      <geom name="plate" size="0.3 0.45 0.06" type="box" conaffinity="12" friction="0.8" />
+    </body>
+    <body name="cup" pos="0.12 -0.1 0.9">
+      <joint name="cup" type="free" damping="0" />
+      <geom name="pl_foot" class="o" size="0.07 0.0075" pos="0 0 0.0075" type="cylinder" contype="10" mass="0.2025" />
+      <geom name="pl_rim" class="o" size="0.12 0.004" pos="0 0 0.019" type="cylinder" contype="10" mass="0.2475" />
+    </body>
+    <body name="stand" pos="0.14 -0.05 0.9" mocap="true">
+      <geom name="st_base" class="fix" size="0.075 0.05 0.006" pos="0 0 0.006" type="box" />
+      <geom name="str0" class="fix" size="0.003 0.03" pos="-0.055 0 0.0219" quat="0.707107 0.707107 0 0" type="capsule" />
+      <geom name="str1" class="fix" size="0.003 0.03" pos="0.055 0 0.0219" quat="0.707107 0.707107 0 0" type="capsule" />
+      <geom name="st00" class="fix" size="0.003 0.03" pos="-0.045 -0.021 0.042" quat="0 1 0 0" type="capsule" />
+      <geom name="st01" class="fix" size="0.003 0.03" pos="-0.045 0.021 0.042" quat="0 1 0 0" type="capsule" />
+      <geom name="st10" class="fix" size="0.003 0.03" pos="0.045 -0.021 0.042" quat="0 1 0 0" type="capsule" />
+      <geom name="st11" class="fix" size="0.003 0.03" pos="0.045 0.021 0.042" quat="0 1 0 0" type="capsule" />
+    </body>
+  </worldbody>
+
+  <contact>
+    <pair geom1="left_ankle_roll_0" geom2="right_ankle_roll_0" condim="1" />
+    <pair geom1="left_knee_0" geom2="right_knee_0" condim="1" />
+    <pair geom1="left_hip_yaw_0" geom2="right_hip_yaw_0" condim="1" />
+    <pair geom1="left_ankle_roll_0" geom2="right_knee_0" condim="1" />
+    <pair geom1="left_knee_0" geom2="right_ankle_roll_0" condim="1" />
+    <pair geom1="left_wrist_side_0" geom2="left_hip_yaw_0" condim="1" />
+    <pair geom1="left_wrist_side_fingers" geom2="left_hip_yaw_0" condim="1" />
+    <pair geom1="left_wrist_yaw_0" geom2="left_hip_yaw_0" condim="1" />
+    <pair geom1="pelvis_0" geom2="left_wrist_side_0" condim="1" />
+    <pair geom1="pelvis_0" geom2="left_wrist_side_fingers" condim="1" />
+    <pair geom1="waist_pitch_0" geom2="left_elbow_0" condim="1" />
+    <pair geom1="waist_pitch_1" geom2="left_elbow_0" condim="1" />
+    <pair geom1="pelvis_0" geom2="left_elbow_0" condim="1" />
+    <pair geom1="right_wrist_yaw_0" geom2="right_hip_yaw_0" condim="1" />
+    <pair geom1="waist_pitch_0" geom2="right_elbow_0" condim="1" />
+    <pair geom1="waist_pitch_1" geom2="right_elbow_0" condim="1" />
+    <pair geom1="pelvis_0" geom2="right_elbow_0" condim="1" />
+  </contact>
+
+  <equality>
+    <joint joint1="index_dip" joint2="index_pip" polycoef="0 0.7 0 0 0" solref="0.01" solimp="0.95 0.99" />
+    <joint joint1="middle_dip" joint2="middle_pip" polycoef="0 0.7 0 0 0" solref="0.01" solimp="0.95 0.99" />
+    <joint joint1="ring_dip" joint2="ring_pip" polycoef="0 0.7 0 0 0" solref="0.01" solimp="0.95 0.99" />
+    <joint joint1="little_dip" joint2="little_pip" polycoef="0 0.7 0 0 0" solref="0.01" solimp="0.95 0.99" />
+  </equality>
+
+  <actuator>
+    <general name="waist_yaw" joint="waist_yaw" ctrlrange="-48 48" />
+    <general name="waist_roll" joint="waist_roll" ctrlrange="-158 158" />
+    <general name="waist_pitch" joint="waist_pitch" ctrlrange="-293.8 293.8" />
+    <general name="neck_yaw" joint="neck_yaw" ctrlrange="-11 11" />
+    <general name="left_shoulder_pitch" joint="left_shoulder_pitch" ctrlrange="-158 158" />
+    <general name="left_shoulder_roll" joint="left_shoulder_roll" ctrlrange="-158 158" />
+    <general name="left_shoulder_yaw" joint="left_shoulder_yaw" ctrlrange="-48 48" />
+    <general name="left_elbow" joint="left_elbow" ctrlrange="-158 158" />
+    <general name="left_wrist_yaw" joint="left_wrist_yaw" ctrlrange="-11 11" />
+    <general name="left_wrist_pitch" joint="left_wrist_pitch" ctrlrange="-11 11" />
+    <general name="left_wrist_side" joint="left_wrist_side" ctrlrange="-11 11" />
+    <general name="right_shoulder_pitch" joint="right_shoulder_pitch" ctrlrange="-158 158" />
+    <general name="right_shoulder_roll" joint="right_shoulder_roll" ctrlrange="-158 158" />
+    <general name="right_shoulder_yaw" joint="right_shoulder_yaw" ctrlrange="-48 48" />
+    <general name="right_elbow" joint="right_elbow" ctrlrange="-158 158" />
+    <general name="right_wrist_yaw" joint="right_wrist_yaw" ctrlrange="-11 11" />
+    <general name="right_wrist_pitch" joint="right_wrist_pitch" ctrlrange="-11 11" />
+    <general name="right_wrist_side" joint="right_wrist_side" ctrlrange="-11 11" />
+    <general name="left_hip_pitch" joint="left_hip_pitch" ctrlrange="-210 210" />
+    <general name="left_hip_roll" joint="left_hip_roll" ctrlrange="-158 158" />
+    <general name="left_hip_yaw" joint="left_hip_yaw" ctrlrange="-48 48" />
+    <general name="left_knee" joint="left_knee" ctrlrange="-300 300" />
+    <general name="left_ankle_pitch" joint="left_ankle_pitch" ctrlrange="-146.8 146.8" />
+    <general name="left_ankle_roll" joint="left_ankle_roll" ctrlrange="-45.4 45.4" />
+    <general name="right_hip_pitch" joint="right_hip_pitch" ctrlrange="-210 210" />
+    <general name="right_hip_roll" joint="right_hip_roll" ctrlrange="-158 158" />
+    <general name="right_hip_yaw" joint="right_hip_yaw" ctrlrange="-48 48" />
+    <general name="right_knee" joint="right_knee" ctrlrange="-300 300" />
+    <general name="right_ankle_pitch" joint="right_ankle_pitch" ctrlrange="-146.8 146.8" />
+    <general name="right_ankle_roll" joint="right_ankle_roll" ctrlrange="-45.4 45.4" />
+    <general name="m0" joint="t_opp" forcerange="-0.95 0.95" input="pos" biastype="affine" gainprm="3.5" biasprm="0 -3.5" />
+    <general name="m1" joint="t_flex" forcerange="-3.75875 3.75875" input="pos" biastype="affine" gainprm="9" biasprm="0 -9" />
+    <general name="m2" joint="t_mcp" forcerange="-0.95 0.95" input="pos" biastype="affine" gainprm="3.5" biasprm="0 -3.5" />
+    <general name="m3" joint="t_ip" forcerange="-0.95 0.95" input="pos" biastype="affine" gainprm="3.5" biasprm="0 -3.5" />
+    <general name="m4" joint="index_abd" forcerange="-0.95 0.95" input="pos" biastype="affine" gainprm="3.5" biasprm="0 -3.5" />
+    <general name="m5" joint="index_mcp" forcerange="-2 2" input="pos" biastype="affine" gainprm="7" biasprm="0 -7" />
+    <general name="m6" joint="index_pip" forcerange="-0.95 0.95" input="pos" biastype="affine" gainprm="3.5" biasprm="0 -3.5" />
+    <general name="m7" joint="middle_abd" forcerange="-0.95 0.95" input="pos" biastype="affine" gainprm="3.5" biasprm="0 -3.5" />
+    <general name="m8" joint="middle_mcp" forcerange="-2 2" input="pos" biastype="affine" gainprm="7" biasprm="0 -7" />
+    <general name="m9" joint="middle_pip" forcerange="-0.95 0.95" input="pos" biastype="affine" gainprm="3.5" biasprm="0 -3.5" />
+    <general name="m10" joint="ring_abd" forcerange="-0.95 0.95" input="pos" biastype="affine" gainprm="3.5" biasprm="0 -3.5" />
+    <general name="m11" joint="ring_mcp" forcerange="-2 2" input="pos" biastype="affine" gainprm="7" biasprm="0 -7" />
+    <general name="m12" joint="ring_pip" forcerange="-0.95 0.95" input="pos" biastype="affine" gainprm="3.5" biasprm="0 -3.5" />
+    <general name="m13" joint="little_abd" forcerange="-0.95 0.95" input="pos" biastype="affine" gainprm="3.5" biasprm="0 -3.5" />
+    <general name="m14" joint="little_mcp" forcerange="-2 2" input="pos" biastype="affine" gainprm="7" biasprm="0 -7" />
+    <general name="m15" joint="little_pip" forcerange="-0.95 0.95" input="pos" biastype="affine" gainprm="3.5" biasprm="0 -3.5" />
+  </actuator>
+
+  <sensor>
+    <gyro site="imu" name="gyro" />
+    <velocimeter site="imu" name="linvel" />
+    <touch site="left_pad" name="left_touch" />
+    <framepos objtype="site" objname="left_sole" name="left_pos" />
+    <framequat objtype="site" objname="left_sole" name="left_quat" />
+    <framelinvel objtype="site" objname="left_sole" name="left_vel" />
+    <touch site="right_pad" name="right_touch" />
+    <framepos objtype="site" objname="right_sole" name="right_pos" />
+    <framequat objtype="site" objname="right_sole" name="right_quat" />
+    <framelinvel objtype="site" objname="right_sole" name="right_vel" />
+    <framequat objtype="xbody" objname="waist_pitch" name="torso_quat" />
+    <subtreecom body="pelvis" name="com" />
+    <subtreelinvel body="pelvis" name="comvel" />
+  </sensor>
+</mujoco>
