@@ -34,5 +34,8 @@ part "등판" {
   sketch neck_hole_plan on xy(1400) { outline = circle(r: 47.5, center: [0, 0]) }
   neck_hole = cut(neck_hole_plan, depth: 60)
   half = cut(above: xz(0))
+  // 비상 정지 버튼이 나오는 구멍
+  sketch stop_way_plan on xz(-40) { outline = circle(r: 17.5, center: [72, 1258]) }
+  stop_way = cut(stop_way_plan, depth: 90)
   frame pitch = place(origin: [0, 0, 992], z: [1, 0, 0], x: [0, -1, 0])
 }

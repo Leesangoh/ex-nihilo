@@ -1,0 +1,12 @@
+partdown 2
+part "전원 단자" {
+  material "PA66" (density: 0.00114 g/mm3)
+  color "#C9A227"
+  mass 14 g
+  bought
+  designation "2-pole 100 A drawer connector (to be chosen)"
+  // 배터리 통 뒤로 나와 전원 상자에 꽂힙니다
+  sketch male_plan on xy(1293) { outline = rect(16.00, 14.40, center: [0.00, -40.40], corner: 2) }
+  male = extrude(male_plan, 14.00)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
+}

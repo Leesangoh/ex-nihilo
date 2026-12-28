@@ -109,49 +109,49 @@
     <camera name="side" quat="0.681659 0.69707 0.158964 0.155449" pos="1.3 -2.7 0.95" mode="trackcom" />
     <light name="sun" pos="1.5 -2 4" dir="-0.304061 0.390935 -0.868744" mode="trackcom" type="directional" />
     <body name="pelvis" pos="0 0 0.83">
-      <inertial pos="-0.00041 4e-05 0.0193" quat="0.707222 0.00478424 0.00614319 0.706948" mass="5.3523" diaginertia="0.0162481 0.0154927 0.00937041" />
+      <inertial pos="-0.00065 3e-05 0.01987" quat="0.707108 6.13866e-05 -0.00126236 -0.707104" mass="5.3782" diaginertia="0.016482 0.0156464 0.00945738" />
       <joint name="root" type="free" damping="0" />
       <geom name="pelvis_0" class="body" size="0.0825 0.1139 0.0909" pos="-0.0092 0 0.0277" type="box" conaffinity="12" />
       <site name="imu" />
       <body name="waist_yaw" pos="0 0 0.1">
-        <inertial pos="-0.00234 -0.00277 0.05638" quat="0.990671 0.0904292 -0.0205285 -0.0998606" mass="2.297" diaginertia="0.00402636 0.00364985 0.00313598" />
+        <inertial pos="-0.00248 -0.00282 0.05633" quat="0.0230728 0.0963685 0.990714 0.0930889" mass="2.2935" diaginertia="0.00404019 0.00365401 0.00314623" />
         <joint name="waist_yaw" range="-1.309 1.309" armature="0.022" />
         <geom name="waist_yaw_0" class="body" size="0.0933" pos="-0.0013 0 0.0632" conaffinity="12" />
         <body name="waist_roll" pos="0 0 0.062">
-          <inertial pos="0.02308 0.01121 0.00123" quat="0.429247 0.62772 -0.37194 0.532331" mass="0.8269" diaginertia="0.00144621 0.00116589 0.000543907" />
+          <inertial pos="0.02624 0.01317 0.00132" quat="0.645799 -0.406068 -0.546405 -0.345679" mass="1.1445" diaginertia="0.00197718 0.0015956 0.000794132" />
           <joint name="waist_roll" range="-0.349066 0.349066" armature="0.18" axis="1 0 0" />
           <body name="waist_pitch">
-            <inertial pos="0.00222 0.00412 0.23108" quat="0.995999 0.0890101 0.00561481 0.00568299" mass="13.9722" diaginertia="0.1773 0.13238 0.0990957" />
+            <inertial pos="-0.00332 0.00523 0.23646" quat="0.000258987 -0.00245538 0.995442 0.0953379" mass="15.3517" diaginertia="0.175623 0.136785 0.0913978" />
             <joint name="waist_pitch" range="-0.349066 1.0472" armature="0.6789" axis="0 1 0" />
             <geom name="waist_pitch_0" class="body" size="0.0962 0.152 0.0948" pos="0.001 0 0.2872" type="box" conaffinity="12" />
             <geom name="waist_pitch_1" class="body" size="0.0899 0.1148 0.0961" pos="0.0023 -0.0028 0.088" type="box" conaffinity="12" />
             <body name="neck_yaw" pos="0 0 0.388">
-              <inertial pos="0.01275 0 0.11356" quat="0.706637 -0.0257626 -0.0257626 0.706637" mass="0.8444" diaginertia="0.0038283 0.00315843 0.00204037" />
+              <inertial pos="0.01275 0 0.11356" quat="0.0257563 0.706631 0.706644 0.0257583" mass="0.8444" diaginertia="0.00382834 0.00315839 0.00204042" />
               <joint name="neck_yaw" range="-1.22173 1.22173" armature="0.011" />
               <geom name="neck_yaw_0" class="body" size="0.0809 0.0374" pos="0.0056 0.0001 0.1017" quat="0 1 0 0" type="capsule" conaffinity="12" />
             </body>
             <body name="left_shoulder_pitch" pos="0 0.18 0.298">
-              <inertial pos="-0.00391 -0.00578 0" quat="0.706802 0.707009 0.0168868 0.0168634" mass="2.1846" diaginertia="0.00301978 0.0026536 0.00197492" />
+              <inertial pos="-0.00391 -0.00578 -0" quat="-0.016874 -0.0168461 0.706777 0.707034" mass="2.1846" diaginertia="0.00301973 0.00265359 0.00197493" />
               <joint name="left_shoulder_pitch" range="-3.14159 1.0472" armature="0.18" axis="0 1 0" />
               <geom name="left_shoulder_pitch_0" class="body" size="0.0555" pos="0.0008 -0.0022 0" conaffinity="12" />
               <body name="left_shoulder_roll">
-                <inertial pos="0.00121 0.00502 -0.06263" quat="0.737026 -0.0137842 0.0808935 0.670864" mass="1.9294" diaginertia="0.00438404 0.00400144 0.00250203" />
+                <inertial pos="0.00121 0.00502 -0.06263" quat="-0.670844 0.0808973 0.0138016 0.737044" mass="1.9294" diaginertia="0.00438404 0.00400145 0.00250206" />
                 <joint name="left_shoulder_roll" range="0.0523599 1.91986" armature="0.18" axis="1 0 0" />
                 <geom name="left_shoulder_roll_0" class="body" size="0.0557 0.0317" pos="0.0014 0.0033 -0.0338" quat="0 1 0 0" type="capsule" conaffinity="12" />
                 <body name="left_shoulder_yaw" pos="0 0 -0.13">
-                  <inertial pos="-0.00109 -0.00194 -0.04334" quat="0.999065 0.0233549 0.00665246 -0.0357626" mass="2.1573" diaginertia="0.00407889 0.00399864 0.00199987" />
+                  <inertial pos="-0.00113 -0.00194 -0.04342" quat="0.0407072 0.00845271 -0.022694 0.998878" mass="2.1608" diaginertia="0.00411116 0.00403244 0.00200335" />
                   <joint name="left_shoulder_yaw" range="-1.5708 1.5708" armature="0.022" />
                   <geom name="left_shoulder_yaw_0" class="body" size="0.0486 0.0724" pos="-0.0005 0.0002 -0.0474" quat="0 1 0 0" type="capsule" conaffinity="12" />
                   <body name="left_elbow" pos="0 0 -0.14">
-                    <inertial pos="-0.0005 0.00183 -0.05469" quat="0.99995 0.00865497 -0.00416545 0.0029448" mass="1.0498" diaginertia="0.00282586 0.00278767 0.000543169" />
+                    <inertial pos="-0.0005 0.00183 -0.05469" quat="0.00417341 -0.00311312 0.999949 0.00865969" mass="1.0498" diaginertia="0.00282584 0.00278768 0.000543186" />
                     <joint name="left_elbow" range="-2.0944 0" armature="0.18" axis="0 1 0" />
                     <geom name="left_elbow_0" class="body" size="0.0378 0.0877" pos="-0.0005 0.0027 -0.0945" quat="0 1 0 0" type="capsule" conaffinity="12" />
                     <body name="left_wrist_yaw" pos="0 0 -0.14">
-                      <inertial pos="0.00024 0 -0.01521" quat="0.999999 0 0.00126915 0" mass="0.5691" diaginertia="0.00112031 0.0010767 0.000135394" />
+                      <inertial pos="0.00026 0 -0.01525" quat="6.7096e-06 0.000566029 1.35551e-06 1" mass="0.5693" diaginertia="0.0011293 0.00108598 0.000135585" />
                       <joint name="left_wrist_yaw" range="-1.5708 1.5708" armature="0.011" />
                       <geom name="left_wrist_yaw_0" class="body" size="0.0218 0.0671" pos="0.0006 0 -0.0315" quat="0 1 0 0" type="capsule" conaffinity="12" />
                       <body name="left_wrist_pitch" pos="0 0 -0.11">
-                        <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.011" diaginertia="5e-07 5e-07 2e-07" />
+                        <inertial pos="0 0 -0" quat="-0.499999 0.500004 0.499997 0.5" mass="0.0110" diaginertia="5.18399e-07 4.59499e-07 1.86342e-07" />
                         <joint name="left_wrist_pitch" range="-1.0472 1.0472" armature="0.0161" axis="0 1 0" />
                         <body name="left_wrist_side">
                           <inertial pos="-0.00576096 -0.0123182 -0.0761019" quat="0.987501 0.106091 -0.041707 -0.108844" mass="0.9598" diaginertia="0.00350482 0.00247509 0.00122584" />
@@ -166,27 +166,27 @@
               </body>
             </body>
             <body name="right_shoulder_pitch" pos="0 -0.18 0.298">
-              <inertial pos="-0.00391 0.00578 0" quat="0.706802 0.707009 -0.0168868 -0.0168634" mass="2.1846" diaginertia="0.00301978 0.0026536 0.00197492" />
+              <inertial pos="-0.00391 0.00578 0" quat="0.0168739 0.0168453 0.706777 0.707035" mass="2.1846" diaginertia="0.00301973 0.00265358 0.00197493" />
               <joint name="right_shoulder_pitch" range="-3.14159 1.0472" armature="0.18" axis="0 1 0" />
               <geom name="right_shoulder_pitch_0" class="body" size="0.0555" pos="0.0008 0.0022 0" conaffinity="8" />
               <body name="right_shoulder_roll">
-                <inertial pos="0.00121 -0.00502 -0.06262" quat="0.671069 0.0808746 -0.013782 0.736841" mass="1.9294" diaginertia="0.0043842 0.00400166 0.00250205" />
+                <inertial pos="0.00121 -0.00502 -0.06262" quat="0.736832 0.0137897 0.0808776 -0.67108" mass="1.9294" diaginertia="0.00438416 0.00400164 0.00250206" />
                 <joint name="right_shoulder_roll" range="-1.91986 -0.0523599" armature="0.18" axis="1 0 0" />
                 <geom name="right_shoulder_roll_0" class="body" size="0.0557 0.0317" pos="0.0014 -0.0032 -0.0338" quat="0 1 0 0" type="capsule" conaffinity="8" />
                 <body name="right_shoulder_yaw" pos="0 0 -0.13">
-                  <inertial pos="-0.00109 0.00196 -0.04332" quat="0.999068 -0.0231613 0.00664952 0.035807" mass="2.1557" diaginertia="0.00407649 0.00399646 0.00199834" />
+                  <inertial pos="-0.00113 0.00195 -0.04341" quat="0.998903 -0.0225137 0.00843823 0.0401928" mass="2.1592" diaginertia="0.00410869 0.00403024 0.00200181" />
                   <joint name="right_shoulder_yaw" range="-1.5708 1.5708" armature="0.022" />
                   <geom name="right_shoulder_yaw_0" class="body" size="0.0487 0.0723" pos="-0.0004 -0.0002 -0.0474" quat="0 1 0 0" type="capsule" conaffinity="8" />
                   <body name="right_elbow" pos="0 0 -0.14">
-                    <inertial pos="-0.0005 -0.00182 -0.05469" quat="0.999945 -0.00864932 -0.0041764 -0.00425374" mass="1.0498" diaginertia="0.00282586 0.00278767 0.000543169" />
+                    <inertial pos="-0.0005 -0.00182 -0.05469" quat="0.00418371 0.00441058 0.999944 -0.00863813" mass="1.0498" diaginertia="0.00282585 0.00278768 0.000543195" />
                     <joint name="right_elbow" range="-2.0944 0" armature="0.18" axis="0 1 0" />
                     <geom name="right_elbow_0" class="body" size="0.0379 0.0876" pos="-0.0005 -0.0027 -0.0945" quat="0 1 0 0" type="capsule" conaffinity="12" />
                     <body name="right_wrist_yaw" pos="0 0 -0.14">
-                      <inertial pos="0.00024 0 -0.01521" quat="0.999999 0 0.00126915 0" mass="0.5691" diaginertia="0.00112031 0.0010767 0.000135394" />
+                      <inertial pos="0.00026 0 -0.01525" quat="3.85514e-06 0.000565994 2.43062e-07 1" mass="0.5693" diaginertia="0.0011293 0.00108598 0.000135585" />
                       <joint name="right_wrist_yaw" range="-1.5708 1.5708" armature="0.011" />
                       <geom name="right_wrist_yaw_0" class="body" size="0.0218 0.0671" pos="0.0006 0 -0.0315" quat="0 1 0 0" type="capsule" conaffinity="12" />
                       <body name="right_wrist_pitch" pos="0 0 -0.11">
-                        <inertial pos="0 0 0" quat="0.707107 0.707107 0 0" mass="0.011" diaginertia="5e-07 5e-07 2e-07" />
+                        <inertial pos="0 -0 0" quat="-0.5 0.499997 0.500004 0.499999" mass="0.0110" diaginertia="5.18399e-07 4.59499e-07 1.86342e-07" />
                         <joint name="right_wrist_pitch" range="-1.0472 1.0472" armature="0.0161" axis="0 1 0" />
                         <body name="right_wrist_side">
                           <inertial pos="-0.00087 0.001 -0.05104" quat="0.999269 -0.0159285 -0.0257374 0.023362" mass="0.5107" diaginertia="0.000606851 0.000430389 0.000254233" />
@@ -293,25 +293,25 @@
         </body>
       </body>
       <body name="left_hip_pitch" pos="0 0.092 0">
-        <inertial pos="-0.03846 -0.00368 0.00217" quat="0.613579 0.602455 0.272201 0.431827" mass="1.9449" diaginertia="0.00268672 0.00250735 0.00208623" />
+        <inertial pos="-0.03834 -0.00384 0.00217" quat="-0.602523 0.618953 0.418089 -0.281185" mass="1.9567" diaginertia="0.00271937 0.00253005 0.00210611" />
         <joint name="left_hip_pitch" range="-2.00713 0.436332" armature="0.29" axis="0 1 0" />
         <geom name="left_hip_pitch_0" class="body" size="0.0401 0.0466 0.0661" pos="-0.0535 0.0022 0.0019" type="box" conaffinity="12" />
         <body name="left_hip_roll">
-          <inertial pos="0.00775 0.00403 -0.03776" quat="0.853749 -0.00557243 0.0831446 0.513973" mass="2.1305" diaginertia="0.0048681 0.0047677 0.0016459" />
+          <inertial pos="0.00776 0.00411 -0.03783" quat="-0.518512 0.0837129 0.00513531 0.850947" mass="2.1242" diaginertia="0.00484793 0.00474473 0.00163903" />
           <joint name="left_hip_roll" range="-0.139626 0.523599" armature="0.18" axis="1 0 0" />
           <body name="left_hip_yaw" pos="0 0 -0.09">
-            <inertial pos="-0.00198 -0.00669 -0.10212" quat="0.673095 -0.0319465 0.0218114 0.738544" mass="4.3514" diaginertia="0.0226089 0.0212337 0.0078909" />
+            <inertial pos="-0.00196 -0.00668 -0.1022" quat="0.0322731 0.672693 0.738915 -0.0211473" mass="4.3565" diaginertia="0.022714 0.0213337 0.0079019" />
             <joint name="left_hip_yaw" range="-0.523599 0.436332" armature="0.022" />
             <geom name="left_hip_yaw_0" class="body" size="0.0783 0.1746" pos="-0.0048 -0.0003 -0.0839" quat="0 1 0 0" type="capsule" conaffinity="12" />
             <body name="left_knee" pos="0 0 -0.28">
-              <inertial pos="-0.0034 -0.00225 -0.14769" quat="0.751788 0.0105873 -0.0221076 0.658949" mass="4.7808" diaginertia="0.0365565 0.0359795 0.00431225" />
+              <inertial pos="-0.0034 -0.00224 -0.14767" quat="-0.658868 -0.0220892 -0.010559 0.75186" mass="4.7819" diaginertia="0.0365644 0.0359879 0.0043136" />
               <joint name="left_knee" range="0 2.0944" armature="0.38" axis="0 1 0" />
               <geom name="left_knee_0" class="body" size="0.0481 0.16265" pos="-0.004 -0.0009 -0.16975" quat="0 1 0 0" type="capsule" conaffinity="12" />
               <body name="left_ankle_pitch" pos="0 0 -0.37">
-                <inertial pos="-0.00019 0 0" quat="0.5 0.5 -0.5 0.5" mass="0.0505" diaginertia="3.9e-06 2.9e-06 2.6e-06" />
+                <inertial pos="-0.00019 -0 0" quat="0.500004 0.500002 -0.499999 0.499995" mass="0.0505" diaginertia="3.93563e-06 2.93779e-06 2.5565e-06" />
                 <joint name="left_ankle_pitch" range="-0.698132 0.610865" armature="0.18" axis="0 1 0" />
                 <body name="left_ankle_roll">
-                  <inertial pos="0.02482 0.00089 -0.05192" quat="0.495322 0.505034 0.584944 0.396784" mass="0.9365" diaginertia="0.00253702 0.00234041 0.000698067" />
+                  <inertial pos="0.02528 0.00087 -0.05262" quat="0.583652 0.398079 -0.491999 -0.508744" mass="0.9634" diaginertia="0.00257791 0.00236934 0.000711145" />
                   <joint name="left_ankle_roll" range="-0.349066 0.349066" armature="0.022" axis="1 0 0" />
                   <geom name="left_ankle_roll_0" class="foot" size="0.1165 0.0449 0.0371" pos="0.0505 -0.0017 -0.0529" type="box" conaffinity="12" />
                   <site name="left_sole" pos="0.0505 -0.0017 -0.09" rgba="0 0 0 0" />
@@ -323,25 +323,25 @@
         </body>
       </body>
       <body name="right_hip_pitch" pos="0 -0.092 0">
-        <inertial pos="-0.03846 0.00368 0.00217" quat="0.431085 0.272979 0.602425 0.613785" mass="1.9449" diaginertia="0.00268658 0.00250741 0.00208631" />
+        <inertial pos="-0.03834 0.00384 0.00217" quat="-0.281986 0.417318 0.619227 -0.602401" mass="1.9567" diaginertia="0.00271923 0.0025301 0.00210617" />
         <joint name="right_hip_pitch" range="-2.00713 0.436332" armature="0.29" axis="0 1 0" />
         <geom name="right_hip_pitch_0" class="body" size="0.0401 0.0466 0.0661" pos="-0.0535 -0.0022 0.0019" type="box" conaffinity="12" />
         <body name="right_hip_roll">
-          <inertial pos="0.00775 -0.00403 -0.03776" quat="0.514445 0.0831523 -0.00552845 0.853464" mass="2.1305" diaginertia="0.00486794 0.00476787 0.00164589" />
+          <inertial pos="0.00776 -0.00411 -0.03783" quat="-0.0837217 0.519054 0.850616 0.00508467" mass="2.1242" diaginertia="0.00484773 0.00474492 0.00163902" />
           <joint name="right_hip_roll" range="-0.523599 0.139626" armature="0.18" axis="1 0 0" />
           <body name="right_hip_yaw" pos="0 0 -0.09">
-            <inertial pos="-0.00198 0.00669 -0.10231" quat="0.738512 0.0215032 -0.0316609 0.673153" mass="4.3514" diaginertia="0.0225735 0.0212006 0.00789307" />
+            <inertial pos="-0.00196 0.00668 -0.10239" quat="0.0319893 -0.672753 0.738882 0.0208409" mass="4.3565" diaginertia="0.0226785 0.0213004 0.0079041" />
             <joint name="right_hip_yaw" range="-0.436332 0.523599" armature="0.022" />
             <geom name="right_hip_yaw_0" class="body" size="0.0783 0.1746" pos="-0.0048 0.0003 -0.0839" quat="0 1 0 0" type="capsule" conaffinity="12" />
             <body name="right_knee" pos="0 0 -0.28">
-              <inertial pos="-0.0034 0.00225 -0.14771" quat="0.659249 -0.0221752 0.0106212 0.751523" mass="4.7808" diaginertia="0.0365548 0.0359779 0.00431158" />
+              <inertial pos="-0.0034 0.00224 -0.14769" quat="0.751599 -0.0105928 -0.0221565 -0.659163" mass="4.7819" diaginertia="0.0365628 0.0359863 0.00431293" />
               <joint name="right_knee" range="0 2.0944" armature="0.38" axis="0 1 0" />
               <geom name="right_knee_0" class="body" size="0.0481 0.16265" pos="-0.0039 0.0009 -0.16975" quat="0 1 0 0" type="capsule" conaffinity="12" />
               <body name="right_ankle_pitch" pos="0 0 -0.37">
-                <inertial pos="-0.00019 0 0" quat="0.5 0.5 -0.5 0.5" mass="0.0505" diaginertia="3.9e-06 2.9e-06 2.6e-06" />
+                <inertial pos="-0.00019 -0 -0" quat="-0.5 0.500001 0.499998 0.500001" mass="0.0505" diaginertia="3.93563e-06 2.93779e-06 2.55649e-06" />
                 <joint name="right_ankle_pitch" range="-0.698132 0.610865" armature="0.18" axis="0 1 0" />
                 <body name="right_ankle_roll">
-                  <inertial pos="0.02482 -0.00089 -0.05192" quat="0.396802 0.584926 0.505028 0.495335" mass="0.9365" diaginertia="0.00253702 0.00234038 0.000698105" />
+                  <inertial pos="0.02528 -0.00087 -0.05262" quat="0.58365 -0.39808 -0.491999 0.508746" mass="0.9634" diaginertia="0.00257791 0.00236933 0.000711145" />
                   <joint name="right_ankle_roll" range="-0.349066 0.349066" armature="0.022" axis="1 0 0" />
                   <geom name="right_ankle_roll_0" class="foot" size="0.1165 0.0449 0.0371" pos="0.0505 0.0017 -0.0529" type="box" conaffinity="12" />
                   <site name="right_sole" pos="0.0505 0.0017 -0.09" rgba="0 0 0 0" />

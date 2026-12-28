@@ -1,0 +1,24 @@
+partdown 2
+part "비상 정지 버튼" {
+  material "PA66" (density: 0.00114 g/mm3)
+  color "#D3222A"
+  mass 55 g
+  bought
+  designation "Emergency stop push button, 22 mm hole, 32 mm head, 2 NC, twist release"
+  // 뒤로 들어가는 접점 두 개
+  sketch body_plan on xz(-56.41) { outline = circle(r: 10.8, center: [72, 1258]) }
+  body = extrude(body_plan, 34.00, down: true)
+  // 안쪽에서 조이는 너트
+  sketch nut_plan on xz(-81.41) { outline = circle(r: 14.5, center: [72, 1258]) }
+  nut = extrude(nut_plan, 4.30, down: true)
+  // 겉 테두리
+  sketch collar_plan on xz(-90.41) { outline = circle(r: 15.5, center: [72, 1258]) }
+  collar = extrude(collar_plan, 3.50, down: true)
+  sketch neck_plan on xz(-93.91) { outline = circle(r: 11, center: [72, 1258]) }
+  neck = extrude(neck_plan, 5.50, down: true)
+  // 누르면 멈추고 돌리면 풀리는 버튼
+  sketch head_plan on xz(-99.41) { outline = circle(r: 16, center: [72, 1258]) }
+  head = extrude(head_plan, 9.00, down: true)
+  dome = fillet(edges(head.end, head.sides), 3)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
+}

@@ -45,13 +45,19 @@ part "고관절 뒤 받침" {
   sketch ring_rear_plan on xz(-60) { outline = circle(r: 49.5, center: [92, 830]) }
   ring_rear = extrude(ring_rear_plan, 15.5)
   // 앞뒤 모터 판과 고리를 잇는 위쪽 살
-  sketch block_up_plan on xz(-60) { outline = polygon([[48.6, 846], [72, 860], [84, 879], [84, 886], [58, 886], [48.6, 878]]) }
+  // why: 고리와 직각으로 만나던 구석에서 응력이 항복을 넘어, 완만한 비탈로 이었습니다
+  sketch block_up_plan on xz(-60) { outline = polygon([[48.6, 846], [72, 860], [92, 862], [100, 873.4], [84, 886], [58, 886], [48.6, 878]]) }
   block_up = extrude(block_up_plan, 46.7)
   // 아래쪽 살
   sketch block_low_plan on xz(-46) { outline = polygon([[48.6, 818], [57, 806], [56, 795], [48.6, 795]]) }
   block_low = extrude(block_low_plan, 52)
+  // why: 통과 만나는 날카로운 틈을 메워 힘이 한 점에 몰리지 않게 했습니다
+  sketch block_low_c_plan on xz(-46) { outline = polygon([[50, 806], [57.5, 806], [62, 797.8], [58.5, 792.5], [50, 792.5]]) }
+  block_low_c = extrude(block_low_c_plan, 37)
   sketch block_low_b_plan on xz(-60) { outline = polygon([[48.6, 818], [60, 800], [66, 786], [48.6, 786]]) }
   block_low_b = extrude(block_low_b_plan, 15.5)
+  // why: 아래쪽 살과 통이 만나는 날카로운 구석을 둥글립니다
+  round_low = fillet(edges(block_low, drum, concave), 1.5)
   sketch plate_big_plan on yz(48.6) { outline = circle(r: 46, center: [0, 830]) & rect(66, 100, center: [11, 830]) }
   plate_big = extrude(plate_big_plan, 5.4)
   // 골반에 붙은 모터 앞 고리를 비켜 갑니다
@@ -63,6 +69,8 @@ part "고관절 뒤 받침" {
   cable_b = cut(cable_b_plan, depth: 46.7)
   sketch rim_bore_plan on xz(-13.3) { outline = circle(r: 42.05, center: [92, 830]) }
   rim_bore = cut(rim_bore_plan, depth: 71.7)
+  // why: 전선 홈이 앞판에 부딪혀 끝나는 구석을 둥글립니다
+  round_slot = fillet(edges(near: [84.4, 13.3, 873.6]) + edges(near: [99.6, 13.3, 873.6]), 1.2)
   // 좌우 모터는 뒤에서 넣어 이 턱에 닿게 합니다
   sketch motor_bore_plan on xz(-22.4) { outline = circle(r: 42.3, center: [92, 830]) }
   motor_bore = cut(motor_bore_plan, depth: 62.6)

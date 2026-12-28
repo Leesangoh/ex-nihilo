@@ -1,0 +1,35 @@
+partdown 2
+part "메인 컴퓨터" {
+  material "6061-T6"
+  color "#2F8F5B"
+  // rough: 모듈 100 x 87 mm는 제조사 치수이고, 받침 기판과 방열판을 더한 두께 26 mm는 어림입니다
+  mass 650 g
+  bought
+  designation "Jetson T5000 module 100 x 87 mm on a custom carrier with heat plate"
+  // 받침 기판
+  sketch carrier_plan on xy(1246.8) { outline = rect(100.00, 5.70, center: [0.00, 48.15], corner: 2) }
+  carrier = extrude(carrier_plan, 87.20)
+  // 컴퓨터 모듈
+  sketch module_plan on xy(1246.8) { outline = rect(100.00, 12.00, center: [0.00, 57.00], corner: 2) }
+  module = extrude(module_plan, 87.20)
+  // 방열판
+  sketch plate_plan on xy(1249) { outline = rect(96.00, 4.00, center: [0.00, 65.00], corner: 1.5) }
+  plate = extrude(plate_plan, 83.00)
+  sketch fin_0_plan on xy(1252) { outline = rect(3.00, 4.30, center: [-44.50, 69.15]) }
+  fin_0 = extrude(fin_0_plan, 77.00)
+  sketch fin_1_plan on xy(1252) { outline = rect(3.00, 4.30, center: [-32.50, 69.15]) }
+  fin_1 = extrude(fin_1_plan, 77.00)
+  sketch fin_2_plan on xy(1252) { outline = rect(3.00, 4.30, center: [-20.50, 69.15]) }
+  fin_2 = extrude(fin_2_plan, 77.00)
+  sketch fin_3_plan on xy(1252) { outline = rect(3.00, 4.30, center: [-8.50, 69.15]) }
+  fin_3 = extrude(fin_3_plan, 77.00)
+  sketch fin_4_plan on xy(1252) { outline = rect(3.00, 4.30, center: [3.50, 69.15]) }
+  fin_4 = extrude(fin_4_plan, 77.00)
+  sketch fin_5_plan on xy(1252) { outline = rect(3.00, 4.30, center: [15.50, 69.15]) }
+  fin_5 = extrude(fin_5_plan, 77.00)
+  sketch fin_6_plan on xy(1252) { outline = rect(3.00, 4.30, center: [27.50, 69.15]) }
+  fin_6 = extrude(fin_6_plan, 77.00)
+  sketch fin_7_plan on xy(1252) { outline = rect(3.00, 4.30, center: [39.50, 69.15]) }
+  fin_7 = extrude(fin_7_plan, 77.00)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
+}

@@ -1,0 +1,25 @@
+partdown 2
+part "전원 상자" {
+  material "6061-T6"
+  color "#D9601F"
+  // rough: 안쪽 회로는 아직 없습니다. 자리와 무게만 잡았습니다
+  mass 900 g
+  bought
+  designation "Power box 86 x 71 x 52 mm: contactor, precharge, 5 limb fuses, 24 V 10 A supply (to be designed)"
+  // 차단기, 돌입 전류 막는 회로, 팔다리별 퓨즈, 24 V 전원이 들어가는 상자
+  sketch box_plan on xy(1260.5) { outline = rect(86.00, 71.00, center: [0.00, 7.50], corner: 3) }
+  box = extrude(box_plan, 52.50)
+  // 배터리 단자가 꽂히는 자리
+  sketch socket_plan on xy(1291) { outline = rect(22.00, 6.00, center: [0.00, -30.00], corner: 2) }
+  socket = extrude(socket_plan, 18.00)
+  // 열을 내보내는 홈
+  sketch fin_0_plan on xy(1273) { outline = rect(78.00, 1.80, center: [0.00, -27.10]) }
+  fin_0 = cut(fin_0_plan, depth: 3.00)
+  // 열을 내보내는 홈
+  sketch fin_1_plan on xy(1280) { outline = rect(78.00, 1.80, center: [0.00, -27.10]) }
+  fin_1 = cut(fin_1_plan, depth: 3.00)
+  // 열을 내보내는 홈
+  sketch fin_2_plan on xy(1287) { outline = rect(78.00, 1.80, center: [0.00, -27.10]) }
+  fin_2 = cut(fin_2_plan, depth: 3.00)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
+}

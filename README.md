@@ -5,7 +5,7 @@
 <p align="center"><img src="docs/img/hero.webp" width="100%" alt="Rows of our humanoid at kitchen counters, closing a dishwasher and handling bowls, all rendered"></p>
 
 <p align="center">
-<b>8</b> motor designs &nbsp;|&nbsp; <b>62</b> motors in one body &nbsp;|&nbsp; <b>16</b> of them inside each hand &nbsp;|&nbsp; <b>1.60 m, 69.5 kg</b> &nbsp;|&nbsp; <b>30</b> strength tests &nbsp;|&nbsp; CAD, training code, trained networks and films, all <b>MIT</b>
+<b>8</b> motor designs &nbsp;|&nbsp; <b>62</b> motors in one body &nbsp;|&nbsp; <b>16</b> of them inside each hand &nbsp;|&nbsp; <b>1.60 m, 71.2 kg</b> &nbsp;|&nbsp; <b>30</b> strength tests &nbsp;|&nbsp; CAD, training code, trained networks and films, all <b>MIT</b>
 </p>
 
 <p align="center">
@@ -73,7 +73,7 @@ No tendons, and no motors hidden in the forearm. All 16 motors sit in the palm a
 
 ## 4. Put together
 
-1,063 parts. Motors and bones first, then the covers.
+More than 1,100 parts. Motors and bones first, then the covers.
 
 <p align="center"><img src="docs/img/robot_build.webp" width="62%" alt="The robot assembles itself from its parts"></p>
 
@@ -83,7 +83,7 @@ No tendons, and no motors hidden in the forearm. All 16 motors sit in the palm a
 
 <img src="docs/img/stress.webp" width="100%" alt="Six metal parts bending under load, coloured by stress">
 
-Red means 60 % of the yield strength or more. The bending is drawn much larger than it is. All 30 meet their targets by calculation, the closest one with 1.31 against 1.3. 18 of them were run before the last changes to the robot and should be run again. The factors leave out sharp inner corners and bolt rims, and that matters: see [what is not true yet](#what-is-not-true-yet).
+Red means 60 % of the yield strength or more. The bending is drawn much larger than it is. All 30 meet their targets by calculation, the closest one with 1.31 against 1.3. The factors leave out sharp inner corners and bolt rims, and that matters. All results: [docs/strength.md](docs/strength.md).
 
 ## 6. It learns to work
 
@@ -96,15 +96,15 @@ Two networks run together in MuJoCo. Nothing holds the robot or the dishes from 
 
 | Whole robot, random errors in place, weight, friction and sensors | motions used in training | motions never seen |
 |---|---|---|
-| Cup into the upper rack | 696 / 700 (99 %) | 211 / 212 (99 %) |
-| Plate into the lower rack | 497 / 524 (95 %) | 449 / 483 (93 %) |
+| Cup into the upper rack | 694 / 700 (99 %) | 212 / 212 (100 %) |
+| Plate into the lower rack | 500 / 524 (95 %) | 151 / 161 (94 %) |
 | Robot fell | 0 | 1, in a plate trial |
 
 1. A planner makes about a thousand reference motions with inverse kinematics and keeps those that work when played back with nothing disturbed.
 2. The balance network is frozen. Arm and hand learn small corrections to the plan while the whole robot stands on its own feet and sways.
 3. Weight, friction, places, sensor errors and delays change from robot to robot.
 
-With the plan alone, the plate job works 16 of 524 times. Learning with the whole body in the loop took the cup job from 603 to 696 of 700. One GPU, about 2 hours per job.
+With the plan alone, the plate job works 16 of 524 times. Learning with the whole body in the loop took the cup job from 603 to 696 of 700, on the version that it was trained on. One GPU, about 2 hours per job.
 
 ```bash
 cd training && bash setup.sh && . ./env.sh
@@ -144,15 +144,16 @@ The robot, its motors, the code and this page were made in conversation with Cla
 - Plate motions that bend the wrist to within 6 degrees of its limit were left out. The trained robot failed twice as often there.
 - Once the plate stands, a fixed rule takes over the arm: the learned correction is held and fades out over a second. Left alone, the network pulled the hand away at 2 m/s, because it was never rewarded for a calm hand afterwards.
 - Nothing was built or measured. Masses, torques, heat and strength are calculated.
-- The strength factors leave out sharp inner corners and the rims of bolts. In the waist cross, stress along three sharp corners is above the yield strength. They need a radius before anyone makes this part. See point 13 in [docs/review_followup.md](docs/review_followup.md).
-- Built today, it would not run. Battery, computer, wiring and circuits are not designed. The way there: [docs/buildable_plan.md](docs/buildable_plan.md).
+- The strength factors leave out sharp inner corners and the rims of bolts. In 16 of the 30 tests, small spots at such corners are above the yield strength. They need a radius before anyone makes the parts.
+- Built today, it would not run. Battery and computer have a place in the chest, but circuits, wiring, fuses and brakes are not designed. The way there: [docs/buildable_plan.md](docs/buildable_plan.md).
+- A check of the new chest found six faults, among them battery cells that sit too close, no ventilation, and a stop button within reach of the arms. They are being changed. See points 19 to 24 in [docs/review_followup.md](docs/review_followup.md).
 - There are no circuits. The motors have room for a drive board and a list of what it must do, but no chip is chosen and no board is laid out. What is needed: [docs/electronics.md](docs/electronics.md).
 - The thumb pad meets the pads of the index and middle finger. It only brushes the side of the ring finger and misses the little finger by about 4 cm.
 - The robot knows where cup and plate are, within about 1.5 cm. There is no camera in the loop.
 - The rack and the door are already open, the dishes are clean and dry, and the plate stand is on the robot's right.
 - Fingers sink up to about 4 mm into cup and plate at the tightest moments. Real pads are softer than steel but this is still a simplification.
 - The hand does not collide with the legs in the physics. Checked afterwards in 63 plate trials: the hand stayed clear, the plate brushed the hip in 4.
-- The controllers were trained on version 1f2e of the design. Version 16c1 in `hardware/` is 0.1 kg heavier after the safety fixes, with the same joints.
+- The controllers were trained on an earlier version that is 2 kg lighter. The scores above are for the present weight, without new training. The moving pictures and films show the robot before the chest was opened up.
 - In the film, 50 kitchens are simulated and shown eight times. Dishes that nobody touches are scenery.
 
 ## Licence

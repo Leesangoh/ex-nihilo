@@ -23,6 +23,9 @@ part "골반" {
   // 전선 턱이 지나가는 홈
   sketch cable_1_plan on yz(46.8) { outline = polygon([[-7.6, 830], [7.6, 830], [7.6, 893.1], [-7.6, 893.1]]) }
   cable_1 = cut(cable_1_plan, depth: 93.6)
+  // 기울기 센서를 잡는 M2.5 나사 구멍
+  sketch sensor_taps_plan on xz(39.5) { outline = repeat(circle(r: 1.05), at: [[11.5, 900], [-11.5, 900]]) }
+  sensor_taps = cut(sensor_taps_plan, depth: 5.5)
   frame left_hip = place(origin: [92, 0, 830], z: [1, 0, 0], x: [0, -1, 0])
   frame left_motor = place(origin: [23.6, 0, 830], z: [1, 0, 0], x: [0, -1, 0])
   frame right_hip = place(origin: [-92, 0, 830], z: [1, 0, 0], x: [0, -1, 0])

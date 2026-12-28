@@ -1,26 +1,26 @@
 {
  "what": "humanoid links and joints from the drawn CAD",
  "all_figures": "calculated estimates, nothing measured",
- "cad_version": "1798319110-16c1",
+ "cad_version": "1798478518-f01f",
  "hand_version": "1798107871-afd2",
  "units": "m, kg, kg m2, rad unless the key says deg, Nm",
  "frame": "x forward, y left, z up. Origin on the floor under the pelvis at zero pose",
  "links": [
   {
    "name": "pelvis",
-   "mass": 5.3642,
+   "mass": 5.3782,
    "com": [
-    -0.00076,
+    -0.00065,
     3e-05,
-    0.01974
+    0.01987
    ],
    "inertia_about_com": {
-    "xx": 0.0156087,
-    "yy": 0.0164173,
-    "zz": 0.0094276,
-    "xy": -0.0,
-    "xz": 4e-05,
-    "yz": -1.2e-05
+    "xx": 0.0156464,
+    "yy": 0.016482,
+    "zz": 0.0094574,
+    "xy": 0.0,
+    "xz": 1.16e-05,
+    "yz": -1.19e-05
    },
    "frame_origin_at_zero": [
     0.0,
@@ -66,19 +66,19 @@
   },
   {
    "name": "waist_yaw",
-   "mass": 2.297,
+   "mass": 2.2935,
    "com": [
-    -0.00237,
-    -0.00279,
-    0.05635
+    -0.00248,
+    -0.00282,
+    0.05633
    ],
    "inertia_about_com": {
-    "xx": 0.0040268,
-    "yy": 0.0036539,
-    "zz": 0.0031704,
-    "xy": -7.7e-05,
-    "xz": 4.13e-05,
-    "yz": 8.66e-05
+    "xx": 0.0040231,
+    "yy": 0.0036523,
+    "zz": 0.003165,
+    "xy": -7.97e-05,
+    "xz": 4.22e-05,
+    "yz": 8.76e-05
    },
    "frame_origin_at_zero": [
     0.0,
@@ -109,19 +109,19 @@
   },
   {
    "name": "waist_roll",
-   "mass": 0.8492,
+   "mass": 1.1445,
    "com": [
-    0.0239,
-    0.01286,
-    0.00121
+    0.02624,
+    0.01317,
+    0.00132
    ],
    "inertia_about_com": {
-    "xx": 0.0010817,
-    "yy": 0.0006293,
-    "zz": 0.0014177,
-    "xy": 0.0002047,
-    "xz": 5.89e-05,
-    "yz": -3.9e-05
+    "xx": 0.0014611,
+    "yy": 0.0009432,
+    "zz": 0.0019626,
+    "xy": 0.0003072,
+    "xz": 8.66e-05,
+    "yz": -5.39e-05
    },
    "frame_origin_at_zero": [
     0.0,
@@ -138,19 +138,19 @@
   },
   {
    "name": "waist_pitch",
-   "mass": 13.9938,
+   "mass": 15.3517,
    "com": [
-    0.00226,
-    0.0042,
-    0.2309
+    -0.00332,
+    0.00523,
+    0.23646
    ],
    "inertia_about_com": {
-    "xx": 0.1775695,
-    "yy": 0.1316278,
-    "zz": 0.1002166,
-    "xy": 0.0005978,
-    "xz": -0.0008001,
-    "yz": 0.0059135
+    "xx": 0.1756221,
+    "yy": 0.1351506,
+    "zz": 0.093033,
+    "xy": 0.0001875,
+    "xz": 4.03e-05,
+    "yz": 0.0084584
    },
    "frame_origin_at_zero": [
     0.0,
@@ -270,19 +270,19 @@
   },
   {
    "name": "left_hip_pitch",
-   "mass": 1.9488,
+   "mass": 1.9567,
    "com": [
-    -0.03837,
-    -0.00377,
+    -0.03834,
+    -0.00384,
     0.00217
    ],
    "inertia_about_com": {
-    "xx": 0.0022498,
-    "yy": 0.0025425,
-    "zz": 0.002523,
-    "xy": 0.0002628,
-    "xz": -2.89e-05,
-    "yz": 5.5e-05
+    "xx": 0.0022683,
+    "yy": 0.0025583,
+    "zz": 0.002529,
+    "xy": 0.0002643,
+    "xz": -2.73e-05,
+    "yz": 5.03e-05
    },
    "frame_origin_at_zero": [
     0.0,
@@ -1705,19 +1705,19 @@
   },
   {
    "name": "right_hip_pitch",
-   "mass": 1.9488,
+   "mass": 1.9567,
    "com": [
-    -0.03837,
-    0.00377,
+    -0.03834,
+    0.00384,
     0.00217
    ],
    "inertia_about_com": {
-    "xx": 0.0022498,
-    "yy": 0.0025425,
-    "zz": 0.0025229,
-    "xy": -0.0002628,
-    "xz": -2.89e-05,
-    "yz": -5.45e-05
+    "xx": 0.0022683,
+    "yy": 0.0025583,
+    "zz": 0.0025289,
+    "xy": -0.0002643,
+    "xz": -2.73e-05,
+    "yz": -4.98e-05
    },
    "frame_origin_at_zero": [
     0.0,
@@ -6210,6 +6210,6 @@
    "why": "the range the wrist drive and the hand were checked in; no contact inside it"
   }
  ],
- "total_mass": 69.527,
+ "total_mass": 71.207,
  "mass_note": "The big knit covered shells (torso, thigh, shin, upper arm, forearm, head, cloth and rubber fills) are drawn as solids but counted with an assumed hollow weight; as drawn solids they would weigh far more. The load carrying parts of hips, shoulders, waist, ankles and the turning part of the forearm with the wrist drive are counted as drawn."
 }

@@ -33,4 +33,7 @@ part "사타구니 천" {
   // 다리 회전 통 자리
   sketch tube_room_plan on xy(787) { outline = circle(r: 43.6, center: [92, 0]) }
   tube_room = cut(tube_room_plan, depth: 37)
+  // 고관절 뒤 받침의 아래쪽 살이 지나는 자리
+  sketch block_room_plan on xz(-8.4) { outline = polygon([[50, 807], [58, 807], [70, 798], [70, 780], [50, 780]]) }
+  block_room = cut(block_room_plan, depth: 20)
 }

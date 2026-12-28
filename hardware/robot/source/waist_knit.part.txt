@@ -24,13 +24,13 @@ part "배 천" {
   sketch collar_room_plan on xy(936) { outline = circle(r: 77.6, center: [0, 0]) }
   collar_room = cut(collar_room_plan, depth: 16)
   // 가슴에서 내려온 귀가 앞뒤로 도는 자리
-  sketch ear_l_plan on yz(72.6) { outline = polygon([[0, 992], [-94.56, 1065.88], [-68.83, 1090.3], [-31.06, 1107.91], [10.46, 1111.54], [50.71, 1100.76], [91.93, 1069.13]]) }
-  ear_l = cut(ear_l_plan, depth: 10.2)
-  sketch ear_end_l_plan on yz(72.6) { outline = circle(r: 14, center: [0, 992]) }
-  ear_end_l = cut(ear_end_l_plan, depth: 10.2)
-  sketch ear_r_plan on yz(-62.4) { outline = polygon([[0, 992], [-94.56, 1065.88], [-68.83, 1090.3], [-31.06, 1107.91], [10.46, 1111.54], [50.71, 1100.76], [91.93, 1069.13]]) }
+  sketch ear_l_plan on yz(76.2) { outline = offset(polygon([[0, 992], [-94.56, 1065.88], [-68.83, 1090.3], [-31.06, 1107.91], [10.46, 1111.54], [50.71, 1100.76], [91.93, 1069.13]]), 7) & rect(96, 200, center: [0, 1050]) }
+  ear_l = cut(ear_l_plan, depth: 14.6)
+  sketch ear_end_l_plan on yz(76.2) { outline = circle(r: 20.5, center: [0, 992]) }
+  ear_end_l = cut(ear_end_l_plan, depth: 16.8)
+  sketch ear_r_plan on yz(-62.4) { outline = offset(polygon([[0, 992], [-94.56, 1065.88], [-68.83, 1090.3], [-31.06, 1107.91], [10.46, 1111.54], [50.71, 1100.76], [91.93, 1069.13]]), 3.5) & rect(96, 200, center: [0, 1050]) }
   ear_r = cut(ear_r_plan, depth: 10.2)
-  sketch ear_end_r_plan on yz(-62.4) { outline = circle(r: 14, center: [0, 992]) }
+  sketch ear_end_r_plan on yz(-62.4) { outline = circle(r: 16.5, center: [0, 992]) }
   ear_end_r = cut(ear_end_r_plan, depth: 10.2)
   frame waist = place(origin: [0, 0, 930], z: [0, 0, 1], x: [0, -1, 0])
   // 허리 연결봉이 지나는 틈. 겉천은 3 mm 남깁니다
@@ -41,8 +41,8 @@ part "배 천" {
   sketch rod_way_c_plan on yz(77) { outline = rect(134, 34, center: [-7, 1055]) }
   rod_way_c = cut(rod_way_c_plan, depth: 44)
   // 십자축 앞쪽이 좌우로 도는 자리
-  sketch bar_way_plan on xz(55) { outline = rect(60, 82, center: [26, 992]) }
-  bar_way = cut(bar_way_plan, depth: 19)
+  sketch bar_way_plan on xz(57) { outline = rect(118, 82, center: [0, 992]) }
+  bar_way = cut(bar_way_plan, depth: 21)
   // 허리를 숙일 때 굽힘 모터가 지나는 자리
   sketch motor_way_plan on yz(46) { outline = (circle(r: 120, center: [0, 992]) - circle(r: 76, center: [0, 992])) & rect(260, 100, center: [0, 1086.5]) }
   motor_way = cut(motor_way_plan, depth: 50)
