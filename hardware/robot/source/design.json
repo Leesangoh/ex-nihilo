@@ -1,4 +1,4 @@
 {"v":1,"createdOnFiles":{"v":1,"at":"2026-12-24T07:10:00Z"},"title":"1.6m 휴머노이드","units":"engineering","couldInjure":true,"risks":["injury"],"suggest":[
  {"title":"Try it","about":"싱크대에서 접시 옮기기"},
  {"title":"Simulate walking","about":"평지를 걸을 때 무릎 토크"},
- {"title":"Estimate heat","about":"Estimate 서 있을 때 모터 온도"}]}
+ {"title":"Estimate heat","about":"Estimate 서 있을 때 모터 온도"}],"safetyCheck":{"risks":["injury"],"outcome":"done","at":"2026-12-28T19:25:00.027Z"}}

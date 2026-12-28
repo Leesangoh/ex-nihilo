@@ -1,12 +1,11 @@
 partdown 2
 part "가슴판" {
-  // why: 안쪽에 뜨거운 모터가 있어 난연 UL94 V-0 등급으로 만듭니다
-  material "PA12"
+  // why: 안쪽에 뜨거운 모터가 있어 난연 UL94 V-0 등급 이름을 적었습니다. 이 등급은 두께 1.5 mm부터 인정됩니다
+  material "Bayblend FR3010 PC-ABS, UL94 V-0" (density: 0.00118 g/mm3, modulus: 2700 MPa, yield: 60 MPa)
   color "#F0ECE5"
   mass 110 g
   made by injection_mold then coat
-  or made by print(process: "SLS"), material "PA12"
-  or made by print, material "ABS"
+  or made by print, material "PolyMax PC-FR, UL94 V-0" (density: 0.0012 g/mm3, modulus: 2634 MPa, yield: 46 MPa)
   // 얇은 흰 판의 겉면
   let plate_s = [1374, 1366, 1357, 1349, 1341, 1332, 1318, 1300, 1280, 1261, 1244, 1226, 1204, 1172, 1135, 1100, 1070]
   let plate_w = [54.57, 66.58, 89, 117.23, 145.99, 167.08, 179.36, 182.85, 181.48, 173, 160.45, 147.5, 136.5, 126, 117, 109.81, 104.76]

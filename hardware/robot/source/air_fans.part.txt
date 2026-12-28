@@ -1,0 +1,13 @@
+partdown 2
+part "바람개비 두 개" {
+  material "PBT, UL94 V-0" (density: 0.0014 g/mm3)
+  color "#23262A"
+  mass 60 g
+  bought
+  designation "2 x DC fan 50 x 50 x 15 mm, 24 V, 12 CFM free flow, 6 mmH2O each, ball bearing, tacho (flow and pressure assumed, to be chosen)"
+  sketch frame_0_plan on xz(-71.8) { outline = rect(49, 49, center: [-24.6, 1287], corner: 3) - circle(r: 23.2, center: [-24.6, 1287]) + circle(r: 12, center: [-24.6, 1287]) + rect(47.5, 2.5, center: [-24.6, 1287]) + rect(2.5, 47.5, center: [-24.6, 1287]) }
+  frame_0 = extrude(frame_0_plan, 15, down: true)
+  sketch frame_1_plan on xz(-71.8) { outline = rect(49, 49, center: [24.6, 1287], corner: 3) - circle(r: 23.2, center: [24.6, 1287]) + circle(r: 12, center: [24.6, 1287]) + rect(47.5, 2.5, center: [24.6, 1287]) + rect(2.5, 47.5, center: [24.6, 1287]) }
+  frame_1 = extrude(frame_1_plan, 15, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
+}

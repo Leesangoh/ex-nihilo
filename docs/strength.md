@@ -12,8 +12,8 @@ Calculated on the drawn parts, nothing measured. The factor is yield strength di
 | `ankle_post_pitch` | 1.5 | 2.14 | 34 of 32,588 | 1.82 |
 | `ankle_post_roll` | 1.5 | 2.35 | 20 of 42,498 | 1.07 |
 | `arm_plate_158` | 1.3 | 4.76 | 0 of 52,084 | 0.14 |
-| `chest_arm_158` | 1.5 | 5.09 | 0 of 208,143 | 0.79 |
-| `chest_waist_516` | 1.5 | 1.63 | 7 of 196,042 | 1.94 |
+| `chest_arm_158` | 1.5 | 4.55 | 0 of 208,114 | 0.75 |
+| `chest_waist_516` | 1.5 | 1.62 | 8 of 197,094 | 1.92 |
 | `elbow_crank_158` | 1.3 | 1.69 | 0 of 40,207 | 0.67 |
 | `elbow_lever_158` | 1.3 | 1.31 | 17 of 39,298 | 1.23 |
 | `elbow_rod_158` | 1.3 | 1.39 | 2 of 6,296 | 1.01 |
@@ -28,15 +28,19 @@ Calculated on the drawn parts, nothing measured. The factor is yield strength di
 | `knee_rod_300` | 1.3 | 1.41 | 0 of 6,252 | 0.91 |
 | `shoulder_ball_158` | 1.3 | 2.68 | 0 of 79,014 | 0.52 |
 | `waist_crank_516` | 1.3 | 1.49 | 7 of 27,810 | 1.09 |
-| `waist_crank_stop` | 1.3 | 3.66 | 23 of 21,309 | 2.36 |
+| `waist_crank_stop` | 1.3 | 3.49 | 24 of 21,309 | 2.48 |
 | `waist_cross_516` | 1.3 | 1.41 | 0 of 81,374 | 0.79 |
 | `waist_rod_516` | 1.5 | 2.06 | 0 of 5,711 | 0.43 |
 | `wr_carrier_max` | 1.5 | 1.77 | 8 of 72,082 | 1.73 |
-| `wr_piston_low` | 1.5 | 7.20 | 0 of 11,551 | 0.13 |
+| `wr_piston_low` | 1.5 | 73.37 | 0 of 11,551 | 0.01 |
 | `wr_rod_pull` | 1.5 | 3.07 | 0 of 36,224 | 0.27 |
 
 All 30 reach their target. 14 have no point above yield. In the other 16, small spots at sharp corners are above it, most of all in `ank_link_p_158`, `ank_rod_p_7000`, `hip_link_pitch`, `ankle_post_pitch` and `hip_link_roll`. Under a single load such a spot yields a little and passes the load on. Under many thousand steps it is where a crack starts. These corners need a radius before anyone makes the parts.
 
-The two chest tests are rough, because the part has very fine detail. Fatigue, falls and impact are in none of these numbers.
+The chest and lifting tests are rough, because the part has very fine detail. `wr_piston_low` gave 7.2 in one run and 73 in the next with the same load of 110 N. We do not know why. Both are far above the target.
+
+Two more tests are in `hardware/robot/source`: one lifting eye carries the whole robot at 30 degrees with a factor of 5.99 (target 5), and the bar that holds the battery at 50 g forward has 2.58 (target 1.5).
+
+Fatigue, falls and impact are in none of these numbers.
 
 Table made with `media/strength_table.py`.

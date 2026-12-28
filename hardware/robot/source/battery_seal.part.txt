@@ -1,0 +1,10 @@
+partdown 2
+part "배터리 가스 통로 고무" {
+  material "silicone sponge, UL94 V-0" (density: 0.0005 g/mm3)
+  color "#33363A"
+  bought
+  designation "Silicone sponge gasket 3 mm, UL94 V-0, pressed to 2.6 mm"
+  sketch ring_plan on xz(-74.9) { outline = rect(50, 26, center: [0, 1219.5], corner: 6) - rect(42, 18, center: [0, 1219.5], corner: 5) }
+  ring = extrude(ring_plan, 2.6, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
+}

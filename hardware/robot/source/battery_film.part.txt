@@ -1,0 +1,10 @@
+partdown 2
+part "배터리 가스 막" {
+  material "PTFE membrane" (density: 0.0022 g/mm3)
+  color "#F2F2F2"
+  bought
+  designation "Breathing burst membrane 40 x 16 mm, opens near 10 kPa (assumed, to be chosen)"
+  sketch film_plan on xz(-73.3) { outline = rect(39.6, 15.6, center: [0, 1219.5], corner: 4.8) }
+  film = extrude(film_plan, 0.30, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
+}

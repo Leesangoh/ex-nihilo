@@ -1,0 +1,25 @@
+partdown 2
+part "바람길 틀" {
+  material "Bayblend FR3010 PC-ABS, UL94 V-0" (density: 0.00118 g/mm3, modulus: 2700 MPa, yield: 60 MPa)
+  color "#4A4E54"
+  made by injection_mold
+  or made by print, material "PolyMax PC-FR, UL94 V-0" (density: 0.0012 g/mm3, modulus: 2634 MPa, yield: 46 MPa)
+  // 방열판 둘레를 막아 더운 바람이 가슴 속이나 배터리로 새지 않게 합니다. 뚜껑과 닿는 가장자리에 스펀지를 붙입니다
+  sketch side_la_plan on yz(48.7) { outline = polygon([[63.20, 1246.60], [90.85, 1246.60], [91.56, 1256.00], [91.95, 1261.90], [63.20, 1261.90]]) }
+  side_la = extrude(side_la_plan, 1.7)
+  sketch side_lb_plan on yz(48.7) { outline = polygon([[63.20, 1312.10], [86.78, 1312.10], [85.42, 1318.00], [83.54, 1324.00], [81.41, 1330.00], [78.32, 1336.00], [63.20, 1336.00]]) }
+  side_lb = extrude(side_lb_plan, 1.7)
+  sketch side_lc_plan on xy(1261.5) { outline = rect(1.70, 8.30, center: [49.55, 67.35]) }
+  side_lc = extrude(side_lc_plan, 51.00)
+  sketch side_ra_plan on yz(-50.4) { outline = polygon([[63.20, 1246.60], [90.85, 1246.60], [91.56, 1256.00], [91.95, 1261.90], [63.20, 1261.90]]) }
+  side_ra = extrude(side_ra_plan, 1.7)
+  sketch side_rb_plan on yz(-50.4) { outline = polygon([[63.20, 1312.10], [86.78, 1312.10], [85.42, 1318.00], [83.54, 1324.00], [81.41, 1330.00], [78.32, 1336.00], [63.20, 1336.00]]) }
+  side_rb = extrude(side_rb_plan, 1.7)
+  sketch side_rc_plan on xy(1261.5) { outline = rect(1.70, 8.30, center: [-49.55, 67.35]) }
+  side_rc = extrude(side_rc_plan, 51.00)
+  sketch low_plan on xy(1246.6) { outline = polygon([[-50.40, 63.20], [-50.40, 90.85], [-40.00, 91.65], [-25.00, 92.66], [0.00, 93.21], [25.00, 92.66], [40.00, 91.65], [50.40, 90.85], [50.40, 63.20]]) }
+  low = extrude(low_plan, 1.6)
+  sketch top_plan on xy(1334.4) { outline = polygon([[-50.40, 63.20], [-50.40, 78.32], [-40.00, 79.41], [-25.00, 80.52], [0.00, 81.22], [25.00, 80.52], [40.00, 79.41], [50.40, 78.32], [50.40, 63.20]]) }
+  top = extrude(top_plan, 1.6)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
+}

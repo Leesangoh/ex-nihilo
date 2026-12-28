@@ -1,49 +1,33 @@
 partdown 2
 part "배터리 통" {
-  // why: 안에서 불이 나도 스스로 꺼지는 UL94 V-0 등급 재료를 씁니다
-  material "PC-ABS FR" (density: 0.00118 g/mm3, modulus: 2600 MPa, yield: 60 MPa)
+  material "Bayblend FR3010 PC-ABS, UL94 V-0" (density: 0.00118 g/mm3, modulus: 2700 MPa, yield: 60 MPa)
   color "#D98A1F"
+  // why: 안에서 불이 나도 스스로 꺼지는 등급이고, 벽 1.5 mm는 이 등급이 인정된 두께입니다
   made by injection_mold then "ultrasonic weld"
-  or made by print(process: "SLS"), material "PA12"
-  // 앞뚜껑을 열고 앞으로 빼내는 통. 셀 39개와 보호 회로가 들어갑니다. 벽 1.5 mm
-  sketch body_0_plan on xy(1195.5) { outline = rect(75.20, 136.70, center: [0.00, -2.95]) }
-  body_0 = extrude(body_0_plan, 25.50)
-  sketch body_1_plan on xy(1195.5) { outline = rect(215.20, 114.50, center: [0.00, 5.35]) }
-  body_1 = extrude(body_1_plan, 25.50)
-  sketch body_2_plan on xy(1219.3) { outline = rect(75.20, 159.30, center: [0.00, 8.35]) }
-  body_2 = extrude(body_2_plan, 23.70)
-  sketch body_3_plan on xy(1219.3) { outline = rect(215.20, 136.80, center: [0.00, 1.40]) }
-  body_3 = extrude(body_3_plan, 23.70)
-  sketch body_4_plan on xy(1195.5) { outline = rect(104.00, 23.00, center: [0.00, -71.50]) }
-  body_4 = extrude(body_4_plan, 47.50)
-  sketch body_5_plan on xy(1240) { outline = rect(144.40, 25.00, center: [0.00, -52.70]) }
-  body_5 = extrude(body_5_plan, 25.20)
-  sketch body_6_plan on xy(1240) { outline = rect(75.20, 25.10, center: [0.00, -58.75]) }
-  body_6 = extrude(body_6_plan, 69.80)
-  // 나사 귀 두 개와 손잡이
-  sketch ear_l_plan on xy(1260) { outline = rect(21.00, 4.00, center: [52.50, -52.00]) }
+  or made by print, material "PolyMax PC-FR, UL94 V-0" (density: 0.0012 g/mm3, modulus: 2634 MPa, yield: 46 MPa)
+  // 앞뚜껑을 열고 앞으로 빼내는 통
+  sketch body_plan on xy(1195.7) { outline = rect(162.80, 153.70, center: [0.00, -2.15], corner: 3) }
+  body = extrude(body_plan, 47.50)
+  // 보호 기판과 전원 단자가 들어가는 앞쪽 탑
+  sketch tower_plan on xy(1241) { outline = rect(80.00, 24.30, center: [0.00, -58.45], corner: 2) }
+  tower = extrude(tower_plan, 69.00)
+  // 위쪽을 어깨 관에 잡는 나사 귀
+  sketch ear_l_plan on xy(1260) { outline = rect(19.00, 4.00, center: [48.50, -52.00]) }
   ear_l = extrude(ear_l_plan, 26.50)
-  sketch ear_r_plan on xy(1260) { outline = rect(21.00, 4.00, center: [-52.50, -52.00]) }
+  sketch ear_r_plan on xy(1260) { outline = rect(19.00, 4.00, center: [-48.50, -52.00]) }
   ear_r = extrude(ear_r_plan, 26.50)
-  sketch room_0_plan on xy(1222) { outline = rect(72.20, 133.70, center: [0.00, -2.95]) }
-  room_0 = cut(room_0_plan, depth: 25.00)
-  sketch room_1_plan on xy(1222) { outline = rect(212.20, 111.50, center: [0.00, 5.35]) }
-  room_1 = cut(room_1_plan, depth: 25.00)
-  sketch room_2_plan on xy(1241.5) { outline = rect(72.20, 156.30, center: [0.00, 8.35]) }
-  room_2 = cut(room_2_plan, depth: 24.20)
-  sketch room_3_plan on xy(1241.5) { outline = rect(212.20, 133.80, center: [0.00, 1.40]) }
-  room_3 = cut(room_3_plan, depth: 24.20)
-  sketch room_4_plan on xy(1241.5) { outline = rect(101.00, 20.00, center: [0.00, -71.50]) }
-  room_4 = cut(room_4_plan, depth: 44.50)
-  sketch room_5_plan on xy(1263.7) { outline = rect(141.40, 22.00, center: [0.00, -52.70]) }
-  room_5 = cut(room_5_plan, depth: 25.70)
-  sketch room_6_plan on xy(1308.3) { outline = rect(72.20, 22.10, center: [0.00, -58.75]) }
-  room_6 = cut(room_6_plan, depth: 70.30)
+  sketch room_plan on xy(1241.7) { outline = rect(159.80, 150.70, center: [0.00, -2.15], corner: 2) }
+  room = cut(room_plan, depth: 44.50)
+  sketch tower_room_plan on xy(1308.5) { outline = rect(77.00, 21.30, center: [0.00, -58.45], corner: 1) }
+  tower_room = cut(tower_room_plan, depth: 68.50)
   // M5 나사 구멍
   sketch bolts_plan on xz(60) { outline = repeat(circle(r: 2.7), at: [[52.5, 1279], [-52.5, 1279]]) }
   bolts = cut(bolts_plan, depth: 20)
-  // 뒤로 꽂히는 전원 단자 자리
-  sketch plug_way_plan on xz(50) { outline = rect(16.4, 14.4, center: [0, 1300]) }
+  // 뒤로 나오는 전원 단자 자리
+  sketch plug_way_plan on xz(50) { outline = rect(34.4, 17.4, center: [0, 1300], corner: 3) }
   plug_way = cut(plug_way_plan, depth: 6)
+  // 가스가 나가는 구멍. 얇은 막이 터지면 등 밖으로 빠집니다
+  sketch vent_plan on xz(-70) { outline = rect(40, 16, center: [0, 1219.5], corner: 5) }
+  vent = cut(vent_plan, depth: 8)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
 }

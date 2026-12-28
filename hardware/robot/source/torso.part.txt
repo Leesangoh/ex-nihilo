@@ -122,7 +122,7 @@ part "가슴" {
   sketch neck_taps_plan on xy(1352.1) { outline = repeat(circle(r: 1.65), at: [[31.95, 11.629], [14.369, 30.814], [-14.369, 30.814], [-31.95, 11.629], [-30.814, -14.369], [-11.629, -31.95], [11.629, -31.95], [30.814, -14.369]]) }
   neck_taps = cut(neck_taps_plan, depth: 12.1)
   // 등 쪽 문이 얹히는 턱
-  sketch door_step_plan on xz(-66) { outline = rect(66.9, 140.4, center: [-26.75, 1130]) }
+  sketch door_step_plan on xz(-66) { outline = rect(66.9, 132.8, center: [-26.75, 1126.2]) }
   door_step = cut(door_step_plan, depth: 64)
   sketch door_taps_plan on xz(-52) { outline = repeat(circle(r: 1.25), at: [[-56, 1075], [-56, 1185], [2.5, 1075], [2.5, 1185]]) }
   door_taps = cut(door_taps_plan, depth: 15)
@@ -195,19 +195,19 @@ part "가슴" {
   frame lid_9 = place(origin: [-30, -81.17, 1320.5], z: [0, -1, 0], x: [1, 0, 0])
   sketch lid_tap_9_plan on lid_9 { outline = circle(r: 1.25) }
   lid_tap_9 = cut(lid_tap_9_plan, depth: 6)
-  frame lid_10 = place(origin: [49.5, 91.95, 1249], z: [0, 1, 0], x: [-1, 0, 0])
+  frame lid_10 = place(origin: [54.4, 91.34, 1249], z: [0, 1, 0], x: [-1, 0, 0])
   sketch lid_tap_10_plan on lid_10 { outline = circle(r: 1.25) }
   lid_tap_10 = cut(lid_tap_10_plan, depth: 6)
-  frame lid_11 = place(origin: [49.5, 90.28, 1300], z: [0, 1, 0], x: [-1, 0, 0])
+  frame lid_11 = place(origin: [54.4, 89.89, 1300], z: [0, 1, 0], x: [-1, 0, 0])
   sketch lid_tap_11_plan on lid_11 { outline = circle(r: 1.25) }
   lid_tap_11 = cut(lid_tap_11_plan, depth: 6)
   frame lid_12 = place(origin: [40, 65.75, 1351.5], z: [0, 1, 0], x: [-1, 0, 0])
   sketch lid_tap_12_plan on lid_12 { outline = circle(r: 1.25) }
   lid_tap_12 = cut(lid_tap_12_plan, depth: 6)
-  frame lid_13 = place(origin: [-49.5, 91.95, 1249], z: [0, 1, 0], x: [-1, 0, 0])
+  frame lid_13 = place(origin: [-54.4, 91.34, 1249], z: [0, 1, 0], x: [-1, 0, 0])
   sketch lid_tap_13_plan on lid_13 { outline = circle(r: 1.25) }
   lid_tap_13 = cut(lid_tap_13_plan, depth: 6)
-  frame lid_14 = place(origin: [-49.5, 90.28, 1300], z: [0, 1, 0], x: [-1, 0, 0])
+  frame lid_14 = place(origin: [-54.4, 89.89, 1300], z: [0, 1, 0], x: [-1, 0, 0])
   sketch lid_tap_14_plan on lid_14 { outline = circle(r: 1.25) }
   lid_tap_14 = cut(lid_tap_14_plan, depth: 6)
   frame lid_15 = place(origin: [-40, 65.75, 1351.5], z: [0, 1, 0], x: [-1, 0, 0])
@@ -224,24 +224,28 @@ part "가슴" {
   // 컴퓨터 판 아래쪽 혀가 끼는 홈
   sketch tray_slots_plan on xy(1248) { outline = rect(16.4, 2.6, center: [25, 44.2]) + rect(16.4, 2.6, center: [-25, 44.2]) }
   tray_slots = cut(tray_slots_plan, depth: 5)
-  // 비상 정지 버튼 구멍 22 mm와 평평한 앉는 면
-  sketch stop_flat_plan on xz(-90.41) { outline = circle(r: 17, center: [72, 1258]) }
-  stop_flat = cut(stop_flat_plan, depth: 25)
-  sketch stop_hole_plan on xz(-79.91) { outline = circle(r: 11.2, center: [72, 1258]) }
-  stop_hole = cut(stop_hole_plan, depth: 30)
-  frame stop_seat = place(origin: [72, 90.41, 1258], z: [0, 1, 0], x: [1, 0, 0])
+  // 배터리 가스 통로, 앞 가로대 나사 M5, 고리 나사 M8
+  sketch vent_way_plan on xz(-76) { outline = rect(42, 18, center: [0, 1219.5], corner: 5) }
+  vent_way = cut(vent_way_plan, depth: 30)
+  sketch bar_taps_plan on xz(67) { outline = repeat(circle(r: 2.1), at: [[93.4, 1219], [-93.4, 1219]]) }
+  bar_taps = cut(bar_taps_plan, depth: 11)
+  sketch lift_seat_plan on xy(1380) { outline = circle(r: 10.6, center: [78, 0]) + circle(r: 10.6, center: [-78, 0]) }
+  lift_seat = cut(lift_seat_plan, depth: 20.6)
+  sketch lift_taps_plan on xy(1362) { outline = circle(r: 3.4, center: [78, 0]) + circle(r: 3.4, center: [-78, 0]) }
+  lift_taps = cut(lift_taps_plan, depth: 18)
+  // 배터리 단자가 어깨 관을 지나는 자리
+  sketch plug_slot_plan on xz(60) { outline = rect(38, 20.4, center: [0, 1300], corner: 6) }
+  plug_slot = cut(plug_slot_plan, depth: 25)
   // 무게를 줄이는 창. 판의 가장자리와 힘이 지나는 띠만 남깁니다
   sketch floor_windows_plan on xy(1199) { outline = rect(26, 44, center: [88, 0], corner: 5) + rect(26, 44, center: [-88, 0], corner: 5) + rect(22, 20, center: [82, -42], corner: 5) + rect(22, 20, center: [-82, -42], corner: 5) + rect(110, 20, center: [0, -72], corner: 5) }
   floor_windows = cut(floor_windows_plan, depth: 7)
-  sketch ceiling_windows_plan on xy(1249) { outline = rect(30, 44, center: [84, 0], corner: 5) + rect(30, 44, center: [-84, 0], corner: 5) + rect(30, 24, center: [84, 40], corner: 5) + rect(30, 24, center: [-84, 40], corner: 5) + rect(30, 24, center: [84, -40], corner: 5) + rect(30, 24, center: [-84, -40], corner: 5) + rect(149, 70, center: [0, -73.5], corner: 3) + rect(80, 22, center: [0, 65], corner: 5) + rect(21, 7.5, center: [72, 82.9], corner: 3) }
+  sketch ceiling_windows_plan on xy(1249) { outline = rect(30, 44, center: [84, 0], corner: 5) + rect(30, 44, center: [-84, 0], corner: 5) + rect(30, 24, center: [84, 40], corner: 5) + rect(30, 24, center: [-84, 40], corner: 5) + rect(30, 24, center: [84, -40], corner: 5) + rect(30, 24, center: [-84, -40], corner: 5) + rect(149, 70, center: [0, -73.5], corner: 3) + rect(80, 22, center: [0, 65], corner: 5) }
   ceiling_windows = cut(ceiling_windows_plan, depth: 6)
   sketch wall_windows_plan on yz(72) { outline = rect(28, 24, center: [0, 1122], corner: 6) + rect(16, 40, center: [-48, 1122], corner: 6) + rect(16, 40, center: [48, 1122], corner: 6) + rect(40, 22, center: [-26, 1172], corner: 6) + rect(40, 22, center: [26, 1172], corner: 6) }
   wall_windows = cut(wall_windows_plan, depth: 6)
   sketch wall_windows_r_plan on yz(-66) { outline = rect(28, 24, center: [0, 1122], corner: 6) + rect(16, 40, center: [-48, 1122], corner: 6) + rect(16, 40, center: [48, 1122], corner: 6) + rect(40, 22, center: [-26, 1172], corner: 6) + rect(40, 22, center: [26, 1172], corner: 6) }
   wall_windows_r = cut(wall_windows_r_plan, depth: 4)
   // 전선이 지나가는 구멍
-  sketch battery_wire_plan on xz(60) { outline = circle(r: 11, center: [0, 1300]) }
-  battery_wire = cut(battery_wire_plan, depth: 25)
   sketch floor_wire_plan on xy(1200) { outline = rect(24, 10, center: [77, 70], corner: 4) + rect(24, 10, center: [-77, 70], corner: 4) }
   floor_wire = cut(floor_wire_plan, depth: 10)
   sketch gap_port_plan on yz(-60) { outline = circle(r: 32, center: [0, 1130]) }

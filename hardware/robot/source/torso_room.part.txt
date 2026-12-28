@@ -96,15 +96,15 @@ part "가슴 속 빈 공간" {
   sketch front_pad_9_plan on xy(1334) { outline = rect(12.00, 55.83, center: [-30.00, -102.09]) }
   front_pad_9 = cut(front_pad_9_plan, depth: 18.40)
   // 등뚜껑 나사 턱 여섯 개
-  sketch back_pad_0_plan on xy(1254.5) { outline = rect(11.50, 45.05, center: [50.75, 107.48]) }
+  sketch back_pad_0_plan on xy(1254.5) { outline = rect(10.60, 45.66, center: [56.70, 107.17]) }
   back_pad_0 = cut(back_pad_0_plan, depth: 17.50)
-  sketch back_pad_1_plan on xy(1306) { outline = rect(17.00, 46.72, center: [53.50, 106.64]) }
+  sketch back_pad_1_plan on xy(1306) { outline = rect(14.60, 47.11, center: [58.70, 106.45]) }
   back_pad_1 = cut(back_pad_1_plan, depth: 12.00)
   sketch back_pad_2_plan on xy(1362) { outline = rect(28.00, 71.25, center: [48.00, 94.38]) }
   back_pad_2 = cut(back_pad_2_plan, depth: 14.40)
-  sketch back_pad_3_plan on xy(1254.5) { outline = rect(11.50, 45.05, center: [-50.75, 107.48]) }
+  sketch back_pad_3_plan on xy(1254.5) { outline = rect(10.60, 45.66, center: [-56.70, 107.17]) }
   back_pad_3 = cut(back_pad_3_plan, depth: 17.50)
-  sketch back_pad_4_plan on xy(1306) { outline = rect(17.00, 46.72, center: [-53.50, 106.64]) }
+  sketch back_pad_4_plan on xy(1306) { outline = rect(14.60, 47.11, center: [-58.70, 106.45]) }
   back_pad_4 = cut(back_pad_4_plan, depth: 12.00)
   sketch back_pad_5_plan on xy(1362) { outline = rect(28.00, 71.25, center: [-48.00, 94.38]) }
   back_pad_5 = cut(back_pad_5_plan, depth: 14.40)
@@ -120,7 +120,21 @@ part "가슴 속 빈 공간" {
   // 컴퓨터 판을 잡는 턱
   sketch tray_lug_plan on xy(1346) { outline = rect(44.00, 7.00, center: [0.00, 39.50]) }
   tray_lug = cut(tray_lug_plan, depth: 10.50)
-  // 비상 정지 버튼이 끼는 자리
-  sketch stop_seat_plan on xz(-85.89) { outline = circle(r: 23, center: [72, 1258]) }
-  stop_seat = cut(stop_seat_plan, depth: 30)
+  // 배터리를 앞에서 막는 가로대의 나사 받침, 뒤에서 받치는 턱
+  sketch bar_boss_l_plan on xy(1231) { outline = rect(52.60, 12.00, center: [108.70, -60.00]) }
+  bar_boss_l = cut(bar_boss_l_plan, depth: 41.00)
+  sketch pack_stop_l_plan on xy(1212) { outline = rect(16.00, 54.30, center: [62.00, 102.85]) }
+  pack_stop_l = cut(pack_stop_l_plan, depth: 22.00)
+  sketch bar_boss_r_plan on xy(1231) { outline = rect(52.60, 12.00, center: [-108.70, -60.00]) }
+  bar_boss_r = cut(bar_boss_r_plan, depth: 41.00)
+  sketch pack_stop_r_plan on xy(1212) { outline = rect(16.00, 54.30, center: [-62.00, 102.85]) }
+  pack_stop_r = cut(pack_stop_r_plan, depth: 22.00)
+  // 배터리 가스가 등 밖으로 나가는 통로
+  sketch vent_duct_plan on xy(1232.5) { outline = rect(50.00, 52.40, center: [0.00, 103.80]) }
+  vent_duct = cut(vent_duct_plan, depth: 26.00)
+  // 들어 올리는 고리 두 개가 박히는 기둥. 어깨 모터를 감싼 관에 바로 이어집니다
+  sketch lift_boss_l_plan on xy(1375) { outline = rect(24.00, 32.00, center: [78.00, 0.00]) }
+  lift_boss_l = cut(lift_boss_l_plan, depth: 44.00)
+  sketch lift_boss_r_plan on xy(1375) { outline = rect(24.00, 32.00, center: [-78.00, 0.00]) }
+  lift_boss_r = cut(lift_boss_r_plan, depth: 44.00)
 }

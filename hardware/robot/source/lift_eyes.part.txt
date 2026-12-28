@@ -1,0 +1,20 @@
+partdown 2
+part "들어 올리는 고리 두 개" {
+  material "C15E steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 235 MPa)
+  color "#8A9097"
+  bought
+  designation "DIN 580 lifting eye bolt M8 x 13, 2 pcs, rated 140 kg straight and 95 kg at 45 deg each (rating from the standard, check the supplier)"
+  sketch shank_l_plan on xy(1346.4) { outline = circle(r: 3.4, center: [78, 0]) }
+  shank_l = extrude(shank_l_plan, 14)
+  sketch base_l_plan on xy(1359.4) { outline = circle(r: 10, center: [78, 0]) }
+  base_l = extrude(base_l_plan, 6)
+  sketch ring_l_plan on yz(74) { outline = circle(r: 18, center: [0, 1377.4]) - circle(r: 10, center: [0, 1377.4]) }
+  ring_l = extrude(ring_l_plan, 8)
+  sketch shank_r_plan on xy(1346.4) { outline = circle(r: 3.4, center: [-78, 0]) }
+  shank_r = extrude(shank_r_plan, 14)
+  sketch base_r_plan on xy(1359.4) { outline = circle(r: 10, center: [-78, 0]) }
+  base_r = extrude(base_r_plan, 6)
+  sketch ring_r_plan on yz(-82) { outline = circle(r: 18, center: [0, 1377.4]) - circle(r: 10, center: [0, 1377.4]) }
+  ring_r = extrude(ring_r_plan, 8)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
+}

@@ -1,0 +1,15 @@
+partdown 2
+part "절연판 세 장" {
+  material "FR-4 glass epoxy, UL94 V-0" (density: 0.0019 g/mm3)
+  color "#7FB08A"
+  made by laser
+  or made by machine
+  // 셀 끝의 니켈 띠와 통 벽 사이, 마주 보는 셀 끝 사이를 막습니다
+  sketch sheet_0_plan on xz(77.40) { outline = rect(158.80, 43.70, center: [0, 1219.45], corner: 1.5) - rect(9, 8, center: [74, 1204.5], corner: 2) - rect(9, 8, center: [-74, 1204.5], corner: 2) }
+  sheet_0 = extrude(sheet_0_plan, 1.00, down: true)
+  sketch sheet_1_plan on xz(2.65) { outline = rect(158.80, 43.70, center: [0, 1219.45], corner: 1.5) - rect(9, 8, center: [74, 1204.5], corner: 2) - rect(9, 8, center: [-74, 1204.5], corner: 2) }
+  sheet_1 = extrude(sheet_1_plan, 1.00, down: true)
+  sketch sheet_2_plan on xz(-72.10) { outline = rect(158.80, 43.70, center: [0, 1219.45], corner: 1.5) - rect(9, 8, center: [74, 1204.5], corner: 2) - rect(9, 8, center: [-74, 1204.5], corner: 2) - rect(40, 16, center: [0, 1219.5], corner: 5) }
+  sheet_2 = extrude(sheet_2_plan, 1.00, down: true)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
+}

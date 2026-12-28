@@ -1,7 +1,7 @@
 {
  "what": "humanoid links and joints from the drawn CAD",
  "all_figures": "calculated estimates, nothing measured",
- "cad_version": "1798478518-f01f",
+ "cad_version": "1798485292-cac2",
  "hand_version": "1798107871-afd2",
  "units": "m, kg, kg m2, rad unless the key says deg, Nm",
  "frame": "x forward, y left, z up. Origin on the floor under the pelvis at zero pose",
@@ -138,19 +138,19 @@
   },
   {
    "name": "waist_pitch",
-   "mass": 15.3517,
+   "mass": 15.0399,
    "com": [
     -0.00332,
-    0.00523,
-    0.23646
+    0.00504,
+    0.23834
    ],
    "inertia_about_com": {
-    "xx": 0.1756221,
-    "yy": 0.1351506,
-    "zz": 0.093033,
-    "xy": 0.0001875,
-    "xz": 4.03e-05,
-    "yz": 0.0084584
+    "xx": 0.1762765,
+    "yy": 0.139815,
+    "zz": 0.0903368,
+    "xy": -0.0001736,
+    "xz": 0.001021,
+    "yz": 0.0087052
    },
    "frame_origin_at_zero": [
     0.0,
@@ -6210,6 +6210,6 @@
    "why": "the range the wrist drive and the hand were checked in; no contact inside it"
   }
  ],
- "total_mass": 71.207,
+ "total_mass": 70.895,
  "mass_note": "The big knit covered shells (torso, thigh, shin, upper arm, forearm, head, cloth and rubber fills) are drawn as solids but counted with an assumed hollow weight; as drawn solids they would weigh far more. The load carrying parts of hips, shoulders, waist, ankles and the turning part of the forearm with the wrist drive are counted as drawn."
 }

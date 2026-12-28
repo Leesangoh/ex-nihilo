@@ -111,7 +111,7 @@ part "허리 모터 문" {
   sketch low_off_plan on xy(1060) { outline = rect(400, 400, center: [0, 0]) }
   low_off = cut(low_off_plan, depth: 160)
   sketch top_off_plan on xy(1450) { outline = rect(400, 400, center: [0, 0]) }
-  top_off = cut(top_off_plan, depth: 250)
+  top_off = cut(top_off_plan, depth: 257.6)
   sketch hollow_plan on xz(-60) { outline = rect(44, 122, center: [-26.75, 1130], corner: 5) }
   hollow = cut(hollow_plan, depth: 10)
   sketch hollow_b_plan on xz(-60) { outline = rect(26, 122, center: [-17.75, 1130], corner: 5) }

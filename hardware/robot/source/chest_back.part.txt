@@ -1,11 +1,11 @@
 partdown 2
 part "등판" {
-  material "PA12"
+  // why: 안쪽에 뜨거운 모터가 있어 난연 UL94 V-0 등급 이름을 적었습니다. 이 등급은 두께 1.5 mm부터 인정됩니다
+  material "Bayblend FR3010 PC-ABS, UL94 V-0" (density: 0.00118 g/mm3, modulus: 2700 MPa, yield: 60 MPa)
   color "#F0ECE5"
   mass 100 g
   made by injection_mold then coat
-  or made by print(process: "SLS"), material "PA12"
-  or made by print, material "ABS"
+  or made by print, material "PolyMax PC-FR, UL94 V-0" (density: 0.0012 g/mm3, modulus: 2634 MPa, yield: 46 MPa)
   // 얇은 흰 판의 겉면
   let plate_s = [1374, 1366, 1357, 1349, 1341, 1332, 1318, 1300, 1280, 1261, 1244, 1226, 1204, 1172, 1135, 1100, 1070]
   let plate_w = [54.57, 66.58, 89, 117.23, 145.99, 167.08, 179.36, 182.85, 181.48, 173, 160.45, 147.5, 136.5, 126, 117, 109.81, 104.76]
@@ -34,8 +34,15 @@ part "등판" {
   sketch neck_hole_plan on xy(1400) { outline = circle(r: 47.5, center: [0, 0]) }
   neck_hole = cut(neck_hole_plan, depth: 60)
   half = cut(above: xz(0))
-  // 비상 정지 버튼이 나오는 구멍
-  sketch stop_way_plan on xz(-40) { outline = circle(r: 17.5, center: [72, 1258]) }
-  stop_way = cut(stop_way_plan, depth: 90)
+  // 비상 정지 버튼 둘레 턱이 나오는 구멍
+  sketch stop_way_plan on xz(-60) { outline = circle(r: 24.6, center: [0, 1322]) }
+  stop_way = cut(stop_way_plan, depth: 60)
+  // 더운 바람이 나가는 살 두 곳, 찬 바람이 드는 틈, 배터리 가스가 나가는 틈
+  sketch fan_grille_plan on xz(-60) { outline = rect(16.1, 2.6, center: [-24.6, 1267.5], corner: 1.2) + rect(29.1, 2.6, center: [-24.6, 1271.4], corner: 1.2) + rect(36.2, 2.6, center: [-24.6, 1275.3], corner: 1.2) + rect(40.7, 2.6, center: [-24.6, 1279.2], corner: 1.2) + rect(43.4, 2.6, center: [-24.6, 1283.1], corner: 1.2) + rect(44.5, 2.6, center: [-24.6, 1287.0], corner: 1.2) + rect(43.4, 2.6, center: [-24.6, 1290.9], corner: 1.2) + rect(40.7, 2.6, center: [-24.6, 1294.8], corner: 1.2) + rect(36.2, 2.6, center: [-24.6, 1298.7], corner: 1.2) + rect(29.1, 2.6, center: [-24.6, 1302.6], corner: 1.2) + rect(16.1, 2.6, center: [-24.6, 1306.5], corner: 1.2) + rect(16.1, 2.6, center: [24.6, 1267.5], corner: 1.2) + rect(29.1, 2.6, center: [24.6, 1271.4], corner: 1.2) + rect(36.2, 2.6, center: [24.6, 1275.3], corner: 1.2) + rect(40.7, 2.6, center: [24.6, 1279.2], corner: 1.2) + rect(43.4, 2.6, center: [24.6, 1283.1], corner: 1.2) + rect(44.5, 2.6, center: [24.6, 1287.0], corner: 1.2) + rect(43.4, 2.6, center: [24.6, 1290.9], corner: 1.2) + rect(40.7, 2.6, center: [24.6, 1294.8], corner: 1.2) + rect(36.2, 2.6, center: [24.6, 1298.7], corner: 1.2) + rect(29.1, 2.6, center: [24.6, 1302.6], corner: 1.2) + rect(16.1, 2.6, center: [24.6, 1306.5], corner: 1.2) }
+  fan_grille = cut(fan_grille_plan, depth: 60)
+  sketch air_in_plan on xz(-60) { outline = rect(88, 2.6, center: [0, 1249.2], corner: 1.2) + rect(88, 2.6, center: [0, 1253.2], corner: 1.2) + rect(88, 2.6, center: [0, 1257.2], corner: 1.2) + rect(28, 2.6, center: [-34.5, 1319.3], corner: 1.2) + rect(28, 2.6, center: [-34.5, 1324.0], corner: 1.2) + rect(28, 2.6, center: [-34.5, 1328.7], corner: 1.2) + rect(28, 2.6, center: [34.5, 1319.3], corner: 1.2) + rect(28, 2.6, center: [34.5, 1324.0], corner: 1.2) + rect(28, 2.6, center: [34.5, 1328.7], corner: 1.2) + rect(22, 2.6, center: [-33, 1338.3], corner: 1.2) + rect(22, 2.6, center: [-33, 1341.7], corner: 1.2) + rect(22, 2.6, center: [33, 1338.3], corner: 1.2) + rect(22, 2.6, center: [33, 1341.7], corner: 1.2) }
+  air_in = cut(air_in_plan, depth: 60)
+  sketch gas_out_plan on xz(-60) { outline = rect(42, 2.6, center: [0, 1211.8], corner: 1.2) + rect(42, 2.6, center: [0, 1216.9], corner: 1.2) + rect(42, 2.6, center: [0, 1222.1], corner: 1.2) + rect(42, 2.6, center: [0, 1227.2], corner: 1.2) }
+  gas_out = cut(gas_out_plan, depth: 60)
   frame pitch = place(origin: [0, 0, 992], z: [1, 0, 0], x: [0, -1, 0])
 }

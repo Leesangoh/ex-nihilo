@@ -1,19 +1,19 @@
 partdown 2
 part "배터리 보호 기판" {
-  material "FR4 board" (density: 0.0019 g/mm3)
+  material "FR-4 glass epoxy, UL94 V-0" (density: 0.0019 g/mm3)
   color "#1F6B45"
   // rough: 실제 회로는 아직 없습니다. 자리와 무게만 잡았습니다
   mass 90 g
   bought
-  designation "13s battery protection board, 100 x 40 x 8 mm, 150 A main fuse (to be designed)"
-  // 셀 앞에 세운 기판
-  sketch board_plan on xy(1199) { outline = rect(98.00, 1.60, center: [0.00, -74.70]) }
-  board = extrude(board_plan, 41.00)
+  designation "13s battery protection board with 100 A main fuse (to be designed, 90 g assumed)"
+  // 탑 안에 세운 기판
+  sketch board_plan on xy(1244.5) { outline = rect(74.00, 1.60, center: [0.00, -67.80]) }
+  board = extrude(board_plan, 62.50)
   // 끊는 스위치 줄
-  sketch switches_plan on xy(1204) { outline = rect(80.00, 4.50, center: [0.00, -77.75]) }
-  switches = extrude(switches_plan, 12.00)
+  sketch switches_plan on xy(1248) { outline = rect(68.00, 4.60, center: [0.00, -64.70]) }
+  switches = extrude(switches_plan, 14.00)
   // 주 퓨즈
-  sketch fuse_plan on xy(1221) { outline = rect(48.00, 5.00, center: [0.00, -78.00]) }
-  fuse = extrude(fuse_plan, 11.00)
+  sketch fuse_plan on xy(1266) { outline = rect(40.00, 12.00, center: [0.00, -61.00]) }
+  fuse = extrude(fuse_plan, 12.00)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
 }

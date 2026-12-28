@@ -89,7 +89,7 @@
           <inertial pos="0.02624 0.01317 0.00132" quat="0.645799 -0.406068 -0.546405 -0.345679" mass="1.1445" diaginertia="0.00197718 0.0015956 0.000794132" />
           <joint name="waist_roll" range="-0.349066 0.349066" armature="0.18" axis="1 0 0" />
           <body name="waist_pitch">
-            <inertial pos="-0.00332 0.00523 0.23646" quat="0.000258987 -0.00245538 0.995442 0.0953379" mass="15.3517" diaginertia="0.175623 0.136785 0.0913978" />
+            <inertial pos="-0.00332 0.00504 0.23834" quat="0.00590159 0.000488867 0.996407 0.0844843" mass="15.0399" diaginertia="0.176289 0.141302 0.0888376" />
             <joint name="waist_pitch" range="-0.349066 1.0472" armature="0.6789" axis="0 1 0" />
             <geom name="waist_pitch_0" class="body" size="0.0962 0.152 0.0948" pos="0.001 0 0.2872" type="box" conaffinity="12" />
             <geom name="waist_pitch_1" class="body" size="0.0899 0.1148 0.0961" pos="0.0023 -0.0028 0.088" type="box" conaffinity="12" />

@@ -1,12 +1,11 @@
 partdown 2
 part "위팔 갑옷판" {
-  // why: 안쪽에 뜨거운 모터가 있어 난연 UL94 V-0 등급으로 만듭니다
-  material "PA12"
+  // why: 안쪽에 뜨거운 모터가 있어 난연 UL94 V-0 등급 이름을 적었습니다. 이 등급은 두께 1.5 mm부터 인정됩니다
+  material "Bayblend FR3010 PC-ABS, UL94 V-0" (density: 0.00118 g/mm3, modulus: 2700 MPa, yield: 60 MPa)
   color "#F3EFE8"
   mass 75 g
   made by injection_mold then coat
-  or made by print(process: "SLS"), material "PA12"
-  or made by print, material "ABS"
+  or made by print, material "PolyMax PC-FR, UL94 V-0" (density: 0.0012 g/mm3, modulus: 2634 MPa, yield: 46 MPa)
   // 어깨 끝에서 팔꿈치까지 한 장으로 이어지는 흰 소매
   let plate_s = [1233.6, 1220, 1205, 1192, 1184, 1175, 1167, 1160, 1152, 1145, 1138, 1130, 1121, 1110, 1100, 1084, 1074, 1062, 1050, 1038, 1026]
   let plate_w = [45.6, 45.6, 45.6, 45.44, 45.24, 44.9, 44.57, 44.2, 43.49, 42.8, 42.2, 41.6, 41.1, 40.79, 40.5, 39.4, 38.64, 37.69, 36.6, 34.32, 32.44]

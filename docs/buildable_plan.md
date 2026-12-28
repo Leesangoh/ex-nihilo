@@ -8,8 +8,8 @@ The chest is drawn as a solid block. Made hollow with a 4 mm wall, and with 4 mm
 
 | | Needed | Found |
 |---|---|---|
-| Battery, 13 cells in series, 46.8 V nominal, 54.6 V full | 52 cells for 0.94 kWh | room for 52, but not as one pack that can be taken out. Built in: 39 cells, 0.70 kWh |
-| Computer, power board | about 1 litre | on a tray behind the back lid. The closed chest gets rid of about 40 W of the computer's heat, by estimate |
+| Battery, 13 cells in series, 46.8 V nominal, 54.6 V full | 52 cells for 0.94 kWh | with safe spacing, insulation and a vent: 26 cells, 0.47 kWh |
+| Computer, power board | about 1 litre | on a tray behind the back lid. Two fans carry away about 63 W at 35 °C, by estimate, so the computer has to stay at 60 W |
 
 13 cells in series and not 14, because 14 full cells give 58.8 V, above the 58 V that the motor boards are specified for.
 
@@ -17,7 +17,7 @@ The chest is drawn as a solid block. Made hollow with a 4 mm wall, and with 4 mm
 
 | Step | Done when |
 |---|---|
-| 1. Hollow chest with battery, computer, power board, motion sensor and emergency stop in place. **Drawn** | no parts touch, weight is counted again (71.2 kg), chest passes the strength tests (1.63 and 5.09 against 1.5) |
+| 1. Hollow chest with battery, computer, power board, motion sensor and emergency stop in place. **Drawn** | no parts touch, weight is counted again (70.9 kg), chest passes the strength tests (1.62 and 4.55 against 1.5) |
 | 2. Other frames that are still solid blocks get real walls | the same |
 | 3. Wiring: main cable, a fuse for each limb, data lines, slack at each joint | each joint turns through its range without pulling a cable |
 | 4. Drive board for motor S: circuit, parts, layout, heat | the parts fit on the ring board, the circuit passes simulation |
