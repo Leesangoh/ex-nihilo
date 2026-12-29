@@ -2,6 +2,7 @@
 """Tests link_socketcan without a robot: local sockets in place of the four CAN lines, a fake serial port in place of the motion sensor.   python test_link.py"""
 import ctypes as C, math, mmap, os, pty, socket, struct, subprocess, sys, tempfile, threading, time
 import numpy as np
+import linkage
 from panel import NJ, NODE_OF, OP, Panel, Real
 H = os.path.dirname(os.path.abspath(__file__)); T = tempfile.mkdtemp(); exe = os.path.join(T, "l"); subprocess.run(["cc", "-O2", "-o", exe, "link_socketcan.c", "link.c", "-lm"], cwd=H, check=True)
 LINE = lambda n: 0 if n < 3 or 14 <= n < 20 else 1 if n == 3 or 20 <= n < 26 else 2 if n < 9 or n in (26, 27) else 3; F = "<IBBBB64s"; ENV = dict(os.environ, EX_NIHILO_PANEL=os.path.join(T, "panel")); bad = 0
@@ -53,7 +54,7 @@ note("30 drives, both hands, power box and motion sensor are heard", b.p.alive =
 r.junk = True; b.wait(1); note("rubbish between the messages of the sensor does no harm", b.p.alive == 31); note("drive answers a service request", (lambda a: a is not None and a[0] == 1 and abs(a[1] - 3) < 1e-6)(b.drive(17, "PING", 0, 1.5)))
 q = np.linspace(-.3, .3, NJ); b.arr["q"][:] = q; b.arr["kp"][:] = 100; b.p.beat += 1; b.p.run = 1; r.t_goal.clear(); bt = 0
 for _ in range(100): b.p.beat += 1; b.wait(.02)
-import linkage; i = [k for k in range(NJ) if k not in (2, 9, 10, 16, 17, 22, 23, 28, 29)]; note("targets arrive at the right nodes", np.abs(r.goal[[NODE_OF[k] for k in i]] - q[i]).max() < 2e-4 and not np.isnan(r.goal).any(), f"largest error {np.abs(r.goal[[NODE_OF[k] for k in i]] - q[i]).max():.5f} rad")
+i = [k for k in range(NJ) if k not in (2, 9, 10, 16, 17, 22, 23, 28, 29)]; note("targets arrive at the right nodes", np.abs(r.goal[[NODE_OF[k] for k in i]] - q[i]).max() < 2e-4 and not np.isnan(r.goal).any(), f"largest error {np.abs(r.goal[[NODE_OF[k] for k in i]] - q[i]).max():.5f} rad")
 g = np.diff(r.t_goal) * 1000; note("500 times a second", abs(len(g) - 1000) < 60, f"{len(g)} in 2 s, longest gap {g.max():.1f} ms"); note("robot still running", not b.p.why, b.p.why); r.stop = [0] * 4
 r.silent.add(12); t = time.monotonic()
 while not any(r.stop) and time.monotonic() - t < 1: b.p.beat += 1; b.wait(.005)

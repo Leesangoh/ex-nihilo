@@ -5,7 +5,7 @@
 <p align="center"><img src="docs/img/hero.webp" width="100%" alt="Rows of our humanoid at kitchen counters, closing a dishwasher and handling bowls, all rendered"></p>
 
 <p align="center">
-<b>8</b> motor designs &nbsp;|&nbsp; <b>62</b> motors in one body &nbsp;|&nbsp; <b>16</b> of them inside each hand &nbsp;|&nbsp; <b>1.60 m, 72 kg</b> &nbsp;|&nbsp; <b>30</b> strength tests &nbsp;|&nbsp; <b>9</b> circuit boards &nbsp;|&nbsp; CAD, circuits, training code, trained networks and films, all <b>MIT</b>
+<b>8</b> motor designs &nbsp;|&nbsp; <b>62</b> motors in one body &nbsp;|&nbsp; <b>16</b> of them inside each hand &nbsp;|&nbsp; <b>1.60 m, weight being corrected</b> &nbsp;|&nbsp; <b>30</b> strength tests &nbsp;|&nbsp; <b>9</b> circuit boards &nbsp;|&nbsp; CAD, circuits, training code, trained networks and films, all <b>MIT</b>
 </p>
 
 <p align="center">
@@ -16,6 +16,9 @@
 </p>
 
 > **Everything here is simulation and calculation. Do not build this robot as it is.** Nothing was made or measured, no engineer has reviewed it, and it falls when its power is cut. Read [docs/safety_review.md](docs/safety_review.md) and [docs/review_followup.md](docs/review_followup.md) first.
+
+> [!WARNING]
+> **The weight and some strengths in this repository are wrong and are being corrected (29 December 2026).** The thighs, shins, arms, feet and head were drawn solid but entered into the simulation with the weight of hollow parts. As drawn, the robot is at least 16 kg heavier than the 72 kg used for every score below. The shins were never strength tested and fail their design loads (safety factor 0.15 to 0.8, needed 1.5). The robot as drawn also cannot be put together: about 25 places per side are blocked. New hollow parts with openings are being drawn, tested and simulated again. Do not build from the present files.
 
 ## 1. It starts with a motor
 

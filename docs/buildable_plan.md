@@ -1,5 +1,7 @@
 # From a design to a robot that runs when it is put together
 
+> **Correction, 29 December 2026:** the 72 kg in this document is wrong. Several limbs were drawn solid and counted as hollow. See the warning in the README.
+
 Every part of the robot now has a design, from the motors to the circuits and the wiring list. Nobody has built or measured any of it, so it would be a surprise if it ran at the first attempt. This is the plan from here to a robot that works.
 
 ## First measurement: does it fit?

@@ -1,5 +1,7 @@
 # After the safety review
 
+> **Correction, 29 December 2026:** the 72 kg in this document is wrong. Several limbs were drawn solid and counted as hollow. See the warning in the README.
+
 [safety_review.md](safety_review.md) (Korean) was written on version 1f2e of the robot by a reviewer (an AI model, like the designer) who had not worked on the design. This is what changed since. All factors are calculated, nothing was tested on real parts.
 
 | Point of the review | State |

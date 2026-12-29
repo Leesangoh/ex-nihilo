@@ -42,13 +42,19 @@ static int open_imu(const char *n) {
     int f = open(n, O_RDWR | O_NOCTTY | O_NONBLOCK); if (f < 0) die(n); struct termios t; if (tcgetattr(f, &t)) return f; cfmakeraw(&t); cfsetspeed(&t, B921600); t.c_cflag |= CLOCAL | CREAD; t.c_cc[VMIN] = 1; t.c_cc[VTIME] = 0; tcsetattr(f, TCSANOW, &t); return f;
 }
 static double be(const uint8_t *p) { uint32_t u = (uint32_t)p[0] << 24 | (uint32_t)p[1] << 16 | (uint32_t)p[2] << 8 | p[3]; float x; memcpy(&x, &u, 4); return x; }
+static bool imu_message(const uint8_t *b);
 static void imu_byte(uint8_t c) {
-    static uint8_t b[260]; static int n; if (n == 0 && c != 0xFA) return;
-    b[n++] = c; if (n == 2 && c != 0xFF) { n = 0; return; } if (n < 5 || n < b[3]+5) return;
-    int len = b[3]; uint8_t sum = 0; for (int i = 1; i < len+5; i++) sum = (uint8_t)(sum+b[i]); n = 0; if (sum || b[2] != 0x36) return;
+    static uint8_t b[260]; static int n; b[n++] = c;
+    while (n > 0) {                                                                         /* a message that turns out wrong costs one byte, not the good message behind it */
+        bool wrong = b[0] != 0xFA || (n > 1 && b[1] != 0xFF) || (n > 2 && b[2] != 0x36) || (n > 3 && b[3] > 250); if (!wrong) { if (n < 5 || n < b[3]+5) return; if (imu_message(b)) { n = 0; return; } }
+        int i = 1; while (i < n && b[i] != 0xFA) i++; if (i >= n) { n = 0; return; } memmove(b, b+i, (size_t)(n-i)); n -= i;
+    }
+}
+static bool imu_message(const uint8_t *b) {
+    int len = b[3]; uint8_t sum = 0; for (int i = 1; i < len+5; i++) sum = (uint8_t)(sum+b[i]); if (sum) return false;
     double q[4], g[3]; int have = 0;
-    for (int i = 4; i+3 <= len+4; i += 3+b[i+2]) { int id = b[i] << 8 | b[i+1], s = b[i+2]; if (i+3+s > len+4) return; if (id == 0x2010 && s == 16) { for (int k = 0; k < 4; k++) q[k] = be(b+i+3+4*k); have |= 1; } if (id == 0x8020 && s == 12) { for (int k = 0; k < 3; k++) g[k] = be(b+i+3+4*k); have |= 2; } }
-    double m = q[0]*q[0]+q[1]*q[1]+q[2]*q[2]+q[3]*q[3]; if (have == 3 && m > .98 && m < 1.02) link_imu(&L, q, g);
+    for (int i = 4; i+3 <= len+4; i += 3+b[i+2]) { int id = b[i] << 8 | b[i+1], s = b[i+2]; if (i+3+s > len+4) return true; if (id == 0x2010 && s == 16) { for (int k = 0; k < 4; k++) q[k] = be(b+i+3+4*k); have |= 1; } if (id == 0x8020 && s == 12) { for (int k = 0; k < 3; k++) g[k] = be(b+i+3+4*k); have |= 2; } }
+    double m = q[0]*q[0]+q[1]*q[1]+q[2]*q[2]+q[3]*q[3]; if (have == 3 && m > .98 && m < 1.02) link_imu(&L, q, g); return true;
 }
 int main(int n, char **a) {
     if (n != 6) { fprintf(stderr, "usage: link_socketcan can0 can1 can2 can3 /dev/ttyUSB0\n"); return 2; }
