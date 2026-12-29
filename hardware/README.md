@@ -14,6 +14,8 @@ Designed from the motor windings up. Nothing here has been built or measured. Re
 | `electronics` | nine circuit boards, order files, simulations, wiring list. See [../docs/electronics.md](../docs/electronics.md) | |
 | `generator` | the scripts that sized the motors and wrote most of the parts | |
 
+`robot/tools/linkage_poses.py` calculates where every rod, crank and link of ankle and waist really is for a given pose, and writes an assembly with 21 poses side by side to look for collisions. The 3D page moves them with fixed ratios, which is only right near the middle of the travel.
+
 ## File types
 
 - `*.step`: opens in any CAD program.
