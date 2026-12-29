@@ -5,6 +5,7 @@
 | File | From | Licence |
 |---|---|---|
 | `web/mujoco.js`, `web/mujoco.wasm` | MuJoCo 4.2.0, Google DeepMind, built for the browser | Apache-2.0 |
+| symbols and footprints inside `hardware/electronics/boards/*.kicad_*` | KiCad libraries | CC-BY-SA 4.0 with an exception: a design that uses them may have any licence |
 
 Everything else was written or designed for this project. No motion capture data (AMASS or other) is used for training.
 
@@ -40,3 +41,13 @@ The PyTorch GPU wheels bring NVIDIA CUDA libraries under NVIDIA's own licence.
 | COLMAP / pycolmap, OpenCV, SciPy | BSD-3-Clause, Apache-2.0, BSD-3-Clause |
 | YOLO11 pose (Ultralytics), called by `loop/pose/det.py` | AGPL-3.0 |
 | ffmpeg | LGPL or GPL |
+
+## Used for the electronics, not included
+
+| What | Licence |
+|---|---|
+| KiCad (`kicad-cli`, `pcbnew`), board rule check, order files, pictures | GPL-3.0 |
+| ngspice, circuit simulation | BSD-3-Clause |
+| GNU Arm compiler | GPL-3.0 with exception |
+| CMSIS headers from Arm and ST for the STM32G4, needed to compile `firmware/joint_drive/target` | Apache-2.0 |
+| Shapely | BSD-3-Clause |

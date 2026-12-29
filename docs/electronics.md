@@ -28,6 +28,8 @@ Nine circuit boards, drawn in KiCad, with every part chosen, placed and routed. 
 
 5,519 parts of 191 kinds in the whole robot: [hardware/electronics/fab/parts_whole_robot.csv](../hardware/electronics/fab/parts_whole_robot.csv). Order files (Gerber, drill, positions, parts) for each board are next to it.
 
+Where they sit in the 3D models: the drive boards are inside [the motors](https://claude.ai/artifact/FPbzr3dxVoXQi6XWB83Pso), each part at its place on the board, with pockets above the tall parts and a heat pad on every power chip. The least gap between a part and grounded metal is 0.4 mm. The hand board is in [the hand](https://claude.ai/artifact/EGcGBLandR4vnDNpkDtN1R), wrist boards and power box are in [the robot](https://claude.ai/artifact/C1p5j26NSbXdNQKrnUitdd). Wires are not drawn.
+
 ## One joint drive
 
 | Function | Part |
@@ -75,10 +77,12 @@ Run the tests with a C compiler: see the first lines of `test_drive.c` and `test
 1. No board exists. Heat, noise, switching spikes and current sharing between parallel power chips can only be found on a bench. The maker's data sheet does not describe parallel use.
 2. The large copper of the switch board was not checked for heat at 100 A. It needs 2 oz copper.
 3. Motor W: its winding data are assumed, so its drive is a copy of the XS circuit.
-4. The hand board does not fit into the palm. It needs a cover on the back of the hand, about 5 mm thick, which is not in the hand model yet.
+4. The hand board did not fit into the palm. It sits under a cover on the back of the hand, 6 mm above the skin. Its two low parts differ from the first order list: the coil must be 1.8 mm high or less, and the bus wires are soldered, without a plug.
 5. Not written: the program of the hand board, the settings of the battery chip, calibration of motors and sensors, the CAN driver on the computer.
 6. The time that the control loop needs on the real chip was never measured.
-7. No emission or insulation test, no functional safety assessment. The stop is built with two channels but was never judged against a standard.
+7. The two boards of the power box are joined by a 20 wire ribbon cable. The rows of the two connectors are swapped, so one plug has to be pressed on from the other side of the ribbon. Check pin 1 to pin 1 with a meter before power.
+8. The hand board cannot read the temperature sensors of the hand motors. This was forgotten and is not fixed.
+9. No emission or insulation test, no functional safety assessment. The stop is built with two channels but was never judged against a standard.
 
 ## Order of work
 
