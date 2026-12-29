@@ -1,6 +1,7 @@
 ENTRY(Reset_Handler)
-MEMORY { FLASH (rx): ORIGIN = 0x08000000, LENGTH = 124K   PARAM (r): ORIGIN = 0x0801F000, LENGTH = 4K   RAM (xrw): ORIGIN = 0x20000000, LENGTH = 32K }
+MEMORY { FLASH (rx): ORIGIN = 0x08000000, LENGTH = 123K   NODE (r): ORIGIN = 0x0801EFF8, LENGTH = 8   PARAM (r): ORIGIN = 0x0801F000, LENGTH = 4K   RAM (xrw): ORIGIN = 0x20000000, LENGTH = 32K }
 _estack = ORIGIN(RAM)+LENGTH(RAM);
+NODE_NUMBER = 0x0801EFF8;
 SECTIONS {
   .isr_vector : { KEEP(*(.isr_vector)) } >FLASH
   .text : { *(.text*) *(.rodata*) KEEP(*(.init)) KEEP(*(.fini)) . = ALIGN(4); _etext = .; } >FLASH

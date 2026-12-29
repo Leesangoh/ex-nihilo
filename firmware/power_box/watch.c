@@ -16,7 +16,7 @@ void watch_step(watch_t *w, const watch_in_t *in, watch_out_t *o, float dt) {
         static const bool ea[] = {false, true, false, false}, eb[] = {false, false, true, false}; if (!closed) { w->t = 0; w->test = 0; break; }
         if (w->t > .1f) { if (in->sto_a != ea[w->test] || in->sto_b != eb[w->test]) { fail(w, WF_STO); break; } w->t = 0; if (++w->test == 4) { if (!in->pg24 || !in->pg18) fail(w, WF_SUPPLY); else go(w, W_READY); } }
         break; }
-    case W_READY: if (start && closed && in->computer_alive) go(w, W_RUN); break;
+    case W_READY: if (in->i_bat > .4f) w->t_charge = 0; else w->t_charge += dt; if (start && closed && in->computer_alive && w->t_charge > .5f) go(w, W_RUN); break;      /* a charger is connected: no start */
     case W_RUN: if (!closed) go(w, W_STOPPING); if (!in->computer_alive) fail(w, WF_COMPUTER); if (w->t > .2f && (!in->sto_a || !in->sto_b)) fail(w, WF_STO); if (in->v_bus < 34) fail(w, WF_BUS); break;
     case W_STOPPING: if (w->t > 2.4f) go(w, w->faults ? W_FAULT : in->key ? W_TEST : W_OFF); break;       /* the button timers do the same without this program */
     case W_FAULT: break;                                                                                    /* only the key clears it */
@@ -24,6 +24,6 @@ void watch_step(watch_t *w, const watch_in_t *in, watch_out_t *o, float dt) {
     static const bool ea[] = {false, true, false, false, false}, eb[] = {false, false, true, false, false};
     bool live = w->s == W_RUN || w->s == W_STOPPING; o->en_a = live || (w->s == W_TEST && ea[w->test]); o->en_b = live || (w->s == W_TEST && eb[w->test]);
     o->precharge = w->s == W_PRECHARGE; o->main_on = w->s >= W_TEST && !(w->s == W_FAULT && (w->faults & (WF_BATTERY|WF_PRECHARGE|WF_BRAKE|WF_HOT))); o->send_arm = w->s == W_RUN && w->t < .3f && w->t > .1f; o->send_stop = w->s == W_STOPPING;
-    o->fan = !(w->faults & WF_BATTERY) && w->s != W_OFF;                                                     /* a gassing cell must not be blown through the robot */
+    o->charging = w->s == W_READY && w->t_charge < .5f; o->fan = !(w->faults & WF_BATTERY) && w->s != W_OFF;                                                     /* a gassing cell must not be blown through the robot */
     float p = in->v_bat < 42 ? (in->v_bat-36)/6 : 1; if (in->t_cell > 50) { float q = (60-in->t_cell)/10; p = q < p ? q : p; } if (!in->fan_ok && p > .5f) p = .5f; o->power_limit = p < 0 ? 0 : p;
 }
