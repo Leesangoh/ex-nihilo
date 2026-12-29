@@ -1,6 +1,7 @@
 """The joint drive: one circuit for L, F, M, S and XS. Only the number of power stages per phase, the shunt and the capacitors change."""
 from kb import Design,erc
-EX='/home/claude/elec/boards/ex.kicad_sym'
+import os
+EX=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","boards","ex.kicad_sym")
 R0402='Resistor_SMD:R_0402_1005Metric'; C0402='Capacitor_SMD:C_0402_1005Metric'; C0603='Capacitor_SMD:C_0603_1608Metric'; C1206='Capacitor_SMD:C_1206_3216Metric'; C1210='Capacitor_SMD:C_1210_3225Metric'
 V=dict( # n = stages per phase, shunt, full scale = 1.65 V / (50 * shunt)
  L=dict(n=4,shunt='0.2m',sfp='Resistor_SMD:R_2512_6332Metric',bulk=(24,'4.7u 100V',C1210,2.6)),

@@ -1,7 +1,7 @@
 import pcb; from pcb import *
 class RLay(Lay):
     def __init__(s,d,out,holes=(),so=3.0,sd=2.2,edge=.35,gap=.2,step=.4,b_h=.95,hs=None):
-        s.k='R'; s.d=d; s.holes=holes; s.sd=sd; s.so=so; s.step=step; s.bh=b_h
+        s.k='R'; s.blk=set(); s.d=d; s.holes=holes; s.sd=sd; s.so=so; s.step=step; s.bh=b_h
         s.fps={p['ref']:s.loadfp(p['fp']) for p in d.parts}; s.p={p['ref']:p for p in d.parts}; s.ex={r:ext(f) for r,f in s.fps.items()}; s.pads={r:{} for r in s.fps}
         for r,f in s.fps.items():
             for q in f.Pads():
@@ -16,6 +16,17 @@ class RLay(Lay):
         if n=='FUSE456': return simplefp(n,[(1,-3.7,0,3.4,3.4),(2,3.7,0,3.4,3.4)])
         if n=='STUD': return simplefp(n,[(1,0,0,8,8)])
         return load('S',fp)
+    def block(s):
+        for r,(x,y,rot,side) in list(s.pos.items()):
+            if r+'~' in s.blk: continue
+            for q in s.fps[r].Pads():
+                if q.GetAttribute() in(pcbnew.PAD_ATTRIB_PTH,pcbnew.PAD_ATTRIB_NPTH):
+                    a,b_=q.GetPosition().x/1e6,-q.GetPosition().y/1e6; a=-a if side else a; c,z=math.cos(math.radians(rot)),math.sin(math.radians(rot)); s.occ[1-side].append((r+'~',Point(x+c*a-z*b_,y+z*a+c*b_).buffer(max(q.GetSize().x,q.GetSize().y)/2e6+.05)))
+            s.blk.add(r+'~')
+    def auto(s,refs,**k):
+        s.block(); f=[]
+        for r in refs: f+=super().auto([r],**k); s.block() if any(q.GetAttribute()==pcbnew.PAD_ATTRIB_PTH for q in s.fps[r].Pads()) else None
+        return f
     def putc(s,r,x,y,rot=0,side=0):
         b=s.ex[r].bounds; cx,cy=(b[0]+b[2])/2,(b[1]+b[3])/2; cx=-cx if side else cx; a=math.radians(rot); s.put(r,0,0,rot=rot,side=side,xy=(x-(cx*math.cos(a)-cy*math.sin(a)),y-(cx*math.sin(a)+cy*math.cos(a))))
     def grid(s): 

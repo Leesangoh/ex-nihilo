@@ -12,7 +12,7 @@ def power():
     def U(lib,sym,val,fp,n,h=1.1): u[0]+=1; d.add(f'U{u[0]}',lib,sym,val,fp,n,g,val,height=h)
     def J(n,val,fp,nets,h=8): j[0]+=1; d.add(f'J{j[0]}',EX,f'CONN{n}',val,fp,{i+1:x for i,x in enumerate(nets)},g,height=h)
     g='1 Cells and battery monitor'
-    J(16,'CELL TAPS','Connector_JST:JST_ZE_B16B-ZESK-D_1x16_P1.50mm_Vertical',[f'B{i}' for i in range(14)]+['NTC1','NTC2'],5)
+    J(16,'CELL TAPS','Connector_JST:JST_SHL_SM16B-SHLS-TF_1x16-1MP_P1.00mm_Horizontal',[f'B{i}' for i in range(14)]+['NTC1','NTC2'],5)
     n={}
     for i in range(17): n[f'VC{i}']=f'V{min(i,13)}F'
     n.update(SRP='SRP_F',SRN='SRN_F',VSS='BGND',TS1='NTC1',TS2='WAKE',TS3='NTC2',RST_SHUT='BMS_RST',BAT='BMS_BAT',CP1='BMS_CP',CHG='CHG_D',DSG='DSG_D',PACK='PACK_S',LD='LD_S',PCHG=None,PDSG='PDSG',FUSE='BGND',BREG='BREG',REGIN='REGIN',REG1='BMS_3V3',REG2=None,REG18='REG18',ALERT='BMS_ALERT',SCL='SCL',SDA='SDA',HDQ=None,CFETOFF='BGND',DFETOFF='BUS_OFF',DCHG=None,DDSG=None)
@@ -39,7 +39,7 @@ def power():
     U('Reference_Voltage','TL431DBZ','TL431B 0.5%',S23,{'K':'REF25','REF':'REF25','A':'GND'})
     d.add('U20',EX,'LM393S','LM393','Package_SO:SOIC-8_3.9x4.9mm_P1.27mm',{1:'OV_OUT',2:'REF25',3:'OV_P',4:'GND',5:'STOPA_RC',6:'REF25',7:'SCH_A',8:'+5V'},g,height=1.75)
     U('Driver_FET','UCC27511ADBV','UCC27511A','Package_TO_SOT_SMD:SOT-23-6',{'V_{DD}':'+12V','GND':'GND','IN+':'OV_OUT','IN-':'GND','OUTH':'BR_GH','OUTL':'BR_GL'}); C('1u 25V','+12V','GND',C0603); R('4.7','BR_GH','BR_G'); R('1','BR_GL','BR_G'); R('10k','BR_G','GND')
-    Q('Transistor_FET','IPT015N10N5','IPT015N10N5',TOLL,{'G':'BR_G','S':'GND','D':'BR_R'},2.4); D('D_Schottky','STPS10H100','VBUS','BR_R','Diode_SMD:D_SMC',2.6); J(2,'BRAKE RESISTOR 3R 100W','Connector_AMASS:AMASS_XT30PW-M_1x02_P2.50mm_Horizontal',['VBUS','BR_R'])
+    Q('Transistor_FET','IPT015N10N5','IPT015N10N5',TOLL,{'G':'BR_G','S':'GND','D':'BR_R'},2.4); D('D_Schottky','STPS10H100','VBUS','BR_R','Diode_SMD:D_SMC',2.6); J(2,'BRAKE RESISTOR 3R 100W','exn:PWR2',['VBUS','BR_R'],0)
     g='4 Stop chain: two channels, each with its own contact, timer, gate and switch. Off 2.4 s after the button opens'
     J(4,'STOP BUTTON 2x NC','Connector_JST:JST_GH_BM04B-GHS-TBT_1x04-1MP_P1.25mm_Vertical',['+5V','STOP_A','+5V','STOP_B'],5)
     for ch,cc,rr in(('A','22u 16V tant','180k 1%'),('B','47u 16V tant','51k 1%')):
@@ -50,7 +50,7 @@ def power():
         U(EX,'TPS22919DCK','TPS22919',SC,dict(IN='+5V',ON=f'STO_{ch}_ON',GND='GND',VOUT=f'STO_{ch}',QOD=f'STO_{ch}')); C('1u',f'STO_{ch}','GND'); R('10k',f'STO_{ch}',f'STO_{ch}_M'); R('15k',f'STO_{ch}_M','GND'); R('10k',f'STOP_{ch}',f'STOP_{ch}_M'); R('15k',f'STOP_{ch}_M','GND')
     g='5 12 V, 5 V, 3.3 V: live as soon as the key switch is on'
     J(2,'KEY SWITCH','Connector_JST:JST_VH_B2P-VH_1x02_P3.96mm_Vertical',['BATF','KEYED'],9)
-    U('Regulator_Switching','LM5164DDA','LM5164','Package_SO:Texas_HTSOP-8-1EP_3.9x4.9mm_P1.27mm_EP2.95x4.9mm_Mask2.4x3.1mm_ThermalVias',{'VIN':'KEYED','EN/UVLO':'UV12','RON':'RON12','FB':'FB12','PGOOD':None,'BST':'BST12','SW':'SW12','GND':'GND','EP':'GND'},1.7)
+    U('Regulator_Switching','LM5164DDA','LM5164','Package_SO:HTSOP-8-1EP_3.9x4.9mm_P1.27mm_EP2.4x3.2mm',{'VIN':'KEYED','EN/UVLO':'UV12','RON':'RON12','FB':'FB12','PGOOD':None,'BST':'BST12','SW':'SW12','GND':'GND','EP':'GND'},1.7)
     C('2.2u 100V','KEYED','GND',C1210,2.5); C('2.2u 100V','KEYED','GND',C1210,2.5); R('1M','KEYED','UV12'); R('43k','UV12','GND'); R('100k 1%','RON12','GND'); C('2.2n','BST12','SW12'); d.add('L1','Device','L','68u 1.8A','Inductor_SMD:L_Bourns_SRP7028A_7.3x6.6mm',{1:'SW12',2:'+12V'},g,height=3); R('453k 1%','+12V','FB12'); R('49.9k 1%','FB12','GND'); R('220k','SW12','RIP12'); C('3.3n','RIP12','+12V'); C('56p','RIP12','FB12')
     for i in range(2): C('22u 25V','+12V','GND',C1210,2.5)
     U('Regulator_Switching','TPS54302','TPS54302','Package_TO_SOT_SMD:SOT-23-6',{'VIN':'+12V','EN':'+12V_EN','GND':'GND','SW':'SW5','BOOT':'BST5','FB':'FB5'}); R('100k','+12V','+12V_EN'); C('100n','BST5','SW5'); C('10u 25V','+12V','GND',C1206,1.6); d.add('L2','Device','L','10u 4A','Inductor_SMD:L_Bourns_SRP7028A_7.3x6.6mm',{1:'SW5',2:'+5V'},g,height=3); R('100k 1%','+5V','FB5'); R('13.3k 1%','FB5','GND')

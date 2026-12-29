@@ -273,10 +273,12 @@ def planes(L,b,gnd,pw,small=('GND',),areas=(),vd=.45,vh=.2,step=.8,big=1.5):
         if not inner.contains(p) or any(h.distance(p)<d/2+.1 for h in hs): return False
         if any(pads[i][0]!=n for i in P.query(p,predicate='dwithin',distance=d/2+.13)): return False
         return all(math.hypot(x-a,y-c)>=((d+e)/2+.13 if m!=n else (vh+.2)) for m,a,c,e in vias if abs(x-a)<1 and abs(y-c)<1)
+    for n,pg,q,r in pads:
+        if r=='U1' and L.p[r]['sym'].endswith('CBYx') and n and q.GetNumber()[0] in 'BCDEF' and q.GetNumber()[1:] in('2','3','4','5','6'): c=pg.centroid; via(b,n,c.x,c.y,.25,.15); vias.append((n,c.x,c.y,.25))
     pn=set(gnd)|set(pw)|set(a[0] for a in areas)
     for n,pg,q,r in sorted(pads,key=lambda p:-p[1].area):
         if n not in pn or q.GetAttribute()==pcbnew.PAD_ATTRIB_PTH: continue
-        c=pg.centroid; a=math.radians(q.GetOrientationDegrees()); u=(math.cos(a),math.sin(a)); w=(-u[1],u[0]); st,mx=(step,60) if pg.area>big else (.25,2 if pg.area>.6 else 1); d,h=(vd,vh) if pg.area>big else (.3,.15); z=[]
+        c=pg.centroid; a=math.radians(q.GetOrientationDegrees()); u=(math.cos(a),math.sin(a)); w=(-u[1],u[0]); st,mx=(step*(1.5 if pg.area>30 else 1),60) if pg.area>big else (.25,2 if pg.area>.6 else 1); d,h=(vd,vh) if pg.area>big else (.3,.15); z=[]
         for i in range(-14,15):
             for j in range(-14,15):
                 x=c.x+(i*u[0]+j*w[0])*st; y=c.y+(i*u[1]+j*w[1])*st

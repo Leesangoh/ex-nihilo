@@ -9,7 +9,7 @@ def split():
     pins=(x+['GND']*20)[:20]; assert len(x)<=19
     for s,nm,ti in(('A','power_switch','Power box, lower board: cells, main switch, brake, fuses'),('B','power_supply','Power box, upper board: stop chain, supplies, watch controller')):
         e=Design(nm,ti,d.note); e.parts=[p for p in d.parts if side(p)==s]; g='9 Link to the other board'
-        fp='Connector_PinHeader_2.00mm:PinHeader_2x10_P2.00mm_Vertical' if s=='A' else 'Connector_PinSocket_2.00mm:PinSocket_2x10_P2.00mm_Vertical'
+        fp='Connector_PinHeader_2.00mm:PinHeader_2x10_P2.00mm_Vertical_SMD' if s=='A' else 'Connector_PinSocket_2.00mm:PinSocket_2x10_P2.00mm_Vertical_SMD'
         e.add('J90',EX,'CONN20','LINK',fp,{i+1:v for i,v in enumerate(pins)},g,height=8); e.add('J91',EX,'PAD1','VBUS STUD M3','exn:STUD',{1:'VBUS'},g,height=6); e.add('J92',EX,'PAD1','GND STUD M3','exn:STUD',{1:'GND'},g,height=6)
         e.flags=[n for n in {'A':['VBUS','GND','B0','BATF','BGND','REGIN','BMS_BAT','+5V','+12V','+3V3'],'B':['VBUS','GND','KEYED','+12V','+5V','VI_24','VI_18','BATF']}[s] if n in e.nets()]; out.append(e)
     return out
