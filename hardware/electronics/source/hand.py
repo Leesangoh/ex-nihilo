@@ -2,7 +2,7 @@
 from kb import Design,erc
 from drive import EX,R0402,C0402,C0603,C1206
 FING=[('index','swing','bend','curl','end'),('middle','swing','bend','curl','end'),('ring','swing','bend','curl','end'),('little','swing','bend','curl','end'),('thumb','turn','lift','bend','end')]
-MOT=['index_swing','index_bend','index_curl','index_end','middle_swing','middle_bend','middle_curl','middle_end','ring_swing','ring_bend','ring_curl','little_swing','little_bend','thumb_turn','thumb_lift','thumb_bend']
+MOT=['thumb_turn','thumb_lift','thumb_bend','thumb_end','index_swing','index_bend','index_curl','middle_swing','middle_bend','middle_curl','ring_swing','ring_bend','ring_curl','little_swing','little_bend','little_curl']
 def hand():
     d=Design('hand_drive','Hand drive','16 motors, 18 V, one board per hand'); c=[0]; r=[0]
     def C(val,a,b,fp=C0402,h=.55): c[0]+=1; d.add(f'C{c[0]}','Device','C',val,fp,{1:a,2:b},g,height=h)

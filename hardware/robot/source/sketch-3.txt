@@ -1,0 +1,2 @@
+doing hip_link Rounding the sharp corners
+doing chest_front Thickening the covers

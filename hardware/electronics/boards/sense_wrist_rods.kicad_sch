@@ -1,0 +1,500 @@
+(kicad_sch (version 20250114) (generator "exnihilo") (generator_version "9.0") (uuid "2f52d98c-8c5b-5c7b-acce-c0abcb4c73c5") (paper "User" 600 420) (title_block (title "Wrist rod position") (company "Ex Nihilo, DH-01") (comment 1 "four field sensors for each rod, one converter each. The screw stops at x 4.3"))
+(lib_symbols (symbol "Sensor_Magnetic:DRV5055A4xDBZxQ1"
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "U"
+			(at 2.54 12.7 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "DRV5055A4xDBZxQ1"
+			(at 2.54 10.16 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Package_TO_SOT_SMD:SOT-23"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "https://www.ti.com/lit/ds/symlink/drv5055-q1.pdf"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "12.5 mV/mT,±169-mT, 20-kHz, 3.3/5V, SOT-23"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "Automotive Ratiometric Linear Hall Effect Sensor AEC-Q100"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "SOT?23*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "DRV5055A4xDBZxQ1_1_1"
+			(rectangle
+				(start -5.08 7.62)
+				(end 5.08 -7.62)
+				(stroke
+					(width 0.254)
+					(type default)
+				)
+				(fill
+					(type background)
+				)
+			)
+			(pin power_in line
+				(at -2.54 10.16 270)
+				(length 2.54)
+				(name "VCC"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin power_in line
+				(at -2.54 -10.16 90)
+				(length 2.54)
+				(name "GND"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "3"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin output line
+				(at 7.62 0 180)
+				(length 2.54)
+				(name "OUT"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "Device:C"
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0.254)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "C"
+			(at 0.635 2.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "C"
+			(at 0.635 -2.54 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" ""
+			(at 0.9652 -3.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Unpolarized capacitor"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "cap capacitor"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_fp_filters" "C_*"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "C_0_1"
+			(polyline
+				(pts
+					(xy -2.032 0.762) (xy 2.032 0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+			(polyline
+				(pts
+					(xy -2.032 -0.762) (xy 2.032 -0.762)
+				)
+				(stroke
+					(width 0.508)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(symbol "C_1_1"
+			(pin passive line
+				(at 0 3.81 270)
+				(length 2.794)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+			(pin passive line
+				(at 0 -3.81 90)
+				(length 2.794)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "2"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(embedded_fonts no)
+	)
+(symbol "exs:ADC124S021" (exclude_from_sim no) (in_bom yes) (on_board yes)
+    (property "Reference" "U" (at 0 8.89 0) (effects (font (size 1.27 1.27))))
+    (property "Value" "ADC124S021" (at 0 -8.89 0) (effects (font (size 1.27 1.27))))
+    (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (property "Description" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+    (symbol "ADC124S021_0_1" (rectangle (start -5.08 7.62) (end 5.08 -7.62) (stroke (width 0.254) (type default)) (fill (type background))))
+    (symbol "ADC124S021_1_1"
+      (pin input line (at -7.62 5.08 0) (length 2.54) (name "CS" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))
+      (pin power_in line (at -7.62 2.54 0) (length 2.54) (name "VA" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))
+      (pin power_in line (at -7.62 0.00 0) (length 2.54) (name "GND" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))
+      (pin input line (at -7.62 -2.54 0) (length 2.54) (name "IN4" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27)))))
+      (pin input line (at -7.62 -5.08 0) (length 2.54) (name "IN3" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27)))))
+      (pin input line (at 7.62 5.08 180) (length 2.54) (name "IN2" (effects (font (size 1.27 1.27)))) (number "6" (effects (font (size 1.27 1.27)))))
+      (pin input line (at 7.62 2.54 180) (length 2.54) (name "IN1" (effects (font (size 1.27 1.27)))) (number "7" (effects (font (size 1.27 1.27)))))
+      (pin input line (at 7.62 0.00 180) (length 2.54) (name "DIN" (effects (font (size 1.27 1.27)))) (number "8" (effects (font (size 1.27 1.27)))))
+      (pin output line (at 7.62 -2.54 180) (length 2.54) (name "DOUT" (effects (font (size 1.27 1.27)))) (number "9" (effects (font (size 1.27 1.27)))))
+      (pin input line (at 7.62 -5.08 180) (length 2.54) (name "SCLK" (effects (font (size 1.27 1.27)))) (number "10" (effects (font (size 1.27 1.27)))))
+    )
+  )
+(symbol "ex:PADS6" (exclude_from_sim no) (in_bom yes) (on_board yes) (property "Reference" "J" (at 0 10.39 0) (effects (font (size 1.27 1.27)))) (property "Value" "PADS6" (at 0 -10.39 0) (effects (font (size 1.27 1.27)))) (property "Footprint" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Description" "solder pads for the output angle sensor" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))) (symbol "PADS6_0_1" (rectangle (start -10.16 8.89) (end 10.16 -8.89) (stroke (width 0.254) (type default)) (fill (type background)))) (symbol "PADS6_1_1" (pin passive line (at -12.70 6.35 0) (length 2.54) (name "1" (effects (font (size 1.27 1.27)))) (number "1" (effects (font (size 1.27 1.27)))))(pin passive line (at -12.70 3.81 0) (length 2.54) (name "2" (effects (font (size 1.27 1.27)))) (number "2" (effects (font (size 1.27 1.27)))))(pin passive line (at -12.70 1.27 0) (length 2.54) (name "3" (effects (font (size 1.27 1.27)))) (number "3" (effects (font (size 1.27 1.27)))))(pin passive line (at -12.70 -1.27 0) (length 2.54) (name "4" (effects (font (size 1.27 1.27)))) (number "4" (effects (font (size 1.27 1.27)))))(pin passive line (at -12.70 -3.81 0) (length 2.54) (name "5" (effects (font (size 1.27 1.27)))) (number "5" (effects (font (size 1.27 1.27)))))(pin passive line (at -12.70 -6.35 0) (length 2.54) (name "6" (effects (font (size 1.27 1.27)))) (number "6" (effects (font (size 1.27 1.27)))))))
+(symbol "power:PWR_FLAG"
+		(power)
+		(pin_numbers
+			(hide yes)
+		)
+		(pin_names
+			(offset 0)
+			(hide yes)
+		)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(property "Reference" "#FLG"
+			(at 0 1.905 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Value" "PWR_FLAG"
+			(at 0 3.81 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Datasheet" "~"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "Description" "Special symbol for telling ERC where power comes from"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(property "ki_keywords" "flag power"
+			(at 0 0 0)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(hide yes)
+			)
+		)
+		(symbol "PWR_FLAG_0_0"
+			(pin power_out line
+				(at 0 0 90)
+				(length 0)
+				(name "~"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+				(number "1"
+					(effects
+						(font
+							(size 1.27 1.27)
+						)
+					)
+				)
+			)
+		)
+		(symbol "PWR_FLAG_0_1"
+			(polyline
+				(pts
+					(xy 0 0) (xy 0 1.27) (xy -1.016 1.905) (xy 0 2.54) (xy 1.016 1.905) (xy 0 1.27)
+				)
+				(stroke
+					(width 0)
+					(type default)
+				)
+				(fill
+					(type none)
+				)
+			)
+		)
+		(embedded_fonts no)
+	))
+(text "1 Wrist rod position" (exclude_from_sim no) (at 25.40 30.48 0) (effects (font (size 3 3) bold) (justify left)) (uuid "ae01f984-04e8-558a-9631-fc0dfc196c57"))
+(symbol (lib_id "Sensor_Magnetic:DRV5055A4xDBZxQ1") (at 35.56 59.69 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "95d839af-ed73-5b76-8de1-3cf58d42aaa8") (property "Reference" "U1" (at 35.56 38.73 0) (effects (font (size 1.27 1.27))))(property "Value" "DRV5055A4" (at 35.56 40.63 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Package_TO_SOT_SMD:SOT-23" (at 35.56 59.69 0) (effects (font (size 1.27 1.27))(hide yes)))(property "Datasheet" "" (at 35.56 59.69 0) (effects (font (size 1.27 1.27))(hide yes)))(property "MPN" "DRV5055A4QDBZR" (at 35.56 59.69 0) (effects (font (size 1.27 1.27))(hide yes))) (pin "1" (uuid "64985f89-a5a6-5615-957f-e4188dae6515"))(pin "3" (uuid "f53ec94e-7864-5c5b-bc01-a2f06d5c1c30"))(pin "2" (uuid "21db6927-6ae7-5f7c-93a6-e6f5bd9bb3d4"))(instances (project "sense_wrist_rods" (path "/2f52d98c-8c5b-5c7b-acce-c0abcb4c73c5" (reference "U1") (unit 1)))))
+(global_label "+3V3" (shape passive) (at 33.02 49.53 90) (effects (font (size 1 1)) (justify left)) (uuid "4b094746-bc64-54ce-8856-9cce0412b5ef"))
+(global_label "GND" (shape passive) (at 33.02 69.85 270) (effects (font (size 1 1)) (justify right)) (uuid "43581661-87ae-5ab3-9661-061c064bb624"))
+(global_label "A0" (shape passive) (at 43.18 59.69 0) (effects (font (size 1 1)) (justify left)) (uuid "c945c77e-c659-5657-8c54-43e16a7f3691"))
+(symbol (lib_id "Device:C") (at 64.77 53.34 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "f6361207-a7be-5f08-b80c-c5b9e9cb815c") (property "Reference" "C1" (at 64.77 38.73 0) (effects (font (size 1.27 1.27))))(property "Value" "10n" (at 64.77 40.63 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 64.77 53.34 0) (effects (font (size 1.27 1.27))(hide yes)))(property "Datasheet" "" (at 64.77 53.34 0) (effects (font (size 1.27 1.27))(hide yes)))(property "MPN" "" (at 64.77 53.34 0) (effects (font (size 1.27 1.27))(hide yes))) (pin "1" (uuid "e6c55adb-46f0-51af-b626-71de1b47af2a"))(pin "2" (uuid "8644a3be-91ef-5e41-8c3e-bd176393d2da"))(instances (project "sense_wrist_rods" (path "/2f52d98c-8c5b-5c7b-acce-c0abcb4c73c5" (reference "C1") (unit 1)))))
+(global_label "+3V3" (shape passive) (at 64.77 49.53 90) (effects (font (size 1 1)) (justify left)) (uuid "84ac6eb5-0292-566f-9f09-656141c44b44"))
+(global_label "GND" (shape passive) (at 64.77 57.15 270) (effects (font (size 1 1)) (justify right)) (uuid "63938bfe-75d5-52b9-a594-fe9905c5a0f7"))
+(symbol (lib_id "Sensor_Magnetic:DRV5055A4xDBZxQ1") (at 88.90 59.69 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "44cd2544-16a6-5b35-9de6-03431045f5dc") (property "Reference" "U2" (at 88.90 38.73 0) (effects (font (size 1.27 1.27))))(property "Value" "DRV5055A4" (at 88.90 40.63 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Package_TO_SOT_SMD:SOT-23" (at 88.90 59.69 0) (effects (font (size 1.27 1.27))(hide yes)))(property "Datasheet" "" (at 88.90 59.69 0) (effects (font (size 1.27 1.27))(hide yes)))(property "MPN" "DRV5055A4QDBZR" (at 88.90 59.69 0) (effects (font (size 1.27 1.27))(hide yes))) (pin "1" (uuid "f79dc5e0-513e-5262-81bb-877bfbf421af"))(pin "3" (uuid "f5e4d3d1-48a8-5208-a481-b6486209b186"))(pin "2" (uuid "cba109a6-af21-56c5-955f-b4638bc11b12"))(instances (project "sense_wrist_rods" (path "/2f52d98c-8c5b-5c7b-acce-c0abcb4c73c5" (reference "U2") (unit 1)))))
+(global_label "+3V3" (shape passive) (at 86.36 49.53 90) (effects (font (size 1 1)) (justify left)) (uuid "28e7fb99-bed5-5704-917b-f26381eca72f"))
+(global_label "GND" (shape passive) (at 86.36 69.85 270) (effects (font (size 1 1)) (justify right)) (uuid "2b3bb5dc-5b73-55d2-ae7d-fad2273c5937"))
+(global_label "A1" (shape passive) (at 96.52 59.69 0) (effects (font (size 1 1)) (justify left)) (uuid "5d74554c-4174-5970-a35d-cb7099ed7c5b"))
+(symbol (lib_id "Device:C") (at 118.11 53.34 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "98c3aa66-f8c4-5f49-9aec-b1d176fc2419") (property "Reference" "C2" (at 118.11 38.73 0) (effects (font (size 1.27 1.27))))(property "Value" "10n" (at 118.11 40.63 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 118.11 53.34 0) (effects (font (size 1.27 1.27))(hide yes)))(property "Datasheet" "" (at 118.11 53.34 0) (effects (font (size 1.27 1.27))(hide yes)))(property "MPN" "" (at 118.11 53.34 0) (effects (font (size 1.27 1.27))(hide yes))) (pin "1" (uuid "c427f34e-6c77-5f59-96b1-e34c4bff7e22"))(pin "2" (uuid "d0beb523-9fe8-5493-928e-69d462fc02ed"))(instances (project "sense_wrist_rods" (path "/2f52d98c-8c5b-5c7b-acce-c0abcb4c73c5" (reference "C2") (unit 1)))))
+(global_label "+3V3" (shape passive) (at 118.11 49.53 90) (effects (font (size 1 1)) (justify left)) (uuid "b4d088d7-f775-5a28-8e0f-a04666f0708e"))
+(global_label "GND" (shape passive) (at 118.11 57.15 270) (effects (font (size 1 1)) (justify right)) (uuid "fbbd3d63-2f3d-5d70-8054-68986b17c1fd"))
+(symbol (lib_id "Sensor_Magnetic:DRV5055A4xDBZxQ1") (at 142.24 59.69 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "d64b8ae2-b1a3-5460-a4a3-17e3ef2b2b13") (property "Reference" "U3" (at 142.24 38.73 0) (effects (font (size 1.27 1.27))))(property "Value" "DRV5055A4" (at 142.24 40.63 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Package_TO_SOT_SMD:SOT-23" (at 142.24 59.69 0) (effects (font (size 1.27 1.27))(hide yes)))(property "Datasheet" "" (at 142.24 59.69 0) (effects (font (size 1.27 1.27))(hide yes)))(property "MPN" "DRV5055A4QDBZR" (at 142.24 59.69 0) (effects (font (size 1.27 1.27))(hide yes))) (pin "1" (uuid "75cac568-8ae9-5a55-b596-644f4b9e8c7c"))(pin "3" (uuid "c1bf487b-d2d9-5227-8852-14876be15d99"))(pin "2" (uuid "db74f010-86bc-5849-b4c3-d4d8995a3547"))(instances (project "sense_wrist_rods" (path "/2f52d98c-8c5b-5c7b-acce-c0abcb4c73c5" (reference "U3") (unit 1)))))
+(global_label "+3V3" (shape passive) (at 139.70 49.53 90) (effects (font (size 1 1)) (justify left)) (uuid "f8139550-3ec8-5b09-892d-725733faf8d4"))
+(global_label "GND" (shape passive) (at 139.70 69.85 270) (effects (font (size 1 1)) (justify right)) (uuid "e4b4df29-f2e2-5f4d-9351-fbd88a8e3c9b"))
+(global_label "A2" (shape passive) (at 149.86 59.69 0) (effects (font (size 1 1)) (justify left)) (uuid "538398b0-b9f2-5e8e-9f55-9aebf70f0b27"))
+(symbol (lib_id "Device:C") (at 171.45 53.34 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "19be7985-aacb-5945-be10-acc55a1a6981") (property "Reference" "C3" (at 171.45 38.73 0) (effects (font (size 1.27 1.27))))(property "Value" "10n" (at 171.45 40.63 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 171.45 53.34 0) (effects (font (size 1.27 1.27))(hide yes)))(property "Datasheet" "" (at 171.45 53.34 0) (effects (font (size 1.27 1.27))(hide yes)))(property "MPN" "" (at 171.45 53.34 0) (effects (font (size 1.27 1.27))(hide yes))) (pin "1" (uuid "e1117bee-a2c2-5211-8632-7c49c9d09d73"))(pin "2" (uuid "91712be5-f1e4-5120-aee6-9154be955a13"))(instances (project "sense_wrist_rods" (path "/2f52d98c-8c5b-5c7b-acce-c0abcb4c73c5" (reference "C3") (unit 1)))))
+(global_label "+3V3" (shape passive) (at 171.45 49.53 90) (effects (font (size 1 1)) (justify left)) (uuid "4842451a-e510-5823-9564-751324bfe49f"))
+(global_label "GND" (shape passive) (at 171.45 57.15 270) (effects (font (size 1 1)) (justify right)) (uuid "a2631915-1825-52ce-bd66-99d90fe7979b"))
+(symbol (lib_id "Sensor_Magnetic:DRV5055A4xDBZxQ1") (at 195.58 59.69 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "b50f7fe1-aeac-5d1c-b5de-9414d82706f6") (property "Reference" "U4" (at 195.58 38.73 0) (effects (font (size 1.27 1.27))))(property "Value" "DRV5055A4" (at 195.58 40.63 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Package_TO_SOT_SMD:SOT-23" (at 195.58 59.69 0) (effects (font (size 1.27 1.27))(hide yes)))(property "Datasheet" "" (at 195.58 59.69 0) (effects (font (size 1.27 1.27))(hide yes)))(property "MPN" "DRV5055A4QDBZR" (at 195.58 59.69 0) (effects (font (size 1.27 1.27))(hide yes))) (pin "1" (uuid "42b610c3-9079-5962-bbe8-f6319f630590"))(pin "3" (uuid "7937ef31-a377-576a-9caf-9ee8fda77d94"))(pin "2" (uuid "eaed0aaf-00b1-5b08-8a03-17da672e3766"))(instances (project "sense_wrist_rods" (path "/2f52d98c-8c5b-5c7b-acce-c0abcb4c73c5" (reference "U4") (unit 1)))))
+(global_label "+3V3" (shape passive) (at 193.04 49.53 90) (effects (font (size 1 1)) (justify left)) (uuid "66daefcd-6f60-5742-a317-d5a4ae8f8a6b"))
+(global_label "GND" (shape passive) (at 193.04 69.85 270) (effects (font (size 1 1)) (justify right)) (uuid "411316d2-d40f-5153-a1b7-86e6c05f7ccc"))
+(global_label "A3" (shape passive) (at 203.20 59.69 0) (effects (font (size 1 1)) (justify left)) (uuid "2c8024b1-23d4-57e6-99cb-e78bdf462b3d"))
+(symbol (lib_id "Device:C") (at 224.79 53.34 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "58aedbb7-df30-549a-836b-747160f8b695") (property "Reference" "C4" (at 224.79 38.73 0) (effects (font (size 1.27 1.27))))(property "Value" "10n" (at 224.79 40.63 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 224.79 53.34 0) (effects (font (size 1.27 1.27))(hide yes)))(property "Datasheet" "" (at 224.79 53.34 0) (effects (font (size 1.27 1.27))(hide yes)))(property "MPN" "" (at 224.79 53.34 0) (effects (font (size 1.27 1.27))(hide yes))) (pin "1" (uuid "252a5f58-a1cb-52c9-844d-602a0bef44f8"))(pin "2" (uuid "b1f43cd2-c3f1-5292-a825-b43e943cf83e"))(instances (project "sense_wrist_rods" (path "/2f52d98c-8c5b-5c7b-acce-c0abcb4c73c5" (reference "C4") (unit 1)))))
+(global_label "+3V3" (shape passive) (at 224.79 49.53 90) (effects (font (size 1 1)) (justify left)) (uuid "b3ce174c-d6bd-5b1f-8a2e-da2f138d3816"))
+(global_label "GND" (shape passive) (at 224.79 57.15 270) (effects (font (size 1 1)) (justify right)) (uuid "edc62f6c-7eb5-5d3e-8a84-50817b63bdcf"))
+(symbol (lib_id "exs:ADC124S021") (at 255.27 50.80 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "e06086d5-51ad-5b0c-9beb-5962d05255cc") (property "Reference" "U5" (at 255.27 41.92 0) (effects (font (size 1.27 1.27))))(property "Value" "ADC124S021" (at 255.27 43.82 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Package_SO:MSOP-10_3x3mm_P0.5mm" (at 255.27 50.80 0) (effects (font (size 1.27 1.27))(hide yes)))(property "Datasheet" "" (at 255.27 50.80 0) (effects (font (size 1.27 1.27))(hide yes)))(property "MPN" "ADC124S021CIMM" (at 255.27 50.80 0) (effects (font (size 1.27 1.27))(hide yes))) (pin "1" (uuid "0f37f783-d3c8-5a21-80e7-b1a7fec12c0e"))(pin "2" (uuid "22cf0450-c415-5ee3-959c-cbeb4f184ff8"))(pin "3" (uuid "b0b6a80c-fe00-5a46-bfb1-b2a9f7986e35"))(pin "4" (uuid "a7c5a246-bbc4-5377-a059-f8546f6ae7c7"))(pin "5" (uuid "e6061e07-4686-5fb9-b855-654c57f9a31e"))(pin "6" (uuid "bbf88f60-a706-5afa-b7ed-4e5e3d146232"))(pin "7" (uuid "3fac57aa-8028-5565-87eb-d7fec325ea4d"))(pin "8" (uuid "7c79a306-3241-57b9-9f33-fc321ac44092"))(pin "9" (uuid "18a7995a-5694-5b63-8763-89c4aa313146"))(pin "10" (uuid "a1244bc6-1290-5735-a5e7-cf4b6e93527f"))(instances (project "sense_wrist_rods" (path "/2f52d98c-8c5b-5c7b-acce-c0abcb4c73c5" (reference "U5") (unit 1)))))
+(global_label "CS_A" (shape passive) (at 247.65 45.72 180) (effects (font (size 1 1)) (justify right)) (uuid "8015efd4-cf6d-5a65-8cf2-58d948e9e921"))
+(global_label "+3V3" (shape passive) (at 247.65 48.26 180) (effects (font (size 1 1)) (justify right)) (uuid "29adfff6-68dc-522f-81ea-25c50c83d3fe"))
+(global_label "GND" (shape passive) (at 247.65 50.80 180) (effects (font (size 1 1)) (justify right)) (uuid "1058c910-36b9-577c-983b-144478c9397d"))
+(global_label "A3" (shape passive) (at 247.65 53.34 180) (effects (font (size 1 1)) (justify right)) (uuid "f87ffbac-5740-53f2-b0be-dd70f20b858f"))
+(global_label "A2" (shape passive) (at 247.65 55.88 180) (effects (font (size 1 1)) (justify right)) (uuid "ebb42f31-f598-53b3-817f-d731c9bd3960"))
+(global_label "A1" (shape passive) (at 262.89 45.72 0) (effects (font (size 1 1)) (justify left)) (uuid "c22df172-4e98-52cb-bde9-3892fe957bea"))
+(global_label "A0" (shape passive) (at 262.89 48.26 0) (effects (font (size 1 1)) (justify left)) (uuid "325fca46-ce35-5467-89fe-8dc6179166d2"))
+(global_label "MOSI_A" (shape passive) (at 262.89 50.80 0) (effects (font (size 1 1)) (justify left)) (uuid "398ffa75-d4a7-5329-a5e4-9ca2d0524aac"))
+(global_label "MISO_A" (shape passive) (at 262.89 53.34 0) (effects (font (size 1 1)) (justify left)) (uuid "575963c1-aa24-521b-8fd8-aa775b893e9c"))
+(global_label "SCK_A" (shape passive) (at 262.89 55.88 0) (effects (font (size 1 1)) (justify left)) (uuid "ec2f0ee3-ddc6-5f6a-98a7-3cf77f4bad52"))
+(symbol (lib_id "Device:C") (at 287.02 53.34 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "cfb0c0a5-00f5-558a-96ef-0542991875c7") (property "Reference" "C5" (at 287.02 38.73 0) (effects (font (size 1.27 1.27))))(property "Value" "1u" (at 287.02 40.63 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 287.02 53.34 0) (effects (font (size 1.27 1.27))(hide yes)))(property "Datasheet" "" (at 287.02 53.34 0) (effects (font (size 1.27 1.27))(hide yes)))(property "MPN" "" (at 287.02 53.34 0) (effects (font (size 1.27 1.27))(hide yes))) (pin "1" (uuid "4eb952aa-137b-5edc-af9c-c94c2553f770"))(pin "2" (uuid "4cec2f06-02c3-502b-bd71-517b43e8086d"))(instances (project "sense_wrist_rods" (path "/2f52d98c-8c5b-5c7b-acce-c0abcb4c73c5" (reference "C5") (unit 1)))))
+(global_label "+3V3" (shape passive) (at 287.02 49.53 90) (effects (font (size 1 1)) (justify left)) (uuid "a1d95ea4-9972-5370-b7e5-fd5c151aa825"))
+(global_label "GND" (shape passive) (at 287.02 57.15 270) (effects (font (size 1 1)) (justify right)) (uuid "804f15ff-ddc7-52cc-a86a-5d73ea0038d5"))
+(symbol (lib_id "ex:PADS6") (at 322.58 52.07 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "9e707f44-a501-5d51-8e3a-e7bc265528a1") (property "Reference" "J1" (at 322.58 41.92 0) (effects (font (size 1.27 1.27))))(property "Value" "to J3 of drive_W, rod a" (at 322.58 43.82 0) (effects (font (size 1.27 1.27))))(property "Footprint" "exn:ROW_6x1.2x0.7x1.6" (at 322.58 52.07 0) (effects (font (size 1.27 1.27))(hide yes)))(property "Datasheet" "" (at 322.58 52.07 0) (effects (font (size 1.27 1.27))(hide yes)))(property "MPN" "" (at 322.58 52.07 0) (effects (font (size 1.27 1.27))(hide yes))) (pin "1" (uuid "65df2b51-1f5d-5058-bbf5-2890cca85f70"))(pin "2" (uuid "1c636d19-25c0-53e1-be6b-da6e25cb5eb2"))(pin "3" (uuid "b475fa16-70ae-5d6c-bba1-43c4f135061a"))(pin "4" (uuid "a6881a41-e4a3-54a1-b1c6-62793dc600bf"))(pin "5" (uuid "63b4ef1c-ab38-5d3c-bdf3-a8dd5d3e6866"))(pin "6" (uuid "0a83c2a4-516c-53af-89c1-764128fac96d"))(instances (project "sense_wrist_rods" (path "/2f52d98c-8c5b-5c7b-acce-c0abcb4c73c5" (reference "J1") (unit 1)))))
+(global_label "+3V3" (shape passive) (at 309.88 45.72 180) (effects (font (size 1 1)) (justify right)) (uuid "a216ef2c-ad05-59ce-8efc-bb04798ad48d"))
+(global_label "GND" (shape passive) (at 309.88 48.26 180) (effects (font (size 1 1)) (justify right)) (uuid "f2c8c52c-93f0-58d1-8b36-7fff8960092f"))
+(global_label "SCK_A" (shape passive) (at 309.88 50.80 180) (effects (font (size 1 1)) (justify right)) (uuid "2b09687a-d5e0-5afe-8f44-c8cef8905777"))
+(global_label "MISO_A" (shape passive) (at 309.88 53.34 180) (effects (font (size 1 1)) (justify right)) (uuid "ef512c63-6c67-5d83-8b47-cce26a59188e"))
+(global_label "MOSI_A" (shape passive) (at 309.88 55.88 180) (effects (font (size 1 1)) (justify right)) (uuid "135b320a-9978-5fe3-9a0f-20eb0f965b97"))
+(global_label "CS_A" (shape passive) (at 309.88 58.42 180) (effects (font (size 1 1)) (justify right)) (uuid "3d118780-a8f9-5437-b418-09d188fd349a"))
+(symbol (lib_id "Sensor_Magnetic:DRV5055A4xDBZxQ1") (at 336.55 59.69 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "cea84fa0-42f3-5990-ac74-968ac09000a4") (property "Reference" "U6" (at 336.55 38.73 0) (effects (font (size 1.27 1.27))))(property "Value" "DRV5055A4" (at 336.55 40.63 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Package_TO_SOT_SMD:SOT-23" (at 336.55 59.69 0) (effects (font (size 1.27 1.27))(hide yes)))(property "Datasheet" "" (at 336.55 59.69 0) (effects (font (size 1.27 1.27))(hide yes)))(property "MPN" "DRV5055A4QDBZR" (at 336.55 59.69 0) (effects (font (size 1.27 1.27))(hide yes))) (pin "1" (uuid "1ced14b0-94ab-5344-8231-3389e06446de"))(pin "3" (uuid "f08b857a-a2b0-5c3e-b494-a6a741d5d811"))(pin "2" (uuid "b3802e74-89b7-574e-a460-e4e342e328bb"))(instances (project "sense_wrist_rods" (path "/2f52d98c-8c5b-5c7b-acce-c0abcb4c73c5" (reference "U6") (unit 1)))))
+(global_label "+3V3" (shape passive) (at 334.01 49.53 90) (effects (font (size 1 1)) (justify left)) (uuid "66502ca6-11b2-5ee9-9cd7-fd8a9313eb8f"))
+(global_label "GND" (shape passive) (at 334.01 69.85 270) (effects (font (size 1 1)) (justify right)) (uuid "d351701e-8da5-51d7-8430-0dd2d5388e0e"))
+(global_label "B0" (shape passive) (at 344.17 59.69 0) (effects (font (size 1 1)) (justify left)) (uuid "b2e63995-ad44-5a20-b973-cdc9faa41a64"))
+(symbol (lib_id "Device:C") (at 365.76 53.34 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "d7ca2ec3-d9f9-5257-8daf-ba49ef40edcd") (property "Reference" "C6" (at 365.76 38.73 0) (effects (font (size 1.27 1.27))))(property "Value" "10n" (at 365.76 40.63 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 365.76 53.34 0) (effects (font (size 1.27 1.27))(hide yes)))(property "Datasheet" "" (at 365.76 53.34 0) (effects (font (size 1.27 1.27))(hide yes)))(property "MPN" "" (at 365.76 53.34 0) (effects (font (size 1.27 1.27))(hide yes))) (pin "1" (uuid "812f1891-5f0b-5042-8d5e-ada8e04e660b"))(pin "2" (uuid "5dd53289-df47-5851-8caf-b2f258dfe72b"))(instances (project "sense_wrist_rods" (path "/2f52d98c-8c5b-5c7b-acce-c0abcb4c73c5" (reference "C6") (unit 1)))))
+(global_label "+3V3" (shape passive) (at 365.76 49.53 90) (effects (font (size 1 1)) (justify left)) (uuid "185177fb-d7e3-5028-930e-6d2f96655342"))
+(global_label "GND" (shape passive) (at 365.76 57.15 270) (effects (font (size 1 1)) (justify right)) (uuid "58d339e7-6898-544d-afd2-f7f5a3e42599"))
+(symbol (lib_id "Sensor_Magnetic:DRV5055A4xDBZxQ1") (at 389.89 59.69 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "7d256e42-6c98-59f9-9d4f-1dffee6f7555") (property "Reference" "U7" (at 389.89 38.73 0) (effects (font (size 1.27 1.27))))(property "Value" "DRV5055A4" (at 389.89 40.63 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Package_TO_SOT_SMD:SOT-23" (at 389.89 59.69 0) (effects (font (size 1.27 1.27))(hide yes)))(property "Datasheet" "" (at 389.89 59.69 0) (effects (font (size 1.27 1.27))(hide yes)))(property "MPN" "DRV5055A4QDBZR" (at 389.89 59.69 0) (effects (font (size 1.27 1.27))(hide yes))) (pin "1" (uuid "aa4865cd-2098-5fca-ad3d-21a4599b2148"))(pin "3" (uuid "90589bf7-ca9f-5d64-8a55-62a94605b5bf"))(pin "2" (uuid "1f3f387a-7077-5e3c-b515-1bcf3fb6edab"))(instances (project "sense_wrist_rods" (path "/2f52d98c-8c5b-5c7b-acce-c0abcb4c73c5" (reference "U7") (unit 1)))))
+(global_label "+3V3" (shape passive) (at 387.35 49.53 90) (effects (font (size 1 1)) (justify left)) (uuid "089b3a27-01cb-50b8-8435-580c89e50c54"))
+(global_label "GND" (shape passive) (at 387.35 69.85 270) (effects (font (size 1 1)) (justify right)) (uuid "c2290bbd-f4a8-5b9a-bf29-01781d97dd0f"))
+(global_label "B1" (shape passive) (at 397.51 59.69 0) (effects (font (size 1 1)) (justify left)) (uuid "e3af943c-1fac-51a5-a91a-7ed3bb59e760"))
+(symbol (lib_id "Device:C") (at 419.10 53.34 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "3711fe01-aea6-59d9-9857-918f1d049b15") (property "Reference" "C7" (at 419.10 38.73 0) (effects (font (size 1.27 1.27))))(property "Value" "10n" (at 419.10 40.63 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 419.10 53.34 0) (effects (font (size 1.27 1.27))(hide yes)))(property "Datasheet" "" (at 419.10 53.34 0) (effects (font (size 1.27 1.27))(hide yes)))(property "MPN" "" (at 419.10 53.34 0) (effects (font (size 1.27 1.27))(hide yes))) (pin "1" (uuid "c1ce2977-bfff-5fb5-9486-62e111ebdadd"))(pin "2" (uuid "3f61391d-5827-590d-bc25-833b65af4555"))(instances (project "sense_wrist_rods" (path "/2f52d98c-8c5b-5c7b-acce-c0abcb4c73c5" (reference "C7") (unit 1)))))
+(global_label "+3V3" (shape passive) (at 419.10 49.53 90) (effects (font (size 1 1)) (justify left)) (uuid "12a813e6-7eed-5e62-930e-f862be17b539"))
+(global_label "GND" (shape passive) (at 419.10 57.15 270) (effects (font (size 1 1)) (justify right)) (uuid "2614d77d-8d52-5681-a655-825cad64bf0c"))
+(symbol (lib_id "Sensor_Magnetic:DRV5055A4xDBZxQ1") (at 443.23 59.69 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "51920725-7fd8-50d3-b247-747f571b3073") (property "Reference" "U8" (at 443.23 38.73 0) (effects (font (size 1.27 1.27))))(property "Value" "DRV5055A4" (at 443.23 40.63 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Package_TO_SOT_SMD:SOT-23" (at 443.23 59.69 0) (effects (font (size 1.27 1.27))(hide yes)))(property "Datasheet" "" (at 443.23 59.69 0) (effects (font (size 1.27 1.27))(hide yes)))(property "MPN" "DRV5055A4QDBZR" (at 443.23 59.69 0) (effects (font (size 1.27 1.27))(hide yes))) (pin "1" (uuid "8b647344-8c9e-56ea-bd0f-deb74a3e6ed5"))(pin "3" (uuid "11447903-3856-5990-9707-2ee8aff0c117"))(pin "2" (uuid "f3b8d130-ce3b-597f-b82b-c8183524a34e"))(instances (project "sense_wrist_rods" (path "/2f52d98c-8c5b-5c7b-acce-c0abcb4c73c5" (reference "U8") (unit 1)))))
+(global_label "+3V3" (shape passive) (at 440.69 49.53 90) (effects (font (size 1 1)) (justify left)) (uuid "ab140e82-bcf7-5666-b680-7df017b9e12f"))
+(global_label "GND" (shape passive) (at 440.69 69.85 270) (effects (font (size 1 1)) (justify right)) (uuid "f8074e46-1740-51ea-bf5a-f05f6beaf269"))
+(global_label "B2" (shape passive) (at 450.85 59.69 0) (effects (font (size 1 1)) (justify left)) (uuid "cfa27996-960a-5699-ab00-df7a871d2d79"))
+(symbol (lib_id "Device:C") (at 472.44 53.34 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "3ba01f40-afca-5c2c-a2f7-6f547fe32006") (property "Reference" "C8" (at 472.44 38.73 0) (effects (font (size 1.27 1.27))))(property "Value" "10n" (at 472.44 40.63 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 472.44 53.34 0) (effects (font (size 1.27 1.27))(hide yes)))(property "Datasheet" "" (at 472.44 53.34 0) (effects (font (size 1.27 1.27))(hide yes)))(property "MPN" "" (at 472.44 53.34 0) (effects (font (size 1.27 1.27))(hide yes))) (pin "1" (uuid "2dd27a2d-ce2e-5dc5-8fd9-f9052819636e"))(pin "2" (uuid "5bc7b70b-53a7-59a3-9383-e8e60b8ee046"))(instances (project "sense_wrist_rods" (path "/2f52d98c-8c5b-5c7b-acce-c0abcb4c73c5" (reference "C8") (unit 1)))))
+(global_label "+3V3" (shape passive) (at 472.44 49.53 90) (effects (font (size 1 1)) (justify left)) (uuid "81f4a5a7-02f2-5131-82ea-52e44d10f19a"))
+(global_label "GND" (shape passive) (at 472.44 57.15 270) (effects (font (size 1 1)) (justify right)) (uuid "deae1d24-3185-5f88-a26b-05d9b9993936"))
+(symbol (lib_id "Sensor_Magnetic:DRV5055A4xDBZxQ1") (at 496.57 59.69 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "a8676702-9a00-5f50-aae8-3573f0445d46") (property "Reference" "U9" (at 496.57 38.73 0) (effects (font (size 1.27 1.27))))(property "Value" "DRV5055A4" (at 496.57 40.63 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Package_TO_SOT_SMD:SOT-23" (at 496.57 59.69 0) (effects (font (size 1.27 1.27))(hide yes)))(property "Datasheet" "" (at 496.57 59.69 0) (effects (font (size 1.27 1.27))(hide yes)))(property "MPN" "DRV5055A4QDBZR" (at 496.57 59.69 0) (effects (font (size 1.27 1.27))(hide yes))) (pin "1" (uuid "a8b361a5-4f79-5cfc-9974-03c6d23ef20b"))(pin "3" (uuid "8ac1f3c5-ff87-5778-b28d-c28f9a0d9ae0"))(pin "2" (uuid "286f5456-b971-5ced-934f-67474e0bba7f"))(instances (project "sense_wrist_rods" (path "/2f52d98c-8c5b-5c7b-acce-c0abcb4c73c5" (reference "U9") (unit 1)))))
+(global_label "+3V3" (shape passive) (at 494.03 49.53 90) (effects (font (size 1 1)) (justify left)) (uuid "83b75a28-a1b8-5aad-b4b8-f054fdf33ae3"))
+(global_label "GND" (shape passive) (at 494.03 69.85 270) (effects (font (size 1 1)) (justify right)) (uuid "93f55536-6f96-5723-88fb-c5c97c458972"))
+(global_label "B3" (shape passive) (at 504.19 59.69 0) (effects (font (size 1 1)) (justify left)) (uuid "4f79ef95-868b-5059-bf2b-e15527238456"))
+(symbol (lib_id "Device:C") (at 525.78 53.34 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "74e081be-b23b-5d89-8ef6-4969e6d3e32b") (property "Reference" "C9" (at 525.78 38.73 0) (effects (font (size 1.27 1.27))))(property "Value" "10n" (at 525.78 40.63 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 525.78 53.34 0) (effects (font (size 1.27 1.27))(hide yes)))(property "Datasheet" "" (at 525.78 53.34 0) (effects (font (size 1.27 1.27))(hide yes)))(property "MPN" "" (at 525.78 53.34 0) (effects (font (size 1.27 1.27))(hide yes))) (pin "1" (uuid "a245047f-6dc5-5da9-b70b-ea3b6eca428a"))(pin "2" (uuid "c0a7aac7-9913-5dec-95da-6915a46d50b9"))(instances (project "sense_wrist_rods" (path "/2f52d98c-8c5b-5c7b-acce-c0abcb4c73c5" (reference "C9") (unit 1)))))
+(global_label "+3V3" (shape passive) (at 525.78 49.53 90) (effects (font (size 1 1)) (justify left)) (uuid "a0d309b3-6961-51ee-8efb-1877eb1acc72"))
+(global_label "GND" (shape passive) (at 525.78 57.15 270) (effects (font (size 1 1)) (justify right)) (uuid "45ee6bae-d5a8-5d46-b6aa-e60f3641dcf0"))
+(symbol (lib_id "exs:ADC124S021") (at 41.91 95.25 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "0ed759d7-2916-5343-9915-968a7b7fa349") (property "Reference" "U10" (at 41.91 86.37 0) (effects (font (size 1.27 1.27))))(property "Value" "ADC124S021" (at 41.91 88.27 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Package_SO:MSOP-10_3x3mm_P0.5mm" (at 41.91 95.25 0) (effects (font (size 1.27 1.27))(hide yes)))(property "Datasheet" "" (at 41.91 95.25 0) (effects (font (size 1.27 1.27))(hide yes)))(property "MPN" "ADC124S021CIMM" (at 41.91 95.25 0) (effects (font (size 1.27 1.27))(hide yes))) (pin "1" (uuid "3755cee9-a91b-5f90-bbcd-040c1b74324c"))(pin "2" (uuid "88633f75-eda9-5227-8cc4-59c83a5dd992"))(pin "3" (uuid "7afbf171-1a43-526a-a679-f9deaf1e6ef5"))(pin "4" (uuid "657060fb-a7e4-5e8b-8cbc-92fe9a16c4c4"))(pin "5" (uuid "52d7a16d-79ae-5fed-aae4-7d96b3babe1b"))(pin "6" (uuid "0dcdc51c-95d7-53fa-afa0-85ec32bee336"))(pin "7" (uuid "d082cd3d-b882-5503-8104-30b96fbb4318"))(pin "8" (uuid "2ce84021-8e95-5fcf-bf2c-2cde6aff30ed"))(pin "9" (uuid "95855564-5fb1-5c5c-9b48-1576c9946d93"))(pin "10" (uuid "cb11e323-1a7c-5f86-8f9f-0239ca7b78fb"))(instances (project "sense_wrist_rods" (path "/2f52d98c-8c5b-5c7b-acce-c0abcb4c73c5" (reference "U10") (unit 1)))))
+(global_label "CS_B" (shape passive) (at 34.29 90.17 180) (effects (font (size 1 1)) (justify right)) (uuid "bad3da60-2e2d-5fc2-8a43-ed5d9318f168"))
+(global_label "+3V3" (shape passive) (at 34.29 92.71 180) (effects (font (size 1 1)) (justify right)) (uuid "69a23b3f-b07b-5cd0-b063-825272b54a92"))
+(global_label "GND" (shape passive) (at 34.29 95.25 180) (effects (font (size 1 1)) (justify right)) (uuid "75b3ff3b-2a11-5ff1-86f1-57d09f4e7fe5"))
+(global_label "B3" (shape passive) (at 34.29 97.79 180) (effects (font (size 1 1)) (justify right)) (uuid "cffc9389-a251-5454-b204-8f471cf0a4e7"))
+(global_label "B2" (shape passive) (at 34.29 100.33 180) (effects (font (size 1 1)) (justify right)) (uuid "d68993b4-4e51-5c9a-afb0-e991cd2ebd92"))
+(global_label "B1" (shape passive) (at 49.53 90.17 0) (effects (font (size 1 1)) (justify left)) (uuid "9cfe046d-9a63-5a81-90ff-f676f89d40f0"))
+(global_label "B0" (shape passive) (at 49.53 92.71 0) (effects (font (size 1 1)) (justify left)) (uuid "cb4fdb77-eb30-5008-a4de-ee8f347b9244"))
+(global_label "MOSI_B" (shape passive) (at 49.53 95.25 0) (effects (font (size 1 1)) (justify left)) (uuid "e4d4885f-a2af-51a2-821c-ee61014f6add"))
+(global_label "MISO_B" (shape passive) (at 49.53 97.79 0) (effects (font (size 1 1)) (justify left)) (uuid "207b29be-e270-5232-ad95-02a5d3c3d7b5"))
+(global_label "SCK_B" (shape passive) (at 49.53 100.33 0) (effects (font (size 1 1)) (justify left)) (uuid "5443d1de-c86a-588f-839a-9d09314a9b40"))
+(symbol (lib_id "Device:C") (at 73.66 97.79 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "92c2e3ce-1da4-53d1-95a7-6e111f4d9a7e") (property "Reference" "C10" (at 73.66 83.18 0) (effects (font (size 1.27 1.27))))(property "Value" "1u" (at 73.66 85.08 0) (effects (font (size 1.27 1.27))))(property "Footprint" "Capacitor_SMD:C_0402_1005Metric" (at 73.66 97.79 0) (effects (font (size 1.27 1.27))(hide yes)))(property "Datasheet" "" (at 73.66 97.79 0) (effects (font (size 1.27 1.27))(hide yes)))(property "MPN" "" (at 73.66 97.79 0) (effects (font (size 1.27 1.27))(hide yes))) (pin "1" (uuid "dc55afda-46bb-59af-9b84-21d5cc74c313"))(pin "2" (uuid "7933c8a4-1479-584e-a0d4-aeb4a63b5181"))(instances (project "sense_wrist_rods" (path "/2f52d98c-8c5b-5c7b-acce-c0abcb4c73c5" (reference "C10") (unit 1)))))
+(global_label "+3V3" (shape passive) (at 73.66 93.98 90) (effects (font (size 1 1)) (justify left)) (uuid "4cd6cc14-83db-5188-b1b2-73f8370e0b0e"))
+(global_label "GND" (shape passive) (at 73.66 101.60 270) (effects (font (size 1 1)) (justify right)) (uuid "b2c46271-b39f-5821-8e7b-c1077c4dc7ec"))
+(symbol (lib_id "ex:PADS6") (at 109.22 96.52 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "c649452f-994a-5c8a-9213-36282c83bb05") (property "Reference" "J2" (at 109.22 86.37 0) (effects (font (size 1.27 1.27))))(property "Value" "to J3 of drive_W, rod b" (at 109.22 88.27 0) (effects (font (size 1.27 1.27))))(property "Footprint" "exn:ROW_6x1.2x0.7x1.6" (at 109.22 96.52 0) (effects (font (size 1.27 1.27))(hide yes)))(property "Datasheet" "" (at 109.22 96.52 0) (effects (font (size 1.27 1.27))(hide yes)))(property "MPN" "" (at 109.22 96.52 0) (effects (font (size 1.27 1.27))(hide yes))) (pin "1" (uuid "1f24ccbc-04bb-577c-8cf7-5227639aa4bf"))(pin "2" (uuid "13810d24-1431-5c37-9fdf-a1b4e38d59a9"))(pin "3" (uuid "36f3d859-c89e-56ab-b0de-6ce3368ff4d0"))(pin "4" (uuid "cbe93de0-6755-5ad1-bbd2-c3a1c1325444"))(pin "5" (uuid "c375631f-6b83-5cab-84eb-72b90883bf66"))(pin "6" (uuid "200e16b1-772d-5202-9201-7ff8355344c1"))(instances (project "sense_wrist_rods" (path "/2f52d98c-8c5b-5c7b-acce-c0abcb4c73c5" (reference "J2") (unit 1)))))
+(global_label "+3V3" (shape passive) (at 96.52 90.17 180) (effects (font (size 1 1)) (justify right)) (uuid "47ce3254-ff94-541c-b900-cc6c4d9b0cea"))
+(global_label "GND" (shape passive) (at 96.52 92.71 180) (effects (font (size 1 1)) (justify right)) (uuid "d86af2c0-be3b-5beb-bb53-99a455931a43"))
+(global_label "SCK_B" (shape passive) (at 96.52 95.25 180) (effects (font (size 1 1)) (justify right)) (uuid "5a04ffbc-bac2-576e-a266-5d68a6a5ed83"))
+(global_label "MISO_B" (shape passive) (at 96.52 97.79 180) (effects (font (size 1 1)) (justify right)) (uuid "fed378c0-7396-5167-9513-3fddee062467"))
+(global_label "MOSI_B" (shape passive) (at 96.52 100.33 180) (effects (font (size 1 1)) (justify right)) (uuid "805fc499-357c-5b54-a921-a29f1cc1237f"))
+(global_label "CS_B" (shape passive) (at 96.52 102.87 180) (effects (font (size 1 1)) (justify right)) (uuid "89609ed4-f687-5101-98e9-f7596fb7bf97"))
+(symbol (lib_id "power:PWR_FLAG") (at 35.56 129.54 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "fa53895a-03d2-593c-a840-218e4e85bdc1") (property "Reference" "#FLG01" (at 35.56 129.54 0) (effects (font (size 1 1)) (hide yes))) (property "Value" "PWR_FLAG" (at 35.56 126.53999999999999 0) (effects (font (size 1 1)))) (property "Footprint" "" (at 35.56 129.54 0) (effects (font (size 1 1)) (hide yes))) (pin "1" (uuid "e229fe9a-02f2-581f-9042-a799e8bd0cd1")) (instances (project "sense_wrist_rods" (path "/2f52d98c-8c5b-5c7b-acce-c0abcb4c73c5" (reference "#FLG01") (unit 1)))))
+(global_label "+3V3" (shape passive) (at 35.56 129.54 270) (effects (font (size 1 1)) (justify right)) (uuid "918c6968-1075-5a7b-80b7-36e9ca81ff65"))
+(symbol (lib_id "power:PWR_FLAG") (at 64.77 129.54 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "310ad050-c152-5175-83fc-dfd73092a883") (property "Reference" "#FLG02" (at 64.77 129.54 0) (effects (font (size 1 1)) (hide yes))) (property "Value" "PWR_FLAG" (at 64.77 126.53999999999999 0) (effects (font (size 1 1)))) (property "Footprint" "" (at 64.77 129.54 0) (effects (font (size 1 1)) (hide yes))) (pin "1" (uuid "a732f4a3-522b-5034-b199-f290a8a7ab11")) (instances (project "sense_wrist_rods" (path "/2f52d98c-8c5b-5c7b-acce-c0abcb4c73c5" (reference "#FLG02") (unit 1)))))
+(global_label "GND" (shape passive) (at 64.77 129.54 270) (effects (font (size 1 1)) (justify right)) (uuid "30c2f980-c7cc-56df-8988-38894965df11"))
+(sheet_instances (path "/" (page "1"))) (embedded_fonts no))

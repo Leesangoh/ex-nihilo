@@ -75,6 +75,9 @@ part "머리" {
   // 거리 측정용 카메라 두 대가 들어가는 방
   sketch camera_room_plan on xz(130) { rooms = repeat(rect(25, 25, center: [0, 1512], corner: 2), at: [[-30, 0], [30, 0]]) }
   camera_room = cut(camera_room_plan, depth: 87)
+  // 카메라는 42도 숙여 달아서 방도 같이 기울어집니다
+  sketch camera_tilt_plan on place(origin: [0, -75, 1492.3], z: [0, -0.74314, -0.66913], x: [1, 0, 0]) { tilted = repeat(rect(36, 36, corner: 2), at: [[-30, 0], [30, 0]]) }
+  camera_tilt = cut(camera_tilt_plan, depth: 38)
   frame neck_axis = place(origin: [0, 0, 1380], z: [0, 0, 1], x: [0, -1, 0])
   // 머리 기둥을 잡는 M4 나사 구멍
   sketch post_taps_plan on xy(1484) { outline = repeat(circle(r: 1.65), at: [[28.579, 16.5], [0, 33], [-28.579, 16.5], [-28.579, -16.5], [-0, -33], [28.579, -16.5]]) }

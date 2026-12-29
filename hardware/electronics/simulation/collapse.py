@@ -1,7 +1,7 @@
 """What happens to the standing robot when power is lost: windings open, or windings shorted (passive braking)."""
 import mujoco,numpy as np,json
 import os
-R=os.environ.get('EXN','/home/claude/repo/ex-nihilo/'); m=mujoco.MjModel.from_xml_path(R+'training/robot/whole.xml'); m.opt.timestep=.001; m.opt.integrator=mujoco.mjtIntegrator.mjINT_IMPLICITFAST
+R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','..',''); m=mujoco.MjModel.from_xml_path(R+'training/robot/whole.xml'); m.opt.timestep=.001; m.opt.integrator=mujoco.mjtIntegrator.mjINT_IMPLICITFAST
 A={j['name']:j.get('actuator') for j in json.load(open(R+'hardware/robot/cad_links.json'))['joints']}
 D=dict(L=(197,123),F=(120,128),M=(76.5,90),S=(7.9,43),XS=(1.86,42))   # shorted motor at the joint: Nms/rad when slow, most torque in Nm
 J=[(m.joint(i).name,m.jnt_dofadr[i],m.jnt_qposadr[i],D[A[m.joint(i).name]]) for i in range(m.njnt) if A.get(m.joint(i).name) in D]; Q={n:p for n,_,p,_ in J}

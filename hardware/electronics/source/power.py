@@ -14,7 +14,7 @@ def power():
     g='1 Cells and battery monitor'
     J(16,'CELL TAPS','Connector_JST:JST_SHL_SM16B-SHLS-TF_1x16-1MP_P1.00mm_Horizontal',[f'B{i}' for i in range(14)]+['NTC1','NTC2'],5)
     n={}
-    for i in range(17): n[f'VC{i}']=f'V{min(i,13)}F'
+    for i in range(17): n[f'VC{i}']=f'V{min(i,12)}F' if i<16 else 'V13F'      # 13 cells: 1 to 12 and 16. The chip wants a real cell between VC16 and VC15
     n.update(SRP='SRP_F',SRN='SRN_F',VSS='BGND',TS1='NTC1',TS2='WAKE',TS3='NTC2',RST_SHUT='BMS_RST',BAT='BMS_BAT',CP1='BMS_CP',CHG='CHG_D',DSG='DSG_D',PACK='PACK_S',LD='LD_S',PCHG=None,PDSG='PDSG',FUSE='BGND',BREG='BREG',REGIN='REGIN',REG1='BMS_3V3',REG2=None,REG18='REG18',ALERT='BMS_ALERT',SCL='SCL',SDA='SDA',HDQ=None,CFETOFF='BGND',DFETOFF='BUS_OFF',DCHG=None,DDSG=None)
     U(EX,'BQ76952PFB','BQ76952','Package_QFP:TQFP-48_7x7mm_P0.5mm',n,1.2)
     for i in range(14): R('100',f'B{i}',f'V{i}F',R0603)
@@ -60,7 +60,7 @@ def power():
         g=f'6 {nm} V supply, 10 A, '+('computer, cameras' if nm=='24' else 'hands'); a=f'_{nm}'
         d.add('F'+nm,'Device','Fuse',ff+' 125V','exn:FUSE456',{1:'VBUS',2:'VI'+a},g,'Schurter UMT 250, 10 A',height=3.8)
         U(EX,'LM5146RGY','LM5146','Package_DFN_QFN:Texas_RGY_R-PVQFN-N20_EP2.05x3.05mm',{'VIN':'VI'+a,'EN':'EN'+a,'RT':'RT'+a,'SS':'SS'+a,'COMP':'COMP'+a,'FB':'FB'+a,'SYNCIN':'VCC'+a,'AGND':'GND','PGND':'GND','EP':'GND','PAD':'GND','VCC':'VCC'+a,'BST':'BST'+a,'HO':'HO'+a,'SW':'SW'+a,'LO':'LO'+a,'ILIM':'ILIM'+a,'PGOOD':'PG'+a,'SYNCOUT':None},1)
-        R('100k','VI'+a,'EN'+a); R('3.6k','EN'+a,'GND'); R('33.2k 1%','RT'+a,'GND'); C('47n','SS'+a,'GND'); C('4.7u 16V','VCC'+a,'GND',C0805,1.25); C('100n','BST'+a,'SW'+a); R('499','ILIM'+a,'SW'+a); C('15p','ILIM'+a,'GND'); R('10k','PG'+a,'+3V3')
+        R('1M','VI'+a,'EN'+a); R('36k','EN'+a,'GND'); R('33.2k 1%','RT'+a,'GND'); C('47n','SS'+a,'GND'); C('4.7u 16V','VCC'+a,'GND',C0805,1.25); C('100n','BST'+a,'SW'+a); R('499','ILIM'+a,'SW'+a); C('15p','ILIM'+a,'GND'); R('10k','PG'+a,'+3V3')
         Q('Transistor_FET','BSC035N10NS5','BSC035N10NS5',TD,{'G':'HO'+a,'S':'SW'+a,'D':'VI'+a}); Q('Transistor_FET','BSC035N10NS5','BSC035N10NS5',TD,{'G':'LO'+a,'S':'GND','D':'SW'+a})
         for i in range(5): C('4.7u 100V','VI'+a,'GND',C1210,2.5)
         d.add('L'+nm,'Device','L',L,'Inductor_SMD:L_Bourns_SRP1245A',{1:'SW'+a,2:vo},g,height=6.5)
@@ -83,6 +83,7 @@ def power():
     for f in(1,2): J(4,f'FAN {f}','Connector_JST:JST_GH_BM04B-GHS-TBT_1x04-1MP_P1.25mm_Vertical',['GND','FAN_12V',f'TACH{f}','FAN_PWM'],5); R('10k',f'TACH{f}','+3V3')
     Q('Transistor_FET','Q_PMOS_GDS','AO3407A',S23,{'G':'FAN_G','S':'+12V','D':'FAN_12V'}); R('100k','FAN_G','+12V'); Q('Transistor_FET','Q_NMOS_GDS','BSS138',S23,{'G':'STO_A','S':'GND','D':'FAN_G'})
     J(8,'START, LAMPS, NTC','Connector_JST:JST_GH_BM08B-GHS-TBT_1x08-1MP_P1.25mm_Vertical',['START','GND','LEDR_A','LEDG_A','T_BRAKE','GND','T_AIR','GND'],5); R('330','LED_R','LEDR_A'); R('330','LED_G','LEDG_A'); R('10k 1%','T_BRAKE','+3V3'); R('10k 1%','T_AIR','+3V3'); J(4,'SWD','Connector_JST:JST_GH_BM04B-GHS-TBT_1x04-1MP_P1.25mm_Vertical',['SWDIO','SWCLK','NRST','GND'],5)
+    for a in('_24','_18'): g=f'6 {a[1:]} V supply, 10 A, '+('computer, cameras' if a=='_24' else 'hands'); C('22u 6.3V','EN'+a,'GND')      # both start about 1 s after the bus is charged
     d.flags=['GND','VBUS','B0','BATF','KEYED','+12V','+5V','VI_24','VI_18','BGND','REGIN','BMS_BAT']; return d
 if __name__=='__main__':
     import collections,shutil

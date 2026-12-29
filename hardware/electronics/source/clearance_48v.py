@@ -4,7 +4,7 @@ from shapely.strtree import STRtree
 from shapely.ops import unary_union
 HV=lambda n:n in('VBUS','+48V','BATF','BATP','KEYED') or n.startswith(('PH_','SW_','B_','VI','SW12','SW24','SW18','PHASE'))
 for n in sys.argv[1:]:
-    b=pcbnew.LoadBoard(f'../boards/{n}.kicad_pcb'); res={}
+    b=pcbnew.LoadBoard(f'final/{n}.kicad_pcb'); res={}
     for lay in b.GetEnabledLayers().CuStack():
         G=[]
         def poly(ps,net):

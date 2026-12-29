@@ -4,7 +4,7 @@ part "바람개비 두 개" {
   color "#23262A"
   mass 60 g
   bought
-  designation "2 x DC fan 50 x 50 x 15 mm, 24 V, 12 CFM free flow, 6 mmH2O each, ball bearing, tacho (flow and pressure assumed, to be chosen)"
+  designation "2 x Delta AFB0512HHB-F00, 50 x 50 x 15 mm, 12 V 0.13 A, 16 CFM free flow, 8 mmH2O, ball bearing, tacho"
   sketch frame_0_plan on xz(-71.8) { outline = rect(49, 49, center: [-24.6, 1287], corner: 3) - circle(r: 23.2, center: [-24.6, 1287]) + circle(r: 12, center: [-24.6, 1287]) + rect(47.5, 2.5, center: [-24.6, 1287]) + rect(2.5, 47.5, center: [-24.6, 1287]) }
   frame_0 = extrude(frame_0_plan, 15, down: true)
   sketch frame_1_plan on xz(-71.8) { outline = rect(49, 49, center: [24.6, 1287], corner: 3) - circle(r: 23.2, center: [24.6, 1287]) + circle(r: 12, center: [24.6, 1287]) + rect(47.5, 2.5, center: [24.6, 1287]) + rect(2.5, 47.5, center: [24.6, 1287]) }

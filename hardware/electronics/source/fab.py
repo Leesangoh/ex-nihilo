@@ -2,7 +2,7 @@
 import subprocess,csv,os,collections,shutil
 import importlib; f=importlib.import_module('finish_defs')
 O='fab'; os.makedirs(O,exist_ok=True); tot=collections.Counter(); INFO={}
-QTY=dict(drive_L=2,drive_F=3,drive_M=11,drive_S=7,drive_XS=3,drive_W=4,hand_drive=2,power_switch=1,power_supply=1)
+QTY=dict(drive_L=2,drive_F=3,drive_M=11,drive_S=7,drive_XS=3,drive_W=4,hand_drive=2,power_switch=1,power_supply=1,**f.SENSE)
 for n,d in f.D.items():
     t=f'{O}/{n}'; shutil.rmtree(t,ignore_errors=True); os.makedirs(t+'/g'); p=f'final/{n}.kicad_pcb'
     subprocess.run(['kicad-cli','pcb','export','gerbers','--subtract-soldermask','-o',t+'/g/',p],capture_output=True); subprocess.run(['kicad-cli','pcb','export','drill','-o',t+'/g/',p],capture_output=True)

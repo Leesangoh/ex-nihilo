@@ -10,7 +10,7 @@ static float rnd(void) { return rand()/(float)RAND_MAX*2-1; }
 /* rod: 0.02 kg hand share, screw, friction, rubber at both ends */
 typedef struct { float id, iq, w, th, off; int swap; } plant_t;
 static const motor_t *W = &MOTORS[MOTOR_W];
-static float field(float q, int i) { float x = (q*10-(-9.f+6.f*i))*1.f, d = 4.2f, r2 = d*d+x*x; return 4000*(2*d*d-x*x)/powf(r2, 2.5f)*d*d*d/2*.45f; }      /* four sensors 6 mm apart, magnet passes at 4.2 mm */
+static float field(float q, int i) { float x = (q*10-(-10.f+5.f*i))*1.f, d = 4.2f, r2 = d*d+x*x; return 4000*(2*d*d-x*x)/powf(r2, 2.5f)*d*d*d/2*.45f; }      /* four sensors 5 mm apart, magnet passes at 4.2 mm */
 static void step(node_t *n, plant_t *p, input_t *in, output_t *o) {
     float dt = 1/F_CTRL/10, psi = W->kt/(1.5f*W->pole_pairs), R = W->r20*1.1f;
     for (int i = 0; i < 10; i++) {

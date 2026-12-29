@@ -1,0 +1,4 @@
+quantity,value,maker part or requirement,footprint,note,references
+1,MA600A,MA600AGQE-0000,MPS_QFN-16_3x3mm_P0.5mm,,U1
+1,100n,,C_0402_1005Metric,,C1
+1,1u,,C_0402_1005Metric,,C2

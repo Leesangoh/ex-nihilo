@@ -1,0 +1,6 @@
+quantity,value,maker part or requirement,footprint,note,references
+3,DRV5011DMR,DRV5011ADDMRR,Texas_X2SON-4-1EP_1.1x1.4mm_P0.5mm_EP0.8x0.6mm,,U1 U2 U3
+2,100n,,C_0402_1005Metric,,C1 C3
+1,1u,,C_0402_1005Metric,,C2
+1,2.2k,,R_0402_1005Metric,,R1
+1,DMP21D0UFB4,DMP21D0UFB4-7B,Diodes_DFN1006-3,,Q1

@@ -52,7 +52,7 @@ static void lines(void) {
         while (1) { if (l->on) { if (l->busy > G->t) break; l->on = false; l->sent++; deliver(k, &l->now); } if (!l->n) break; int b = 0; for (int i = 1; i < l->n; i++) if (l->q[i].id < l->q[b].id) b = i; l->now = l->q[b]; l->q[b] = l->q[--l->n]; double dt = frame_time(l->now.len), s = l->busy > G->t-2e-5 ? l->busy : G->t; l->busy = s+dt; l->load += dt; l->on = true; } }
 }
 /* ------------------------------------------------ joint motors */
-static float hall_field(float q, int i) { float x = q*10-(-9.f+6.f*i), d = 4.2f, r2 = d*d+x*x; return 4000*(2*d*d-x*x)/powf(r2, 2.5f)*d*d*d/2*.45f; }
+static float hall_field(float q, int i) { float x = q*10-(-10.f+5.f*i), d = 4.2f, r2 = d*d+x*x; return 4000*(2*d*d-x*x)/powf(r2, 2.5f)*d*d*d/2*.45f; }
 static float LOAD[] = {.35f, .30f, .20f, .03f, .012f, .025f};
 static double motor(int n, bool gate, double bus) {
     motor_state_t *p = &G->mot[n]; output_t *o = &G->out[n]; const motor_t *m = G->node[n].d.m; const float dt = 1/F_CTRL/SUB, psi = m->kt/(1.5f*m->pole_pairs), R = m->r20*1.1f; double ib = 0; bool on = o->enable && gate; float tq = 0;

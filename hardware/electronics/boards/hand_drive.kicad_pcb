@@ -1102,7 +1102,7 @@
 				)
 			)
 		)
-		(property "Value" "thumb_turn sensors"
+		(property "Value" "little_swing sensors"
 			(at 0 5.6 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5807,7 +5807,7 @@
 				)
 			)
 		)
-		(property "Value" "index_bend sensors"
+		(property "Value" "thumb_lift sensors"
 			(at 0 5.6 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -6630,7 +6630,7 @@
 				)
 			)
 		)
-		(property "Value" "ring_bend sensors"
+		(property "Value" "middle_curl sensors"
 			(at 0 5.6 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -8756,7 +8756,7 @@
 				)
 			)
 		)
-		(property "Value" "index_end sensors"
+		(property "Value" "thumb_end sensors"
 			(at 0 5.6 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -10299,7 +10299,7 @@
 				)
 			)
 		)
-		(property "Value" "little_swing sensors"
+		(property "Value" "ring_bend sensors"
 			(at 0 5.6 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -13123,7 +13123,7 @@
 				)
 			)
 		)
-		(property "Value" "index_curl sensors"
+		(property "Value" "thumb_bend sensors"
 			(at 0 5.6 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -14156,7 +14156,7 @@
 				)
 			)
 		)
-		(property "Value" "little_bend sensors"
+		(property "Value" "ring_curl sensors"
 			(at 0 5.6 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -15675,7 +15675,7 @@
 				)
 			)
 		)
-		(property "Value" "thumb_lift sensors"
+		(property "Value" "little_bend sensors"
 			(at 0 5.6 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -16635,7 +16635,7 @@
 				)
 			)
 		)
-		(property "Value" "thumb_bend sensors"
+		(property "Value" "little_curl sensors"
 			(at 0 5.6 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -18405,7 +18405,7 @@
 				)
 			)
 		)
-		(property "Value" "middle_curl sensors"
+		(property "Value" "index_curl sensors"
 			(at 0 5.6 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -18817,7 +18817,7 @@
 				)
 			)
 		)
-		(property "Value" "middle_end sensors"
+		(property "Value" "middle_swing sensors"
 			(at 0 5.6 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -19291,7 +19291,7 @@
 				)
 			)
 		)
-		(property "Value" "middle_swing sensors"
+		(property "Value" "index_swing sensors"
 			(at 0 5.6 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -19703,7 +19703,7 @@
 				)
 			)
 		)
-		(property "Value" "index_swing sensors"
+		(property "Value" "thumb_turn sensors"
 			(at 0 5.6 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -20663,7 +20663,7 @@
 				)
 			)
 		)
-		(property "Value" "ring_swing sensors"
+		(property "Value" "middle_bend sensors"
 			(at 0 5.6 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -21075,7 +21075,7 @@
 				)
 			)
 		)
-		(property "Value" "middle_bend sensors"
+		(property "Value" "index_bend sensors"
 			(at 0 5.6 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -21624,7 +21624,7 @@
 				)
 			)
 		)
-		(property "Value" "ring_curl sensors"
+		(property "Value" "ring_swing sensors"
 			(at 0 5.6 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -23020,7 +23020,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "thumb_bend motor"
+		(property "Value" "little_curl motor"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -23207,7 +23207,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "middle_end motor"
+		(property "Value" "middle_swing motor"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -25948,7 +25948,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "ring_bend motor"
+		(property "Value" "middle_curl motor"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -27827,7 +27827,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "index_curl motor"
+		(property "Value" "thumb_bend motor"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -28950,7 +28950,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "ring_curl motor"
+		(property "Value" "ring_swing motor"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -29175,7 +29175,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "index_swing motor"
+		(property "Value" "thumb_turn motor"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -31384,7 +31384,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "index_end motor"
+		(property "Value" "thumb_end motor"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -32507,7 +32507,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "ring_swing motor"
+		(property "Value" "middle_bend motor"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -33412,7 +33412,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "index_bend motor"
+		(property "Value" "thumb_lift motor"
 			(at 0 0 270)
 			(layer "B.Fab")
 			(hide yes)
@@ -33495,7 +33495,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "middle_bend motor"
+		(property "Value" "index_bend motor"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -34183,7 +34183,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "little_swing motor"
+		(property "Value" "ring_bend motor"
 			(at 0 0 90)
 			(layer "B.Fab")
 			(hide yes)
@@ -35080,7 +35080,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "thumb_lift motor"
+		(property "Value" "little_bend motor"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -35693,7 +35693,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "middle_swing motor"
+		(property "Value" "index_swing motor"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -36268,7 +36268,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "middle_curl motor"
+		(property "Value" "index_curl motor"
 			(at 0 0 180)
 			(layer "B.Fab")
 			(hide yes)
@@ -37675,7 +37675,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "little_bend motor"
+		(property "Value" "ring_curl motor"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)
@@ -38184,7 +38184,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "thumb_turn motor"
+		(property "Value" "little_swing motor"
 			(at 0 0 0)
 			(layer "B.Fab")
 			(hide yes)

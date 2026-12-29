@@ -58,6 +58,26 @@ class Body:
         w, x, y, z = quat; self.down = -np.array([2 * (x * z - w * y), 2 * (y * z + w * x), 1 - 2 * (x * x + y * y)]); return self
 
 
+class Guard:
+    """keeps the arms off the body and off each other: a step of an arm goal that would bring a forearm or a hand closer than GAP to the body is not taken. Uses the simple shapes of the physics model"""
+    GAP = .004
+    def __init__(self, B):
+        m = self.m = B.m; self.d = mujoco.MjData(m); self.B = B; g = lambda n: m.geom(n).id; has = {m.geom(i).name for i in range(m.ngeom)}; F = lambda s: [g(n) for n in ([f"{s}_wrist_yaw_0", f"{s}_wrist_side_0", f"{s}_wrist_side_fingers"] + (["palm"] if s == "right" else [])) if n in has]
+        body = [g(n) for n in ("pelvis_0", "waist_pitch_0", "waist_pitch_1", "neck_yaw_0", "left_hip_yaw_0", "right_hip_yaw_0", "left_knee_0", "right_knee_0")]; self.pairs = [[(a, b) for a in F(s) for b in body] for s in ("left", "right")]; self.both = [(a, b) for a in F("left") for b in F("right")]; self.last = None; self.refused = 0; self.near = 9.
+
+    def gap(self, q, pairs): d = self.d; d.qpos[:] = self.B.d.qpos; d.qpos[self.B.q] = q; mujoco.mj_kinematics(self.m, d); return min((mujoco.mj_geomDistance(self.m, d, a, b, .05, None) for a, b in pairs), default=.05)
+    def __call__(self, q):
+        """q: joint goals. Returns them with the last good goal for an arm that would touch"""
+        if self.last is None: self.last = q.copy(); return q
+        q = q.copy(); old = self.last
+        for k in (0, 1):
+            pairs = self.pairs[k] + self.both; now = self.gap(q, pairs); self.near = min(self.near, now)
+            if now < self.GAP:
+                keep = q.copy(); keep[ARM[k]] = old[ARM[k]]
+                if self.gap(keep, pairs) > now: q = keep; self.refused += 1
+        self.last = q.copy(); return q
+
+
 class Eyes:
     """where the dish is: place of its middle and its axis, both in the frame of the upper body. See camera.py for the one that looks at pictures"""
     def see(self, brain): raise NotImplementedError
@@ -68,10 +88,10 @@ class Eyes:
 
 class Brain:
     def __init__(self, bot, xml="reach.xml", say=print):
-        self.bot, self.B, self.say = bot, Body(xml), say; self.net = Net("balance"); self.cmd = np.array([0, 0, 0, H0, 0.]); self.a = np.zeros(15); self.arms = HANG.copy(); self.hist = None; self.phase = -.35; self.moving = 0.; self.hand = OPEN_LEFT.copy(); self.ey = self.er = 0.; self.log = []
+        self.bot, self.B, self.say = bot, Body(xml), say; self.net = Net("balance"); self.cmd = np.array([0, 0, 0, H0, 0.]); self.a = np.zeros(15); self.arms = HANG.copy(); self.hist = None; self.phase = -.35; self.moving = 0.; self.hand = OPEN_LEFT.copy(); self.ey = self.er = 0.; self.log = []; self.guard = Guard(self.B)
 
     def send(self, q, hand=None, kp=1., hold=True):
-        b = self.bot; b.arr["q"][:] = np.clip(q, self.B.lo, self.B.hi); b.arr["dq"][:] = 0; b.arr["kp"][:] = KP * kp; b.arr["kd"][:] = KD; t = np.zeros(NJ); t[ARM.ravel()] = self.B.bias[self.B.v[ARM.ravel()]] if hold else 0; b.arr["tau"][:] = t
+        b = self.bot; b.arr["q"][:] = self.guard(np.clip(q, self.B.lo, self.B.hi)); b.arr["dq"][:] = 0; b.arr["kp"][:] = KP * kp; b.arr["kd"][:] = KD; t = np.zeros(NJ); t[ARM.ravel()] = self.B.bias[self.B.v[ARM.ravel()]] if hold else 0; b.arr["tau"][:] = t
         if hand is not None: self.hand = np.asarray(hand, float)
         b.arr["hand_q"][16:] = self.hand; b.arr["hand_q"][:16] = OPEN_LEFT; b.arr["hand_force"][:] = 1.; b.arr["hand_mode"][:] = 1; b.p.beat += 1
 
@@ -119,26 +139,29 @@ class Brain:
             if not self.balance((vx, vy, turn, height, lean), HANG if arms is None else arms): return False
         return True
 
-    def approach(self, eyes, x, y, yaw=0., arms=None, seconds=40.):
-        """walks to a place in front of the bench by looking at its marker, stops, looks again, corrects"""
-        g = HANG if arms is None else arms; f = np.asarray(eyes.pose(self), float); t = tries = 0; best = 9.
-        def off(): c, s = math.cos(f[2]), math.sin(f[2]); ex, ey = x - f[0], y - f[1]; return c * ex + s * ey, -s * ex + c * ey, math.atan2(math.sin(yaw - f[2]), math.cos(yaw - f[2]))
+    def approach(self, eyes, x, y, yaw=0., arms=None, seconds=60.):
+        """walks to a place in front of the bench by looking at its marker. First to a point 9 cm short of it, because the raised hand must not touch the dish, then on the spot with small steps that
+        are steered until the mean over one stride is right. Stops, looks again. If stopping moved it, it aims beside the place by that much and tries again"""
+        g = HANG if arms is None else arms; f = np.asarray(eyes.pose(self), float); t = tries = 0; aim = np.array([-.09, 0., 0.]); S = np.zeros(3); stride = max(1, round(self.net.period / PDT)); w = lambda a: math.atan2(math.sin(a), math.cos(a))
+        def off(f, more): c, s = math.cos(yaw), math.sin(yaw); gx, gy = x + c * more[0] - s * more[1] - f[0], y + s * more[0] + c * more[1] - f[1]; c, s = math.cos(f[2]), math.sin(f[2]); return np.array([c * gx + s * gy, -s * gx + c * gy, w(yaw + more[2] - f[2])])
         def step(v):
             nonlocal f, t
-            t += 1; f = f + .25 * (np.asarray(eyes.pose(self)) - f); return self.balance((*v, H0, 0), g)
+            t += 1; m = np.asarray(eyes.pose(self), float); d = m - f; d[2] = w(d[2]); f = f + .3 * d; return self.balance((*v, H0, 0), g)
+        near = False; E = []
         while t < seconds / PDT:
-            ex, ey, a = off()
-            if math.hypot(ex, ey) > .06 or abs(a) > .15:                              # still far: walk, slower as it comes closer
-                v = np.array([np.clip(1.5 * ex, -.25, .35), np.clip(1.5 * ey, -.2, .2), np.clip(1.5 * a, -.5, .5)]); s = max(abs(v[0]), abs(v[1]), .4 * abs(v[2])); v *= max(1, .14 / s)      # slower than this it only shuffles on the spot
-                if not step(v): return False
+            e = off(f, aim)
+            if not near:                                                              # still far
+                if not step(np.clip([1.5 * e[0], 1.5 * e[1], 1.5 * e[2]], [-.25, -.2, -.5], [.35, .2, .5]) * max(1, .14 / max(abs(e[0]) * 1.5, abs(e[1]) * 1.5, .6 * abs(e[2]), 1e-6))): return False
+                if math.hypot(e[0], e[1]) < .05 and abs(e[2]) < .15: near = True; aim[:] = [-.035, -.014, -.015]; S[:] = 0; E = []
                 continue
-            for _ in range(60):                                                       # stand, and look for the last half second
-                if not step((0, 0, 0)): return False
-            m = np.mean([eyes.pose(self) for _ in range(20) if step((0, 0, 0))], 0); f = m; ex, ey, a = off(); e = math.hypot(ex, ey)
-            if e < .018 + .001 * tries and abs(a) < .045 + .003 * tries: self.B.place(*m); self.say(f"in front of the bench after {t * PDT:.0f} s, {1000 * e:.0f} mm and {abs(a) / D:.1f} degrees off"); return True
-            tries += 1; k = max(abs(ex), abs(ey), .25 * abs(a)); v = np.array([ex, ey, a]) / k * .10; T = max(k / .10, .4) + .3
-            for _ in range(int(T / PDT)):                                             # a few small steps in the right direction
-                if not step(v * min(1, k / .10 / .4 + .3)): return False
+            S = np.clip(S + .8 * PDT * e, -.12, .12); E = (E + [e])[-stride:]; m = np.mean(E, 0)
+            if not step(np.clip(1.5 * e + S, [-.12, -.12, -.3], [.12, .12, .3])): return False
+            if len(E) == stride and math.hypot(m[0], m[1]) < .010 and abs(m[2]) < .03:
+                for _ in range(60):
+                    if not step((0, 0, 0)): return False
+                m = np.mean([eyes.pose(self) for _ in range(20) if step((0, 0, 0))], 0); f = m; e = off(m, np.zeros(3)); r = math.hypot(e[0], e[1]);
+                if r < .014 + .002 * tries and abs(e[2]) < .035 + .005 * tries: self.B.place(*m); self.say(f"in front of the bench after {t * PDT:.0f} s, {1000 * r:.0f} mm and {abs(e[2]) / D:.1f} degrees off"); return True
+                tries += 1; aim = np.clip(aim + .5 * e, -.04, .04) if tries > 1 else np.array([-.010, -.004, -.008]); E = []
         self.say("could not find a calm stand in front of the bench"); return False
 
     # ---------------------------------------------------------------- dishes

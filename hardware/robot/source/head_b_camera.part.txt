@@ -1,15 +1,14 @@
 partdown 2
-part "깊이 카메라" {
+part "머리 카메라" {
   material "PC-ABS" (density: 0.00115 g/mm3)
   color "#1B1D20"
   mass 14 g
   bought
-  designation "24 x 24 mm global shutter camera"
-  // 카메라 몸체
-  sketch body_plan on xz(-6) { body = rect(24, 24, corner: 1.5) }
-  body = extrude(body_plan, 14)
-  // 렌즈 통
-  sketch barrel_plan on xz(8) { barrel = circle(d: 13) }
-  barrel = extrude(barrel_plan, 6)
+  designation "Arducam B0627 board without housing, Sony IMX900, 3.2 MP global shutter, USB 3, 34 x 34 mm, 125 degree lens (depth of board and lens assumed)"
+  // 고개 아래 조리대를 보도록 42도 숙여 답니다. 렌즈 끝이 원점입니다
+  sketch body_plan on xz(6) { body = rect(34, 34, corner: 1.5) }
+  body = extrude(body_plan, 7, down: true)
+  sketch barrel_plan on xz(6) { barrel = circle(d: 15) }
+  barrel = extrude(barrel_plan, 8)
   frame seat = place(origin: [0, -14, 0], z: [0, 0, 1], x: [0, -1, 0])
 }

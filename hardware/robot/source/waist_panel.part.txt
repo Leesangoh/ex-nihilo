@@ -1,0 +1,30 @@
+partdown 2
+part "등 아래 조작부" {
+  material "nickel-plated brass" (density: 0.0085 g/mm3)
+  color "#B9BEC4"
+  mass 62 g
+  bought
+  designation "12 mm key switch 1 NO 60 V 1 A (key removable when off), 12 mm push button 1 NO flush, GX12 2-pin socket with female contacts and cap (charging, 54.6 V, 5 A), 8 mm red/green lamp 5 V"
+  // 위 왼쪽 열쇠, 위 오른쪽 시작 버튼, 아래 왼쪽 충전 구멍, 아래 오른쪽 표시등
+  sketch necks_plan on xz(-79.5) { outline = circle(r: 5.9, center: [-38.5, 1098]) + circle(r: 5.9, center: [-19.5, 1098]) + circle(r: 5.9, center: [-38.5, 1080]) + circle(r: 3.9, center: [-19.5, 1080]) }
+  necks = extrude(necks_plan, 22)
+  sketch nuts_plan on xz(-75) { outline = circle(r: 7.2, center: [-38.5, 1098]) + circle(r: 7.2, center: [-19.5, 1098]) + circle(r: 7.2, center: [-38.5, 1080]) + circle(r: 5.4, center: [-19.5, 1080]) }
+  nuts = extrude(nuts_plan, 3)
+  sketch rims_plan on xz(-79.5) { outline = circle(r: 7.4, center: [-38.5, 1098]) + circle(r: 7.4, center: [-19.5, 1098]) + circle(r: 7.4, center: [-38.5, 1080]) + circle(r: 5.2, center: [-19.5, 1080]) }
+  rims = extrude(rims_plan, 2, down: true)
+  sketch key_plan on xz(-81.5) { outline = rect(1.6, 9, center: [-38.5, 1098]) + rect(9, 1.6, center: [-38.5, 1098]) }
+  key = extrude(key_plan, 0.6, down: true)
+  sketch button_plan on xz(-81.5) { outline = circle(r: 4.6, center: [-19.5, 1098]) }
+  button = extrude(button_plan, 0.8, down: true)
+  sketch lamp_plan on xz(-81.5) { outline = circle(r: 3.4, center: [-19.5, 1080]) }
+  lamp = extrude(lamp_plan, 1.5, down: true)
+  sketch cap_plan on xz(-81.5) { outline = circle(r: 6.6, center: [-38.5, 1080]) }
+  cap = extrude(cap_plan, 2.5, down: true)
+  color button.end "#2FA35A"
+  color button.sides "#2FA35A"
+  color lamp.end "#D8E8DA"
+  color lamp.sides "#D8E8DA"
+  color cap.end "#23262A"
+  color cap.sides "#23262A"
+  frame seat = place(origin: [-26.75, 66, 1130], z: [0, 1, 0], x: [1, 0, 0])
+}

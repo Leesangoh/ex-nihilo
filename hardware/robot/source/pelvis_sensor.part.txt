@@ -3,12 +3,12 @@ part "기울기 센서" {
   material "FR4 board" (density: 0.0019 g/mm3)
   color "#7A3BB0"
   // why: 다리를 움직이는 제어기가 골반의 기울기와 회전 속도를 읽습니다
-  mass 14 g
+  mass 9 g
   bought
-  designation "6-axis motion sensor module, CAN-FD, 30 x 20 x 8 mm (to be chosen)"
+  designation "Xsens MTi-630, 31.5 x 28 x 13 mm, 8.9 g, RS232"
   // 골반 앞쪽 기둥에 나사 두 개로 붙습니다
-  sketch case_plan on xy(890) { outline = rect(30.00, 8.00, center: [0.00, -43.00], corner: 2) }
-  case = extrude(case_plan, 20.00)
+  sketch case_plan on xy(886) { outline = rect(31.50, 13.00, center: [0.00, -45.50], corner: 2) }
+  case = extrude(case_plan, 28.00)
   sketch screws_plan on xz(50) { outline = repeat(circle(r: 1.4), at: [[11.5, 900], [-11.5, 900]]) }
   screws = cut(screws_plan, depth: 14)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])

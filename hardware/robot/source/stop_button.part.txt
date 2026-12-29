@@ -4,10 +4,10 @@ part "비상 정지 버튼" {
   color "#D3222A"
   mass 40 g
   bought
-  designation "Emergency stop button, 22 mm hole, 30 mm head, 24.5 mm behind the panel, 2 NC, twist release (short type assumed, to be chosen)"
+  designation "EAO series 84, 22 mm hole, 2 NC, twist release, plug-in contacts, 26 mm deep"
   // 뒤로 들어가는 짧은 접점
-  sketch body_plan on xz(-73.88) { outline = circle(r: 10.2, center: [0, 1322]) }
-  body = extrude(body_plan, 24.50, down: true)
+  sketch body_plan on xz(-72.38) { outline = circle(r: 10.2, center: [0, 1322]) }
+  body = extrude(body_plan, 26.00, down: true)
   // 겉 테두리
   sketch collar_plan on xz(-98.38) { outline = circle(r: 14, center: [0, 1322]) }
   collar = extrude(collar_plan, 2.50, down: true)

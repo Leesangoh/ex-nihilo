@@ -24,19 +24,19 @@ quantity,value,maker part or requirement,footprint,note,references
 16,DRV8311P,DRV8311PRRWR,Texas_RRW0024A_WQFN-24-1EP_3x3mm_P0.4mm_EP1.9x1.9mm,,U200 U201 U202 U203 U210 U211 U212 U213 U220 U221 U222 U223 U230 U231 U232 U233
 32,100n 25V,,C_0402_1005Metric,,C22 C25 C26 C29 C30 C33 C34 C37 C45 C48 C49 C52 C53 C56 C57 C60 C68 C71 C72 C75 C76 C79 C80 C83 C91 C94 C95 C98 C99 C102 C103 C106
 16,10u 25V,,C_0805_2012Metric,,C24 C28 C32 C36 C47 C51 C55 C59 C70 C74 C78 C82 C93 C97 C101 C105
-1,index_swing sensors,,Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal,,J400
-1,index_bend sensors,,Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal,,J401
-1,index_curl sensors,,Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal,,J402
-1,index_end sensors,,Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal,,J403
-1,middle_swing sensors,,Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal,,J410
-1,middle_bend sensors,,Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal,,J411
-1,middle_curl sensors,,Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal,,J412
-1,middle_end sensors,,Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal,,J413
-1,ring_swing sensors,,Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal,,J420
-1,ring_bend sensors,,Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal,,J421
-1,ring_curl sensors,,Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal,,J422
-1,little_swing sensors,,Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal,,J423
-1,little_bend sensors,,Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal,,J430
-1,thumb_turn sensors,,Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal,,J431
-1,thumb_lift sensors,,Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal,,J432
-1,thumb_bend sensors,,Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal,,J433
+1,thumb_turn sensors,,Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal,,J400
+1,thumb_lift sensors,,Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal,,J401
+1,thumb_bend sensors,,Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal,,J402
+1,thumb_end sensors,,Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal,,J403
+1,index_swing sensors,,Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal,,J410
+1,index_bend sensors,,Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal,,J411
+1,index_curl sensors,,Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal,,J412
+1,middle_swing sensors,,Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal,,J413
+1,middle_bend sensors,,Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal,,J420
+1,middle_curl sensors,,Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal,,J421
+1,ring_swing sensors,,Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal,,J422
+1,ring_bend sensors,,Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal,,J423
+1,ring_curl sensors,,Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal,,J430
+1,little_swing sensors,,Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal,,J431
+1,little_bend sensors,,Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal,,J432
+1,little_curl sensors,,Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal,,J433

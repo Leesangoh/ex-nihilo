@@ -29,5 +29,8 @@ part "전원함" {
   // 전원 상자 쪽이 핀입니다
   sketch pins_plan on xz(25) { outline = circle(r: 3, center: [-8, 1300]) + circle(r: 3, center: [8, 1300]) }
   pins = extrude(pins_plan, 17)
+  // 배터리 쪽 금판을 누르는 용수철 핀 열여섯 개 (spring contacts, 2 A)
+  sketch springs_plan on xz(25) { springs = repeat(circle(r: 0.6), at: [[14.4, 1293.7], [14.4, 1295.5], [14.4, 1297.3], [14.4, 1299.1], [14.4, 1300.9], [14.4, 1302.7], [14.4, 1304.5], [14.4, 1306.3]]) + repeat(circle(r: 0.6), at: [[-14.4, 1293.7], [-14.4, 1295.5], [-14.4, 1297.3], [-14.4, 1299.1], [-14.4, 1300.9], [-14.4, 1302.7], [-14.4, 1304.5], [-14.4, 1306.3]]) }
+  springs = extrude(springs_plan, 15)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
 }

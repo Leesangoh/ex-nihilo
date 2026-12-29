@@ -43,3 +43,4 @@ quantity,value,maker part or requirement,footprint,note,references
 3,100,,R_0402_1005Metric,,R32 R45 R58
 3,470p C0G,,C_0402_1005Metric,,C47 C69 C91
 16,2.2u 100V,,C_1206_3216Metric,,C92 C93 C94 C95 C96 C97 C98 C99 C100 C101 C102 C103 C104 C105 C106 C107
+1,10u 6.3V,,C_0402_1005Metric,,C108

@@ -1,6 +1,6 @@
 """Wiring list of the robot: length from the joint positions, wire size from the current, voltage drop at the largest current, weight, fuse."""
 import mujoco,numpy as np,json,csv,os
-R=os.environ.get('EXN','/home/claude/repo/ex-nihilo/'); m=mujoco.MjModel.from_xml_path(R+'training/robot/whole.xml'); d=mujoco.MjData(m); d.qpos[2]=1; mujoco.mj_forward(m,d)
+R=os.path.join(os.path.dirname(os.path.abspath(__file__)),'..','..','..',''); m=mujoco.MjModel.from_xml_path(R+'training/robot/whole.xml'); d=mujoco.MjData(m); d.qpos[2]=1; mujoco.mj_forward(m,d)
 A={j['name']:j.get('actuator') for j in json.load(open(R+'hardware/robot/cad_links.json'))['joints']}; P={m.joint(i).name:d.xanchor[i].copy() for i in range(m.njnt) if m.jnt_type[i]==3}
 PK=dict(L=95,F=36,M=26.3,S=11.8,XS=2.5,W=3.); CO=dict(L=30,F=12.8,M=8.6,S=3.9,XS=.9,W=1.2)      # bus current A: largest, continuous (largest x continuous motor current / largest motor current)
 AWG={10:(5.26,55,68),12:(3.31,41,45),14:(2.08,32,29),16:(1.31,22,19),18:(.82,16,12),20:(.52,11,8),22:(.33,7,5.5)}                            # copper mm2, A for silicone wire 200 C in a bundle, g per m

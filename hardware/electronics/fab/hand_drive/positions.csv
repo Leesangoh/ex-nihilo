@@ -37,22 +37,22 @@ Ref,Val,Package,PosX,PosY,Rot,Side
 "C103","100n 25V","C_0402_1005Metric",99.700000,-119.100000,0.000000,bottom
 "C106","100n 25V","C_0402_1005Metric",100.900000,-121.500000,-90.000000,bottom
 "J1","18 V IN","PWR2",119.600000,-126.800000,180.000000,bottom
-"J300","index_swing motor","PADS3",68.911500,-83.800000,90.000000,bottom
-"J301","index_bend motor","PADS3",68.911500,-94.600000,90.000000,bottom
-"J302","index_curl motor","PADS3",68.911500,-105.400000,90.000000,bottom
-"J303","index_end motor","PADS3",68.911500,-116.200000,90.000000,bottom
-"J310","middle_swing motor","PADS3",82.800000,-74.731500,0.000000,bottom
-"J311","middle_bend motor","PADS3",94.300000,-74.731500,0.000000,bottom
-"J312","middle_curl motor","PADS3",105.800000,-74.731500,0.000000,bottom
-"J313","middle_end motor","PADS3",117.300000,-74.731500,0.000000,bottom
-"J320","ring_swing motor","PADS3",131.088500,-83.800000,-90.000000,bottom
-"J321","ring_bend motor","PADS3",131.088500,-94.600000,-90.000000,bottom
-"J322","ring_curl motor","PADS3",131.088500,-105.400000,-90.000000,bottom
-"J323","little_swing motor","PADS3",131.088500,-116.200000,-90.000000,bottom
-"J330","little_bend motor","PADS3",75.400000,-125.268500,180.000000,bottom
-"J331","thumb_turn motor","PADS3",85.700000,-125.268500,180.000000,bottom
-"J332","thumb_lift motor","PADS3",96.000000,-125.268500,180.000000,bottom
-"J333","thumb_bend motor","PADS3",106.300000,-125.268500,180.000000,bottom
+"J300","thumb_turn motor","PADS3",68.911500,-83.800000,90.000000,bottom
+"J301","thumb_lift motor","PADS3",68.911500,-94.600000,90.000000,bottom
+"J302","thumb_bend motor","PADS3",68.911500,-105.400000,90.000000,bottom
+"J303","thumb_end motor","PADS3",68.911500,-116.200000,90.000000,bottom
+"J310","index_swing motor","PADS3",82.800000,-74.731500,0.000000,bottom
+"J311","index_bend motor","PADS3",94.300000,-74.731500,0.000000,bottom
+"J312","index_curl motor","PADS3",105.800000,-74.731500,0.000000,bottom
+"J313","middle_swing motor","PADS3",117.300000,-74.731500,0.000000,bottom
+"J320","middle_bend motor","PADS3",131.088500,-83.800000,-90.000000,bottom
+"J321","middle_curl motor","PADS3",131.088500,-94.600000,-90.000000,bottom
+"J322","ring_swing motor","PADS3",131.088500,-105.400000,-90.000000,bottom
+"J323","ring_bend motor","PADS3",131.088500,-116.200000,-90.000000,bottom
+"J330","ring_curl motor","PADS3",75.400000,-125.268500,180.000000,bottom
+"J331","little_swing motor","PADS3",85.700000,-125.268500,180.000000,bottom
+"J332","little_bend motor","PADS3",96.000000,-125.268500,180.000000,bottom
+"J333","little_curl motor","PADS3",106.300000,-125.268500,180.000000,bottom
 "R1","100k","R_0402_1005Metric",113.300000,-112.300000,0.000000,bottom
 "R2","100k 1%","R_0402_1005Metric",114.100000,-113.900000,90.000000,bottom
 "R3","22.1k 1%","R_0402_1005Metric",114.900000,-111.900000,90.000000,bottom
@@ -162,22 +162,22 @@ Ref,Val,Package,PosX,PosY,Rot,Side
 "D12","green","LED_0402_1005Metric",110.500000,-99.500000,90.000000,top
 "D13","green","LED_0402_1005Metric",91.300000,-107.900000,0.000000,top
 "J2","BUS wires","JST_GH_SM06B-GHS-TB_1x06-1MP_P1.25mm_Horizontal",119.600000,-126.100000,0.000000,top
-"J400","index_swing sensors","Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal",67.950000,-83.800000,-90.000000,top
-"J401","index_bend sensors","Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal",67.950000,-94.600000,-90.000000,top
-"J402","index_curl sensors","Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal",67.950000,-105.400000,-90.000000,top
-"J403","index_end sensors","Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal",67.950000,-116.200000,-90.000000,top
-"J410","middle_swing sensors","Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal",82.800000,-73.950000,180.000000,top
-"J411","middle_bend sensors","Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal",94.300000,-73.950000,180.000000,top
-"J412","middle_curl sensors","Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal",105.800000,-73.950000,180.000000,top
-"J413","middle_end sensors","Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal",117.300000,-73.950000,180.000000,top
-"J420","ring_swing sensors","Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal",132.050000,-83.800000,90.000000,top
-"J421","ring_bend sensors","Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal",132.050000,-94.600000,90.000000,top
-"J422","ring_curl sensors","Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal",132.050000,-105.400000,90.000000,top
-"J423","little_swing sensors","Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal",132.050000,-116.200000,90.000000,top
-"J430","little_bend sensors","Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal",75.400000,-126.050000,0.000000,top
-"J431","thumb_turn sensors","Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal",85.700000,-126.050000,0.000000,top
-"J432","thumb_lift sensors","Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal",96.000000,-126.050000,0.000000,top
-"J433","thumb_bend sensors","Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal",106.300000,-126.050000,0.000000,top
+"J400","thumb_turn sensors","Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal",67.950000,-83.800000,-90.000000,top
+"J401","thumb_lift sensors","Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal",67.950000,-94.600000,-90.000000,top
+"J402","thumb_bend sensors","Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal",67.950000,-105.400000,-90.000000,top
+"J403","thumb_end sensors","Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal",67.950000,-116.200000,-90.000000,top
+"J410","index_swing sensors","Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal",82.800000,-73.950000,180.000000,top
+"J411","index_bend sensors","Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal",94.300000,-73.950000,180.000000,top
+"J412","index_curl sensors","Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal",105.800000,-73.950000,180.000000,top
+"J413","middle_swing sensors","Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal",117.300000,-73.950000,180.000000,top
+"J420","middle_bend sensors","Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal",132.050000,-83.800000,90.000000,top
+"J421","middle_curl sensors","Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal",132.050000,-94.600000,90.000000,top
+"J422","ring_swing sensors","Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal",132.050000,-105.400000,90.000000,top
+"J423","ring_bend sensors","Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal",132.050000,-116.200000,90.000000,top
+"J430","ring_curl sensors","Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal",75.400000,-126.050000,0.000000,top
+"J431","little_swing sensors","Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal",85.700000,-126.050000,0.000000,top
+"J432","little_bend sensors","Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal",96.000000,-126.050000,0.000000,top
+"J433","little_curl sensors","Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal",106.300000,-126.050000,0.000000,top
 "L1","6.8u 2A","L_Changjiang_FNR4030S",108.900000,-111.900000,180.000000,top
 "R7","18k","R_0402_1005Metric",112.100000,-108.700000,0.000000,top
 "R8","10k","R_0402_1005Metric",94.500000,-79.900000,-90.000000,top

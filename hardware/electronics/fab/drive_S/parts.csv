@@ -5,8 +5,8 @@ quantity,value,maker part or requirement,footprint,note,references
 1,22u 10V,,C_0805_2012Metric,,C2
 1,0.1,,R_0402_1005Metric,,R1
 3,4.7u 10V,,C_0603_1608Metric,,C3 C5 C21
-1,2.2M,,R_0402_1005Metric,,R2
-1,91k,,R_0402_1005Metric,,R3
+1,4.7M,,R_0402_1005Metric,,R2
+1,200k,,R_0402_1005Metric,,R3
 1,5.1k,,R_0402_1005Metric,,R4
 1,75k,,R_0402_1005Metric,,R5
 1,TLV75533P,TLV75533PDRVR,WSON-6-1EP_2x2mm_P0.65mm_EP1x1.6mm,,U3
@@ -43,3 +43,4 @@ quantity,value,maker part or requirement,footprint,note,references
 3,100,,R_0402_1005Metric,,R28 R37 R46
 3,470p C0G,,C_0402_1005Metric,,C37 C49 C61
 12,2.2u 100V,,C_1206_3216Metric,,C62 C63 C64 C65 C66 C67 C68 C69 C70 C71 C72 C73
+1,4.7u 6.3V,,C_0201_0603Metric,,C74

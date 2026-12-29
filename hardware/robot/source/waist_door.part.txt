@@ -126,5 +126,12 @@ part "허리 모터 문" {
   hole_3 = cut(hole_3_plan, axis: y, at: 0)
   sketch heads_plan on xz(-69.8) { outline = repeat(circle(r: 3.3), at: [[-56, 1075], [-56, 1185], [2.5, 1075], [2.5, 1185]]) }
   heads = cut(heads_plan, depth: 60.2)
+  // 열쇠, 시작 버튼, 충전 구멍, 표시등이 붙는 자리. 겉은 눌러 파서 버튼이 스쳐서 눌리지 않습니다
+  sketch pocket_plan on xz(-60) { outline = rect(39, 38, center: [-28, 1089], corner: 3) }
+  pocket = cut(pocket_plan, depth: 15)
+  sketch flats_plan on xz(-79.5) { outline = circle(r: 8.6, center: [-38.5, 1098]) + circle(r: 8.6, center: [-19.5, 1098]) + circle(r: 8.6, center: [-38.5, 1080]) + circle(r: 8.6, center: [-19.5, 1080]) }
+  flats = cut(flats_plan, depth: 12)
+  sketch holes_plan on xz(-60) { outline = circle(r: 6.1, center: [-38.5, 1098]) + circle(r: 6.1, center: [-19.5, 1098]) + circle(r: 6.1, center: [-38.5, 1080]) + circle(r: 4.1, center: [-19.5, 1080]) }
+  holes = cut(holes_plan, depth: 30)
   frame seat = place(origin: [-26.75, 66, 1130], z: [0, 1, 0], x: [1, 0, 0])
 }

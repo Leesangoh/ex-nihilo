@@ -5,7 +5,7 @@ draining stand has two of 50 mm beside it, because the raised hand hides the pla
 Two cameras of 3 megapixels with 105 degree lenses, tilted 42 degrees down. While fingers hide the markers, the dish is taken to stay where it was: on
 the bench before the grasp, in the hand after it.
 """
-import math, os, sys
+import math, os, sys, threading
 import cv2, numpy as np
 from brain import Eyes, PDT
 D = math.pi / 180; W, HGT, F = 2048, 1536, 790.; K = np.array([[F, 0, W / 2 - .5], [0, F, HGT / 2 - .5], [0, 0, 1]]); DICT = cv2.aruco.getPredefinedDictionary(cv2.aruco.DICT_4X4_100)
@@ -66,7 +66,28 @@ _a = 76.05 * D; IN_STAND = np.array([[1, 0, 0], [0, math.cos(_a), -math.sin(_a)]
 
 class Camera(Eyes):
     """grab(): two grey pictures taken now. On the robot that is OpenCV, in the simulation a rendered picture"""
-    def __init__(self, grab, thing, every=10): self.grab, self.thing, self.every = grab, thing, every; self.n = 0; self.last = None; self.seen = 0; self.asked = 0; self.wait = None; self.b = None; self.epoch = 0
+    def __init__(self, grab, thing, every=10, threaded=False):
+        """threaded: pictures are taken and read by a second thread, because on the robot nothing may hold up the targets for more than 60 ms. The simulation waits for each picture and uses it 60 ms late"""
+        self.grab, self.thing, self.every = grab, thing, every; self.n = 0; self.last = None; self.seen = 0; self.asked = 0; self.wait = None; self.b = None; self.epoch = 0; self.memo = []; self.work = self.done = None; self.poses = {}; self.late = 0; self.go = threading.Event() if threaded else None
+        if threaded: threading.Thread(target=self.run, daemon=True).start()
+
+    def run(self):
+        while True:
+            self.go.wait(); self.go.clear(); n = self.work
+            try: self.done = (n, self.look())
+            except cv2.error as e: self.done = (n, {})
+
+    def fetch(self, brain):
+        """the newest finished picture together with the pose the robot had when it was taken, or None"""
+        if self.go is None:
+            r = None
+            if self.wait and self.n - self.wait[0] >= 3: r = self.wait[1:]; self.wait = None
+            if self.wait is None and self.n % self.every == 0: self.wait = (self.n, self.look(), self.frames(brain))
+            return r
+        self.poses[self.n] = self.frames(brain); self.poses.pop(self.n - 100, None); r = None
+        if self.done: n, o = self.done; self.done = self.work = None; self.late = self.n - n; r = (o, self.poses[n]) if n in self.poses else None
+        if self.work is None: self.work = self.n; self.go.set()
+        return r
 
     def look(self):
         o = {}
@@ -82,21 +103,27 @@ class Camera(Eyes):
 
     def held(self, brain): return self.last is not None and np.abs(brain.bot.shand_i[16:]).max() > .25
     def tick(self, brain):
-        """a picture is used 60 ms after it was taken, together with the pose the robot had then"""
-        if self.wait and self.n - self.wait[0] >= 3:
-            _, r, (T, Wr) = self.wait; self.wait = None
+        """once per step of 20 ms. A picture is used together with the pose the robot had when it was taken"""
+        got = self.fetch(brain)
+        if got:
+            r, (T, Wr) = got
             if "bench" in r: R, t, _ = r["bench"]; self.b = (R, t, T, self.n)
             self.asked += 1
+            if not self.held(brain) and "bench" in r and (self.thing in r or "stand" in r):                   # where the dish is on the bench, remembered for the moment when the raised hand hides it
+                Rb, tb, _ = r["bench"]
+                if self.thing == "plate" and "stand" in r: R, t, _ = r["stand"]; t = t + R @ np.array([0, .0311, .125]); R = R @ IN_STAND
+                elif self.thing in r: R, t, _ = r[self.thing]
+                self.memo = (self.memo + [(Rb.T @ (t - tb), Rb.T @ R[:, 2])])[-15:]
             if self.thing == "plate" and "plate" not in r and "stand" in r and not self.held(brain) and not self.seen: R, t, k = r["stand"]; r["plate"] = (R @ IN_STAND, t + R @ np.array([0, .0311, .125]), k); self.seen -= 1
             if self.thing in r:
                 R, t, _ = r[self.thing]; p, a = T[0] + T[1] @ t, T[1] @ R[:, 2]; self.seen += 1; new = dict(world=(p, a), hand=(Wr[1].T @ (p - Wr[0]), Wr[1].T @ a)); o = self.last
                 self.last = new if o is None else {k: (o[k][0] + .6 * (new[k][0] - o[k][0]), (lambda v: v / np.linalg.norm(v))(o[k][1] + .6 * (new[k][1] - o[k][1]))) if np.linalg.norm(new[k][0] - o[k][0]) < .03 else new[k] for k in new}
-        if self.wait is None and self.n % self.every == 0: self.wait = (self.n, self.look(), self.frames(brain))
         self.n += 1
 
     def see(self, brain):
-        if self.epoch != brain.B.epoch: self.epoch = brain.B.epoch; self.last = self.wait = None            # the robot has just been told where it stands: older sightings are in another frame
-        if self.last is None: self.wait = (self.n - 9, self.look(), self.frames(brain))
+        if self.epoch != brain.B.epoch: self.epoch = brain.B.epoch; self.last = self.wait = None            # the robot has just been told where it stands: older sightings are in another frame, except those relative to the bench
+        if self.last is None and self.memo: p, a = (np.median([m[i] for m in self.memo], 0) for i in (0, 1)); a /= np.linalg.norm(a); _, Wr = self.frames(brain); self.last = dict(world=(p, a), hand=(Wr[1].T @ (p - Wr[0]), Wr[1].T @ a))
+        if self.last is None and self.go is None: self.wait = (self.n - 9, self.look(), self.frames(brain))
         self.tick(brain); T, Wr = self.frames(brain); held = self.held(brain)
         if self.last is None: raise RuntimeError(f"no marker of the {self.thing} in sight")
         if held: p, a = self.last["hand"]; p, a = Wr[0] + Wr[1] @ p, Wr[1] @ a
@@ -105,16 +132,21 @@ class Camera(Eyes):
 
     def pose(self, brain):
         """x, y and direction of the pelvis in the kitchen, from the bench markers seen by the upper body and the joints of the waist"""
-        if self.b is None or self.n - self.b[3] > 50: self.wait = (self.n - 9, self.look(), self.frames(brain))
+        if self.go is None and (self.b is None or self.n - self.b[3] > 50): self.wait = (self.n - 9, self.look(), self.frames(brain))
         self.tick(brain); d, B = brain.B.d, brain.B
-        if self.b is None: raise RuntimeError("no marker of the bench in sight")
+        if self.b is None or self.n - self.b[3] > 150: raise RuntimeError("no marker of the bench in sight")
         R, t, T, _ = self.b; Rw = R.T; top = -Rw @ t; P, Rp = d.xpos[1], d.xmat[1].reshape(3, 3); rel = T[1].T @ Rp; pel = Rw @ rel; q = T[1].T @ (P - d.xpos[B.top]); x = top + Rw @ q; return np.array([x[0], x[1], math.atan2(pel[1, 0], pel[0, 0])])
 
 
+def open_like(c):
+    """the size that the sensor gives by itself, newest picture first"""
+    c.set(cv2.CAP_PROP_FRAME_WIDTH, 2064); c.set(cv2.CAP_PROP_FRAME_HEIGHT, 1552); c.set(cv2.CAP_PROP_BUFFERSIZE, 1); return c
+
+
 def real(devices=(0, 2)):
-    """the two USB cameras of the head. The lens has to be measured once with a chess board (calibrate.py of OpenCV); its table straightens the picture here"""
+    """the two USB cameras of the head. The lens has to be measured once with a chess board (tools/lens.py); its table straightens the picture here"""
     caps = [cv2.VideoCapture(d) for d in devices]; maps = [np.load(os.path.join(os.path.dirname(os.path.abspath(__file__)), f"lens_{k}.npz")) for k in (0, 1)]
-    for c in caps: c.set(cv2.CAP_PROP_FRAME_WIDTH, W); c.set(cv2.CAP_PROP_FRAME_HEIGHT, HGT); c.set(cv2.CAP_PROP_BUFFERSIZE, 1)
+    for c in caps: open_like(c)
     def grab():
         for c in caps: c.grab()
         return [cv2.remap(cv2.cvtColor(c.retrieve()[1], cv2.COLOR_BGR2GRAY), m["x"], m["y"], cv2.INTER_LINEAR) for c, m in zip(caps, maps)]
