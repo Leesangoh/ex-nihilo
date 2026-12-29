@@ -210,6 +210,11 @@ part "가슴" {
   frame lid_14 = place(origin: [-54.4, 89.89, 1300], z: [0, 1, 0], x: [-1, 0, 0])
   sketch lid_tap_14_plan on lid_14 { outline = circle(r: 1.25) }
   lid_tap_14 = cut(lid_tap_14_plan, depth: 6)
+  // 제동 저항을 붙이는 M3 구멍 여덟 개
+  sketch brake_hole_l_plan on yz(113) { outline = circle(r: 1.35, center: [49.6, 1261.6]) + circle(r: 1.35, center: [49.6, 1301.4]) + circle(r: 1.35, center: [71, 1261.6]) + circle(r: 1.35, center: [71, 1301.4]) }
+  brake_hole_l = cut(brake_hole_l_plan, depth: 5)
+  sketch brake_hole_r_plan on yz(-107) { outline = circle(r: 1.35, center: [49.6, 1261.6]) + circle(r: 1.35, center: [49.6, 1301.4]) + circle(r: 1.35, center: [71, 1261.6]) + circle(r: 1.35, center: [71, 1301.4]) }
+  brake_hole_r = cut(brake_hole_r_plan, depth: 5)
   frame lid_15 = place(origin: [-40, 65.75, 1351.5], z: [0, 1, 0], x: [-1, 0, 0])
   sketch lid_tap_15_plan on lid_15 { outline = circle(r: 1.25) }
   lid_tap_15 = cut(lid_tap_15_plan, depth: 6)

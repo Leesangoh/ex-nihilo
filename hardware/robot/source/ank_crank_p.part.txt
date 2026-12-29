@@ -12,17 +12,30 @@ part "발목 앞뒤 크랭크" {
   plate = extrude(plate_plan, 5)
   sketch link_way_plan on xy(364) { outline = rect(26, 28, center: [116, -10]) }
   link_way = cut(link_way_plan, depth: 4.6)
+  // 발끝을 내릴 때 링크의 눈이 지나가는 자리. 판은 3 mm가 남습니다
+  sketch link_sweep_plan on xy(364) { outline = polygon([[96.5, -18], [104, -18], [104, 0.5], [96.5, -0.5]]) }
+  link_sweep = cut(link_sweep_plan, depth: 3.0)
+  link_sweep_foot = fillet(edges(near: [98, -0.3, 361]), 1.2)
   sketch arm_low_plan on xy(361.6) { outline = (circle(r: 29, center: [92, 15]) & rect(20, 15, center: [106, 18.5])) + circle(r: 7, center: [114, 15]) }
   arm_low = extrude(arm_low_plan, 7.2)
-  sketch arm_top_plan on xy(377.4) { outline = (circle(r: 29, center: [92, 15]) & rect(36, 15, center: [112, 18.5])) + circle(r: 7, center: [114, 15]) }
-  arm_top = extrude(arm_top_plan, 3.4)
-  sketch arm_back_plan on xy(363) { outline = (circle(r: 29, center: [92, 15]) & rect(10, 20, center: [98, 16.0])) }
-  arm_back = extrude(arm_back_plan, 17.8)
+  sketch arm_top_plan on xy(377.6) { outline = (circle(r: 29, center: [92, 15]) & (rect(36, 15, center: [112, 18.5]) + polygon([[94, 6], [106.5, 6], [112, 9.5], [112, 12], [94, 12]]))) + circle(r: 7, center: [114, 15]) }
+  arm_top = extrude(arm_top_plan, 3.8)
+  // 발끝을 끝까지 올릴 때 링크 목이 닿던 구석
+  sketch arm_corner_plan on xy(382) { outline = polygon([[116.2, 10], [123, 10], [123, 15.5]]) }
+  arm_corner = cut(arm_corner_plan, depth: 4.6)
+  // 발끝을 끝까지 내릴 때 링크 목이 닿던 구석
+  sketch arm_inner_plan on xy(382) { outline = circle(r: 6.2, center: [107, 5]) }
+  arm_inner = cut(arm_inner_plan, depth: 4.6)
+  sketch arm_back_plan on xy(363) { outline = (circle(r: 29, center: [92, 15]) & rect(13, 20, center: [96.5, 16.0])) }
+  arm_back = extrude(arm_back_plan, 18.4)
+  // why: 날카로운 안쪽 구석에 힘이 몰려 둥글렸습니다
+  back_top = fillet(edges(near: [103, 18, 377.6]), 1.2)
+  back_foot = fillet(edges(near: [90, 16, 363]) + edges(near: [96.5, 6, 363]) + edges(near: [96.5, 26, 363]), 1.6)
   sketch bolts_0_plan on place(origin: [73.522, 7.346, 363], z: [0, -1, 0], x: [1, 0, 0]) { half = polygon([[0, 0.2], [4.2, 0.2], [4.1, 0], [2.15, -1.95], [2.15, -6], [0, -6]]) }
   bolts_0 = cut(bolts_0_plan, axis: y, at: 0)
   sketch bolts_1_plan on place(origin: [84.346, -3.478, 363], z: [0, -1, 0], x: [1, 0, 0]) { half = polygon([[0, 0.2], [4.2, 0.2], [4.1, 0], [2.15, -1.95], [2.15, -6], [0, -6]]) }
   bolts_1 = cut(bolts_1_plan, axis: y, at: 0)
-  sketch bolts_2_plan on place(origin: [99.654, -3.478, 363], z: [0, -1, 0], x: [1, 0, 0]) { half = polygon([[0, 0.2], [4.2, 0.2], [4.1, 0], [2.15, -1.95], [2.15, -6], [0, -6]]) }
+  sketch bolts_2_plan on place(origin: [99.654, -3.478, 361.0], z: [0, -1, 0], x: [1, 0, 0]) { half = polygon([[0, 0.2], [4.2, 0.2], [4.1, 0], [2.15, -1.95], [2.15, -6], [0, -6]]) }
   bolts_2 = cut(bolts_2_plan, axis: y, at: 0)
   sketch bolts_3_plan on place(origin: [99.654, 33.478, 363], z: [0, -1, 0], x: [1, 0, 0]) { half = polygon([[0, 0.2], [4.2, 0.2], [4.1, 0], [2.15, -1.95], [2.15, -6], [0, -6]]) }
   bolts_3 = cut(bolts_3_plan, axis: y, at: 0)

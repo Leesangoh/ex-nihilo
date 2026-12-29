@@ -28,7 +28,7 @@ Nine circuit boards, drawn in KiCad, with every part chosen, placed and routed. 
 
 5,517 parts of 191 kinds in the whole robot: [hardware/electronics/fab/parts_whole_robot.csv](../hardware/electronics/fab/parts_whole_robot.csv). Order files (Gerber, drill, positions, parts) for each board are next to it.
 
-Where they sit in the 3D models: the drive boards are inside [the motors](https://claude.ai/artifact/FPbzr3dxVoXQi6XWB83Pso), each part at its place on the board, with pockets above the tall parts and a heat pad on every power chip. The least gap between a part and grounded metal is 0.4 mm. The hand board is in [the hand](https://claude.ai/artifact/EGcGBLandR4vnDNpkDtN1R), wrist boards and power box are in [the robot](https://claude.ai/artifact/C1p5j26NSbXdNQKrnUitdd). Wires are not drawn.
+Where they sit in the 3D models: the drive boards are inside [the motors](https://claude.ai/artifact/FPbzr3dxVoXQi6XWB83Pso), each part at its place on the board, with pockets above the tall parts and a heat pad on every power chip. The least gap between a part and grounded metal is 0.4 mm. The hand board is in [the hand](https://claude.ai/artifact/EGcGBLandR4vnDNpkDtN1R), wrist boards, the power box with its two boards and the two brake resistors are in [the robot](https://claude.ai/artifact/C1p5j26NSbXdNQKrnUitdd). Wires are not drawn. Their weight is in the physics model.
 
 ## One joint drive
 
@@ -46,7 +46,7 @@ The loop runs at 50 kHz, the switches at 100 kHz.
 
 ## Power and stop
 
-Battery 13s2p, 46.8 V. A BQ76952 watches every cell. A 100 A fuse, six switches, a pre-charge path and one 40 A fuse per limb follow. Where the wire of a limb gets thinner, a second fuse of 20 A sits in the cable. When the robot brakes hard and the voltage climbs past 56.9 V, a comparator sends the energy into a brake resistor. If the switch of that resistor fails closed, a 10 A fuse in its wire should open, and the power box cuts the battery off when the resistor passes 130 °C, in simulation before it reaches 200 °C.
+Battery 13s2p, 46.8 V. A BQ76952 watches every cell. A 100 A fuse, six switches, a pre-charge path and one 40 A fuse per limb follow. Where the wire of a limb gets thinner, a second fuse of 20 A sits in the cable. When the robot brakes hard and the voltage climbs past 56.9 V, a comparator sends the energy into two brake resistors on the side walls of the chest. If the switch of that resistor fails closed, a 10 A fuse in its wire should open, and the power box cuts the battery off when the resistor passes 110 °C, in simulation before it reaches 200 °C.
 
 **Pressing the stop button does not cut the power at once.** The drives first play a stored motion that lets the robot sit down, about 2.2 s. Two timers that have nothing to do with any program then switch the motors off, after 2.5 and 3.0 s (2.3 to 4.0 s with the tolerances of the parts).
 
@@ -103,7 +103,7 @@ A lithium battery of this size can burn and start fires, and 100 A at 50 V melts
 |---|---|
 | Countersunk screws cut into the 48 V layer of the L and F boards | Changed: flat low-head screws on straight holes, no copper pour within 0.6 mm of any screw hole, thinner posts in motor L |
 | 40 A fuses in front of wire that carries 22 A, and fuse sizes that do not exist | Changed: 20 A fuses in the cables, real parts for 5 A and 10 A |
-| Brake resistor stays on if its switch fails closed | Changed: fuse in its wire, battery cut off at 130 °C |
+| Brake resistor stays on if its switch fails closed | Changed: fuse in its wire, battery cut off at 110 °C |
 | Heat cut-off without a program not certain near 130 °C | Changed: 300 Ω instead of 1 kΩ at the stop input, now certain by 145 °C with standard sensors |
 | 48 V copper 0.09 mm from other copper on the outer faces | Changed to 0.13 mm except at about 40 places. Coating required |
 | Battery voltage always live in the ribbon and in the key wires | Changed: own wire with a 2 A fuse, ribbon free of it |

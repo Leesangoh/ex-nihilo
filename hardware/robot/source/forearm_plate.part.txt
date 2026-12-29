@@ -3,7 +3,7 @@ part "아래팔 갑옷판" {
   // why: 안쪽에 뜨거운 모터가 있어 난연 UL94 V-0 등급 이름을 적었습니다. 이 등급은 두께 1.5 mm부터 인정됩니다
   material "Bayblend FR3010 PC-ABS, UL94 V-0" (density: 0.00118 g/mm3, modulus: 2700 MPa, yield: 60 MPa)
   color "#F0ECE5"
-  mass 70 g
+  mass 78 g
   made by injection_mold then coat
   or made by print, material "PolyMax PC-FR, UL94 V-0" (density: 0.0012 g/mm3, modulus: 2634 MPa, yield: 46 MPa)
   // 얇은 흰 판의 겉면, 긴 모서리 하나가 빛을 받습니다

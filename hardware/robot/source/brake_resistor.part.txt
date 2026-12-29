@@ -1,0 +1,22 @@
+partdown 2
+part "제동 저항 두 개" {
+  material "6061-T6"
+  color "#b9964a"
+  mass 64 g
+  bought
+  designation "HS50 형 알루미늄 외함 저항 1.5 옴 50 W, 두 개를 직렬로 연결해 3 옴. 한 개에 온도 센서(NTC)를 붙임. 앞에 10 A 퓨즈"
+  // 로봇이 갑자기 멈출 때 돌아오는 전기를 열로 바꾼다. 가슴 옆벽에 붙여 열을 벽으로 내보낸다
+  sketch base_plan on yz(109) { base = rect(29.7, 50, center: [60.3, 1281.5], corner: 3) - (circle(r: 1.65, center: [49.6, 1261.6]) + circle(r: 1.65, center: [49.6, 1301.4]) + circle(r: 1.65, center: [71, 1261.6]) + circle(r: 1.65, center: [71, 1301.4])) }
+  base = extrude(base_plan, 2.6, down: true)
+  sketch body_plan on yz(106.5) { body = rect(15.5, 50, center: [60.3, 1281.5]) }
+  body = extrude(body_plan, 14.2, down: true)
+  sketch lug_plan on yz(102) { lugs = rect(5, 72, center: [60.3, 1281.5]) }
+  lugs = extrude(lug_plan, 1.2, down: true)
+  sketch base2_plan on yz(-109) { base2 = rect(29.7, 50, center: [60.3, 1281.5], corner: 3) - (circle(r: 1.65, center: [49.6, 1261.6]) + circle(r: 1.65, center: [49.6, 1301.4]) + circle(r: 1.65, center: [71, 1261.6]) + circle(r: 1.65, center: [71, 1301.4])) }
+  base2 = extrude(base2_plan, 2.6)
+  sketch body2_plan on yz(-106.5) { body2 = rect(15.5, 50, center: [60.3, 1281.5]) }
+  body2 = extrude(body2_plan, 14.2)
+  sketch lug2_plan on yz(-102) { lugs2 = rect(5, 72, center: [60.3, 1281.5]) }
+  lugs2 = extrude(lug2_plan, 1.2)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
+}

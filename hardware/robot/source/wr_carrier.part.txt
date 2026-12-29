@@ -14,6 +14,11 @@ part "손목 도는 틀" {
   post_back = extrude(post_back_plan, 52)
   sketch post_front_plan on xy(870.8) { outline = (rect(23, 8.6, center: [0, -9.9])) - (circle(r: 12.75, center: [12.7, 0]) + circle(r: 12.75, center: [-12.7, 0])) }
   post_front = extrude(post_front_plan, 52)
+  // why: 기둥의 뾰족한 끝에 힘이 몰려, 기둥 발치를 넓은 턱으로 바닥에 이었습니다
+  sketch foot_back_plan on xy(870.8) { outline = (circle(r: 25.3, center: [0, 0]) & (rect(13, 13, center: [14.8, 15.5]) + rect(13, 13, center: [-14.8, 15.5]))) - (circle(r: 12.75, center: [12.7, 0]) + circle(r: 12.75, center: [-12.7, 0])) }
+  foot_back = extrude(foot_back_plan, 3.6)
+  sketch foot_front_plan on xy(870.8) { outline = (circle(r: 25.3, center: [0, 0]) & (rect(16.5, 13, center: [13.05, -15.5]) + rect(16.5, 13, center: [-13.05, -15.5]))) - (circle(r: 12.75, center: [12.7, 0]) + circle(r: 12.75, center: [-12.7, 0])) }
+  foot_front = extrude(foot_front_plan, 1.5)
   sketch centre_plan on xy(931.8) { outline = circle(r: 4, center: [0, 0]) }
   centre = cut(centre_plan, depth: 9.2)
   sketch xs_bolts_plan on xy(931.8) { outline = circle(r: 1.35, center: [6.322, 3.65]) + circle(r: 1.35, center: [0, 7.3]) + circle(r: 1.35, center: [-6.322, 3.65]) + circle(r: 1.35, center: [-6.322, -3.65]) + circle(r: 1.35, center: [-0, -7.3]) + circle(r: 1.35, center: [6.322, -3.65]) }
@@ -36,10 +41,14 @@ part "손목 도는 틀" {
   // XS 볼트를 조이는 공구 자리
   sketch key_room_plan on xy(922.6) { outline = rect(24, 19.8, center: [0, 0]) }
   key_room = cut(key_room_plan, depth: 19.6)
-  // 구동 기판을 잡는 나사 자리
-  sketch board_tap_877_plan on place(origin: [0, -14.2, 877], z: [0, -1, 0], x: [1, 0, 0]) { outline = circle(r: 0.8, center: [0, 0]) }
-  board_tap_877 = cut(board_tap_877_plan, depth: 5)
-  sketch board_tap_909_plan on place(origin: [0, -14.2, 909], z: [0, -1, 0], x: [1, 0, 0]) { outline = circle(r: 0.8, center: [0, 0]) }
-  board_tap_909 = cut(board_tap_909_plan, depth: 5)
+  // 구동 기판 두 장을 띄워 받치는 단과 M1.6 나사 자리
+  sketch front_step_plan on place(origin: [0, -13.6, 899.5], z: [0, -1, 0], x: [1, 0, 0]) { front_step = circle(r: 2.2, center: [-7.4, -20.4]) + circle(r: 2.2, center: [7.4, 20.4]) }
+  front_step = extrude(front_step_plan, 2.2)
+  sketch front_tap_plan on place(origin: [0, -15.8, 899.5], z: [0, -1, 0], x: [1, 0, 0]) { front_tap = circle(r: 0.62, center: [-7.4, -20.4]) + circle(r: 0.62, center: [7.4, 20.4]) }
+  front_tap = cut(front_tap_plan, depth: 5)
+  sketch rear_step_plan on place(origin: [0, 13.6, 899.5], z: [0, 1, 0], x: [-1, 0, 0]) { rear_step = circle(r: 2.2, center: [-7.4, -20.4]) + circle(r: 2.2, center: [7.4, 20.4]) }
+  rear_step = extrude(rear_step_plan, 2.2)
+  sketch rear_tap_plan on place(origin: [0, 15.8, 899.5], z: [0, 1, 0], x: [-1, 0, 0]) { rear_tap = circle(r: 0.62, center: [-7.4, -20.4]) + circle(r: 0.62, center: [7.4, 20.4]) }
+  rear_tap = cut(rear_tap_plan, depth: 5)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
 }

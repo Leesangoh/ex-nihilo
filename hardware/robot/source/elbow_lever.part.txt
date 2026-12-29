@@ -28,7 +28,7 @@ part "팔꿈치 강철 갈래" {
   sketch base_plan on xy(986.4) { outline = polygon([[172, -19], [177.5, -25.4], [222.5, -25.4], [228.2, -19], [228.2, 19], [219, 28.5], [212, 31], [184, 31], [177, 28.5], [172, 19]], corner: 3) }
   base = extrude(base_plan, 4.6)
   // 연결봉 머리가 지나는 자리
-  sketch base_low_plan on yz(240) { outline = polygon([[-24, 989.6], [24, 989.6], [24, 992], [-24, 992]]) }
+  sketch base_low_plan on yz(240) { outline = polygon([[-30, 989.6], [30, 989.6], [30, 992], [-30, 992]]) }
   base_low = cut(base_low_plan, depth: 21.9)
   sketch cheek_room_plan on yz(177.5) { outline = circle(r: 28.6, center: [0, 1020]) }
   cheek_room = cut(cheek_room_plan, depth: 12.5)
@@ -65,4 +65,6 @@ part "팔꿈치 강철 갈래" {
   frame pin_low_r = place(origin: [223.0, -8.645, 1005.362], z: [-1, 0, 0], x: [0, -1, 0])
   frame pin_low_b = place(origin: [223.0, 8.645, 1034.638], z: [1, 0, 0], x: [0, -1, 0])
   frame pin_low_b_r = place(origin: [223.0, 8.645, 1034.638], z: [-1, 0, 0], x: [0, -1, 0])
+  // why: 날카로운 안쪽 구석에 힘이 몰려 둥글렸습니다
+  root_e = fillet(edges(near: [218.1, -16, 989.6]), 2)
 }

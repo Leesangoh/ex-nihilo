@@ -5,7 +5,7 @@
 <p align="center"><img src="docs/img/hero.webp" width="100%" alt="Rows of our humanoid at kitchen counters, closing a dishwasher and handling bowls, all rendered"></p>
 
 <p align="center">
-<b>8</b> motor designs &nbsp;|&nbsp; <b>62</b> motors in one body &nbsp;|&nbsp; <b>16</b> of them inside each hand &nbsp;|&nbsp; <b>1.60 m, 70.9 kg</b> &nbsp;|&nbsp; <b>30</b> strength tests &nbsp;|&nbsp; <b>9</b> circuit boards &nbsp;|&nbsp; CAD, circuits, training code, trained networks and films, all <b>MIT</b>
+<b>8</b> motor designs &nbsp;|&nbsp; <b>62</b> motors in one body &nbsp;|&nbsp; <b>16</b> of them inside each hand &nbsp;|&nbsp; <b>1.60 m, 72 kg</b> &nbsp;|&nbsp; <b>30</b> strength tests &nbsp;|&nbsp; <b>9</b> circuit boards &nbsp;|&nbsp; CAD, circuits, training code, trained networks and films, all <b>MIT</b>
 </p>
 
 <p align="center">
@@ -83,7 +83,7 @@ More than 1,100 parts. Motors and bones first, then the covers.
 
 <img src="docs/img/stress.webp" width="100%" alt="Six metal parts bending under load, coloured by stress">
 
-Red means 60 % of the yield strength or more. The bending is drawn much larger than it is. All 30 meet their targets by calculation, the closest one with 1.31 against 1.3. The factors leave out sharp inner corners and bolt rims, and that matters. All results: [docs/strength.md](docs/strength.md).
+Red means 60 % of the yield strength or more. The bending is drawn much larger than it is. All 30 meet their targets by calculation, the closest one with 1.53 against 1.5. The factors leave out sharp inner corners and bolt rims, and that matters. All results: [docs/strength.md](docs/strength.md).
 
 ## 6. Its own electronics
 
@@ -116,15 +116,15 @@ Two networks run together in MuJoCo. Nothing holds the robot or the dishes from 
 
 | Whole robot, random errors in place, weight, friction and sensors | motions used in training | motions never seen |
 |---|---|---|
-| Cup into the upper rack | 694 / 700 (99 %) | 210 / 212 (99 %) |
-| Plate into the lower rack | 500 / 524 (95 %) | 150 / 161 (93 %) |
+| Cup into the upper rack | 758 / 760 (99.7 %) | 212 / 212 |
+| Plate into the lower rack | 499 / 524 (95 %) | 151 / 161 (94 %) |
 | Robot fell | 0 | 1, in a plate trial |
 
 1. A planner makes about a thousand reference motions with inverse kinematics and keeps those that work when played back with nothing disturbed.
 2. The balance network is frozen. Arm and hand learn small corrections to the plan while the whole robot stands on its own feet and sways.
 3. Weight, friction, places, sensor errors and delays change from robot to robot.
 
-With the plan alone, the plate job works 16 of 524 times. Learning with the whole body in the loop took the cup job from 603 to 696 of 700, on the version that it was trained on. One GPU, about 2 hours per job.
+With the plan alone, the plate job works 16 of 524 times. The table was measured again after the electronics, the wiring and heavier covers went in (72 kg), with the same networks. Learning with the whole body in the loop took the cup job from 603 to 696 of 700, on the version that it was trained on. One GPU, about 2 hours per job.
 
 ```bash
 cd training && bash setup.sh && . ./env.sh

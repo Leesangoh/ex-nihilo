@@ -7,10 +7,13 @@ part "발목 앞뒤 벨크랭크" {
   frame pivot = place(origin: [92, -10, 392.6], z: [1, 0, 0], x: [0, -1, 0])
   frame link_pin = place(origin: [111.4, -10, 370.6], z: [1, 0, 0], x: [0, -1, 0])
   frame rod_pin = place(origin: [92, -34, 392.6], z: [1, 0, 0], x: [0, -1, 0])
-  sketch tube_plan on yz(83.9) { outline = circle(r: 9.3, center: [-10, 392.6]) }
-  tube = extrude(tube_plan, 36)
   sketch down_0_plan on yz(102.9) { outline = circle(r: 7.1, center: [-10, 370.6]) + polygon([[-17.1, 370.6], [-2.9, 370.6], [-0.7, 392.6], [-19.3, 392.6]]) }
   down_0 = extrude(down_0_plan, 4.5)
+  // 발끝을 끝까지 올릴 때 링크 목이 닿던 모서리를 둥글게 파냅니다
+  sketch down_scoop_plan on place(origin: [120.54, 11.6, 380], z: [-0.26659, 0.96381, 0], x: [0, 0, 1]) { outline = circle(r: 18) }
+  down_scoop = cut(down_scoop_plan, depth: 40)
+  sketch tube_plan on yz(83.9) { outline = circle(r: 9.3, center: [-10, 392.6]) }
+  tube = extrude(tube_plan, 36)
   sketch down_1_plan on yz(115.4) { outline = circle(r: 7.1, center: [-10, 370.6]) + polygon([[-17.1, 370.6], [-2.9, 370.6], [-0.7, 392.6], [-19.3, 392.6]]) }
   down_1 = extrude(down_1_plan, 4.5)
   sketch front_0_plan on yz(83.9) { outline = circle(r: 8.3, center: [-34, 392.6]) + polygon([[-34, 384.3], [-10, 383.3], [-10, 401.9], [-34, 400.9]]) }

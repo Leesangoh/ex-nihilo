@@ -2,9 +2,9 @@ partdown 2
 part "손목 도는 틀의 볼트" {
   material "alloy steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
   color "#5C6066"
-  mass 10.1 g
+  mass 10.2 g
   bought
-  designation "ISO 4762 M2.5x12 12.9, 6 pcs + M2.5x5 12.9, 8 pcs + pin 3x7, 2 pcs + M1.6x6, 2 pcs + M1.4x4.5, 4 pcs"
+  designation "ISO 4762 M2.5x12 12.9, 6 pcs + M2.5x5 12.9, 8 pcs + pin 3x7, 2 pcs + M1.6x5, 4 pcs + M1.4x4.5, 4 pcs"
   sketch shank_0_plan on place(origin: [6.322, 3.65, 937.4], z: [0, 0, -1], x: [1, 0, 0]) { outline = circle(r: 1.25, center: [0, 0]) }
   shank_0 = extrude(shank_0_plan, 12.05)
   sketch head_0_plan on place(origin: [6.322, 3.65, 925.4], z: [0, 0, -1], x: [1, 0, 0]) { outline = circle(r: 2.25, center: [0, 0]) }
@@ -65,14 +65,14 @@ part "손목 도는 틀의 볼트" {
   shank_14 = extrude(shank_14_plan, 7.3)
   sketch shank_15_plan on place(origin: [-5.4, 7.6, 869.4], z: [0, 0, -1], x: [1, 0, 0]) { outline = circle(r: 1.5, center: [0, 0]) }
   shank_15 = extrude(shank_15_plan, 7.3)
-  sketch shank_16_plan on place(origin: [0, -9.8, 877], z: [0, -1, 0], x: [0, 0, 1]) { outline = circle(r: 0.8, center: [0, 0]) }
-  shank_16 = extrude(shank_16_plan, 6.05)
-  sketch head_16_plan on place(origin: [0, -15.8, 877], z: [0, -1, 0], x: [0, 0, 1]) { outline = circle(r: 1.5, center: [0, 0]) }
-  head_16 = extrude(head_16_plan, 0.9)
-  sketch shank_17_plan on place(origin: [0, -9.8, 909], z: [0, -1, 0], x: [0, 0, 1]) { outline = circle(r: 0.8, center: [0, 0]) }
-  shank_17 = extrude(shank_17_plan, 6.05)
-  sketch head_17_plan on place(origin: [0, -15.8, 909], z: [0, -1, 0], x: [0, 0, 1]) { outline = circle(r: 1.5, center: [0, 0]) }
-  head_17 = extrude(head_17_plan, 0.9)
+  sketch board_f_plan on place(origin: [0, -12.8, 899.5], z: [0, -1, 0], x: [1, 0, 0]) { board_f = circle(r: 0.8, center: [-7.4, -20.4]) + circle(r: 0.8, center: [7.4, 20.4]) }
+  board_f = extrude(board_f_plan, 4.25)
+  sketch board_head_f_plan on place(origin: [0, -17, 899.5], z: [0, -1, 0], x: [1, 0, 0]) { board_head_f = circle(r: 1.4, center: [-7.4, -20.4]) + circle(r: 1.4, center: [7.4, 20.4]) }
+  board_head_f = extrude(board_head_f_plan, 0.9)
+  sketch board_r_plan on place(origin: [0, 12.8, 899.5], z: [0, 1, 0], x: [-1, 0, 0]) { board_r = circle(r: 0.8, center: [-7.4, -20.4]) + circle(r: 0.8, center: [7.4, 20.4]) }
+  board_r = extrude(board_r_plan, 4.25)
+  sketch board_head_r_plan on place(origin: [0, 17, 899.5], z: [0, 1, 0], x: [-1, 0, 0]) { board_head_r = circle(r: 1.4, center: [-7.4, -20.4]) + circle(r: 1.4, center: [7.4, 20.4]) }
+  board_head_r = extrude(board_head_r_plan, 0.9)
   sketch shank_18_plan on place(origin: [4.3, -5.8, 838.5], z: [0, -1, 0], x: [0, 0, 1]) { outline = circle(r: 0.7, center: [0, 0]) }
   shank_18 = extrude(shank_18_plan, 4.55)
   sketch head_18_plan on place(origin: [4.3, -10.3, 838.5], z: [0, -1, 0], x: [0, 0, 1]) { outline = circle(r: 1.2, center: [0, 0]) }

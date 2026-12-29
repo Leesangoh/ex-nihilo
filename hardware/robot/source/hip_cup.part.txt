@@ -92,5 +92,8 @@ part "고관절 앞 받침" {
   // 얇게 남는 조각을 없앰
   sketch stop_room_g_plan on xy(777.00) { outline = polygon([[59.50, 4.00], [59.50, 13.40], [56.50, 13.40], [56.50, 4.00]]) }
   stop_room_g = cut(stop_room_g_plan, depth: 14.00)
+  // 다리를 안으로 모을 때 고관절 받침에 닿던 구석
+  sketch link_room_plan on xz(-8.5) { outline = polygon([[62.2, 789.5], [73, 789.5], [73, 796], [64.6, 796], [64.6, 799.4], [62.2, 799.4]]) }
+  link_room = cut(link_room_plan, depth: 4.5)
   frame stop_fit = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
 }

@@ -1,0 +1,12 @@
+partdown 2
+part "전원함 기판 받침대" {
+  material "PA66-GF30, V-0" (density: 0.00137 g/mm3)
+  color "#2b2e33"
+  made by injection_mold
+  // 두 기판 사이와 위 기판 위에서 모서리를 눌러 기판이 움직이지 않게 하는 기둥
+  sketch mid_plan on xy(1267.4) { mid = circle(r: 1.5, center: [-39.2, -22.2]) + circle(r: 1.5, center: [-39.2, 39.2]) + circle(r: 1.5, center: [39.2, -22.2]) + circle(r: 1.35, center: [39.7, 33.5]) }
+  mid = extrude(mid_plan, 14)
+  sketch up_plan on xy(1283) { up = circle(r: 1.5, center: [-39.2, -22.2]) + circle(r: 1.5, center: [-39.2, 39.2]) + circle(r: 1.5, center: [39.2, -22.2]) + circle(r: 1.5, center: [39.2, 39.2]) }
+  up = extrude(up_plan, 27.9)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
+}

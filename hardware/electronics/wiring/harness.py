@@ -20,7 +20,7 @@ for b,(js,f) in RUN.items():
         if j=='left_wrist_side' or j=='right_wrist_side': hp=j.split('_')[0]
 for s in('left','right'):
     L=np.linalg.norm(P[s+'_shoulder_pitch']-box)+np.linalg.norm(P[s+'_elbow']-P[s+'_shoulder_pitch'])+np.linalg.norm(P[s+'_wrist_side']-P[s+'_elbow'])+.08; L=L*1.15+.06*6; mm,_,gm=AWG[16]; rows.append(['HAND 18 V','power box',s+' hand','16 motors',round(L*1000),16,4,10,round(2*L*.0175*1.3/mm*10,2),10]); w+=2*L*gm+L*14
-rows+=[['BRAKE','power box','brake resistor 3 ohm, 100 W','',300,16,1,19,.1,10],['KEY','battery lug +','key switch, then KEYED on the supply board','',400,22,.1,.5,0,2]]
+rows+=[['BRAKE','power box','brake resistors 2 x 1.5 ohm, 50 W','',300,16,1,19,.1,10],['KEY','battery lug +','key switch, then KEYED on the supply board','',400,22,.1,.5,0,2]]
 with open('harness.csv','w',newline='') as h: c=csv.writer(h); c.writerow(['branch','from','to','motor','length mm','AWG, two wires','continuous A','largest A','voltage drop at largest A','fuse A']); c.writerows(rows)
 print(*rows,sep='\n'); print('weight kg',round(w/1000,2),'total m of pairs',round(sum(r[4] for r in rows)/1000,1))
 bus={'CAN1 left leg, waist':[r for r in rows if r[0] in('KNEE_L','LEG_L','WAIST')],'CAN2 right leg, neck, power box':[r for r in rows if r[0] in('KNEE_R','LEG_R','NECK')],'CAN3 left arm and hand':[r for r in rows if r[0]=='ARM_L'],'CAN4 right arm and hand':[r for r in rows if r[0]=='ARM_R']}

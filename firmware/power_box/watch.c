@@ -6,7 +6,7 @@ void watch_step(watch_t *w, const watch_in_t *in, watch_out_t *o, float dt) {
     if (!in->key) { if (w->s == W_RUN) go(w, W_STOPPING); else if (w->s != W_STOPPING) { w->s = W_OFF; w->t = 0; w->faults = 0; } }
     if (w->s != W_OFF) {
         if (in->stop_a != in->stop_b) { w->t_mismatch += dt; if (w->t_mismatch > .5f) fail(w, WF_BUTTON); } else w->t_mismatch = 0;                    /* one contact welded or one wire broken */
-        if (!in->bms_ok) fail(w, WF_BATTERY); if (in->t_cell > 60 || in->t_cell < 0) fail(w, WF_BATTERY); if (in->t_brake > 130 || in->t_air > 60) { w->t_hot += dt; if (w->t_hot > 1) fail(w, WF_HOT); } else w->t_hot = 0;
+        if (!in->bms_ok) fail(w, WF_BATTERY); if (in->t_cell > 60 || in->t_cell < 0) fail(w, WF_BATTERY); if (in->t_brake > 110 || in->t_air > 60) { w->t_hot += dt; if (w->t_hot > 1) fail(w, WF_HOT); } else w->t_hot = 0;
         if (in->brake_on) { w->t_brake_on += dt; if (w->t_brake_on > 2) fail(w, WF_BRAKE); } else w->t_brake_on = 0;                                    /* brake resistor stuck on */
     }
     switch (w->s) {

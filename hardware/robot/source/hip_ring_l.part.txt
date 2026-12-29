@@ -14,6 +14,9 @@ part "고관절 모터 앞 고리 왼쪽" {
   stop_base = extrude(stop_base_plan, 3.2)
   sketch stop_rib_plan on xy(0) { outline = polygon([[-9.53, -72.38], [-6.61, -72.70], [-3.35, -72.92], [-0.08, -73.00], [3.18, -72.93], [2.67, -61.14], [0.21, -61.20], [-2.53, -61.15], [-5.27, -60.97], [-7.99, -60.68]]) }
   stop_rib = extrude(stop_rib_plan, 4.9)
-  sketch stop_up_plan on xy(2.8) { outline = polygon([[-5.22, -72.76], [-9.47, -72.30], [-8.43, -64.40], [-0.05, -60.38], [-0.05, -72.95]]) }
+  sketch stop_up_plan on xy(2.8) { outline = polygon([[-5.22, -72.76], [-9.47, -72.30], [-8.43, -64.40], [-0.05, -62.40], [-0.05, -72.95]]) }
   stop_up = extrude(stop_up_plan, 7.9)
+  // why: 날카로운 안쪽 구석에 힘이 몰려 둥글렸습니다
+  rib_in = fillet(edges(stop_rib.sides, ring.end), 1)
+  up_foot = fillet(edges(stop_up.sides, stop_rib.end), 0.9)
 }

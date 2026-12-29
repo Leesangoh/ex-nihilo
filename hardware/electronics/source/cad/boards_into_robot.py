@@ -132,3 +132,56 @@ for s in 'lr':
 m=re.sub(r'(  use power_box = [^\n]*\n)',r'\1  use power_boards = part("power_boards.part")\n  use power_sleeves = part("power_sleeves.part")\n  use power_lid = part("power_lid.part")\n',m,count=1)
 m=re.sub(r'(  joint power_box_fit = [^\n]*\n)',r'\1'+''.join(f'  joint {x}_fit = fixed(power_box.o, {x}.o, same_way: true)\n' for x in('power_boards','power_sleeves','power_lid')),m,count=1)
 assert m.count('back_cover_')==8 or True; wr('main.asm.txt',m)
+# ---------------- brake resistors on the inside of the two side walls of the chest
+YC,ZC2=60.3,1281.5
+wr('brake_resistor.part.txt',f'''partdown 2
+part "제동 저항 두 개" {{
+  material "6061-T6"
+  color "#b9964a"
+  mass 64 g
+  bought
+  designation "HS50 형 알루미늄 외함 저항 1.5 옴 50 W, 두 개를 직렬로 연결해 3 옴. 한 개에 온도 센서(NTC)를 붙임. 앞에 10 A 퓨즈"
+  // 로봇이 갑자기 멈출 때 돌아오는 전기를 열로 바꾼다. 가슴 옆벽에 붙여 열을 벽으로 내보낸다
+  sketch base_plan on yz(109) {{ base = rect(29.7, 50, center: [{YC}, {ZC2}], corner: 3) - ({' + '.join(f'circle(r: 1.65, center: [{f(YC+a)}, {f(ZC2+b)}])' for a in(-10.7,10.7) for b in(-19.9,19.9))}) }}
+  base = extrude(base_plan, 2.6, down: true)
+  sketch body_plan on yz(106.5) {{ body = rect(15.5, 50, center: [{YC}, {ZC2}]) }}
+  body = extrude(body_plan, 14.2, down: true)
+  sketch lug_plan on yz(102) {{ lugs = rect(5, 72, center: [{YC}, {ZC2}]) }}
+  lugs = extrude(lug_plan, 1.2, down: true)
+  sketch base2_plan on yz(-109) {{ base2 = rect(29.7, 50, center: [{YC}, {ZC2}], corner: 3) - ({' + '.join(f'circle(r: 1.65, center: [{f(YC+a)}, {f(ZC2+b)}])' for a in(-10.7,10.7) for b in(-19.9,19.9))}) }}
+  base2 = extrude(base2_plan, 2.6)
+  sketch body2_plan on yz(-106.5) {{ body2 = rect(15.5, 50, center: [{YC}, {ZC2}]) }}
+  body2 = extrude(body2_plan, 14.2)
+  sketch lug2_plan on yz(-102) {{ lugs2 = rect(5, 72, center: [{YC}, {ZC2}]) }}
+  lugs2 = extrude(lug2_plan, 1.2)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
+}}
+''')
+pts=[(YC+a,ZC2+b) for a in(-10.7,10.7) for b in(-19.9,19.9)]
+wr('brake_screws.part.txt','''partdown 2
+part "제동 저항 볼트와 너트" {
+  material "alloy steel" (density: 0.00785 g/mm3)
+  color "#5C6066"
+  bought
+  designation "낮은 머리 M2.5x8 8개, 풀림 방지 너트 8개. 바깥에서 끼우고 안쪽에서 너트로 조임"
+'''+''.join(f'''  sketch rod{t}_plan on yz({s*110.9}) {{ rods{t} = {' + '.join(f'circle(r: 1.25, center: [{f(a)}, {f(b)}])' for a,b in pts)} }}
+  rods{t} = extrude(rod{t}_plan, 7.6{', down: true' if s>0 else ''})
+  sketch nut{t}_plan on yz({s*106.4}) {{ nuts{t} = {' + '.join(f'circle(r: 2.9, center: [{f(a)}, {f(b)}])' for a,b in pts)} }}
+  nuts{t} = extrude(nut{t}_plan, 3{', down: true' if s>0 else ''})
+  sketch head{t}_plan on yz({s*111.02}) {{ heads{t} = {' + '.join(f'circle(r: 2.1, center: [{f(a)}, {f(b)}])' for a,b in pts)} }}
+  heads{t} = extrude(head{t}_plan, 0.9{'' if s>0 else ', down: true'})
+''' for s,t in((1,''),(-1,'2')))+'''  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
+}
+''')
+t=rd('torso.part.txt')
+if 'brake_hole' not in t:
+    i=t.index('  frame ') if '  frame left_ring_seat' not in t else t.rindex('\n  frame ')+1; cc=' + '.join(f'circle(r: 1.35, center: [{f(a)}, {f(b)}])' for a,b in pts)
+    t=t[:i]+f'''  // 제동 저항을 붙이는 M3 구멍 여덟 개
+  sketch brake_hole_l_plan on yz(113) {{ outline = {cc} }}
+  brake_hole_l = cut(brake_hole_l_plan, depth: 5)
+  sketch brake_hole_r_plan on yz(-107) {{ outline = {cc} }}
+  brake_hole_r = cut(brake_hole_r_plan, depth: 5)
+'''+t[i:]; wr('torso.part.txt',t)
+m=rd('main.asm.txt')
+m=re.sub(r'(  use power_box = [^\n]*\n)',r'\1  use brake_resistor = part("brake_resistor.part")\n  use brake_screws = part("brake_screws.part")\n',m,count=1)
+m=re.sub(r'(  joint power_box_fit = [^\n]*\n)',r'\1'+''.join(f'  joint {x}_fit = fixed(torso.stop_fit, {x}.o, same_way: true)\n' for x in('brake_resistor','brake_screws')),m,count=1); wr('main.asm.txt',m)

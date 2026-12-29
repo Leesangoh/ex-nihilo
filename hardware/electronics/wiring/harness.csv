@@ -31,5 +31,5 @@ ARM_R,right_wrist_yaw,right_wrist_pitch,W,236,16,2.4,4.2,0.03,20
 ARM_R,right_wrist_pitch,right_wrist_side,W,110,16,1.2,3.0,0.01,20
 HAND 18 V,power box,left hand,16 motors,1276,16,4,10,0.44,10
 HAND 18 V,power box,right hand,16 motors,1276,16,4,10,0.44,10
-BRAKE,power box,"brake resistor 3 ohm, 100 W",,300,16,1,19,0.1,10
+BRAKE,power box,"brake resistors 2 x 1.5 ohm, 50 W",,300,16,1,19,0.1,10
 KEY,battery lug +,"key switch, then KEYED on the supply board",,400,22,0.1,0.5,0,2

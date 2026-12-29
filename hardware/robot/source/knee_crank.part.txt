@@ -68,4 +68,7 @@ part "무릎 크랭크" {
   frame pin_top_b = place(origin: [40.0, 14.922, 633.596], z: [1, 0, 0], x: [0, -1, 0])
   frame pin_top_b_r = place(origin: [40.0, 14.922, 633.596], z: [-1, 0, 0], x: [0, -1, 0])
   frame out = place(origin: [50.9, 3, 655], z: [-1, 0, 0], x: [0, -1, 0])
+  // why: 날카로운 안쪽 구석에 힘이 몰려 둥글렸습니다
+  step_round_a = fillet(edges(near: [45.9, -2.62, 663.0]), 1.5)
+  step_round_b = fillet(edges(near: [45.9, 6.85, 646.0]), 1.5)
 }

@@ -17,7 +17,7 @@ The chest is drawn as a solid block. Made hollow with a 4 mm wall, and with 4 mm
 
 | Step | Done when |
 |---|---|
-| 1. Hollow chest with battery, computer, power board, motion sensor and emergency stop in place. **Drawn** | no parts touch, weight is counted again (70.9 kg), chest passes the strength tests (1.62 and 4.55 against 1.5) |
+| 1. Hollow chest with battery, computer, power board, motion sensor and emergency stop in place. **Drawn** | no parts touch, weight is counted again (72 kg with the wiring), chest passes the strength tests (1.62 and 4.55 against 1.5) |
 | 2. Other frames that are still solid blocks get real walls | the same |
 | 3. Wiring. **List and calculation done**, not routed in 3D: main cable, a fuse for each limb, data lines, slack at each joint | each joint turns through its range without pulling a cable |
 | 4. Drive board for motor S. **Done on the computer**: circuit, parts, layout, heat | the parts fit on the ring board, the circuit passes simulation |

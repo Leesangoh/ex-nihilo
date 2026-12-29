@@ -4,12 +4,12 @@ part "발목 앞뒤 크랭크 볼트" {
   color "#5C6066"
   mass 13.6 g
   bought
-  designation "ISO 10642 M4x14 12.9, 6 pcs + ISO 8734 3x9 pins, 4 pcs"
+  designation "ISO 10642 M4x14 12.9, 5 pcs + M4x12 12.9, 1 pc + ISO 8734 3x9 pins, 4 pcs"
   sketch half_0_plan on place(origin: [18.478, 7.654, 5], z: [0.382683, -0.923880, 0], x: [0.923880, 0.382683, 0]) { half = polygon([[0, 0], [4, 0], [4, -0.15], [2, -2.3], [2, -14], [0, -14]]) }
   one_0 = revolve(half_0_plan, axis: y, at: 0)
   sketch half_1_plan on place(origin: [7.654, 18.478, 5], z: [0.923880, -0.382683, 0], x: [0.382683, 0.923880, 0]) { half = polygon([[0, 0], [4, 0], [4, -0.15], [2, -2.3], [2, -14], [0, -14]]) }
   one_1 = revolve(half_1_plan, axis: y, at: 0)
-  sketch half_2_plan on place(origin: [-7.654, 18.478, 5], z: [0.923880, 0.382683, 0], x: [-0.382683, 0.923880, 0]) { half = polygon([[0, 0], [4, 0], [4, -0.15], [2, -2.3], [2, -14], [0, -14]]) }
+  sketch half_2_plan on place(origin: [-7.654, 18.478, 3.0], z: [0.923880, 0.382683, 0], x: [-0.382683, 0.923880, 0]) { half = polygon([[0, 0], [4, 0], [4, -0.15], [2, -2.3], [2, -12], [0, -12]]) }
   one_2 = revolve(half_2_plan, axis: y, at: 0)
   sketch half_3_plan on place(origin: [-7.654, -18.478, 5], z: [-0.923880, 0.382683, 0], x: [-0.382683, -0.923880, 0]) { half = polygon([[0, 0], [4, 0], [4, -0.15], [2, -2.3], [2, -14], [0, -14]]) }
   one_3 = revolve(half_3_plan, axis: y, at: 0)

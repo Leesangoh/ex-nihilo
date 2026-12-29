@@ -1,18 +1,173 @@
 partdown 2
-part "손목 구동 기판" {
+part "손목 구동 기판 두 장" {
   material "FR4 board" (density: 0.0019 g/mm3)
   color "#2e6b4f"
-  mass 7 g
   bought
-  designation "2-axis FOC drive board, 31 x 41.5 mm, 100 V parts (to be designed)"
-  // 나사 모터 두 개의 구동 회로 기판. 틀의 앞 기둥에 나사 두 개로 붙습니다
-  sketch pcb_plan on place(origin: [0, -15.8, 872.5], z: [0, 1, 0], x: [1, 0, 0]) { outline = polygon([[-15.5, 0], [15.5, 0], [15.5, -41.5], [-15.5, -41.5]]) }
-  pcb = extrude(pcb_plan, 1.4)
-  sketch parts_front_plan on place(origin: [0, -18.3, 876], z: [0, 1, 0], x: [1, 0, 0]) { outline = rect(6, 6, center: [-8, -8]) + rect(6, 6, center: [-8, -17]) + rect(6, 6, center: [-8, -26]) + rect(6, 6, center: [0, -8]) + rect(6, 6, center: [0, -17]) + rect(6, 6, center: [0, -26]) + rect(6, 6, center: [8, -8]) + rect(6, 6, center: [8, -17]) + rect(6, 6, center: [8, -26]) }
-  parts_front = extrude(parts_front_plan, 2.6)
-  sketch hole_877_plan on place(origin: [0, -19, 877], z: [0, -1, 0], x: [1, 0, 0]) { outline = circle(r: 1, center: [0, 0]) }
-  hole_877 = cut(hole_877_plan, depth: 6)
-  sketch hole_909_plan on place(origin: [0, -19, 909], z: [0, -1, 0], x: [1, 0, 0]) { outline = circle(r: 1, center: [0, 0]) }
-  hole_909 = cut(hole_909_plan, depth: 6)
+  designation "drive_W 두 장, 46 x 20 x 1.2 mm, KiCad 파일 있음. 나사 모터 하나에 한 장"
+  // 나사 모터를 하나씩 맡는 구동 기판. 틀의 앞 기둥과 뒤 기둥에 M1.6 나사 두 개씩으로 붙습니다
+  sketch front_plan on place(origin: [0, -15.8, 899.5], z: [0, -1, 0], x: [1, 0, 0]) { front = rect(20.1, 46, corner: 1) - (circle(r: 0.9, center: [-7.4, -20.4]) + circle(r: 0.9, center: [7.4, 20.4])) }
+  front = extrude(front_plan, 1.2)
+  sketch front_cap_back_55_plan on place(origin: [0, -15.8, 899.5], z: [0, -1, 0], x: [1, 0, 0]) { front_cap_back_55 = rect(1, 0.5, center: [-4.9, 5.5]) + rect(1, 0.5, center: [-2.1, 10.7], turn: -90 deg) + rect(1, 0.5, center: [-5.7, 10.3]) + rect(1, 0.5, center: [0.7, -9.7]) + rect(1, 0.5, center: [1.9, 11.1]) + rect(1, 0.5, center: [8.7, 7.1], turn: -90 deg) + rect(1, 0.5, center: [-6.9, 13.9], turn: -90 deg) + rect(1, 0.5, center: [-2.9, 7.5]) + rect(1, 0.5, center: [-5.7, 7.1], turn: -90 deg) + rect(1, 0.5, center: [7.1, 11.1], turn: -90 deg) + rect(1, 0.5, center: [4.7, 11.9]) + rect(1, 0.5, center: [0.7, 1.9], turn: -90 deg) + rect(1, 0.5, center: [3.1, 0.3], turn: -90 deg) + rect(1, 0.5, center: [-1.7, 3.1]) + rect(1, 0.5, center: [-3.3, 3.5], turn: -90 deg) + rect(1, 0.5, center: [8.3, -12.5]) + rect(1, 0.5, center: [-2.9, 5.1]) + rect(1, 0.5, center: [1.5, -8.1]) + rect(1, 0.5, center: [4.3, 10.3], turn: -90 deg) + rect(1, 0.5, center: [6.3, 13.1], turn: -90 deg) + rect(1, 0.5, center: [1.9, -0.5], turn: -90 deg) + rect(1, 0.5, center: [7.5, 5.5]) + rect(1, 0.5, center: [-2.1, -18.5]) + rect(1, 0.5, center: [6.3, 7.9], turn: -90 deg) + rect(1, 0.5, center: [3.1, -9.3], turn: -90 deg) }
+  front_cap_back_55 = extrude(front_cap_back_55_plan, 0.55, down: true)
+  sketch front_cap_back_90_plan on place(origin: [0, -15.8, 899.5], z: [0, -1, 0], x: [1, 0, 0]) { front_cap_back_90 = rect(1.6, 0.8, center: [5.5, -13.7]) + rect(1.6, 0.8, center: [-2.1, -16.1], turn: -90 deg) + rect(1.6, 0.8, center: [1.9, -3.3]) + rect(1.6, 0.8, center: [6.3, -10.9]) + rect(1.6, 0.8, center: [1.9, 5.1]) + rect(1.6, 0.8, center: [1.9, -2.1]) + rect(1.6, 0.8, center: [1.5, 17.1]) + rect(1.6, 0.8, center: [1.5, 15.9]) + rect(1.6, 0.8, center: [-1.3, 7.1], turn: -90 deg) + rect(1.6, 0.8, center: [-4.1, 8.7]) }
+  front_cap_back_90 = extrude(front_cap_back_90_plan, 0.9, down: true)
+  sketch front_chip_back_60_plan on place(origin: [0, -15.8, 899.5], z: [0, -1, 0], x: [1, 0, 0]) { front_chip_back_60 = rect(3.15, 3.13, center: [1.5, 7.72], turn: -90 deg) + rect(2, 1.6, center: [5.1, 5.9]) + rect(1, 0.5, center: [-3.3, 13.1], turn: -90 deg) }
+  front_chip_back_60 = extrude(front_chip_back_60_plan, 0.6, down: true)
+  sketch front_coil_back_55_plan on place(origin: [0, -15.8, 899.5], z: [0, -1, 0], x: [1, 0, 0]) { front_coil_back_55 = rect(1, 0.5, center: [-1.7, 12.3]) }
+  front_coil_back_55 = extrude(front_coil_back_55_plan, 0.55, down: true)
+  sketch front_pad_back_15_plan on place(origin: [0, -15.8, 899.5], z: [0, -1, 0], x: [1, 0, 0]) { front_pad_back_15 = rect(0.9, 0.9, center: [0.7, 3.5], turn: -90 deg) + rect(0.9, 0.9, center: [-4.5, 4.3], turn: -90 deg) }
+  front_pad_back_15 = extrude(front_pad_back_15_plan, 0.15, down: true)
+  sketch front_res_back_40_plan on place(origin: [0, -15.8, 899.5], z: [0, -1, 0], x: [1, 0, 0]) { front_res_back_40 = rect(1.05, 0.54, center: [4.7, 3.9], turn: -90 deg) + rect(1.05, 0.54, center: [4.3, -8.5], turn: -90 deg) + rect(1.05, 0.54, center: [0.7, 12.7], turn: -90 deg) + rect(1.05, 0.54, center: [-1.3, 4.7], turn: -90 deg) + rect(1.05, 0.54, center: [-1.7, 13.5]) + rect(1.05, 0.54, center: [-3.3, -0.9], turn: -90 deg) + rect(1.05, 0.54, center: [-0.9, -8.5], turn: -90 deg) + rect(1.05, 0.54, center: [7.5, 7.1], turn: -90 deg) + rect(1.05, 0.54, center: [4.7, 13.1]) + rect(1.05, 0.54, center: [-3.7, 11.5]) + rect(1.05, 0.54, center: [-2.1, 15.1]) + rect(1.05, 0.54, center: [5.5, 10.3], turn: -90 deg) + rect(1.05, 0.54, center: [-3.7, 10.3]) + rect(1.05, 0.54, center: [6.3, 4.3]) + rect(1.05, 0.54, center: [7.1, 9.5]) + rect(1.05, 0.54, center: [-1.7, 9.1]) + rect(1.05, 0.54, center: [-0.9, 1.1], turn: -90 deg) + rect(1.05, 0.54, center: [4.7, 7.5]) + rect(1.05, 0.54, center: [4.7, 8.7]) + rect(1.05, 0.54, center: [8.7, -10.9], turn: -90 deg) + rect(1.05, 0.54, center: [6.3, -15.3], turn: -90 deg) + rect(1.05, 0.54, center: [7.9, -13.7]) + rect(1.05, 0.54, center: [0.7, -0.5], turn: -90 deg) + rect(1.05, 0.54, center: [-4.5, 7.1], turn: -90 deg) + rect(1.05, 0.54, center: [7.9, 3.9], turn: -90 deg) + rect(1.05, 0.54, center: [7.9, -16.5]) + rect(1.05, 0.54, center: [-4.9, 12.7]) + rect(1.05, 0.54, center: [4.3, 1.1], turn: -90 deg) + rect(1.05, 0.54, center: [-2.9, 6.3]) + rect(1.05, 0.54, center: [6.3, -12.5]) }
+  front_res_back_40 = extrude(front_res_back_40_plan, 0.4, down: true)
+  sketch front_res_back_40b_plan on place(origin: [0, -15.8, 899.5], z: [0, -1, 0], x: [1, 0, 0]) { front_res_back_40b = rect(1.05, 0.54, center: [-0.9, 10.7], turn: -90 deg) + rect(1.05, 0.54, center: [6.3, 3.1]) }
+  front_res_back_40b = extrude(front_res_back_40b_plan, 0.4, down: true)
+  sketch front_res_back_50_plan on place(origin: [0, -15.8, 899.5], z: [0, -1, 0], x: [1, 0, 0]) { front_res_back_50 = rect(1.6, 0.83, center: [-1.7, -19.7]) }
+  front_res_back_50 = extrude(front_res_back_50_plan, 0.5, down: true)
+  sketch front_cap_top_55_plan on place(origin: [0, -17, 899.5], z: [0, -1, 0], x: [1, 0, 0]) { front_cap_top_55 = rect(1, 0.5, center: [-1.7, 12.3]) + rect(1, 0.5, center: [-4.9, 12.7]) + rect(1, 0.5, center: [-3.3, 4.7], turn: -90 deg) + rect(1, 0.5, center: [5.1, 1.9]) + rect(1, 0.5, center: [7.5, 7.1], turn: -90 deg) + rect(1, 0.5, center: [-1.3, 10.7], turn: -90 deg) + rect(1, 0.5, center: [7.9, 9.1]) }
+  front_cap_top_55 = extrude(front_cap_top_55_plan, 0.55)
+  sketch front_cap_top_135_plan on place(origin: [0, -17, 899.5], z: [0, -1, 0], x: [1, 0, 0]) { front_cap_top_135 = rect(2, 1.25, center: [8.7, -11.3], turn: -90 deg) }
+  front_cap_top_135 = extrude(front_cap_top_135_plan, 1.35)
+  sketch front_cap_top_180_plan on place(origin: [0, -17, 899.5], z: [0, -1, 0], x: [1, 0, 0]) { front_cap_top_180 = rect(3.2, 1.6, center: [-4.9, 2.7]) + rect(3.2, 1.6, center: [-1.7, 2.7], turn: -90 deg) + rect(3.2, 1.6, center: [7.1, -18.1]) + rect(3.2, 1.6, center: [-1.7, 15.1], turn: -90 deg) + rect(3.2, 1.6, center: [-1.7, -6.9], turn: -90 deg) + rect(3.2, 1.6, center: [-1.7, -2.5], turn: -90 deg) }
+  front_cap_top_180 = extrude(front_cap_top_180_plan, 1.8)
+  sketch front_chip_top_65_plan on place(origin: [0, -17, 899.5], z: [0, -1, 0], x: [1, 0, 0]) { front_chip_top_65 = rect(5, 3.5, center: [1.519, 12.501], turn: -90 deg) + rect(5, 3.5, center: [1.519, -6.499], turn: -90 deg) + rect(5, 3.5, center: [1.519, 3.001], turn: -90 deg) }
+  front_chip_top_65 = extrude(front_chip_top_65_plan, 0.65)
+  sketch front_chip_top_80_plan on place(origin: [0, -17, 899.5], z: [0, -1, 0], x: [1, 0, 0]) { front_chip_top_80 = rect(2, 2, center: [6.3, -11.7], turn: -90 deg) }
+  front_chip_top_80 = extrude(front_chip_top_80_plan, 0.8)
+  sketch front_chip_top_100_plan on place(origin: [0, -17, 899.5], z: [0, -1, 0], x: [1, 0, 0]) { front_chip_top_100 = rect(3, 3, center: [6.3, -15], turn: -90 deg) + rect(1.6, 2.9, center: [5.9, 11.5]) + rect(1.6, 2.9, center: [5.5, 4.3], turn: -90 deg) + rect(1.6, 2.9, center: [5.1, 7.9]) + rect(3, 3, center: [-1.7, -16.9], turn: -90 deg) }
+  front_chip_top_100 = extrude(front_chip_top_100_plan, 1)
+  sketch front_chip_top_110_plan on place(origin: [0, -17, 899.5], z: [0, -1, 0], x: [1, 0, 0]) { front_chip_top_110 = rect(1.25, 2, center: [-1.3, 7.9], turn: -90 deg) + rect(1.25, 2, center: [-3.7, 9.5], turn: -90 deg) }
+  front_chip_top_110 = extrude(front_chip_top_110_plan, 1.1)
+  sketch front_coil_top_120_plan on place(origin: [0, -17, 899.5], z: [0, -1, 0], x: [1, 0, 0]) { front_coil_top_120 = rect(4, 4, center: [2.3, -16.1]) }
+  front_coil_top_120 = extrude(front_coil_top_120_plan, 1.2)
+  sketch front_pad_top_15_plan on place(origin: [0, -17, 899.5], z: [0, -1, 0], x: [1, 0, 0]) { front_pad_top_15 = rect(2.1, 1.7, center: [-8, 15], turn: -90 deg) + rect(2.1, 1.7, center: [-8, 5.5], turn: -90 deg) + rect(0.9, 0.9, center: [-3.3, 11.9], turn: -90 deg) + rect(2.1, 1.7, center: [-8, -4], turn: -90 deg) }
+  front_pad_top_15 = extrude(front_pad_top_15_plan, 0.15)
+  sketch front_res_top_40_plan on place(origin: [0, -17, 899.5], z: [0, -1, 0], x: [1, 0, 0]) { front_res_top_40 = rect(1.05, 0.54, center: [4.7, 13.9]) + rect(1.05, 0.54, center: [2.3, -10.5], turn: -90 deg) + rect(1.05, 0.54, center: [1.5, -0.9], turn: -90 deg) + rect(1.05, 0.54, center: [-7.7, 13.1]) + rect(1.05, 0.54, center: [1.1, -10.5], turn: -90 deg) + rect(1.05, 0.54, center: [-3.3, 6.7], turn: -90 deg) + rect(1.05, 0.54, center: [-1.7, 5.5]) }
+  front_res_top_40 = extrude(front_res_top_40_plan, 0.4)
+  sketch front_res_top_50_plan on place(origin: [0, -17, 899.5], z: [0, -1, 0], x: [1, 0, 0]) { front_res_top_50 = rect(1.6, 0.83, center: [7.9, 4.7], turn: -90 deg) }
+  front_res_top_50 = extrude(front_res_top_50_plan, 0.5)
+  sketch front_res_top_65_plan on place(origin: [0, -17, 899.5], z: [0, -1, 0], x: [1, 0, 0]) { front_res_top_65 = rect(2, 1.25, center: [-4.6, 5.5], turn: -90 deg) + rect(2, 1.25, center: [-4.6, 15], turn: -90 deg) + rect(2, 1.25, center: [-4.6, -4], turn: -90 deg) }
+  front_res_top_65 = extrude(front_res_top_65_plan, 0.65)
+  color front_cap_back_55.end "#b79a5a"
+  color front_cap_back_55.sides "#b79a5a"
+  color front_cap_back_90.end "#b79a5a"
+  color front_cap_back_90.sides "#b79a5a"
+  color front_chip_back_60.end "#1f2226"
+  color front_chip_back_60.sides "#1f2226"
+  color front_coil_back_55.end "#6d7076"
+  color front_coil_back_55.sides "#6d7076"
+  color front_pad_back_15.end "#c0642c"
+  color front_pad_back_15.sides "#c0642c"
+  color front_res_back_40.end "#26282c"
+  color front_res_back_40.sides "#26282c"
+  color front_res_back_40b.end "#26282c"
+  color front_res_back_40b.sides "#26282c"
+  color front_res_back_50.end "#26282c"
+  color front_res_back_50.sides "#26282c"
+  color front_cap_top_55.end "#b79a5a"
+  color front_cap_top_55.sides "#b79a5a"
+  color front_cap_top_135.end "#b79a5a"
+  color front_cap_top_135.sides "#b79a5a"
+  color front_cap_top_180.end "#b79a5a"
+  color front_cap_top_180.sides "#b79a5a"
+  color front_chip_top_65.end "#1f2226"
+  color front_chip_top_65.sides "#1f2226"
+  color front_chip_top_80.end "#1f2226"
+  color front_chip_top_80.sides "#1f2226"
+  color front_chip_top_100.end "#1f2226"
+  color front_chip_top_100.sides "#1f2226"
+  color front_chip_top_110.end "#1f2226"
+  color front_chip_top_110.sides "#1f2226"
+  color front_coil_top_120.end "#6d7076"
+  color front_coil_top_120.sides "#6d7076"
+  color front_pad_top_15.end "#c0642c"
+  color front_pad_top_15.sides "#c0642c"
+  color front_res_top_40.end "#26282c"
+  color front_res_top_40.sides "#26282c"
+  color front_res_top_50.end "#26282c"
+  color front_res_top_50.sides "#26282c"
+  color front_res_top_65.end "#26282c"
+  color front_res_top_65.sides "#26282c"
+  sketch rear_plan on place(origin: [0, 15.8, 899.5], z: [0, 1, 0], x: [-1, 0, 0]) { rear = rect(20.1, 46, corner: 1) - (circle(r: 0.9, center: [-7.4, -20.4]) + circle(r: 0.9, center: [7.4, 20.4])) }
+  rear = extrude(rear_plan, 1.2)
+  sketch rear_cap_back_55_plan on place(origin: [0, 15.8, 899.5], z: [0, 1, 0], x: [-1, 0, 0]) { rear_cap_back_55 = rect(1, 0.5, center: [-4.9, 5.5]) + rect(1, 0.5, center: [-2.1, 10.7], turn: -90 deg) + rect(1, 0.5, center: [-5.7, 10.3]) + rect(1, 0.5, center: [0.7, -9.7]) + rect(1, 0.5, center: [1.9, 11.1]) + rect(1, 0.5, center: [8.7, 7.1], turn: -90 deg) + rect(1, 0.5, center: [-6.9, 13.9], turn: -90 deg) + rect(1, 0.5, center: [-2.9, 7.5]) + rect(1, 0.5, center: [-5.7, 7.1], turn: -90 deg) + rect(1, 0.5, center: [7.1, 11.1], turn: -90 deg) + rect(1, 0.5, center: [4.7, 11.9]) + rect(1, 0.5, center: [0.7, 1.9], turn: -90 deg) + rect(1, 0.5, center: [3.1, 0.3], turn: -90 deg) + rect(1, 0.5, center: [-1.7, 3.1]) + rect(1, 0.5, center: [-3.3, 3.5], turn: -90 deg) + rect(1, 0.5, center: [8.3, -12.5]) + rect(1, 0.5, center: [-2.9, 5.1]) + rect(1, 0.5, center: [1.5, -8.1]) + rect(1, 0.5, center: [4.3, 10.3], turn: -90 deg) + rect(1, 0.5, center: [6.3, 13.1], turn: -90 deg) + rect(1, 0.5, center: [1.9, -0.5], turn: -90 deg) + rect(1, 0.5, center: [7.5, 5.5]) + rect(1, 0.5, center: [-2.1, -18.5]) + rect(1, 0.5, center: [6.3, 7.9], turn: -90 deg) + rect(1, 0.5, center: [3.1, -9.3], turn: -90 deg) }
+  rear_cap_back_55 = extrude(rear_cap_back_55_plan, 0.55, down: true)
+  sketch rear_cap_back_90_plan on place(origin: [0, 15.8, 899.5], z: [0, 1, 0], x: [-1, 0, 0]) { rear_cap_back_90 = rect(1.6, 0.8, center: [5.5, -13.7]) + rect(1.6, 0.8, center: [-2.1, -16.1], turn: -90 deg) + rect(1.6, 0.8, center: [1.9, -3.3]) + rect(1.6, 0.8, center: [6.3, -10.9]) + rect(1.6, 0.8, center: [1.9, 5.1]) + rect(1.6, 0.8, center: [1.9, -2.1]) + rect(1.6, 0.8, center: [1.5, 17.1]) + rect(1.6, 0.8, center: [1.5, 15.9]) + rect(1.6, 0.8, center: [-1.3, 7.1], turn: -90 deg) + rect(1.6, 0.8, center: [-4.1, 8.7]) }
+  rear_cap_back_90 = extrude(rear_cap_back_90_plan, 0.9, down: true)
+  sketch rear_chip_back_60_plan on place(origin: [0, 15.8, 899.5], z: [0, 1, 0], x: [-1, 0, 0]) { rear_chip_back_60 = rect(3.15, 3.13, center: [1.5, 7.72], turn: -90 deg) + rect(2, 1.6, center: [5.1, 5.9]) + rect(1, 0.5, center: [-3.3, 13.1], turn: -90 deg) }
+  rear_chip_back_60 = extrude(rear_chip_back_60_plan, 0.6, down: true)
+  sketch rear_coil_back_55_plan on place(origin: [0, 15.8, 899.5], z: [0, 1, 0], x: [-1, 0, 0]) { rear_coil_back_55 = rect(1, 0.5, center: [-1.7, 12.3]) }
+  rear_coil_back_55 = extrude(rear_coil_back_55_plan, 0.55, down: true)
+  sketch rear_pad_back_15_plan on place(origin: [0, 15.8, 899.5], z: [0, 1, 0], x: [-1, 0, 0]) { rear_pad_back_15 = rect(0.9, 0.9, center: [0.7, 3.5], turn: -90 deg) + rect(0.9, 0.9, center: [-4.5, 4.3], turn: -90 deg) }
+  rear_pad_back_15 = extrude(rear_pad_back_15_plan, 0.15, down: true)
+  sketch rear_res_back_40_plan on place(origin: [0, 15.8, 899.5], z: [0, 1, 0], x: [-1, 0, 0]) { rear_res_back_40 = rect(1.05, 0.54, center: [4.7, 3.9], turn: -90 deg) + rect(1.05, 0.54, center: [4.3, -8.5], turn: -90 deg) + rect(1.05, 0.54, center: [0.7, 12.7], turn: -90 deg) + rect(1.05, 0.54, center: [-1.3, 4.7], turn: -90 deg) + rect(1.05, 0.54, center: [-1.7, 13.5]) + rect(1.05, 0.54, center: [-3.3, -0.9], turn: -90 deg) + rect(1.05, 0.54, center: [-0.9, -8.5], turn: -90 deg) + rect(1.05, 0.54, center: [7.5, 7.1], turn: -90 deg) + rect(1.05, 0.54, center: [4.7, 13.1]) + rect(1.05, 0.54, center: [-3.7, 11.5]) + rect(1.05, 0.54, center: [-2.1, 15.1]) + rect(1.05, 0.54, center: [5.5, 10.3], turn: -90 deg) + rect(1.05, 0.54, center: [-3.7, 10.3]) + rect(1.05, 0.54, center: [6.3, 4.3]) + rect(1.05, 0.54, center: [7.1, 9.5]) + rect(1.05, 0.54, center: [-1.7, 9.1]) + rect(1.05, 0.54, center: [-0.9, 1.1], turn: -90 deg) + rect(1.05, 0.54, center: [4.7, 7.5]) + rect(1.05, 0.54, center: [4.7, 8.7]) + rect(1.05, 0.54, center: [8.7, -10.9], turn: -90 deg) + rect(1.05, 0.54, center: [6.3, -15.3], turn: -90 deg) + rect(1.05, 0.54, center: [7.9, -13.7]) + rect(1.05, 0.54, center: [0.7, -0.5], turn: -90 deg) + rect(1.05, 0.54, center: [-4.5, 7.1], turn: -90 deg) + rect(1.05, 0.54, center: [7.9, 3.9], turn: -90 deg) + rect(1.05, 0.54, center: [7.9, -16.5]) + rect(1.05, 0.54, center: [-4.9, 12.7]) + rect(1.05, 0.54, center: [4.3, 1.1], turn: -90 deg) + rect(1.05, 0.54, center: [-2.9, 6.3]) + rect(1.05, 0.54, center: [6.3, -12.5]) }
+  rear_res_back_40 = extrude(rear_res_back_40_plan, 0.4, down: true)
+  sketch rear_res_back_40b_plan on place(origin: [0, 15.8, 899.5], z: [0, 1, 0], x: [-1, 0, 0]) { rear_res_back_40b = rect(1.05, 0.54, center: [-0.9, 10.7], turn: -90 deg) + rect(1.05, 0.54, center: [6.3, 3.1]) }
+  rear_res_back_40b = extrude(rear_res_back_40b_plan, 0.4, down: true)
+  sketch rear_res_back_50_plan on place(origin: [0, 15.8, 899.5], z: [0, 1, 0], x: [-1, 0, 0]) { rear_res_back_50 = rect(1.6, 0.83, center: [-1.7, -19.7]) }
+  rear_res_back_50 = extrude(rear_res_back_50_plan, 0.5, down: true)
+  sketch rear_cap_top_55_plan on place(origin: [0, 17, 899.5], z: [0, 1, 0], x: [-1, 0, 0]) { rear_cap_top_55 = rect(1, 0.5, center: [-1.7, 12.3]) + rect(1, 0.5, center: [-4.9, 12.7]) + rect(1, 0.5, center: [-3.3, 4.7], turn: -90 deg) + rect(1, 0.5, center: [5.1, 1.9]) + rect(1, 0.5, center: [7.5, 7.1], turn: -90 deg) + rect(1, 0.5, center: [-1.3, 10.7], turn: -90 deg) + rect(1, 0.5, center: [7.9, 9.1]) }
+  rear_cap_top_55 = extrude(rear_cap_top_55_plan, 0.55)
+  sketch rear_cap_top_135_plan on place(origin: [0, 17, 899.5], z: [0, 1, 0], x: [-1, 0, 0]) { rear_cap_top_135 = rect(2, 1.25, center: [8.7, -11.3], turn: -90 deg) }
+  rear_cap_top_135 = extrude(rear_cap_top_135_plan, 1.35)
+  sketch rear_cap_top_180_plan on place(origin: [0, 17, 899.5], z: [0, 1, 0], x: [-1, 0, 0]) { rear_cap_top_180 = rect(3.2, 1.6, center: [-4.9, 2.7]) + rect(3.2, 1.6, center: [-1.7, 2.7], turn: -90 deg) + rect(3.2, 1.6, center: [7.1, -18.1]) + rect(3.2, 1.6, center: [-1.7, 15.1], turn: -90 deg) + rect(3.2, 1.6, center: [-1.7, -6.9], turn: -90 deg) + rect(3.2, 1.6, center: [-1.7, -2.5], turn: -90 deg) }
+  rear_cap_top_180 = extrude(rear_cap_top_180_plan, 1.8)
+  sketch rear_chip_top_65_plan on place(origin: [0, 17, 899.5], z: [0, 1, 0], x: [-1, 0, 0]) { rear_chip_top_65 = rect(5, 3.5, center: [1.519, 12.501], turn: -90 deg) + rect(5, 3.5, center: [1.519, -6.499], turn: -90 deg) + rect(5, 3.5, center: [1.519, 3.001], turn: -90 deg) }
+  rear_chip_top_65 = extrude(rear_chip_top_65_plan, 0.65)
+  sketch rear_chip_top_80_plan on place(origin: [0, 17, 899.5], z: [0, 1, 0], x: [-1, 0, 0]) { rear_chip_top_80 = rect(2, 2, center: [6.3, -11.7], turn: -90 deg) }
+  rear_chip_top_80 = extrude(rear_chip_top_80_plan, 0.8)
+  sketch rear_chip_top_100_plan on place(origin: [0, 17, 899.5], z: [0, 1, 0], x: [-1, 0, 0]) { rear_chip_top_100 = rect(3, 3, center: [6.3, -15], turn: -90 deg) + rect(1.6, 2.9, center: [5.9, 11.5]) + rect(1.6, 2.9, center: [5.5, 4.3], turn: -90 deg) + rect(1.6, 2.9, center: [5.1, 7.9]) + rect(3, 3, center: [-1.7, -16.9], turn: -90 deg) }
+  rear_chip_top_100 = extrude(rear_chip_top_100_plan, 1)
+  sketch rear_chip_top_110_plan on place(origin: [0, 17, 899.5], z: [0, 1, 0], x: [-1, 0, 0]) { rear_chip_top_110 = rect(1.25, 2, center: [-1.3, 7.9], turn: -90 deg) + rect(1.25, 2, center: [-3.7, 9.5], turn: -90 deg) }
+  rear_chip_top_110 = extrude(rear_chip_top_110_plan, 1.1)
+  sketch rear_coil_top_120_plan on place(origin: [0, 17, 899.5], z: [0, 1, 0], x: [-1, 0, 0]) { rear_coil_top_120 = rect(4, 4, center: [2.3, -16.1]) }
+  rear_coil_top_120 = extrude(rear_coil_top_120_plan, 1.2)
+  sketch rear_pad_top_15_plan on place(origin: [0, 17, 899.5], z: [0, 1, 0], x: [-1, 0, 0]) { rear_pad_top_15 = rect(2.1, 1.7, center: [-8, 15], turn: -90 deg) + rect(2.1, 1.7, center: [-8, 5.5], turn: -90 deg) + rect(0.9, 0.9, center: [-3.3, 11.9], turn: -90 deg) + rect(2.1, 1.7, center: [-8, -4], turn: -90 deg) }
+  rear_pad_top_15 = extrude(rear_pad_top_15_plan, 0.15)
+  sketch rear_res_top_40_plan on place(origin: [0, 17, 899.5], z: [0, 1, 0], x: [-1, 0, 0]) { rear_res_top_40 = rect(1.05, 0.54, center: [4.7, 13.9]) + rect(1.05, 0.54, center: [2.3, -10.5], turn: -90 deg) + rect(1.05, 0.54, center: [1.5, -0.9], turn: -90 deg) + rect(1.05, 0.54, center: [-7.7, 13.1]) + rect(1.05, 0.54, center: [1.1, -10.5], turn: -90 deg) + rect(1.05, 0.54, center: [-3.3, 6.7], turn: -90 deg) + rect(1.05, 0.54, center: [-1.7, 5.5]) }
+  rear_res_top_40 = extrude(rear_res_top_40_plan, 0.4)
+  sketch rear_res_top_50_plan on place(origin: [0, 17, 899.5], z: [0, 1, 0], x: [-1, 0, 0]) { rear_res_top_50 = rect(1.6, 0.83, center: [7.9, 4.7], turn: -90 deg) }
+  rear_res_top_50 = extrude(rear_res_top_50_plan, 0.5)
+  sketch rear_res_top_65_plan on place(origin: [0, 17, 899.5], z: [0, 1, 0], x: [-1, 0, 0]) { rear_res_top_65 = rect(2, 1.25, center: [-4.6, 5.5], turn: -90 deg) + rect(2, 1.25, center: [-4.6, 15], turn: -90 deg) + rect(2, 1.25, center: [-4.6, -4], turn: -90 deg) }
+  rear_res_top_65 = extrude(rear_res_top_65_plan, 0.65)
+  color rear_cap_back_55.end "#b79a5a"
+  color rear_cap_back_55.sides "#b79a5a"
+  color rear_cap_back_90.end "#b79a5a"
+  color rear_cap_back_90.sides "#b79a5a"
+  color rear_chip_back_60.end "#1f2226"
+  color rear_chip_back_60.sides "#1f2226"
+  color rear_coil_back_55.end "#6d7076"
+  color rear_coil_back_55.sides "#6d7076"
+  color rear_pad_back_15.end "#c0642c"
+  color rear_pad_back_15.sides "#c0642c"
+  color rear_res_back_40.end "#26282c"
+  color rear_res_back_40.sides "#26282c"
+  color rear_res_back_40b.end "#26282c"
+  color rear_res_back_40b.sides "#26282c"
+  color rear_res_back_50.end "#26282c"
+  color rear_res_back_50.sides "#26282c"
+  color rear_cap_top_55.end "#b79a5a"
+  color rear_cap_top_55.sides "#b79a5a"
+  color rear_cap_top_135.end "#b79a5a"
+  color rear_cap_top_135.sides "#b79a5a"
+  color rear_cap_top_180.end "#b79a5a"
+  color rear_cap_top_180.sides "#b79a5a"
+  color rear_chip_top_65.end "#1f2226"
+  color rear_chip_top_65.sides "#1f2226"
+  color rear_chip_top_80.end "#1f2226"
+  color rear_chip_top_80.sides "#1f2226"
+  color rear_chip_top_100.end "#1f2226"
+  color rear_chip_top_100.sides "#1f2226"
+  color rear_chip_top_110.end "#1f2226"
+  color rear_chip_top_110.sides "#1f2226"
+  color rear_coil_top_120.end "#6d7076"
+  color rear_coil_top_120.sides "#6d7076"
+  color rear_pad_top_15.end "#c0642c"
+  color rear_pad_top_15.sides "#c0642c"
+  color rear_res_top_40.end "#26282c"
+  color rear_res_top_40.sides "#26282c"
+  color rear_res_top_50.end "#26282c"
+  color rear_res_top_50.sides "#26282c"
+  color rear_res_top_65.end "#26282c"
+  color rear_res_top_65.sides "#26282c"
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
 }

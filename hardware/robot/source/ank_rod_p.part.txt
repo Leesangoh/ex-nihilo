@@ -46,6 +46,9 @@ part "발목 앞뒤 긴 봉" {
   eye_low = extrude(eye_low_plan, 5.6)
   sketch eye_low_b_plan on yz(89.2) { outline = circle(r: 9.5, center: [-24, 88.5]) }
   eye_low_b = extrude(eye_low_b_plan, 5.6)
+  // why: 날카로운 안쪽 구석에 힘이 몰려 둥글렸습니다
+  low_front = fillet(edges(bar.sides, eye_low.sides, near: [92, -28, 99.3]), 4)
+  low_back = fillet(edges(bar.sides, eye_low.sides, near: [92, -20.6, 99.5]), 4)
   sketch bush_seat_plan on yz(98) { outline = circle(r: 6, center: [-34, 392.6]) }
   bush_seat = cut(bush_seat_plan, depth: 12)
   sketch cup_plan on place(origin: [92, -24, 90], z: [0, 0, 1], x: [1, 0, 0]) { half = path([0, -6.5], arc([0, 6.5], through: [6.5, 0])) }

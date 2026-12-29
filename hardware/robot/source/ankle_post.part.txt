@@ -20,7 +20,10 @@ part "발목 기둥" {
   cheek_0 = extrude(cheek_0_plan, 3.5)
   sketch cheek_1_plan on yz(98.1) { outline = circle(r: 7.6, center: [-24, 90]) + polygon([[-31.6, 90], [-28, 76], [-16.2, 74], [-16, 90]]) }
   cheek_1 = extrude(cheek_1_plan, 3.5)
-  sketch side_arm_plan on xz(-7) { outline = polygon([[92, 48], [116, 56], [122, 63.2], [122, 90], [117.3, 90], [117.3, 82], [110.6, 77], [106, 67], [92, 67]]) }
+  // why: 날카로운 안쪽 구석에 힘이 몰려 둥글렸습니다
+  slot_l = fillet(edges(front_arm, cheek_0, near: [85.9, -22, 76.5]), 2)
+  slot_r = fillet(edges(front_arm, cheek_1, near: [98.1, -22, 76.5]), 2)
+  sketch side_arm_plan on xz(-7) { outline = polygon([[92, 48], [116, 56], [122, 63.2], [122, 90], [117.3, 90], [117.3, 82], [110.6, 77], [106, 67], [92, 67]], corner: [0, 0, 0, 0, 0, 3, 0, 0, 0]) }
   side_arm = extrude(side_arm_plan, 14)
   sketch side_pad_plan on yz(117.3) { outline = circle(r: 7, center: [0, 90]) }
   side_pad = extrude(side_pad_plan, 4.7)
