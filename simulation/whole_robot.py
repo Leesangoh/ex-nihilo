@@ -7,6 +7,7 @@
 The robot starts hanging on a rope with its power off. Key, start button, stand up, rope slack, then the job.
 """
 import argparse, math, os, sys, time
+os.environ.setdefault("MUJOCO_GL", "egl")
 import mujoco, numpy as np
 from virtual import Virtual, H, NJ
 from brain import ARM, Brain, Eyes, HANG, H0, IX, JOINTS, PX, PY, READY, REST_L, ROBOT, STAND
@@ -117,7 +118,7 @@ def run(name, seed, keep=0, eyes=None):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter); p.add_argument("jobs", nargs="+"); p.add_argument("--seed", type=int, default=1); p.add_argument("--paths"); p.add_argument("--camera", action="store_true", help="find the dish in rendered pictures"); a = p.parse_args(); bad = 0; E = None
-    if a.camera: from camera import Camera as E
+    if a.camera: from see import Camera as E
     for j in a.jobs:
         t = run(j, a.seed, 40 if a.paths else 0, E); bad += sum(not o for _, o, _ in t.res)
         if a.paths: np.savez_compressed(f"{a.paths}_{j}.npz", qpos=np.array(t.room.path), dt=40 * t.bot.H)

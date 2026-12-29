@@ -36,7 +36,7 @@ class Body:
     """where every part of the robot is, from what the sensors say. The feet stand still, so the place of the pelvis follows from the legs"""
     def __init__(self, xml):
         m = self.m = mujoco.MjModel.from_xml_path(os.path.join(ROBOT, xml)); self.d = mujoco.MjData(m); J = [m.joint(n).id for n in JOINTS]; self.q, self.v = m.jnt_qposadr[J], m.jnt_dofadr[J]; self.lo, self.hi = m.jnt_range[J].T; self.feet = [m.body(s + "_ankle_roll").id for s in ("left", "right")]; self.top, self.wrist = m.body("waist_pitch").id, m.body("right_wrist_side").id
-        a = [i for i in range(m.nu) if m.actuator(i).name[0] == "m" and m.actuator(i).name[1:].isdigit()]; self.hand = np.array([m.jnt_qposadr[m.actuator_trnid[i, 0]] for i in a], int); self.hr = m.jnt_range[[m.actuator_trnid[i, 0] for i in a]]; self.yaw0 = 0.; self.bias = np.zeros(m.nv)
+        a = [i for i in range(m.nu) if m.actuator(i).name[0] == "m" and m.actuator(i).name[1:].isdigit()]; self.hand = np.array([m.jnt_qposadr[m.actuator_trnid[i, 0]] for i in a], int); self.hr = m.jnt_range[[m.actuator_trnid[i, 0] for i in a]]; self.yaw0 = 0.; self.epoch = 0; self.bias = np.zeros(m.nv)
         self.set(STAND, [1, 0, 0, 0]); self.ankle_z = None; self.foot0 = self.mid(); self.d.qpos[:3] = 0; self.dep = [(int(m.jnt_qposadr[m.eq_obj1id[e]]), int(m.jnt_qposadr[m.eq_obj2id[e]]), m.eq_data[e, :5].copy()) for e in range(m.neq) if m.eq_type[e] == mujoco.mjtEq.mjEQ_JOINT]
 
     def mid(self): return np.mean([self.d.xpos[f] for f in self.feet], 0)
@@ -49,7 +49,7 @@ class Body:
 
     def place(self, x, y, yaw, sole=.09):
         """called while the robot stands still: place of the pelvis in the kitchen and the direction it faces, from the marker on the bench. sole: height of the ankles over the floor"""
-        self.yaw0 += yaw - self.facing(); self.update(self.bot); m = self.mid() - self.d.xpos[1]; self.foot0 = np.array([x + m[0], y + m[1], sole]); self.update(self.bot)
+        self.epoch += 1; self.yaw0 += yaw - self.facing(); self.update(self.bot); m = self.mid() - self.d.xpos[1]; self.foot0 = np.array([x + m[0], y + m[1], sole]); self.update(self.bot)
 
     def facing(self): R = self.d.xmat[1].reshape(3, 3); return math.atan2(R[1, 0], R[0, 0])
     def update(self, bot):
