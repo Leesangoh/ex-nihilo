@@ -42,7 +42,7 @@ def power():
     Q('Transistor_FET','IPT015N10N5','IPT015N10N5',TOLL,{'G':'BR_G','S':'GND','D':'BR_R'},2.4); D('D_Schottky','STPS10H100','VBUS','BR_R','Diode_SMD:D_SMC',2.6); J(2,'BRAKE RESISTOR 3R 100W','exn:PWR2',['VBUS','BR_R'],0)
     g='4 Stop chain: two channels, each with its own contact, timer, gate and switch. Off 2.4 s after the button opens'
     J(4,'STOP BUTTON 2x NC','Connector_JST:JST_GH_BM04B-GHS-TBT_1x04-1MP_P1.25mm_Vertical',['+5V','STOP_A','+5V','STOP_B'],5)
-    for ch,cc,rr in(('A','22u 16V tant','180k 1%'),('B','47u 16V tant','51k 1%')):
+    for ch,cc,rr in(('A','22u 16V tant','205k 1%'),('B','47u 16V tant','51k 1%')):
         D('D_Schottky','BAT54W',f'STOP{ch}_K',f'STOP_{ch}','Diode_SMD:D_SOD-323'); R('100',f'STOP{ch}_K',f'STOP{ch}_RC'); c[0]+=1; d.add(f'C{c[0]}','Device','C_Polarized',cc,'Capacitor_Tantalum_SMD:CP_EIA-3528-21_Kemet-B',{1:f'STOP{ch}_RC',2:'GND'},g,height=2.1); R(rr,f'STOP{ch}_RC','GND'); R('10k',f'STOP_{ch}','GND')
     R('4.7k','SCH_A','+5V'); U('74xGxx','74LVC1G17','74LVC1G17',S235,{2:'STOPB_RC',3:'GND',4:'SCH_B',5:'+5V'})
     for ch in 'AB':
@@ -65,7 +65,7 @@ def power():
         for i in range(5): C('4.7u 100V','VI'+a,'GND',C1210,2.5)
         d.add('L'+nm,'Device','L',L,'Inductor_SMD:L_Bourns_SRP1245A',{1:'SW'+a,2:vo},g,height=6.5)
         for i in range(5): C(co,vo,'GND',C1210,2.5)
-        R('20k 1%' if nm=='24' else '20k 1%',vo,'FB'+a); R('690' if nm=='24' else '931','FB'+a,'GND'); R('ZFF'+nm,vo,'ZF'+a); C('CFF'+nm,'ZF'+a,'FB'+a); R('RC'+nm,'COMP'+a,'ZC'+a); C('CC'+nm,'ZC'+a,'FB'+a); C('CP'+nm,'COMP'+a,'FB'+a)
+        R('20k 1%' if nm=='24' else '20k 1%',vo,'FB'+a); R('690' if nm=='24' else '931','FB'+a,'GND'); R('1.05k 1%',vo,'ZF'+a); C('1n C0G','ZF'+a,'FB'+a); R('5.9k 1%','COMP'+a,'ZC'+a); C('6.8n','ZC'+a,'FB'+a); C('180p C0G','COMP'+a,'FB'+a)   # simulation/power_box.py
         J(2,f'{nm} V OUT','Connector_AMASS:AMASS_XT30PW-M_1x02_P2.50mm_Horizontal',[vo,'GND'])
     J(2,'24 V COMPUTER','Connector_JST:JST_VH_B2P-VH_1x02_P3.96mm_Vertical',['+24V','GND'],9)
     g='7 Branches: one fuse each. The fuse protects the wire'

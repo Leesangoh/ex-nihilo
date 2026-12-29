@@ -11591,7 +11591,7 @@
 		(descr "TSOT, 8 Pin (https://www.jedec.org/sites/default/files/docs/MO-193D.pdf variant BA), generated with kicad-footprint-generator ipc_gullwing_generator.py")
 		(tags "TSOT TO_SOT_SMD")
 		(property "Reference" "UIB"
-			(at 0 -2.400003 177.5468358)
+			(at 0 -2.400005 177.5468358)
 			(layer "F.SilkS")
 			(hide yes)
 			(uuid "dc8077d2-ebab-4ac2-9a5f-581c651264d4")
@@ -11603,7 +11603,7 @@
 			)
 		)
 		(property "Value" "INA241A3"
-			(at 0 2.400003 177.5468358)
+			(at 0 2.400005 177.5468358)
 			(layer "F.Fab")
 			(hide yes)
 			(uuid "edff6e13-2fc4-4061-bb3a-c508e2fa5d97")
@@ -11651,7 +11651,7 @@
 		)
 		(fp_line
 			(start 2.05 1.48)
-			(end 1.05 1.479997)
+			(end 1.05 1.479995)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -11680,7 +11680,7 @@
 			(uuid "9996720f-a2c3-46d5-9991-47ab9486e9e5")
 		)
 		(fp_line
-			(start 1.05 1.479997)
+			(start 1.05 1.479995)
 			(end 1.05 1.7)
 			(stroke
 				(width 0.05)
@@ -11710,7 +11710,7 @@
 			(uuid "1b5065b2-5afd-4ff2-a2eb-d15d1a2aa94b")
 		)
 		(fp_line
-			(start -1.05 -1.479997)
+			(start -1.05 -1.479995)
 			(end -1.05 -1.7)
 			(stroke
 				(width 0.05)
@@ -11741,7 +11741,7 @@
 		)
 		(fp_line
 			(start -2.05 -1.48)
-			(end -1.05 -1.479997)
+			(end -1.05 -1.479995)
 			(stroke
 				(width 0.05)
 				(type solid)
@@ -23736,7 +23736,7 @@
 			(uuid "7dfff8be-83dc-416c-b447-eb39c3f8cfce")
 		)
 		(pad "" smd roundrect
-			(at 0.625003 -1.81 86.85)
+			(at 0.625005 -1.81 86.85)
 			(size 0.32 0.33)
 			(layers "B.Paste")
 			(roundrect_rratio 0.15625)
@@ -32362,7 +32362,7 @@
 			(uuid "c03788e4-3b21-4f6b-8f63-b5b8b75c41d1")
 		)
 		(pad "" smd roundrect
-			(at -1.175 1.602997 183.15)
+			(at -1.175 1.602995 183.15)
 			(size 0.8 0.24)
 			(layers "B.Paste")
 			(roundrect_rratio 0.2083333333)
@@ -32639,7 +32639,7 @@
 			(uuid "ab9b29e6-5c18-433d-94e9-b62af26fb748")
 		)
 		(pad "11" smd roundrect
-			(at -1.175 1.602997 3.15)
+			(at -1.175 1.602995 3.15)
 			(size 0.9 0.35)
 			(layers "B.Cu")
 			(roundrect_rratio 0.2285714286)

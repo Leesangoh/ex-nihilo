@@ -2851,7 +2851,7 @@
 			(uuid "4d49eec4-33e3-4d9f-99f2-01eedb81ae54")
 		)
 		(pad "" smd roundrect
-			(at -2.350997 -0.575 175.7)
+			(at -2.350995 -0.575 175.7)
 			(size 0.8 0.24)
 			(layers "F.Paste")
 			(roundrect_rratio 0.2083333333)
@@ -3005,7 +3005,7 @@
 			(uuid "c113f6c3-96ce-4654-a95e-7a5b0aa4db79")
 		)
 		(pad "" smd roundrect
-			(at 0.021 1.214997 355.7)
+			(at 0.021 1.214996 355.7)
 			(size 1 0.495)
 			(layers "F.Paste")
 			(roundrect_rratio 0.101010101)
@@ -3082,7 +3082,7 @@
 			(uuid "d4243fb8-29c2-4d36-bf55-dc931738d5b8")
 		)
 		(pad "" smd roundrect
-			(at 1.201 -1.214997 355.7)
+			(at 1.201 -1.214995 355.7)
 			(size 1 0.495)
 			(layers "F.Paste")
 			(roundrect_rratio 0.101010101)
@@ -7853,7 +7853,7 @@
 		)
 		(fp_poly
 			(pts
-				(xy -0.5 -0.249997) (xy 0.5 -0.25) (xy 0.5 0.249997) (xy -0.5 0.25)
+				(xy -0.5 -0.249996) (xy 0.5 -0.25) (xy 0.5 0.249996) (xy -0.5 0.25)
 			)
 			(stroke
 				(width 0.1)
