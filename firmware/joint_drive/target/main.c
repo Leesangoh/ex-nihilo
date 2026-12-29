@@ -84,7 +84,7 @@ int main(void) {
     if (!param_ok(PARAM) && me >= 30) for (;;) { GPIOC->ODR ^= 1u << 6; for (volatile int i = 0; i < 2000000; i++) {} }      /* no node number: blinks fast, stays off */
     node_init(&N, PARAM, me); spi(); if (IS_ROD(&D)) { for (int i = 0; i < 5; i++) { uint16_t v = xfer(GPIOC, 11, (uint16_t)((i & 3) << 11)); if (i) N.rod_raw[i-1] = (int16_t)(v & 0xfff); } enc_joint = rod_angle(&N); } else enc_joint = angle(GPIOC, 11); pwm(); adc(); can(); SysTick_Config(170000); IWDG->KR = 0xCCCC; IWDG->KR = 0x5555; IWDG->PR = 0; IWDG->RLR = 250; go = true;       /* 31 ms, longer than writing a page */
     for (uint32_t last = 0;;) {
-        can_rx(); if (ms == last) continue; last = ms; __disable_irq(); node_ms(&N); uint8_t s[16]; node_status(&N, &in, s); __enable_irq(); can_send(0x200u+N.node, s);
+        can_rx(); if (ms == last) continue; last = ms; __disable_irq(); node_ms(&N); uint8_t s[16]; node_status(&N, &in, s); __enable_irq(); if ((ms+N.node) & 1) can_send(0x200u+N.node, s);
         if (N.has_reply && can_send(0x480u+N.node, N.reply)) N.has_reply = false; if (N.save) { N.save = false; save(); } if (ms % (N.tuned ? 500 : 100) == 0) GPIOC->ODR ^= 1u << 6;
     }
 }

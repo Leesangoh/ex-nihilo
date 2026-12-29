@@ -15,7 +15,7 @@ chips: build/joint_drive.bin build/power_box.bin build/hand.bin
 build/joint_drive.elf: joint_drive/target/main.c joint_drive/node.c joint_drive/drive.c $(START)
 	@mkdir -p build
 	$(ARM) -T joint_drive/target/link.ld -o $@ $^ -lm
-build/power_box.elf: power_box/target/main.c power_box/watch.c power_box/battery.c $(START)
+build/power_box.elf: power_box/target/main.c power_box/box.c power_box/watch.c power_box/battery.c $(START)
 	@mkdir -p build
 	$(ARM) -T common/link_cbu.ld -o $@ $^ -lm
 build/hand.elf: hand/target/main.c hand/hand.c $(START)

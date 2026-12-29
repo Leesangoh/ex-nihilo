@@ -14,8 +14,9 @@ void watch_step(watch_t *w, const watch_in_t *in, watch_out_t *o, float dt) {
     case W_PRECHARGE: if (in->v_bat-in->v_bus < 2.5f && w->t > .3f) go(w, W_TEST); else if (w->t > 2.5f) fail(w, WF_PRECHARGE); break;                   /* a short on the bus never gets the main switch */
     case W_TEST: {  /* every power up: each channel alone must not reach the drives, and each switch must open */
         static const bool ea[] = {false, true, false, false}, eb[] = {false, false, true, false}; if (!closed) { w->t = 0; w->test = 0; break; }
-        if (w->t > .1f) { if (in->sto_a != ea[w->test] || in->sto_b != eb[w->test]) { fail(w, WF_STO); break; } w->t = 0; if (++w->test == 4) { if (!in->pg24 || !in->pg18) fail(w, WF_SUPPLY); else go(w, W_READY); } }
+        if (w->t > .1f) { if (in->sto_a != ea[w->test] || in->sto_b != eb[w->test]) { fail(w, WF_STO); break; } w->t = 0; if (++w->test == 4) { go(w, W_SUPPLY); } }
         break; }
+    case W_SUPPLY: if (in->pg24 && in->pg18) go(w, W_READY); else if (w->t > 4) fail(w, WF_SUPPLY); break;                                             /* 24 V and 18 V start on their own about 1 s after the bus stands */
     case W_READY: if (in->i_bat > .4f) w->t_charge = 0; else w->t_charge += dt; if (start && closed && in->computer_alive && w->t_charge > .5f) go(w, W_RUN); break;      /* a charger is connected: no start */
     case W_RUN: if (!closed) go(w, W_STOPPING); if (!in->computer_alive) fail(w, WF_COMPUTER); if (w->t > .2f && (!in->sto_a || !in->sto_b)) fail(w, WF_STO); if (in->v_bus < 34) fail(w, WF_BUS); break;
     case W_STOPPING: if (w->t > 2.4f) go(w, w->faults ? W_FAULT : in->key ? W_TEST : W_OFF); break;       /* the button timers do the same without this program */

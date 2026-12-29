@@ -13,10 +13,10 @@
 typedef struct { float r, l, kt, i_max, i_cont, rth, cth, tau; } small_t;
 static const small_t SM[2] = {{1.64f, 90e-6f, .00657f, 2.4f, .75f, 7.f, .55f, .95f}, {.53f, 45e-6f, .0082f, 3.9f, 1.5f, 5.f, 1.25f, 2.0f}};
 const finger_t FINGERS[16] = {
-    {"thumb_turn", 1, 1, 1.f, .698f, 1.955f}, {"thumb_lift", 1, 1, 1.879f, .349f, 1.222f}, {"thumb_bend", 0, 1, 1.f, 0, 1.396f}, {"thumb_end", 0, 1, 1.f, 0, 1.484f},
-    {"index_swing", 0, 0, 1.f, -.175f, .175f}, {"index_bend", 1, 1, 1.f, 0, 1.484f}, {"index_curl", 0, 1, 1.f, 0, 1.571f}, {"middle_swing", 0, 0, 1.f, -.175f, .175f},
-    {"middle_bend", 1, 1, 1.f, 0, 1.484f}, {"middle_curl", 0, 1, 1.f, 0, 1.571f}, {"ring_swing", 0, 0, 1.f, -.175f, .175f}, {"ring_bend", 1, 1, 1.f, 0, 1.484f},
-    {"ring_curl", 0, 1, 1.f, 0, 1.571f}, {"little_swing", 0, 0, 1.f, -.175f, .175f}, {"little_bend", 1, 1, 1.f, 0, 1.484f}, {"little_curl", 0, 1, 1.f, 0, 1.571f}};
+    {"thumb_turn", 1, 1, 1.f, .698f, 1.955f, 3.5f}, {"thumb_lift", 1, 1, 1.879f, .349f, 1.222f, 9}, {"thumb_bend", 0, 1, 1.f, 0, 1.396f, 3.5f}, {"thumb_end", 0, 1, 1.f, 0, 1.484f, 3.5f},
+    {"index_swing", 0, 0, 1.f, -.175f, .175f, 3.5f}, {"index_bend", 1, 1, 1.f, 0, 1.484f, 7}, {"index_curl", 0, 1, 1.f, 0, 1.571f, 3.5f}, {"middle_swing", 0, 0, 1.f, -.175f, .175f, 3.5f},
+    {"middle_bend", 1, 1, 1.f, 0, 1.484f, 7}, {"middle_curl", 0, 1, 1.f, 0, 1.571f, 3.5f}, {"ring_swing", 0, 0, 1.f, -.175f, .175f, 3.5f}, {"ring_bend", 1, 1, 1.f, 0, 1.484f, 7},
+    {"ring_curl", 0, 1, 1.f, 0, 1.571f, 3.5f}, {"little_swing", 0, 0, 1.f, -.175f, .175f, 3.5f}, {"little_bend", 1, 1, 1.f, 0, 1.484f, 7}, {"little_curl", 0, 1, 1.f, 0, 1.571f, 3.5f}};
 static float clampf(float x, float a, float b) { return x < a ? a : x > b ? b : x; }
 static float wrap(float a) { while (a > PI_F) a -= 2*PI_F; while (a < -PI_F) a += 2*PI_F; return a; }
 static uint32_t sum(const hand_param_t *p) { uint32_t s = 0x811c9dc5u; const uint8_t *b = (const uint8_t *)p; for (unsigned i = 0; i < sizeof *p-4; i++) s = (s^b[i])*16777619u; return s; }
@@ -40,7 +40,7 @@ static void slow(hand_t *h, int k, const hand_in_t *in) {
     }
     float lim = c->i_max*clampf((118-hot)/20, 0, 1), top = c->tau*f->ratio;
     if (s->s == HS_RUN) {
-        float kp = top/.10f, vmax = 14/f->ratio, tau = kp*.02f*(clampf(50*(clampf(s->goal, f->q_min, f->q_max)-s->q), -vmax, vmax)-s->dq); tau = clampf(tau, -top*s->force, top*s->force);
+        float kp = f->kp, vmax = 10/f->ratio, tau = kp*.02f*(clampf(50*(clampf(s->goal, f->q_min, f->q_max)-s->q), -vmax, vmax)-s->dq); tau = clampf(tau, -top*s->force, top*s->force);
         if (h->mode == 0 || h->silent > 100) tau = -kp*.004f*s->dq;                                          /* no command for 0.1 s: soft, only damped */
         s->iref = clampf(tau/(c->kt*GEAR*f->ratio*.93f), -lim, lim)*p->dir;
     } else if (s->s == HS_HOME) {                                                                          /* side swing: feel for both ends with little force */
@@ -54,7 +54,7 @@ static float calib(hand_t *h, int k, float *amp) {
     if (t < .4f) { s->cal_a = s->qs; return 0; } t -= .4f; if (t < RUN) s->cal_b = s->qs; if (t < 2*RUN) return t < RUN ? 4*PI_F*t/RUN : 4*PI_F*(2*RUN-t)/RUN;
     int n = 0, used = 0; float ref = 0, off = 0; bool ok = true;
     for (int i = 1; i < 7; i++) { float x = s->seen[i][0], y = s->seen[i][1]; if (x*x+y*y < 100) { ok = false; continue; } float a = atan2f(y, x); if (!n++) ref = a; float z = roundf(wrap(a-ref)/SIXTH); off += wrap(a-ref-z*SIXTH); int m = ((int)z+6) % 6; if (used >> m & 1) ok = false; used |= 1 << m; p->sector[i] = (int8_t)m; }
-    p->ref = wrap(ref+off/6); if (f->sensor) { float d = s->cal_b-s->cal_a; if (fabsf(d) < .01f) ok = false; p->dir = d > 0 ? 1 : -1; }
+    p->ref = wrap(ref+off/6); if (f->sensor) { float d = wrap((s->cal_b-s->cal_a)*f->ratio);         /* the sensor may pass its own zero on the way */ if (fabsf(d) < .01f) ok = false; p->dir = d > 0 ? 1 : -1; }
     *amp = 0; s->place = NOWHERE; s->placed = false; if (ok) { s->cal_done = true; s->s = HS_READY; } else fail(s, HF_CALIB); return 0;
 }
 void hand_step(hand_t *h, const hand_in_t *in, hand_out_t *o) {
@@ -69,7 +69,8 @@ void hand_step(hand_t *h, const hand_in_t *in, hand_out_t *o) {
             if (now >= 0) {
                 if (s->place == NOWHERE) { s->place = now; s->th = p->ref+now*SIXTH; s->w = 0; s->since = 1; }
                 int d = (now-s->place % 6+9+600000) % 6-3; if (d) {                                                     /* passed a sensor edge: here the angle is known exactly */
-                    s->place += d; float edge = p->ref+s->place*SIXTH-(d > 0 ? SIXTH/2 : -SIXTH/2), v = (d > 0 ? SIXTH : -SIXTH)/fmaxf(s->since, TS); float fast = s->since < 12*TS && s->w*v > 0 ? 1 : 0; s->w = s->w*v > 0 ? s->w+(fast > 0 ? .25f : .6f)*(v-s->w) : .3f*v; edge += .5f*s->w*TS; s->th = fast > 0 ? s->th+.35f*(edge-s->th) : edge; s->since = 0;      /* the edge is seen up to one step late, so at speed it only pulls the angle, it does not set it */
+                    s->place += d; float edge = p->ref+s->place*SIXTH-(d > 0 ? SIXTH/2 : -SIXTH/2), v = (d > 0 ? SIXTH : -SIXTH)/fmaxf(s->since, TS); bool turned = d*s->way < 0; s->way = d > 0 ? 1 : -1; float fast = !turned && s->since < 12*TS && s->w*v > 0 ? 1 : 0; s->w = turned ? 0 : s->w*v > 0 ? s->w+(fast > 0 ? .25f : .6f)*(v-s->w) : .3f*v;      /* back over the same edge: that says nothing about the speed */
+                    edge += .5f*s->w*TS; s->th = fast > 0 ? s->th+.35f*(edge-s->th) : edge; s->since = 0;      /* the edge is seen up to one step late, so at speed it only pulls the angle, it does not set it */
                 }
             }
             float most = SIXTH/fmaxf(s->since-TS, TS); s->w = clampf(s->w, -most, most); float mid = p->ref+s->place*SIXTH; s->th = clampf(s->th+s->w*TS, mid-SIXTH*.75f, mid+SIXTH*.75f); ang = s->th;

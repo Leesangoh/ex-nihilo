@@ -10,3 +10,6 @@ MUJOCO_LOG.TXT
 .DS_Store
 firmware/build/
 firmware/.cmsis
+simulation/world.so
+simulation/setup.bin
+__pycache__/
