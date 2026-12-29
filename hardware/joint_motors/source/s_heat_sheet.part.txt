@@ -4,15 +4,10 @@ part "S 절연 방열 시트" {
   color "#8fa3ad"
   made by "die cutting"
   or made by laser
-  // 전력 스위치의 열은 앞판으로 보내고 전기는 막는다. 두께 0.5 mm, 눌러 끼운다
-  sketch plan on xy(49) {
-    bosses = turn(spin(circle(r: 3, center: [29.6, 0]), count: 6), 15 deg)
-    stands = turn(spin(circle(r: 2.1, center: [26.2, 0]), count: 2), 30 deg) + turn(spin(circle(r: 2.1, center: [26.2, 0]), count: 2), 150 deg)
-    caps = turn(rect(4, 4, center: [27, 0]), 45 deg) + turn(rect(4, 4, center: [27, 0]), 105 deg) + turn(rect(4, 4, center: [27, 0]), 165 deg) + turn(rect(4, 4, center: [27, 0]), 225 deg) + turn(rect(4, 4, center: [27, 0]), 285 deg) + turn(rect(4, 4, center: [27, 0]), 345 deg)
-    sensor = rect(5, 8, center: [0, 23.8])
-    outlet = rect(14.2, 10.4, center: [0, -29.4])
-    outline = circle(r: 29.1) - circle(r: 23.1) - bosses - stands - caps - sensor - outlet
-  }
+  // 전력 칩의 열은 앞판으로 보내고 전기는 막는다. 칩마다 한 장씩, 두께 0.5 mm. 한 장은 온도 센서를 하우징에 붙인다
+  sketch plan on xy(48.65) { outline = (rect(5.4, 3.9, center: [-26.025, 2.231], turn: 85.1 deg) + rect(5.4, 3.9, center: [14.944, 21.422], turn: -34.9 deg) + rect(5.4, 3.9, center: [14.34, -21.831], turn: 33.3 deg) + rect(5.4, 3.9, center: [19.593, 17.273], turn: -48.6 deg) + rect(5.4, 3.9, center: [-24.756, 8.331], turn: 71.4 deg) + rect(5.4, 3.9, center: [8.805, -24.591], turn: 19.7 deg)) - (rect(1.8, 3.1, center: [23.824, -9.147], turn: 68.996 deg) + rect(3.4, 1.8, center: [-17.919, 17.548], turn: 45.599 deg) + rect(3.4, 1.8, center: [3.133, 26.656], turn: 83.296 deg) + rect(1.8, 3.1, center: [10.173, 23.405], turn: -23.492 deg) + rect(1.8, 3.1, center: [-25.35, -2.937], turn: -83.391 deg) + rect(2.2, 2.2, center: [-6.471, 25.388], turn: 14 deg) + rect(1.8, 1, center: [-6.74, 27.115], turn: 13.959 deg) + rect(3.4, 1.8, center: [25.413, -6.29], turn: -13.901 deg) + rect(3.2, 3.2, center: [-9.852, 24.385], turn: 22 deg) + rect(4.2, 4.2, center: [-13.755, 22.534], turn: 31.4 deg) + rect(3.4, 1.8, center: [24.168, 6.701], turn: -74.503 deg) + rect(3.4, 1.8, center: [-24.073, -7.037], turn: -73.705 deg) + rect(2.2, 1.45, center: [-10.546, -24.442], turn: 66.66 deg) + rect(3.2, 3.2, center: [-12.799, -23.09], turn: 61 deg) + rect(1.8, 1, center: [12.184, 24.899], turn: -26.075 deg) + rect(1.45, 2.2, center: [24.869, -3.249], turn: 82.556 deg) + rect(3.4, 1.8, center: [20.868, -15.809], turn: -37.146 deg) + rect(3.4, 1.8, center: [-24.633, -10.659], turn: 23.398 deg) + rect(3.4, 1.8, center: [17.767, -17.702], turn: 45.105 deg) + rect(3.4, 1.8, center: [5.985, 24.355], turn: -13.807 deg) + rect(1.45, 2.2, center: [-15.742, -21.466], turn: 53.746 deg) + rect(3.4, 1.8, center: [-21.003, 15.629], turn: -36.653 deg) + rect(3.4, 1.8, center: [-4.002, 25.872], turn: -81.207 deg) + rect(3.4, 1.8, center: [24.055, 10.332], turn: 23.245 deg) + rect(3.4, 1.8, center: [-6.468, -24.232], turn: -14.946 deg) + rect(1.8, 1, center: [-27.652, -1.947], turn: -85.973 deg)) }
   sheet = extrude(plan, 0.5)
+  sketch sense_plan on xy(48.55) { sense = rect(1.65, 1.14, center: [-16.964, -17.566], turn: -44.002 deg) }
+  sense = extrude(sense_plan, 0.5)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

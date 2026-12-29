@@ -6,7 +6,7 @@ part "첫 마디 겉면" {
   or made by print(process: "DMLS"), material "AlSi10Mg" (density: 0.00268 g/mm3)
   param half_w: length = 9.7 "반폭"
   // 옆에서 본 매끈한 마디
-  sketch side_plan on yz { outline = path([-8.6, 0], line([-8.5, 44]), arc([10.15, 44], through: [0.825, 53.325]), spline([[9.5, 22.0], [11.8, 0]], smooth: both), arc([-8.6, 0], through: [1.6, -10.2])) }
+  sketch side_plan on yz { outline = path([-8.6, 0], line([-8.5, 44]), arc([10.15, 44], through: [0.825, 53.325]), arc([11.8, 0], through: [9.5, 22.0]), arc([-8.6, 0], through: [1.6, -10.2])) }
   body = extrude(side_plan, 2 * half_w, both: true)
   soft = fillet(edges(body.start) + edges(body.end), 4.5)
   // 속을 비워 뼈대와 전선이 지나는 길
@@ -21,10 +21,10 @@ part "첫 마디 겉면" {
   // 손등 쪽 살을 덜어 낸 자리
   sketch back_room_plan on yz(6.2) { outline = circle(r: 10.2, center: [0.0, 0.0]) & polygon([[0.0, 0.0], [7.089, -8.448], [9.912, -4.834], [11.021, -0.385], [10.225, 4.131], [7.661, 7.933], [3.772, 10.363]]) }
   back_room = cut(back_room_plan, depth: 12.4)
-  sketch stem_room_plan on yz(3.4) { outline = polygon([[2.9, 0.0], [2.9, -20.0], [-20.0, -20.0], [-20.0, 5.4], [-3.0, 5.4], [0.0, 3.4]]) }
-  stem_room = cut(stem_room_plan, depth: 6.8)
-  sketch rod_r_plan on yz(7.8) { outline = (circle(r: 11.0, center: [0.0, 0.0]) & polygon([[0.0, 0.0], [-10.304, -5.949], [-6.585, -9.911], [-1.491, -11.805], [3.913, -11.237], [8.501, -8.325], [11.316, -3.677]])) + (circle(r: 14.0, center: [0.0, 0.0]) & polygon([[0.0, 0.0], [-13.029, -7.522], [-7.861, -12.827], [-0.787, -15.024], [6.477, -13.579], [12.171, -8.843]])) }
-  rod_r = cut(rod_r_plan, depth: 4.6)
+  sketch stem_room_plan on yz(4.4) { outline = polygon([[2.9, 0.0], [2.9, -20.0], [-20.0, -20.0], [-20.0, 5.4], [-3.0, 5.4], [0.0, 3.4]]) }
+  stem_room = cut(stem_room_plan, depth: 8.8)
+  sketch rod_r_plan on yz(8.3) { outline = (circle(r: 11.0, center: [0.0, 0.0]) & polygon([[0.0, 0.0], [-10.304, -5.949], [-6.585, -9.911], [-1.491, -11.805], [3.913, -11.237], [8.501, -8.325], [11.316, -3.677]])) + (circle(r: 14.0, center: [0.0, 0.0]) & polygon([[0.0, 0.0], [-13.029, -7.522], [-7.861, -12.827], [-0.787, -15.024], [6.477, -13.579], [12.171, -8.843]])) }
+  rod_r = cut(rod_r_plan, depth: 5.7)
   // 미는 막대가 걸리는 핀
   sketch horn_pins_plan on yz(-6.8) { outline = circle(d: 2.6, center: [6.156, -6.837]) }
   horn_pins = extrude(horn_pins_plan, 13.6)

@@ -5,7 +5,7 @@ part "L 절연 방열 시트" {
   made by "die cutting"
   or made by laser
   // 전력 스위치의 열은 커버로 보내고 전기는 막는다. 두께 0.5 mm, 방열 단보다 안팎으로 1 mm씩 넓다
-  sketch plan on xy(2.5 mm) { outline = circle(r: 47 mm) - circle(r: 37 mm) }
+  sketch plan on xy(2.85 mm) { outline = circle(r: 47 mm) - circle(r: 37 mm) }
   sheet = extrude(plan, 0.5 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

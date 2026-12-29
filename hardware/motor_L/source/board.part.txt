@@ -3,36 +3,98 @@ part "구동 회로 기판" {
   material "FR4 board" (density: 0.0019 g/mm3)
   color "#2e6b4f"
   bought
-  designation "맞춤 FOC 구동 기판, 규격은 부품표"
+  designation "맞춤 FOC 구동 기판, KiCad 파일 drive_L. 여덟 층"
 
   sketch pcb_plan on xy(4 mm) { outline = circle(d: 106 mm) }
   pcb = extrude(pcb_plan, 1.6 mm)
-  // 전력 스위치 12개는 커버 쪽으로 붙여 열을 뺀다
-  sketch fet_plan on pcb.bottom { fets = spin(rect(6 mm, 5 mm, center: [42 mm, 0]), count: 12) }
-  fets = extrude(fet_plan, 1 mm)
-  sketch cap_plan on pcb.top { caps = turn(spin(rect(6 mm, 6 mm, center: [46 mm, 0]), count: 5, step: 14 deg), 18 deg) + turn(spin(rect(6 mm, 6 mm, center: [46 mm, 0]), count: 10, step: 14 deg), 106 deg) }
-  caps = extrude(cap_plan, 2.6 mm)
-  // 권선 선 3가닥을 납땜하는 단자
-  sketch phase_plan on pcb.top { phases = rect(2.6 mm, 4 mm, center: [-3.7 mm, 49 mm]) + rect(2.6 mm, 4 mm, center: [0, 49 mm]) + rect(2.6 mm, 4 mm, center: [3.7 mm, 49 mm]) }
-  phases = extrude(phase_plan, 2 mm)
-  // 제어 칩과 모터 엔코더 칩
-  sketch mcu_plan on pcb.top { mcu = rect(10 mm, 10 mm, center: [24 mm, 0], turn: 45 deg) }
-  mcu = extrude(mcu_plan, 1.2 mm)
-  sketch encoder_plan on pcb.top { encoder = rect(5 mm, 5 mm) }
-  encoder = extrude(encoder_plan, 1 mm)
+  // 부품 자리와 높이는 회로 기판 파일에서 그대로 옮겼다. 전력 칩 12개는 커버 쪽에 있다
+  sketch cap_back_55_plan on xy(4 mm) { cap_back_55 = rect(1 mm, 0.5 mm, center: [2.94 mm, 35.88 mm], turn: -4.684 deg) + rect(1 mm, 0.5 mm, center: [12.42 mm, 35.701 mm], turn: 70.818 deg) + rect(1 mm, 0.5 mm, center: [-22.193 mm, 31.153 mm], turn: 35.465 deg) + rect(1 mm, 0.5 mm, center: [1.637 mm, 38.215 mm], turn: -2.453 deg) + rect(1 mm, 0.5 mm, center: [-20.717 mm, 31.617 mm], turn: -56.765 deg) + rect(1 mm, 0.5 mm, center: [3.087 mm, 37.674 mm], turn: 85.316 deg) + rect(1 mm, 0.5 mm, center: [-0.922 mm, 36.438 mm], turn: -88.55 deg) + rect(1 mm, 0.5 mm, center: [27.679 mm, 28.946 mm], turn: 46.283 deg) + rect(1 mm, 0.5 mm, center: [-11.579 mm, 36.455 mm], turn: 17.621 deg) + rect(1 mm, 0.5 mm, center: [17.806 mm, 33.343 mm], turn: 61.896 deg) + rect(1 mm, 0.5 mm, center: [-2.059 mm, 37.744 mm], turn: -86.877 deg) + rect(1 mm, 0.5 mm, center: [17.622 mm, 46.257 mm], turn: 69.145 deg) + rect(1 mm, 0.5 mm, center: [-16.759 mm, 34.383 mm], turn: 25.986 deg) + rect(1 mm, 0.5 mm, center: [4.605 mm, 37.972 mm], turn: -6.914 deg) + rect(1 mm, 0.5 mm, center: [21.212 mm, 31.83 mm], turn: -33.68 deg) + rect(1 mm, 0.5 mm, center: [-3.569 mm, 38.083 mm], turn: 5.354 deg) + rect(1 mm, 0.5 mm, center: [-17.115 mm, 47.405 mm], turn: 19.852 deg) + rect(1 mm, 0.5 mm, center: [13.8 mm, 35.191 mm], turn: 68.588 deg) + rect(1 mm, 0.5 mm, center: [23.033 mm, 30.537 mm], turn: -37.026 deg) + rect(1 mm, 0.5 mm, center: [8.273 mm, 37.345 mm], turn: -12.49 deg) + rect(1 mm, 0.5 mm, center: [-17.872 mm, 33.308 mm], turn: -61.784 deg) + rect(1 mm, 0.5 mm, center: [-7.167 mm, 37.114 mm], turn: -79.07 deg) + rect(1 mm, 0.5 mm, center: [16.495 mm, 34.011 mm], turn: 64.127 deg) }
+  cap_back_55 = extrude(cap_back_55_plan, 0.55 mm, down: true)
+  sketch chip_back_65_plan on xy(4 mm) { chip_back_65 = rect(5 mm, 3.5 mm, center: [26.772 mm, 32.362 mm], turn: 50.4 deg) + rect(5 mm, 3.5 mm, center: [-19.068 mm, 37.422 mm], turn: -63 deg) + rect(5 mm, 3.5 mm, center: [-26.772 mm, 32.362 mm], turn: -50.4 deg) + rect(5 mm, 3.5 mm, center: [2.308 mm, 41.937 mm], turn: 86.85 deg) + rect(5 mm, 3.5 mm, center: [-14.846 mm, 39.289 mm], turn: -69.3 deg) + rect(5 mm, 3.5 mm, center: [-6.896 mm, 41.43 mm], turn: -80.55 deg) + rect(5 mm, 3.5 mm, center: [14.846 mm, 39.289 mm], turn: 69.3 deg) + rect(5 mm, 3.5 mm, center: [6.896 mm, 41.43 mm], turn: 80.55 deg) + rect(5 mm, 3.5 mm, center: [19.068 mm, 37.422 mm], turn: 63 deg) + rect(5 mm, 3.5 mm, center: [-23.059 mm, 35.104 mm], turn: -56.7 deg) + rect(5 mm, 3.5 mm, center: [23.059 mm, 35.104 mm], turn: 56.7 deg) + rect(5 mm, 3.5 mm, center: [-2.308 mm, 41.937 mm], turn: -86.85 deg) }
+  chip_back_65 = extrude(chip_back_65_plan, 0.65 mm, down: true)
+  sketch ntc_back_40_plan on xy(4 mm) { ntc_back_40 = rect(1.05 mm, 0.54 mm, center: [29.473 mm, 29.074 mm], turn: 44.61 deg) }
+  ntc_back_40 = extrude(ntc_back_40_plan, 0.4 mm, down: true)
+  sketch res_back_40_plan on xy(4 mm) { res_back_40 = rect(1.05 mm, 0.54 mm, center: [19.318 mm, 33.013 mm], turn: -30.334 deg) + rect(1.05 mm, 0.54 mm, center: [-11.379 mm, 38.4 mm], turn: -73.494 deg) + rect(1.05 mm, 0.54 mm, center: [13.776 mm, 45.197 mm], turn: -16.951 deg) + rect(1.05 mm, 0.54 mm, center: [21.178 mm, 6.141 mm], turn: -73.829 deg) + rect(1.05 mm, 0.54 mm, center: [11.431 mm, 38.853 mm], turn: 73.606 deg) + rect(1.05 mm, 0.54 mm, center: [-15.177 mm, 44.746 mm], turn: 18.737 deg) + rect(1.05 mm, 0.54 mm, center: [18.878 mm, 0.919 mm], turn: -87.212 deg) + rect(1.05 mm, 0.54 mm, center: [-14.724 mm, 35.303 mm], turn: 22.64 deg) + rect(1.05 mm, 0.54 mm, center: [-4.989 mm, 37.469 mm], turn: -82.416 deg) + rect(1.05 mm, 0.54 mm, center: [-6.081 mm, 37.308 mm], turn: -80.743 deg) + rect(1.05 mm, 0.54 mm, center: [-27.735 mm, 28.892 mm], turn: -46.17 deg) + rect(1.05 mm, 0.54 mm, center: [0.862 mm, 36.89 mm], turn: -1.338 deg) + rect(1.05 mm, 0.54 mm, center: [17.318 mm, 9.598 mm], turn: -61.004 deg) + rect(1.05 mm, 0.54 mm, center: [0.83 mm, 35.54 mm], turn: -1.338 deg) + rect(1.05 mm, 0.54 mm, center: [0.625 mm, 45.896 mm], turn: -0.78 deg) + rect(1.05 mm, 0.54 mm, center: [9.421 mm, 38.926 mm], turn: 76.394 deg) + rect(1.05 mm, 0.54 mm, center: [6.007 mm, 37.32 mm], turn: 80.855 deg) + rect(1.05 mm, 0.54 mm, center: [-0.596 mm, 38.245 mm], turn: 0.893 deg) + rect(1.05 mm, 0.54 mm, center: [-16.657 mm, 46.135 mm], turn: 19.852 deg) + rect(1.05 mm, 0.54 mm, center: [-9.604 mm, 39.345 mm], turn: -76.282 deg) + rect(1.05 mm, 0.54 mm, center: [15.34 mm, 35.039 mm], turn: -23.643 deg) + rect(1.05 mm, 0.54 mm, center: [13.645 mm, 11.739 mm], turn: -49.294 deg) + rect(1.05 mm, 0.54 mm, center: [-19.383 mm, 32.975 mm], turn: 30.447 deg) + rect(1.05 mm, 0.54 mm, center: [17.41 mm, 2.215 mm], turn: 7.249 deg) + rect(1.05 mm, 0.54 mm, center: [-23.977 mm, 29.222 mm], turn: -50.631 deg) + rect(1.05 mm, 0.54 mm, center: [15.212 mm, 46.632 mm], turn: -18.067 deg) }
+  res_back_40 = extrude(res_back_40_plan, 0.4 mm, down: true)
+  sketch cap_front_55_plan on xy(5.6 mm) { cap_front_55 = rect(1 mm, 0.5 mm, center: [40.937 mm, -1.035 mm], turn: 88.552 deg) + rect(1 mm, 0.5 mm, center: [-19.361 mm, 36.084 mm], turn: -61.784 deg) + rect(1 mm, 0.5 mm, center: [3.108 mm, 43.088 mm], turn: 85.874 deg) + rect(1 mm, 0.5 mm, center: [26.448 mm, 2.323 mm], turn: 5.019 deg) + rect(1 mm, 0.5 mm, center: [16.366 mm, 3.061 mm], turn: 10.595 deg) + rect(1 mm, 0.5 mm, center: [25.628 mm, 31.36 mm], turn: -39.256 deg) + rect(1 mm, 0.5 mm, center: [-22.966 mm, -7.94 mm], turn: -70.929 deg) + rect(1 mm, 0.5 mm, center: [-22.969 mm, 36.588 mm], turn: -57.881 deg) + rect(1 mm, 0.5 mm, center: [-26.862 mm, 29.096 mm], turn: 42.714 deg) + rect(1 mm, 0.5 mm, center: [17.382 mm, 4.676 mm], turn: -74.944 deg) + rect(1 mm, 0.5 mm, center: [19.642 mm, 6.534 mm], turn: -71.598 deg) + rect(1 mm, 0.5 mm, center: [19.798 mm, -0.308 mm], turn: -0.891 deg) + rect(1 mm, 0.5 mm, center: [12.281 mm, 37.648 mm], turn: 71.933 deg) + rect(1 mm, 0.5 mm, center: [17.764 mm, 8.744 mm], turn: -63.792 deg) + rect(1 mm, 0.5 mm, center: [20.273 mm, 32.435 mm], turn: 57.993 deg) + rect(1 mm, 0.5 mm, center: [21.705 mm, 34.725 mm], turn: 57.993 deg) + rect(1 mm, 0.5 mm, center: [17.87 mm, 36.845 mm], turn: 64.127 deg) + rect(1 mm, 0.5 mm, center: [20.805 mm, -3.807 mm], turn: -10.37 deg) + rect(1 mm, 0.5 mm, center: [22.824 mm, 8.341 mm], turn: -69.926 deg) + rect(1 mm, 0.5 mm, center: [-14.199 mm, 36.001 mm], turn: 21.525 deg) + rect(1 mm, 0.5 mm, center: [6.437 mm, 39.985 mm], turn: -9.145 deg) + rect(1 mm, 0.5 mm, center: [-23.389 mm, 30.266 mm], turn: -52.304 deg) + rect(1 mm, 0.5 mm, center: [-6.118 mm, 42.765 mm], turn: -81.858 deg) + rect(1 mm, 0.5 mm, center: [-14.492 mm, 37.818 mm], turn: 20.967 deg) + rect(1 mm, 0.5 mm, center: [-24.69 mm, -6.952 mm], turn: -74.274 deg) + rect(1 mm, 0.5 mm, center: [-11.661 mm, 20.288 mm], turn: -60.111 deg) + rect(1 mm, 0.5 mm, center: [13.632 mm, 11.053 mm], turn: 39.034 deg) + rect(1 mm, 0.5 mm, center: [-17.89 mm, 48.08 mm], turn: -69.591 deg) + rect(1 mm, 0.5 mm, center: [-8.264 mm, 38.728 mm], turn: -77.955 deg) + rect(1 mm, 0.5 mm, center: [-24.838 mm, 29.678 mm], turn: 39.926 deg) }
+  cap_front_55 = extrude(cap_front_55_plan, 0.55 mm)
+  sketch cap_front_55b_plan on xy(5.6 mm) { cap_front_55b = rect(1 mm, 0.5 mm, center: [26.53 mm, 1.033 mm], turn: 2.23 deg) + rect(1 mm, 0.5 mm, center: [18.476 mm, 5.75 mm], turn: -72.714 deg) + rect(1 mm, 0.5 mm, center: [17.989 mm, -0.63 mm], turn: 87.994 deg) + rect(1 mm, 0.5 mm, center: [28.832 mm, 28.442 mm], turn: 44.61 deg) + rect(1 mm, 0.5 mm, center: [19.746 mm, -1.463 mm], turn: -4.236 deg) + rect(1 mm, 0.5 mm, center: [44.025 mm, 2.574 mm], turn: -86.654 deg) + rect(1 mm, 0.5 mm, center: [17.979 mm, 0.876 mm], turn: 2.788 deg) + rect(1 mm, 0.5 mm, center: [21.178 mm, 6.141 mm], turn: -73.829 deg) }
+  cap_front_55b = extrude(cap_front_55b_plan, 0.55 mm)
+  sketch cap_front_90_plan on xy(5.6 mm) { cap_front_90 = rect(1.6 mm, 0.8 mm, center: [-25.65 mm, 39.145 mm], turn: 33.235 deg) + rect(1.6 mm, 0.8 mm, center: [-3.326 mm, 44.877 mm], turn: 4.238 deg) + rect(1.6 mm, 0.8 mm, center: [16.18 mm, 42.472 mm], turn: -20.855 deg) + rect(1.6 mm, 0.8 mm, center: [21.238 mm, 41.703 mm], turn: -26.989 deg) + rect(1.6 mm, 0.8 mm, center: [15.7 mm, 41.211 mm], turn: -20.855 deg) + rect(1.6 mm, 0.8 mm, center: [-30.036 mm, 35.89 mm], turn: 39.926 deg) + rect(1.6 mm, 0.8 mm, center: [7.66 mm, 44.8 mm], turn: -9.702 deg) + rect(1.6 mm, 0.8 mm, center: [-13.374 mm, 33.908 mm], turn: -68.475 deg) + rect(1.6 mm, 0.8 mm, center: [29.615 mm, 36.238 mm], turn: -39.256 deg) + rect(1.6 mm, 0.8 mm, center: [29.101 mm, 34.911 mm], turn: -39.814 deg) + rect(1.6 mm, 0.8 mm, center: [-20.705 mm, 40.46 mm], turn: 27.101 deg) + rect(1.6 mm, 0.8 mm, center: [6.086 mm, 46.403 mm], turn: -7.472 deg) + rect(1.6 mm, 0.8 mm, center: [3.367 mm, 46.679 mm], turn: -4.126 deg) + rect(1.6 mm, 0.8 mm, center: [-3.426 mm, 46.223 mm], turn: 4.238 deg) + rect(1.6 mm, 0.8 mm, center: [-15.85 mm, 42.597 mm], turn: 20.409 deg) + rect(1.6 mm, 0.8 mm, center: [-28.829 mm, 35.137 mm], turn: 39.369 deg) + rect(1.6 mm, 0.8 mm, center: [20.626 mm, 40.5 mm], turn: -26.989 deg) + rect(1.6 mm, 0.8 mm, center: [-21.216 mm, -8.752 mm], turn: -67.583 deg) + rect(1.6 mm, 0.8 mm, center: [-24.91 mm, 38.016 mm], turn: 33.235 deg) + rect(1.6 mm, 0.8 mm, center: [25.573 mm, 39.195 mm], turn: -33.122 deg) + rect(1.6 mm, 0.8 mm, center: [25.205 mm, 37.821 mm], turn: -33.68 deg) + rect(1.6 mm, 0.8 mm, center: [36.35 mm, -2.693 mm], turn: -4.236 deg) + rect(1.6 mm, 0.8 mm, center: [-21.32 mm, 41.662 mm], turn: 27.101 deg) + rect(1.6 mm, 0.8 mm, center: [-6.177 mm, 46.391 mm], turn: 7.584 deg) + rect(1.6 mm, 0.8 mm, center: [-7.311 mm, 44.858 mm], turn: 9.257 deg) + rect(1.6 mm, 0.8 mm, center: [-18.435 mm, 43.016 mm], turn: -66.802 deg) + rect(1.6 mm, 0.8 mm, center: [3.27 mm, 45.332 mm], turn: -4.126 deg) + rect(1.6 mm, 0.8 mm, center: [-26.624 mm, -10.983 mm], turn: 22.417 deg) }
+  cap_front_90 = extrude(cap_front_90_plan, 0.9 mm)
+  sketch cap_front_135_plan on xy(5.6 mm) { cap_front_135 = rect(2 mm, 1.25 mm, center: [34.199 mm, -0.199 mm], turn: -0.333 deg) }
+  cap_front_135 = extrude(cap_front_135_plan, 1.35 mm)
+  sketch cap_front_180_plan on xy(5.6 mm) { cap_front_180 = rect(3.2 mm, 1.6 mm, center: [-24.089 mm, -17.373 mm], turn: -54.2 deg) }
+  cap_front_180 = extrude(cap_front_180_plan, 1.8 mm)
+  sketch cap_front_270_plan on xy(5.6 mm) { cap_front_270 = rect(3.2 mm, 2.5 mm, center: [23.742 mm, 43.435 mm], turn: 61.339 deg) + rect(3.2 mm, 2.5 mm, center: [32.343 mm, 33.825 mm], turn: 46.283 deg) + rect(3.2 mm, 2.5 mm, center: [-10.629 mm, 38.614 mm], turn: -74.609 deg) + rect(3.2 mm, 2.5 mm, center: [30.754 mm, 30.338 mm], turn: -45.39 deg) + rect(3.2 mm, 2.5 mm, center: [-29.851 mm, 29.332 mm], turn: 45.502 deg) + rect(3.2 mm, 2.5 mm, center: [-25.909 mm, 42.178 mm], turn: -58.438 deg) + rect(3.2 mm, 2.5 mm, center: [20.292 mm, 45.15 mm], turn: 65.8 deg) + rect(3.2 mm, 2.5 mm, center: [8.892 mm, 36.739 mm], turn: -13.606 deg) + rect(3.2 mm, 2.5 mm, center: [-2.01 mm, 36.845 mm], turn: -86.877 deg) + rect(3.2 mm, 2.5 mm, center: [17.698 mm, 32.379 mm], turn: 61.339 deg) + rect(3.2 mm, 2.5 mm, center: [5.154 mm, 36.538 mm], turn: 81.971 deg) + rect(3.2 mm, 2.5 mm, center: [-19.314 mm, 31.442 mm], turn: -58.438 deg) + rect(3.2 mm, 2.5 mm, center: [-31.478 mm, 32.158 mm], turn: 44.387 deg) + rect(3.2 mm, 2.5 mm, center: [-21.688 mm, 44.496 mm], turn: -64.014 deg) + rect(3.2 mm, 2.5 mm, center: [1.116 mm, 33.732 mm], turn: 88.104 deg) + rect(3.2 mm, 2.5 mm, center: [14.137 mm, 34.084 mm], turn: 67.472 deg) + rect(3.2 mm, 2.5 mm, center: [-12.241 mm, 42.835 mm], turn: -74.052 deg) + rect(3.2 mm, 2.5 mm, center: [10.52 mm, 40.041 mm], turn: 75.279 deg) + rect(3.2 mm, 2.5 mm, center: [-15.844 mm, 33.325 mm], turn: -64.572 deg) + rect(3.2 mm, 2.5 mm, center: [21.351 mm, 30.096 mm], turn: 54.647 deg) + rect(3.2 mm, 2.5 mm, center: [-5.226 mm, 36.528 mm], turn: -81.858 deg) + rect(3.2 mm, 2.5 mm, center: [11.011 mm, 43.632 mm], turn: -14.163 deg) + rect(3.2 mm, 2.5 mm, center: [28.641 mm, 40.372 mm], turn: 54.647 deg) + rect(3.2 mm, 2.5 mm, center: [-8.094 mm, 34.616 mm], turn: -76.84 deg) }
+  cap_front_270 = extrude(cap_front_270_plan, 2.7 mm)
+  sketch chip_front_60_plan on xy(5.6 mm) { chip_front_60 = rect(1 mm, 0.5 mm, center: [14.712 mm, 2.017 mm], turn: -82.193 deg) + rect(2 mm, 1.6 mm, center: [23.354 mm, 4.841 mm], turn: 11.71 deg) + rect(3.15 mm, 3.13 mm, center: [20 mm, 3 mm], turn: 45 deg) }
+  chip_front_60 = extrude(chip_front_60_plan, 0.6 mm)
+  sketch chip_front_80_plan on xy(5.6 mm) { chip_front_80 = rect(2 mm, 2 mm, center: [-24.408 mm, -9.245 mm], turn: -69.256 deg) }
+  chip_front_80 = extrude(chip_front_80_plan, 0.8 mm)
+  sketch chip_front_95_plan on xy(5.6 mm) { chip_front_95 = rect(3 mm, 3 mm, center: [0 mm, 0 mm]) }
+  chip_front_95 = extrude(chip_front_95_plan, 0.95 mm)
+  sketch chip_front_100_plan on xy(5.6 mm) { chip_front_100 = rect(1.6 mm, 2.9 mm, center: [16.703 mm, 45.16 mm], turn: 69.703 deg) + rect(3 mm, 3 mm, center: [-20 mm, -16 mm]) + rect(3 mm, 3 mm, center: [38 mm, 0 mm]) + rect(1.6 mm, 2.9 mm, center: [1.618 mm, 37.765 mm], turn: -2.453 deg) + rect(1.6 mm, 2.9 mm, center: [-16.791 mm, 45.127 mm], turn: -69.591 deg) }
+  chip_front_100 = extrude(chip_front_100_plan, 1 mm)
+  sketch chip_front_110_plan on xy(5.6 mm) { chip_front_110 = rect(1.25 mm, 2 mm, center: [-12.174 mm, 16.742 mm], turn: 36.023 deg) + rect(1.25 mm, 2 mm, center: [24.226 mm, 1.89 mm], turn: -85.539 deg) }
+  chip_front_110 = extrude(chip_front_110_plan, 1.1 mm)
+  sketch coil_front_55_plan on xy(5.6 mm) { coil_front_55 = rect(1 mm, 0.5 mm, center: [17.002 mm, 1.827 mm], turn: 6.134 deg) }
+  coil_front_55 = extrude(coil_front_55_plan, 0.55 mm)
+  sketch coil_front_120_plan on xy(5.6 mm) { coil_front_120 = rect(4 mm, 4 mm, center: [-22.926 mm, -12.474 mm], turn: -61.449 deg) }
+  coil_front_120 = extrude(coil_front_120_plan, 1.2 mm)
+  sketch pad_front_10_plan on xy(5.6 mm) { pad_front_10 = rect(3.9 mm, 2.5 mm, center: [0 mm, 49.4 mm], turn: -90 deg) + rect(3.9 mm, 2.5 mm, center: [3.7 mm, 49.4 mm], turn: -90 deg) + rect(0.9 mm, 0.9 mm, center: [16.846 mm, 6.343 mm], turn: -69.368 deg) + rect(0.9 mm, 0.9 mm, center: [14.377 mm, 3.718 mm], turn: -75.502 deg) + rect(3.9 mm, 2.5 mm, center: [-3.7 mm, 49.4 mm], turn: -90 deg) + rect(3.2 mm, 1.1 mm, center: [-14 mm, 19 mm]) + rect(0.9 mm, 0.9 mm, center: [16.078 mm, 4.325 mm], turn: -74.944 deg) }
+  pad_front_10 = extrude(pad_front_10_plan, 0.1 mm)
+  sketch res_front_40_plan on xy(5.6 mm) { res_front_40 = rect(1.05 mm, 0.54 mm, center: [-12.638 mm, 36.102 mm], turn: -70.706 deg) + rect(1.05 mm, 0.54 mm, center: [15.32 mm, 37.976 mm], turn: 68.03 deg) + rect(1.05 mm, 0.54 mm, center: [-16.11 mm, -17.587 mm], turn: -42.49 deg) + rect(1.05 mm, 0.54 mm, center: [-5.799 mm, 40.537 mm], turn: -81.858 deg) + rect(1.05 mm, 0.54 mm, center: [2.946 mm, 40.844 mm], turn: 85.874 deg) + rect(1.05 mm, 0.54 mm, center: [22.033 mm, 0.858 mm], turn: 2.23 deg) + rect(1.05 mm, 0.54 mm, center: [23.915 mm, 29.852 mm], turn: 51.301 deg) + rect(1.05 mm, 0.54 mm, center: [19.29 mm, 36.122 mm], turn: 61.896 deg) + rect(1.05 mm, 0.54 mm, center: [23.04 mm, 33.854 mm], turn: 55.762 deg) + rect(1.05 mm, 0.54 mm, center: [16.625 mm, -0.907 mm], turn: 86.879 deg) + rect(1.05 mm, 0.54 mm, center: [-21.773 mm, 34.682 mm], turn: -57.881 deg) + rect(1.05 mm, 0.54 mm, center: [25.557 mm, 5.297 mm], turn: -78.29 deg) + rect(1.05 mm, 0.54 mm, center: [-17.942 mm, 36.81 mm], turn: -64.014 deg) + rect(1.05 mm, 0.54 mm, center: [-10.397 mm, 18.933 mm], turn: 28.774 deg) + rect(1.05 mm, 0.54 mm, center: [-23.024 mm, 31.664 mm], turn: -53.977 deg) + rect(1.05 mm, 0.54 mm, center: [19.627 mm, -2.613 mm], turn: -7.582 deg) + rect(1.05 mm, 0.54 mm, center: [22.906 mm, 6.642 mm], turn: 16.171 deg) + rect(1.05 mm, 0.54 mm, center: [-25.689 mm, 31.31 mm], turn: 39.369 deg) + rect(1.05 mm, 0.54 mm, center: [-21.273 mm, -18.739 mm], turn: 41.376 deg) + rect(1.05 mm, 0.54 mm, center: [31.499 mm, -0.183 mm], turn: -0.333 deg) + rect(1.05 mm, 0.54 mm, center: [21.587 mm, -0.756 mm], turn: 87.994 deg) + rect(1.05 mm, 0.54 mm, center: [5.302 mm, 10.932 mm], turn: -25.873 deg) + rect(1.05 mm, 0.54 mm, center: [44.542 mm, 0.867 mm], turn: 1.115 deg) + rect(1.05 mm, 0.54 mm, center: [-16.944 mm, -16.139 mm], turn: 43.607 deg) + rect(1.05 mm, 0.54 mm, center: [44.095 mm, -0.686 mm], turn: 89.109 deg) + rect(1.05 mm, 0.54 mm, center: [24.776 mm, 29.141 mm], turn: 49.628 deg) + rect(1.05 mm, 0.54 mm, center: [15.738 mm, 0.613 mm], turn: 2.23 deg) + rect(1.05 mm, 0.54 mm, center: [-17.311 mm, -14.373 mm], turn: -50.296 deg) + rect(1.05 mm, 0.54 mm, center: [27.396 mm, 29.214 mm], turn: 46.84 deg) + rect(1.05 mm, 0.54 mm, center: [22.927 mm, -1.026 mm], turn: 87.436 deg) }
+  res_front_40 = extrude(res_front_40_plan, 0.4 mm)
+  sketch res_front_50_plan on xy(5.6 mm) { res_front_50 = rect(1.6 mm, 0.83 mm, center: [40.919 mm, 1.594 mm], turn: -87.77 deg) + rect(1.6 mm, 0.83 mm, center: [26.75 mm, 3.667 mm], turn: 7.807 deg) }
+  res_front_50 = extrude(res_front_50_plan, 0.5 mm)
+  sketch res_front_70_plan on xy(5.6 mm) { res_front_70 = rect(6.3 mm, 3.2 mm, center: [11.593 mm, 47.197 mm], turn: -13.8 deg) + rect(6.3 mm, 3.2 mm, center: [-11.593 mm, 47.197 mm], turn: 13.8 deg) + rect(6.3 mm, 3.2 mm, center: [0 mm, 43.4 mm], turn: -90 deg) }
+  res_front_70 = extrude(res_front_70_plan, 0.7 mm)
   // 커버의 기둥 네 개에 나사로 고정한다. 나사 둘레에는 구리 배선을 두지 않는다
   // why: 기판이 움직이면 맨 알루미늄에 닿아 배터리가 합선된다
   screws = hole(pcb.top, at: ring(center: [0, 0], d: 64 mm, count: 4, start: 45 deg), d: 2.7 mm, countersink_d: 4.9 mm)
-  color phases.end "#c0642c"
-  color phases.sides "#c0642c"
-  color fets.end "#1f2226"
-  color fets.sides "#1f2226"
-  color caps.end "#b79a5a"
-  color caps.sides "#b79a5a"
-  color mcu.end "#1f2226"
-  color mcu.sides "#1f2226"
-  color encoder.end "#1f2226"
-  mass 75 g
+  color cap_back_55.end "#b79a5a"
+  color cap_back_55.sides "#b79a5a"
+  color chip_back_65.end "#1f2226"
+  color chip_back_65.sides "#1f2226"
+  color ntc_back_40.end "#d8b04a"
+  color ntc_back_40.sides "#d8b04a"
+  color res_back_40.end "#26282c"
+  color res_back_40.sides "#26282c"
+  color cap_front_55.end "#b79a5a"
+  color cap_front_55.sides "#b79a5a"
+  color cap_front_55b.end "#b79a5a"
+  color cap_front_55b.sides "#b79a5a"
+  color cap_front_90.end "#b79a5a"
+  color cap_front_90.sides "#b79a5a"
+  color cap_front_135.end "#b79a5a"
+  color cap_front_135.sides "#b79a5a"
+  color cap_front_180.end "#b79a5a"
+  color cap_front_180.sides "#b79a5a"
+  color cap_front_270.end "#b79a5a"
+  color cap_front_270.sides "#b79a5a"
+  color chip_front_60.end "#1f2226"
+  color chip_front_60.sides "#1f2226"
+  color chip_front_80.end "#1f2226"
+  color chip_front_80.sides "#1f2226"
+  color chip_front_95.end "#1f2226"
+  color chip_front_95.sides "#1f2226"
+  color chip_front_100.end "#1f2226"
+  color chip_front_100.sides "#1f2226"
+  color chip_front_110.end "#1f2226"
+  color chip_front_110.sides "#1f2226"
+  color coil_front_55.end "#6d7076"
+  color coil_front_55.sides "#6d7076"
+  color coil_front_120.end "#6d7076"
+  color coil_front_120.sides "#6d7076"
+  color pad_front_10.end "#c0642c"
+  color pad_front_10.sides "#c0642c"
+  color res_front_40.end "#26282c"
+  color res_front_40.sides "#26282c"
+  color res_front_50.end "#26282c"
+  color res_front_50.sides "#26282c"
+  color res_front_70.end "#26282c"
+  color res_front_70.sides "#26282c"
   frame seats = spin(place(origin: [22.6274 mm, 22.6274 mm, 5.6 mm], z: [0, 0, 1]), count: 4, about: z)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

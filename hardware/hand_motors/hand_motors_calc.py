@@ -8,9 +8,9 @@ S,P,R=9,30,69; i1=1+R/S; RATIO=i1*i1
 MOTORS={
  # 길이 mm. r_g 고정자 안쪽 반지름, mag 자석 두께, r_yi 슬롯 바닥, r_o 고정자 바깥
  'finger':dict(OD=16,stack=4.3,r_o=7.5,r_yi=6.75,r_si=4.75,r_g=4.2,mag=1.25,gap=0.25,tooth=1.0,m=0.2,b1=1.0,b2=3.35,pin=2.0,
-     body_g=9.0,area_cm2=9.0,lever_mm=51,V=24,turns=44),
+     body_g=9.0,area_cm2=9.0,lever_mm=51,V=18,turns=33),
  'palm':dict(OD=20,stack=7.0,r_o=9.4,r_yi=8.45,r_si=5.95,r_g=5.25,mag=1.6,gap=0.30,tooth=1.25,m=0.25,b1=1.5,b2=5.4,pin=2.8,
-     body_g=20.0,area_cm2=17.5,lever_mm=95,V=24,turns=26),
+     body_g=20.0,area_cm2=17.5,lever_mm=95,V=18,turns=20),
 }
 def motor(d,fill=0.38,Br=1.38,kw=0.933,Tw=100.):
     r=d['r_g']/1e3; L=d['stack']/1e3; g=d['gap']/1e3; hm=d['mag']/1e3
@@ -78,7 +78,7 @@ for n,d in MOTORS.items():
     for name,T in (('finger',0.77),('palm',1.43)):
         if name==n:
             Tm=T/0.93/RATIO*(1+Tfr/T); Pn=(Tm/q['Km'])**2; a=thermal(d,q,Pn,10); r['target']=dict(T=T,motor_mNm=round(Tm*1e3,2),P=round(Pn,1),T_wind_10s=round(a[0]),T_body_10s=round(a[2]),A_peak=round(Tm/q['Kt'],2))
-    # 속도: 24 V, SVPWM 변조 0.9
+    # 속도: 18 V, SVPWM 변조 0.9
     Ke=q['Kt']/1.5
     def speed(T): I=T/0.93/RATIO/q['Kt']; return (0.9*d['V']/sqrt(3)-I*q['Rph'])/Ke/RATIO
     r['speed']={str(T):round(speed(T),1) for T in (0,0.4,0.77,1.0,1.43)}

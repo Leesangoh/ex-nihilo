@@ -1,7 +1,7 @@
 ﻿id,이름,수량,재료,구분,규격 또는 공정,개당 g,합계 g,STEP 파일
 body,모터 하우징,1,6061-T6,제작,machine,159.5,159.5,step_parts/body.step
 cover,뒤 커버,1,6061-T6,제작,machine,93.7,93.7,step_parts/cover.step
-board,구동 회로 기판,1,FR4 board,구매,"맞춤 제작 규격: 입력 40~60 V, 스위치 100 V급 12개 이상, 상전류 최대값 150 A(6초)와 연속 40 A, 지름 106 mm 원판에 높이 8 mm 이내, 14비트 모터 엔코더와 출력 엔코더 입력, CAN-FD. 과전류, 과전압, 권선 과열(PTC, 펌웨어와 별도 회로), 통신 끊김 때 스스로 정지. 정지 때는 상 단락으로 천천히 내려가게 함. 조건을 모두 채우는 기성품은 찾지 못함",75.0,75.0,
+board,구동 회로 기판,1,FR4 board,구매,"drive_L (hardware/electronics). 여덟 층, EPC23102 12개, STM32G431, 입력 40~58 V, 부품 100 V급, CAN-FD",75.0,75.0,
 ports,M4 볼트 전원 단자대,1,PA66-GF30 V-0,제작,injection_mold,2.6,2.6,step_parts/ports.step
 busbar_a,구리 띠 단자,1,C110 copper,제작,laser,2.4,2.4,step_parts/busbar.step
 busbar_b,구리 띠 단자,1,C110 copper,제작,laser,2.4,2.4,step_parts/busbar.step
@@ -46,8 +46,8 @@ bearing_rear,볼 베어링 61803,1,100Cr6 bearing steel,구매,61803 (17 x 26 x 
 bearing_mid,볼 베어링 61805,1,100Cr6 bearing steel,구매,61805 (25 x 37 x 7),20.7,20.7,
 bearing_nose1,볼 베어링 688,1,100Cr6 bearing steel,구매,688 (8 x 16 x 4),3.3,3.3,
 bearing_nose2,볼 베어링 61800,1,100Cr6 bearing steel,구매,61800 (10 x 19 x 5),5.4,5.4,
-output_magnet,출력 엔코더 자석 링,1,NdFeB N42SH,구매,다극 자석 링 60 x 46 x 1.4,12.2,12.2,
-output_encoder,출력 엔코더 칩,1,Electronics,구매,"자기식 엔코더 칩, 14비트",0.13,0.1,
+output_magnet,출력 엔코더 자석 링,1,NdFeB N42SH,구매,자석 링 60 x 46 x 1.4, 지름 방향으로 한 번 착자,12.2,12.2,
+output_encoder,출력 엔코더 칩,1,Electronics,구매,"MA600A 각도 센서를 얹은 6 x 6 x 0.8 기판, 여섯 가닥 선",0.13,0.1,
 case_screws,육각 렌치 볼트,12,Alloy steel,구매,ISO 4762 M3 x 14,1.2,14.4,
 cover_screws,육각 렌치 볼트,12,Alloy steel,구매,ISO 4762 M3 x 14,1.2,14.4,
 bell_screws,접시머리 볼트,6,Alloy steel,구매,ISO 10642 M2.5 x 5,0.23,1.4,

@@ -6,26 +6,40 @@ part "엄지 첫 마디" {
   or made by print(process: "DMLS"), material "AlSi10Mg" (density: 0.00268 g/mm3)
   param half_w: length = 9.7 "반폭"
   // 옆에서 본 매끈한 마디
-  sketch side_plan on yz { outline = path([-8.3, 0], line([-8.5, 38]), arc([10.15, 38], through: [0.825, 47.325]), spline([[9.4, 19.0], [8.4, 0]], smooth: both), arc([-8.3, 0], through: [0.05, -8.35])) }
+  sketch side_plan on yz { outline = path([-8.3, 0], line([-8.5, 44]), arc([10.15, 44], through: [0.825, 53.325]), arc([6.2, 0], through: [8.6, 22.0]), arc([-8.3, 0], through: [-1.05, -7.25])) }
   body = extrude(side_plan, 2 * half_w, both: true)
   soft = fillet(edges(body.start) + edges(body.end), 4.5)
   // 속을 비워 뼈대와 전선이 지나는 길
-  sketch channel_plan on xy(58.0) { outline = rect(17.3, 14.2, center: [0.0, 0.6], corner: 1.6) }
-  channel = cut(channel_plan, depth: 58.0)
+  sketch channel_plan on xy(64.0) { outline = rect(17.3, 13.4, center: [0.0, 0.2], corner: 1.6) }
+  channel = cut(channel_plan, depth: 64.0)
   // 다음 마디 비늘이 미끄러져 들어가는 자리
-  sketch far_room_plan on yz { outline = circle(r: 9.1, center: [0, 38]) + polygon([[0.0, 38.0], [54.378, 63.357], [30.0, 98.0], [-30.0, 98.0], [-30.0, 5.829]]) }
+  sketch far_room_plan on yz { outline = circle(r: 9.1, center: [0, 44]) + polygon([[0.0, 44.0], [54.378, 69.357], [30.0, 104.0], [-30.0, 104.0], [-30.0, 11.829]]) }
   far_room = cut(far_room_plan)
+  // 뿌리를 덮는 둥근 비늘
+  sketch barrel_plan on yz(-8.0) { outline = (circle(r: 10.0, center: [0.0, 0.0]) & polygon([[0.0, 0.0], [10.47, 3.201], [7.49, 7.986], [2.525, 10.654], [-3.11, 10.498], [-7.92, 7.56], [-10.631, 2.618], [-10.525, -3.018]])) - circle(r: 8.6, center: [0.0, 0.0]) }
+  barrel = extrude(barrel_plan, 16.0)
   // 뿌리 축을 잡는 속심
-  sketch hub_plan on yz(-9.2) { outline = circle(r: 7.6) }
-  hub = extrude(hub_plan, 18.4)
-  sketch hub_bore_plan on yz { outline = circle(d: 6) }
+  sketch hub_plan on yz(-8.0) { outline = circle(r: 7) + rect(14, 13, center: [0, 8.5]) }
+  hub = extrude(hub_plan, 16.0)
+  sketch side_l_plan on yz(-8.0) { outline = circle(r: 11.6) }
+  side_l = cut(side_l_plan, depth: 5.0)
+  sketch side_r_plan on yz(13.0) { outline = circle(r: 11.6) }
+  side_r = cut(side_r_plan, depth: 5.0)
+  // 작은 기어가 지나는 자리
+  sketch pinion_room_plan on yz { outline = circle(r: 16.0, center: [0.0, 0.0]) & polygon([[0.0, 0.0], [-14.795, -8.542], [-9.095, -14.462], [-1.291, -17.035], [6.812, -15.667], [13.339, -10.674], [16.779, -3.211], [16.337, 4.995]]) - circle(r: 7.05) }
+  pinion_room = cut(pinion_room_plan)
+  sketch gear_seat_plan on yz(-4.2) { outline = circle(r: 7) }
+  gear_seat = cut(gear_seat_plan, depth: 4.8)
+  sketch hub_bore_plan on yz { outline = circle(d: 5.02) }
   hub_bore = cut(hub_bore_plan)
+  sketch wire_plan on yz(9.0) { outline = circle(d: 5, center: [0, 11.6]) }
+  wire = cut(wire_plan, depth: 18.0)
   // 다음 모터 목을 붙이는 자리
-  sketch seat_plan on yz(-8.8) { outline = rect(11.4, 3, center: [0, 22.95]) }
+  sketch seat_plan on yz(-8.8) { outline = rect(11.4, 3, center: [0, 28.95]) }
   seat = extrude(seat_plan, 17.6)
-  sketch seat_wire_plan on yz(-5.2) { outline = rect(3.4, 8, center: [0, 23.0]) }
+  sketch seat_wire_plan on yz(-5.2) { outline = rect(3.4, 8, center: [0, 29.0]) }
   seat_wire = cut(seat_wire_plan, depth: 3.2)
-  frame gear = place(origin: [13.5, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+  frame gear = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
   frame base = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
-  frame tip = place(origin: [0, 0, 38], z: [1.0, 0.0, 0.0], x: [0, 0, 1])
+  frame tip = place(origin: [0, 0, 44], z: [1.0, 0.0, 0.0], x: [0, 0, 1])
 }

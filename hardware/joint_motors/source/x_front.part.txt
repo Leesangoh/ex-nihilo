@@ -22,8 +22,14 @@ part "XS 앞 하우징" {
   sketch clear_plan on xy(42.3 mm) { clear_room = circle(r: 20.8 mm) }
   clear_room = cut(clear_plan, depth: 1.4 mm)
   // 콘덴서가 들어가는 얕은 자리
-  sketch cap_plan on xy(46.9 mm) { caps = turn(rect(3.6 mm, 3.6 mm, center: [18.3 mm, 0]), 45 deg) + turn(rect(3.6 mm, 3.6 mm, center: [18.3 mm, 0]), 105 deg) + turn(rect(3.6 mm, 3.6 mm, center: [18.3 mm, 0]), 165 deg) + turn(rect(3.6 mm, 3.6 mm, center: [18.3 mm, 0]), 225 deg) + turn(rect(3.6 mm, 3.6 mm, center: [18.3 mm, 0]), 345 deg) }
-  cap_seats = cut(cap_plan, depth: 1.1 mm)
+  // 높은 부품이 들어가는 홈. 부품과 0.5 mm 넘게 떨어진다
+  sketch cap_plan on xy(46.6 mm) { caps = rect(4.2 mm, 2.6 mm, center: [3.469 mm, 16.377 mm], turn: -11.96 deg) + rect(4.2 mm, 2.6 mm, center: [6.759 mm, -15.074 mm], turn: -65.851 deg) + rect(5 mm, 5 mm, center: [17.62 mm, 0 mm], turn: -90 deg) + rect(4.2 mm, 2.6 mm, center: [8.558 mm, -13.614 mm], turn: -57.846 deg) + rect(4.2 mm, 2.6 mm, center: [-12.115 mm, -10.573 mm], turn: 41.112 deg) + rect(4.2 mm, 2.6 mm, center: [-6.508 mm, -14.704 mm], turn: 66.125 deg) + rect(3 mm, 2.25 mm, center: [14.321 mm, 3.573 mm], turn: -75.993 deg) + rect(4.2 mm, 2.6 mm, center: [-1.589 mm, 17.99 mm], turn: -84.952 deg) }
+  cap_seats = cut(cap_plan, depth: 0.8 mm)
+  // 전력 칩 바로 위로 내려온 받침. 0.5 mm 방열 시트를 눌러 열을 이 하우징으로 뺀다
+  sketch heat_plan on xy(45.45 mm) { heat_pads = (rect(4.8 mm, 3.3 mm, center: [-16.708 mm, 3.399 mm], turn: 78.5 deg) + rect(4.8 mm, 3.3 mm, center: [-5.551 mm, 16.121 mm], turn: 19 deg) + rect(4.8 mm, 3.3 mm, center: [11.628 mm, 12.47 mm], turn: -43 deg)) - (rect(4.1 mm, 2.5 mm, center: [3.469 mm, 16.377 mm], turn: -11.96 deg) + rect(4.1 mm, 2.5 mm, center: [6.759 mm, -15.074 mm], turn: -65.851 deg) + rect(4.9 mm, 4.9 mm, center: [17.62 mm, 0 mm], turn: -90 deg) + rect(4.1 mm, 2.5 mm, center: [8.558 mm, -13.614 mm], turn: -57.846 deg) + rect(4.1 mm, 2.5 mm, center: [-12.115 mm, -10.573 mm], turn: 41.112 deg) + rect(4.1 mm, 2.5 mm, center: [-6.508 mm, -14.704 mm], turn: 66.125 deg) + rect(2.9 mm, 2.15 mm, center: [14.321 mm, 3.573 mm], turn: -75.993 deg) + rect(4.1 mm, 2.5 mm, center: [-1.589 mm, 17.99 mm], turn: -84.952 deg)) }
+  heat_pads = extrude(heat_plan, 0.4 mm)
+  sketch sense_plan on xy(45.35 mm) { sense_pad = rect(1.65 mm, 1.14 mm, center: [-7.795 mm, -12.534 mm], turn: 58.121 deg) }
+  sense_pad = extrude(sense_plan, 0.5 mm)
   // 기판을 띄워 잡는 기둥 4개. 그 위에 절연 방열 시트와 기판이 놓인다
   // why: 기판이 움직여 하우징에 닿으면 전원이 바로 합선된다
   sketch stand_plan on xy(44.3 mm) { stands = turn(spin(circle(r: 1.7 mm, center: [17 mm, 0]), count: 2), 30 deg) + turn(spin(circle(r: 1.7 mm, center: [17 mm, 0]), count: 2), 150 deg) }

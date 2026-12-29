@@ -15,6 +15,7 @@ assembly "F 관절 모터 210 Nm" {
   use board = part("f_board.part")
   use heat_sheet = part("f_heat_sheet.part")
   use power_tabs = part("f_power_tabs.part")
+  use signal_tab = part("f_signal_tab.part")
   use cable_exit = part("f_cable_exit.part")
   use cable_cover = part("f_cable_cover.part")
   use rotor = part("f_rotor.part")
@@ -56,6 +57,7 @@ assembly "F 관절 모터 210 Nm" {
   joint board_joint = fixed(front.o, board.o, same_way: true)
   joint heat_sheet_joint = fixed(front.o, heat_sheet.o, same_way: true)
   joint power_tabs_joint = fixed(front.o, power_tabs.o, same_way: true)
+  joint signal_tab_joint = fixed(front.o, signal_tab.o, same_way: true)
   joint cable_exit_joint = fixed(front.o, cable_exit.o, same_way: true)
   joint cable_cover_joint = fixed(front.o, cable_cover.o, same_way: true)
   // 출력이 1바퀴 돌 때 모터는 18.70바퀴 돈다

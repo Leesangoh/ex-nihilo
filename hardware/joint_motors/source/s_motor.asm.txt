@@ -15,6 +15,7 @@ assembly "S 관절 모터 48 Nm" {
   use board = part("s_board.part")
   use heat_sheet = part("s_heat_sheet.part")
   use power_tabs = part("s_power_tabs.part")
+  use signal_tab = part("s_signal_tab.part")
   use cable_exit = part("s_cable_exit.part")
   use cable_cover = part("s_cable_cover.part")
   use rotor = part("s_rotor.part")
@@ -54,6 +55,7 @@ assembly "S 관절 모터 48 Nm" {
   joint board_joint = fixed(front.o, board.o, same_way: true)
   joint heat_sheet_joint = fixed(front.o, heat_sheet.o, same_way: true)
   joint power_tabs_joint = fixed(front.o, power_tabs.o, same_way: true)
+  joint signal_tab_joint = fixed(front.o, signal_tab.o, same_way: true)
   joint cable_exit_joint = fixed(front.o, cable_exit.o, same_way: true)
   joint cable_cover_joint = fixed(front.o, cable_cover.o, same_way: true)
   // 출력이 1바퀴 돌 때 모터는 13.71바퀴 돈다

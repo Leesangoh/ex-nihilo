@@ -3,8 +3,11 @@ part "엄지 뿌리 작은 기어" {
   material "17-4PH stainless" (density: 0.00775 g/mm3)
   color "#A9ADB2"
   made by machine then heat_treat then grind
-  // 모터 출력에 붙는 이 16개 기어, 이 끝을 살린 톱니
-  sketch gear_plan on xy { teeth = gear(16, module: 0.8, shift: 0.3, backlash: 0.04) }
-  gear_body = extrude(gear_plan, 4.4)
+  // 모터 출력에 붙는 이 16개 원뿔 기어
+  sketch gear_a_plan on xy(-12.4) { teeth = gear(16, module: 0.8, cone: 27.3 deg, turn: 167.5 deg, backlash: 0.1, shift: 0.25) }
+  sketch gear_b_plan on xy(-8.49) { teeth = gear(16, module: 0.5477, cone: 27.3 deg, turn: 167.5 deg, backlash: 0.1, shift: 0.25) }
+  gear_body = loft([gear_a_plan, gear_b_plan])
+  sketch hub_plan on xy(-12.95) { hub = circle(r: 5.2) }
+  hub = extrude(hub_plan, 1)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

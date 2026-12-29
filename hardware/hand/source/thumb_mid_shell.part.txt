@@ -6,7 +6,7 @@ part "엄지 가운데 마디 겉면" {
   or made by print(process: "DMLS"), material "AlSi10Mg" (density: 0.00268 g/mm3)
   param half_w: length = 9.7 "반폭"
   // 옆에서 본 매끈한 마디
-  sketch side_plan on yz { outline = path([-8.6, 0], line([-8.5, 34]), arc([10.15, 34], through: [0.825, 43.325]), spline([[9.4, 17.0], [8.95, 0]], smooth: both), arc([-8.6, 0], through: [0.175, -8.775])) }
+  sketch side_plan on yz { outline = path([-8.6, 0], line([-8.5, 34]), arc([10.15, 34], through: [0.825, 43.325]), arc([8.95, 0], through: [9.4, 17.0]), arc([-8.6, 0], through: [0.175, -8.775])) }
   body = extrude(side_plan, 2 * half_w, both: true)
   soft = fillet(edges(body.start) + edges(body.end), 4.5)
   // 속을 비워 뼈대와 전선이 지나는 길

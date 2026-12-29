@@ -19,7 +19,7 @@ part "XS 전선 출구 블록" {
   // 전선을 눕혀 잡는 바깥 받침
   sketch base_plan on xy(41.45 mm) { base = rect(13.4 mm, 6.8 mm, center: [0, -27.18 mm], corner: 1 mm) }
   base = extrude(base_plan, 3.25 mm)
-  sketch slot_plan on xy(45.2 mm) { slots = rect(1.5 mm, 30 mm, center: [2.45 mm, -12.58 mm]) + rect(1.5 mm, 30 mm, center: [-2.45 mm, -12.58 mm]) + rect(1.25 mm, 30 mm, center: [0, -12.58 mm]) }
+  sketch slot_plan on xy(45.2 mm) { slots = rect(1.5 mm, 30 mm, center: [2.45 mm, -12.58 mm]) + rect(1.5 mm, 30 mm, center: [-2.45 mm, -12.58 mm]) + rect(1.7 mm, 30 mm, center: [0, -12.58 mm]) }
   slots = cut(slot_plan, depth: 1 mm)
   sketch wire_plan on xz(30.58 mm) { wires = circle(d: 1.7 mm, center: [-2.45 mm, 44.7 mm]) + circle(d: 1.7 mm, center: [2.45 mm, 44.7 mm]) + circle(d: 1.4 mm, center: [0, 44.7 mm]) }
   wires = cut(wire_plan, depth: 3.9 mm)

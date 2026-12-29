@@ -6,7 +6,7 @@ part "가운데 마디 겉면" {
   or made by print(process: "DMLS"), material "AlSi10Mg" (density: 0.00268 g/mm3)
   param half_w: length = 9.7 "반폭"
   // 옆에서 본 매끈한 마디
-  sketch side_plan on yz { outline = path([-8.2, 0], line([-7.5, 25]), arc([8.5, 25], through: [0.5, 33.0]), spline([[8.9, 12.5], [8.95, 0]], smooth: both), arc([-8.2, 0], through: [0.375, -8.575])) }
+  sketch side_plan on yz { outline = path([-8.2, 0], line([-7.5, 25]), arc([8.5, 25], through: [0.5, 33.0]), arc([8.95, 0], through: [8.9, 12.5]), arc([-8.2, 0], through: [0.375, -8.575])) }
   body = extrude(side_plan, 2 * half_w, both: true)
   soft = fillet(edges(body.start) + edges(body.end), 4)
   // 속을 비워 뼈대와 전선이 지나는 길
@@ -25,10 +25,14 @@ part "가운데 마디 겉면" {
   fork_room = cut(fork_room_plan)
   sketch hook_room_plan on yz(2.9) { outline = rect(12, 13, center: [-6, 10]) }
   hook_room = cut(hook_room_plan, depth: 2.4)
-  sketch link_slot_plan on yz(2.9) { outline = rect(14.4, 35, center: [0, 7.5]) }
+  sketch link_slot_plan on yz(2.9) { outline = rect(15, 35, center: [0, 7.5]) }
   link_slot = cut(link_slot_plan, depth: 4.0)
+  sketch link_dent_plan on yz(1.0) { outline = rect(1.4, 6.6, center: [7.55, 20.2]) }
+  link_dent = cut(link_dent_plan, depth: 1.8)
+  sketch link_mouth_plan on yz(2.9) { outline = rect(10, 14, center: [-5.2, 7]) }
+  link_mouth = cut(link_mouth_plan, depth: 4.0)
   // 흔들대가 도는 자리
-  sketch rocker_room_plan on yz(2.7) { outline = rect(8, 12, center: [4.25, 17.6]) }
+  sketch rocker_room_plan on yz(2.7) { outline = rect(9.7, 14, center: [3.35, 17.6]) }
   rocker_room = cut(rocker_room_plan, depth: 1.9)
   frame base = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
   frame tip = place(origin: [0, 0, 25], z: [1, 0, 0], x: [0, 0, 1])

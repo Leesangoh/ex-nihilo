@@ -6,7 +6,7 @@ part "미는 막대" {
   or made by print(process: "DMLS"), material "17-4PH stainless" (density: 0.00775 g/mm3)
   param reach: length = 25 in 8..90 "두 핀 사이 거리"
   // 양 끝에 구멍이 있는 짧은 막대
-  sketch bar_plan on yz(-0.7) { outline = slot(from: [0, 0], to: [0, reach], width: 2.6) + circle(r: 2.3) + circle(r: 2.3, center: [0, reach]) - circle(d: 2.7) - circle(d: 2.7, center: [0, reach]) }
+  sketch bar_plan on yz(-0.7) { outline = slot(from: [0, 0], to: [0, reach], width: 2.1) + circle(r: 2.3) + circle(r: 2.3, center: [0, reach]) - circle(d: 2.95) - circle(d: 2.95, center: [0, reach]) }
   bar = extrude(bar_plan, 1.4)
   frame a = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
   frame a_up = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

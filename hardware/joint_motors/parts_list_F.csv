@@ -10,21 +10,22 @@ main_bearing,F 크로스 롤러 베어링,1,100Cr6 bearing steel,구매,"크로�
 trim,F 앞 고정 링과 멈춤,1,"42CrMo4 steel, hardened",제작,laser then heat_treat then grind,26.9,26.9
 bumpers,F 멈춤 완충 조각,1,Polyurethane 95A,제작,"""water jet"" then glue",0.05,0.05
 bearing_rear,F 볼 베어링,1,100Cr6 bearing steel,구매,61800 (10 x 19 x 5),5.2,5.2
-out_sensor,F 출력 각도 센서와 연결 필름,1,Polyimide and silicon,구매,"자기식 각도 센서 칩, 연성 기판",0.03,0.03
-board,F 구동 회로 기판,1,FR4 board,구매,"맞춤 제작 고리 기판. 입력 40~58 V, 스위치와 콘덴서 100 V급, 스위치 12개(높이 1.0 mm), 상전류 최대값 139 A(3초). 제어 신호가 끊기거나 한계를 넘으면 권선 세 상을 서로 이어 천천히 내려오게 하는 것이 목표. 상마다 I2t 전류 제한. 모터 각도, 출력 각도, 권선 온도, 하우징 온도 입력, CAN-FD. 부품이 실제로 다 들어가는지는 배치해 보지 않음",11.2,11.2
-heat_sheet,F 절연 방열 시트,1,Ceramic filled silicone,제작,"""die cutting""",4.4,4.4
-power_tabs,F 전원 단자와 신호 단자,1,"C110 copper, tinned",제작,stamp,0.69,0.69
+out_sensor,F 출력 각도 센서와 연결 필름,1,Polyimide and silicon,구매,"MA600A 각도 센서 3 x 3 x 0.9, 여섯 줄 연성 기판",0.03,0.03
+board,F 구동 회로 기판,1,FR4 board,구매,"drive_F (hardware/electronics). 여덟 층, EPC23102 12개, STM32G431, 입력 40~58 V, 부품 100 V급",11.2,11.2
+heat_sheet,F 절연 방열 시트,1,Ceramic filled silicone,제작,"""die cutting"" 칩마다 한 장",4.4,4.4
+power_tabs,F 전원 단자,1,"C110 copper, tinned",제작,stamp,0.69,0.69
+signal_tab,F 신호 필름,1,Polyimide and FR4,구매,네 줄 연성 기판 0.3 mm에 0.5 mm 보강판,,
 cable_exit,F 전선 출구 블록,1,"PA66-GF30, V-0",제작,injection_mold,1.4,1.4
 cable_cover,F 전선 고정 덮개,1,"PA66-GF30, V-0",제작,injection_mold,0.65,0.65
 rotor,F 회전자 축과 1단 태양 기어 21T,1,18CrNiMo7-6 case-hardened,제작,machine then heat_treat then grind,31.3,31.3
 bell,F 회전자 원판,1,7075-T6,제작,machine,39.3,39.3
 iron,F 자석 뒤쪽 철 링,1,1018 steel,제작,turn then grind,142.3,142.3
 magnets,F 자석 42개,1,NdFeB N42SH,구매,"NdFeB N42SH 22.9 x 6.6 x 2.8 mm, 곡면",132.6,132.6
-motor_scale,F 모터 각도 자석 고리,1,NdFeB N42SH,구매,"다극 자석 고리 108.4 x 104.8 x 1, 두 줄 눈금",4.5,4.5
+motor_scale,F 모터 각도 자석 고리,1,NdFeB N42SH,구매,"다극 자석 고리 108.4 x 104.8 x 1, 한 줄에 극쌍 21개 (모터 극쌍과 같은 수)",4.5,4.5
 carrier1,F 1단 캐리어와 2단 태양 기어 33T,1,18CrNiMo7-6 case-hardened,제작,machine then heat_treat then grind,87.6,87.6
 carrier2,F 출력 캐리어,1,7075-T6,제작,machine,125.9,125.9
 clamp,F 출력 고정판과 멈춤 돌기,1,"42CrMo4 steel, hardened",제작,laser then heat_treat then grind,42.2,42.2
-out_scale,F 출력 각도 자석 고리,1,NdFeB N42SH,구매,"다극 자석 고리 65 x 60.64 x 1.5, 두 줄 눈금",4.5,4.5
+out_scale,F 출력 각도 자석 고리,1,NdFeB N42SH,구매,"자석 고리 65 x 60.64 x 1.5, 지름 방향으로 한 번 착자",4.5,4.5
 bearing_nose1,F 볼 베어링,1,100Cr6 bearing steel,구매,688 (8 x 16 x 5),3.8,3.8
 bearing_nose2,F 볼 베어링,1,100Cr6 bearing steel,구매,61800 (10 x 19 x 5),5.1,5.1
 planet1,F 1단 유성 기어 33T,4,18CrNiMo7-6 case-hardened,제작,machine then heat_treat then grind,22.2,88.8

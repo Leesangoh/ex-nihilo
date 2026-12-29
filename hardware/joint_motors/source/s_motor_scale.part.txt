@@ -3,7 +3,7 @@ part "S 모터 각도 자석 고리" {
   material "NdFeB N42SH" (density: 0.0075 g/mm3)
   color "#5a5f66"
   bought
-  designation "다극 자석 고리 57.8 x 55.2 x 1, 두 줄 눈금"
+  designation "다극 자석 고리 57.8 x 55.2 x 1, 한 줄에 극쌍 14개 (모터 극쌍과 같은 수)"
   // 회전자 앞 끝에 붙어 기판의 칩이 바로 읽는다
   sketch plan on xy(44.2) { outline = circle(r: 28.9) - circle(r: 27.6) }
   scale = extrude(plan, 1)

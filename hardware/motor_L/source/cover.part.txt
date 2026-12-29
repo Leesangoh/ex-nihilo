@@ -16,7 +16,7 @@ part "뒤 커버" {
   room = cut(room_plan, depth: 10 mm)
   // 전력 스위치가 닿는 열전달 단
   sketch pad_plan on room.floor { pad = circle(r: 46 mm) - circle(r: 38 mm) }
-  pad = extrude(pad_plan, 2.5 mm)
+  pad = extrude(pad_plan, 2.85 mm)
   // 기판을 받치는 기둥 네 개와 나사 구멍
   sketch post_plan on room.floor { posts = spin(circle(r: 3.1 mm, center: [22.6274 mm, 22.6274 mm]), count: 4) }
   posts = extrude(post_plan, 4 mm)

@@ -6,9 +6,9 @@ part "굽힘 크랭크" {
   or made by print(process: "DMLS"), material "17-4PH stainless" (density: 0.00775 g/mm3)
   // 모터 출력에 붙는 팔
   sketch arm_plan on yz(-0.7) { outline = circle(r: 5.4) + slot(from: [0, 0], to: [9.2, 0], width: 4.4) }
-  arm = extrude(arm_plan, 1.4)
-  sketch pin_plan on yz(0.7) { outline = circle(d: 2.6, center: [9.2, 0]) }
-  pin = extrude(pin_plan, 1.5)
+  arm = extrude(arm_plan, 1.0)
+  sketch pin_plan on yz(0.3) { outline = circle(d: 2.6, center: [9.2, 0]) }
+  pin = extrude(pin_plan, 1.9)
   frame base = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
   frame eye = place(origin: [1.5, 9.2, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

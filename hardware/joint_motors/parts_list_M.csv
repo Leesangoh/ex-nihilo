@@ -10,21 +10,22 @@ main_bearing,M 크로스 롤러 베어링,1,100Cr6 bearing steel,구매,"크로�
 trim,M 앞 고정 링과 멈춤,1,"42CrMo4 steel, hardened",제작,laser then heat_treat then grind,28.7,28.7
 bumpers,M 멈춤 완충 조각,1,Polyurethane 95A,제작,"""water jet"" then glue",0.06,0.06
 bearing_rear,M 볼 베어링,1,100Cr6 bearing steel,구매,688 (8 x 16 x 5),3.9,3.9
-out_sensor,M 출력 각도 센서와 연결 필름,1,Polyimide and silicon,구매,"자기식 각도 센서 칩, 연성 기판",0.02,0.02
-board,M 구동 회로 기판,1,FR4 board,구매,"맞춤 제작 고리 기판. 입력 40~58 V, 스위치와 콘덴서 100 V급, 스위치 12개(높이 1.0 mm), 상전류 최대값 108 A(3초). 제어 신호가 끊기거나 한계를 넘으면 권선 세 상을 서로 이어 천천히 내려오게 하는 것이 목표. 상마다 I2t 전류 제한. 모터 각도, 출력 각도, 권선 온도, 하우징 온도 입력, CAN-FD. 부품이 실제로 다 들어가는지는 배치해 보지 않음",4.7,4.7
-heat_sheet,M 절연 방열 시트,1,Ceramic filled silicone,제작,"""die cutting""",1.7,1.7
-power_tabs,M 전원 단자와 신호 단자,1,"C110 copper, tinned",제작,stamp,0.61,0.61
+out_sensor,M 출력 각도 센서와 연결 필름,1,Polyimide and silicon,구매,"MA600A 각도 센서 3 x 3 x 0.9, 여섯 줄 연성 기판",0.02,0.02
+board,M 구동 회로 기판,1,FR4 board,구매,"drive_M (hardware/electronics). 여덟 층, EPC23102 12개, STM32G431, 입력 40~58 V, 부품 100 V급",4.7,4.7
+heat_sheet,M 절연 방열 시트,1,Ceramic filled silicone,제작,"""die cutting"" 칩마다 한 장",1.7,1.7
+power_tabs,M 전원 단자,1,"C110 copper, tinned",제작,stamp,0.61,0.61
+signal_tab,M 신호 필름,1,Polyimide and FR4,구매,네 줄 연성 기판 0.3 mm에 0.5 mm 보강판,,
 cable_exit,M 전선 출구 블록,1,"PA66-GF30, V-0",제작,injection_mold,1.3,1.3
 cable_cover,M 전선 고정 덮개,1,"PA66-GF30, V-0",제작,injection_mold,0.63,0.63
 rotor,M 회전자 축과 1단 태양 기어 17T,1,18CrNiMo7-6 case-hardened,제작,machine then heat_treat then grind,14.2,14.2
 bell,M 회전자 원판,1,7075-T6,제작,machine,18.9,18.9
 iron,M 자석 뒤쪽 철 링,1,1018 steel,제작,turn then grind,112.1,112.1
 magnets,M 자석 28개,1,NdFeB N42SH,구매,"NdFeB N42SH 34.5 x 6.7 x 2 mm, 곡면",96.9,96.9
-motor_scale,M 모터 각도 자석 고리,1,NdFeB N42SH,구매,"다극 자석 고리 74.2 x 71.2 x 1, 두 줄 눈금",2.6,2.6
+motor_scale,M 모터 각도 자석 고리,1,NdFeB N42SH,구매,"다극 자석 고리 74.2 x 71.2 x 1, 한 줄에 극쌍 14개 (모터 극쌍과 같은 수)",2.6,2.6
 carrier1,M 1단 캐리어와 2단 태양 기어 25T,1,18CrNiMo7-6 case-hardened,제작,machine then heat_treat then grind,41.8,41.8
 carrier2,M 출력 캐리어,1,18Ni300 maraging steel,제작,machine then heat_treat,190.3,190.3
 clamp,M 출력 고정판과 멈춤 돌기,1,"42CrMo4 steel, hardened",제작,laser then heat_treat then grind,27.7,27.7
-out_scale,M 출력 각도 자석 고리,1,NdFeB N42SH,구매,"다극 자석 고리 44.2 x 40.84 x 1.4, 두 줄 눈금",2.2,2.2
+out_scale,M 출력 각도 자석 고리,1,NdFeB N42SH,구매,"자석 고리 44.2 x 40.84 x 1.4, 지름 방향으로 한 번 착자",2.2,2.2
 bearing_nose1,M 볼 베어링,1,100Cr6 bearing steel,구매,693 (3 x 8 x 3),0.66,0.66
 bearing_nose2,M 볼 베어링,1,100Cr6 bearing steel,구매,MR95 (5 x 9 x 3),0.67,0.67
 planet1,M 1단 유성 기어 33T,4,18CrNiMo7-6 case-hardened,제작,machine then heat_treat then grind,10.8,43.2

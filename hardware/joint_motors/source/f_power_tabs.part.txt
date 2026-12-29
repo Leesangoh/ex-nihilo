@@ -1,5 +1,5 @@
 partdown 2
-part "F 전원 단자와 신호 단자" {
+part "F 전원 단자" {
   material "C110 copper, tinned" (density: 0.00894 g/mm3)
   color "#c0642c"
   made by stamp
@@ -8,7 +8,6 @@ part "F 전원 단자와 신호 단자" {
   // why: 굵은 선이 안으로 들어오면 도는 자석 링에 피복이 벗겨진다
   sketch plan on xy(39.9) {
     power = rect(3, 12.55, center: [4.1, -57.675], corner: 0.4) + rect(3, 12.55, center: [-4.1, -57.675], corner: 0.4)
-    signal = rect(1.68, 12.55, center: [0, -57.675], corner: 0.3)
   }
   tabs = extrude(plan, 0.8)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])

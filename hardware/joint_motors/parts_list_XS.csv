@@ -10,21 +10,22 @@ main_bearing,XS 크로스 롤러 베어링,1,100Cr6 bearing steel,구매,크로�
 trim,XS 앞 고정 링과 멈춤,1,"42CrMo4 steel, hardened",제작,laser then heat_treat then grind,12.1,12.1
 bumpers,XS 멈춤 완충 조각,1,Polyurethane 95A,제작,"""water jet"" then glue",0.02,0.02
 bearing_rear,XS 볼 베어링,1,100Cr6 bearing steel,구매,MR84 (4 x 8 x 3),0.59,0.59
-out_sensor,XS 출력 각도 센서와 연결 필름,1,Polyimide and silicon,구매,"자기식 각도 센서 칩, 연성 기판",0.01,0.01
-board,XS 구동 회로 기판,1,FR4 board,구매,"맞춤 제작 고리 기판. 입력 40~58 V, 스위치와 콘덴서 100 V급, 스위치 6개(높이 1.0 mm), 상전류 최대값 7 A(3초). 제어 신호가 끊기거나 한계를 넘으면 권선 세 상을 서로 이어 천천히 내려오게 하는 것이 목표. 상마다 I2t 전류 제한. 모터 각도, 출력 각도, 권선 온도, 하우징 온도 입력, CAN-FD. 부품이 실제로 다 들어가는지는 배치해 보지 않음",1.8,1.8
-heat_sheet,XS 절연 방열 시트,1,Ceramic filled silicone,제작,"""die cutting""",0.64,0.64
-power_tabs,XS 전원 단자와 신호 단자,1,"C110 copper, tinned",제작,stamp,0.27,0.27
+out_sensor,XS 출력 각도 센서와 연결 필름,1,Polyimide and silicon,구매,"MA600A 각도 센서 3 x 3 x 0.9, 여섯 줄 연성 기판",0.01,0.01
+board,XS 구동 회로 기판,1,FR4 board,구매,"drive_XS (hardware/electronics). 여덟 층, EPC23102 3개, STM32G431, 입력 40~58 V, 부품 100 V급",1.8,1.8
+heat_sheet,XS 절연 방열 시트,1,Ceramic filled silicone,제작,"""die cutting"" 칩마다 한 장",0.64,0.64
+power_tabs,XS 전원 단자,1,"C110 copper, tinned",제작,stamp,0.27,0.27
+signal_tab,XS 신호 필름,1,Polyimide and FR4,구매,네 줄 연성 기판 0.3 mm에 0.5 mm 보강판,,
 cable_exit,XS 전선 출구 블록,1,"PA66-GF30, V-0",제작,injection_mold,0.58,0.58
 cable_cover,XS 전선 고정 덮개,1,"PA66-GF30, V-0",제작,injection_mold,0.23,0.23
 rotor,XS 회전자 축과 1단 태양 기어 15T,1,18CrNiMo7-6 case-hardened,제작,machine then heat_treat then grind,2.4,2.4
 bell,XS 회전자 원판,1,7075-T6,제작,machine,6.2,6.2
 iron,XS 자석 뒤쪽 철 링,1,1018 steel,제작,turn then grind,57.9,57.9
 magnets,XS 자석 14개,1,NdFeB N42SH,구매,"NdFeB N42SH 28.9 x 6.8 x 1.8 mm, 곡면",37.1,37.1
-motor_scale,XS 모터 각도 자석 고리,1,NdFeB N42SH,구매,"다극 자석 고리 40.2 x 36.8 x 1, 두 줄 눈금",1.5,1.5
+motor_scale,XS 모터 각도 자석 고리,1,NdFeB N42SH,구매,"다극 자석 고리 40.2 x 36.8 x 1, 한 줄에 극쌍 7개 (모터 극쌍과 같은 수)",1.5,1.5
 carrier1,XS 1단 캐리어와 2단 태양 기어 21T,1,18CrNiMo7-6 case-hardened,제작,"""wire EDM"" then heat_treat then grind",5.9,5.9
 carrier2,XS 출력 캐리어,1,18Ni300 maraging steel,제작,machine then heat_treat,27.6,27.6
 clamp,XS 출력 고정판과 멈춤 돌기,1,"42CrMo4 steel, hardened",제작,laser then heat_treat then grind,4.8,4.8
-out_scale,XS 출력 각도 자석 고리,1,NdFeB N42SH,구매,"다극 자석 고리 15.8 x 13.44 x 1.4, 두 줄 눈금",0.53,0.53
+out_scale,XS 출력 각도 자석 고리,1,NdFeB N42SH,구매,"자석 고리 15.8 x 13.44 x 1.4, 지름 방향으로 한 번 착자",0.53,0.53
 planet1,XS 1단 유성 기어 21T,4,18CrNiMo7-6 case-hardened,제작,"""wire EDM"" then heat_treat then grind",0.76,3.04
 planet2,XS 2단 유성 기어 18T,3,18CrNiMo7-6 case-hardened,제작,"""wire EDM"" then heat_treat then grind",1.6,4.8
 pin2,XS 유성 핀,3,100Cr6 bearing steel,구매,"ISO 8734 2.5 x 27.4, DLC 코팅",1.1,3.3

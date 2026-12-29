@@ -13,13 +13,13 @@ part "S 전선 출구 블록" {
   // 안쪽 턱: 선을 당겨도 블록이 빠지지 않게 벽에 걸린다. 회전자보다 1 mm 넘게 앞에 있다
   sketch lip_plan on xy(46.3 mm) {
     bosses = turn(spin(circle(r: 2.7 mm, center: [29.6 mm, 0]), count: 6), 15 deg)
-    lip_bar = (rect(13.4 mm, 6 mm, center: [0, -28.6 mm]) & (circle(r: 29.52 mm) - circle(r: 28.35 mm))) - bosses
+    lip_bar = (rect(12.2 mm, 6 mm, center: [0, -28.6 mm]) & (circle(r: 29.52 mm) - circle(r: 28.35 mm))) - bosses
   }
   lip_bar = extrude(lip_plan, 3.1 mm)
   // 전선을 눕혀 잡는 바깥 받침
   sketch base_plan on xy(44.8 mm) { base = rect(16.3 mm, 7.8 mm, center: [0, -36.48 mm], corner: 1 mm) }
   base = extrude(base_plan, 3.6 mm)
-  sketch slot_plan on xy(48.9 mm) { slots = rect(2.2 mm, 30 mm, center: [3.25 mm, -21.38 mm]) + rect(2.2 mm, 30 mm, center: [-3.25 mm, -21.38 mm]) + rect(1.46 mm, 30 mm, center: [0, -21.38 mm]) }
+  sketch slot_plan on xy(48.9 mm) { slots = rect(2.2 mm, 30 mm, center: [3.25 mm, -21.38 mm]) + rect(2.2 mm, 30 mm, center: [-3.25 mm, -21.38 mm]) + rect(1.7 mm, 30 mm, center: [0, -21.38 mm]) }
   slots = cut(slot_plan, depth: 1 mm)
   sketch wire_plan on xz(40.38 mm) { wires = circle(d: 2.4 mm, center: [-3.25 mm, 48.4 mm]) + circle(d: 2.4 mm, center: [3.25 mm, 48.4 mm]) + circle(d: 1.7 mm, center: [0, 48.4 mm]) }
   wires = cut(wire_plan, depth: 4.9 mm)

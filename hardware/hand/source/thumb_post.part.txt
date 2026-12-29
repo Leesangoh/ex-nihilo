@@ -1,9 +1,9 @@
 partdown 2
 part "엄지 회전 받침" {
-  material "7075-T6"
+  material "Ti-6Al-4V" (density: 0.00443 g/mm3)
   color "#45474A"
   made by machine then coat
-  or made by print(process: "DMLS"), material "AlSi10Mg" (density: 0.00268 g/mm3)
+  or made by print(process: "DMLS"), material "Ti-6Al-4V" (density: 0.00443 g/mm3)
   // 세로로 서서 엄지를 좌우로 돌리는 축
   sketch post_plan on xy(-22.3) { outline = circle(d: 9) }
   post = extrude(post_plan, 5)
@@ -11,18 +11,24 @@ part "엄지 회전 받침" {
   sketch head_plan on xy(-23.7) { outline = circle(d: 20) }
   head = extrude(head_plan, 1.4)
   soft_head = chamfer(edges(head.start, head.sides), 0.8)
-  sketch washer_plan on xy(-19.68) { outline = circle(d: 12.4) }
-  washer = extrude(washer_plan, 2.1)
-  sketch crank_plan on xy(-17.7) { outline = slot(from: [0, 0], to: [-5.24, -8.517], width: 4.4) }
-  crank = extrude(crank_plan, 1.4)
-  sketch eye_plan on xy(-19.6) { eye = circle(d: 2.6, center: [-5.24, -8.517]) }
+  // 모터를 받치는 바닥과 막대가 걸리는 핀
+  sketch plate_plan on xy(-17.8) { outline = circle(r: 11.5) + rect(5.2, 8.4, center: [12, 0], corner: 1.5) + rect(8, 11.6, center: [8, 0]) }
+  plate = extrude(plate_plan, 2.25)
+  sketch eye_plan on xy(-19.6) { eye = circle(d: 2.6, center: [-5.82, -8.13]) }
   eye = extrude(eye_plan, 2.4)
-  // 모터 목이 앉는 자리
-  sketch seat_plan on xy(-17.7) { outline = rect(12, 25, corner: 2) }
-  seat = extrude(seat_plan, 1.65)
+  // 모터를 감싸는 얇은 통
+  sketch tube_plan on xy(-16.8) { outline = circle(r: 11.75) - circle(r: 10.15) - rect(20, 13.4, center: [13, 0]) }
+  tube = extrude(tube_plan, 30.2)
+  sketch ear_l_plan on xz(11.3) { outline = circle(r: 5.4, center: [0, 26.0]) + polygon([[-6.2, 12.4], [6.2, 12.4], [5.2, 26.0], [-5.2, 26.0]]) }
+  ear_l = extrude(ear_l_plan, 2.55, down: true)
+  sketch ear_r_plan on xz(-8.75) { outline = circle(r: 5.4, center: [0, 26.0]) + polygon([[-6.2, 12.4], [6.2, 12.4], [5.2, 26.0], [-5.2, 26.0]]) }
+  ear_r = extrude(ear_r_plan, 2.55, down: true)
+  foot = fillet(edges(plate.end, tube), 0.9)
+  sketch pin_way_plan on xz { outline = circle(d: 5, center: [0, 26.0]) }
+  pin_way = cut(pin_way_plan)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
-  frame motor = place(origin: [0, 0.63, 0], z: [0, 1, 0], x: [0, 0, 1])
-  frame pinion = place(origin: [0, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
-  frame tip = place(origin: [13.294, 0.0, 13.294], z: [0, -1, 0], x: [1, 0, 0])
-  frame pin = place(origin: [-5.24, -8.517, -18.9], z: [0, 0, 1], x: [1, 0, 0])
+  frame motor = place(origin: [0, 0, -1.67], z: [0, 0, 1], x: [-1, 0, 0])
+  frame pinion = place(origin: [0, 0, 26.0], z: [0, 0, 1], x: [1, 0, 0])
+  frame tip = place(origin: [0, 0, 26.0], z: [0, -1, 0], x: [1, 0, 0])
+  frame pin = place(origin: [-5.82, -8.13, -18.9], z: [0, 0, 1], x: [1, 0, 0])
 }

@@ -1,0 +1,11 @@
+partdown 2
+part "M 신호 필름" {
+  material "Polyimide and FR4" (density: 0.0018 g/mm3)
+  color "#a06a2c"
+  bought
+  designation "네 줄 연성 기판 0.3 mm에 0.5 mm 보강판. CAN 두 줄, 접지, 비상 정지"
+  // 통신과 비상 정지 신호가 하우징 밖으로 나가는 길. 바깥 끝에 0.05 mm2 선 네 가닥을 납땜한다
+  sketch plan on xy(50.7) { film = rect(1.5, 11.35, center: [0, -39.675]) }
+  film = extrude(plan, 0.8)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}
