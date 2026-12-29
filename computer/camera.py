@@ -68,7 +68,7 @@ class Camera(Eyes):
     """grab(): two grey pictures taken now. On the robot that is OpenCV, in the simulation a rendered picture"""
     def __init__(self, grab, thing, every=10, threaded=False):
         """threaded: pictures are taken and read by a second thread, because on the robot nothing may hold up the targets for more than 60 ms. The simulation waits for each picture and uses it 60 ms late"""
-        self.grab, self.thing, self.every = grab, thing, every; self.n = 0; self.last = None; self.seen = 0; self.asked = 0; self.wait = None; self.b = None; self.epoch = 0; self.memo = []; self.work = self.done = None; self.poses = {}; self.late = 0; self.go = threading.Event() if threaded else None
+        self.grab, self.thing, self.every = grab, thing, every; self.n = 0; self.last = None; self.seen = 0; self.asked = 0; self.wait = None; self.b = None; self.epoch = 0; self.memo = []; self.grip = 0; self.counted = -1; self.inhand = False; self.work = self.done = None; self.poses = {}; self.late = 0; self.go = threading.Event() if threaded else None
         if threaded: threading.Thread(target=self.run, daemon=True).start()
 
     def run(self):
@@ -101,7 +101,17 @@ class Camera(Eyes):
 
     def frames(self, brain): d, B = brain.B.d, brain.B; return (d.xpos[B.top].copy(), d.xmat[B.top].reshape(3, 3).copy()), (d.xpos[B.wrist].copy(), d.xmat[B.wrist].reshape(3, 3).copy())
 
-    def held(self, brain): return self.last is not None and np.abs(brain.bot.shand_i[16:]).max() > .25
+    def held(self, brain):
+        """the thumb presses for six hundredths of a second: from here on the dish moves with the hand. At that moment, and when it lets go, the place is handed over from one frame to the other"""
+        if self.last is None: return False
+        if self.n != self.counted:
+            self.counted = self.n; press = np.abs(brain.bot.shand_i[17:20]).max() > .25; self.grip = min(self.grip + 1, 6) if press else max(self.grip - 1, 0); now = self.grip >= 3 if not self.inhand else self.grip > 0
+            if now != self.inhand:
+                self.inhand = now; Wr = self.frames(brain)[1]
+                if now: p, a = self.last["world"]; self.last["hand"] = (Wr[1].T @ (p - Wr[0]), Wr[1].T @ a)
+                else: p, a = self.last["hand"]; self.last["world"] = (Wr[0] + Wr[1] @ p, Wr[1] @ a)
+        return self.inhand
+
     def tick(self, brain):
         """once per step of 20 ms. A picture is used together with the pose the robot had when it was taken"""
         got = self.fetch(brain)
