@@ -161,7 +161,7 @@ Ref,Val,Package,PosX,PosY,Rot,Side
 "D11","green","LED_0402_1005Metric",100.500000,-80.300000,0.000000,top
 "D12","green","LED_0402_1005Metric",110.500000,-99.500000,90.000000,top
 "D13","green","LED_0402_1005Metric",91.300000,-107.900000,0.000000,top
-"J2","BUS","JST_GH_SM06B-GHS-TB_1x06-1MP_P1.25mm_Horizontal",119.600000,-126.100000,0.000000,top
+"J2","BUS wires","JST_GH_SM06B-GHS-TB_1x06-1MP_P1.25mm_Horizontal",119.600000,-126.100000,0.000000,top
 "J400","index_swing sensors","Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal",67.950000,-83.800000,-90.000000,top
 "J401","index_bend sensors","Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal",67.950000,-94.600000,-90.000000,top
 "J402","index_curl sensors","Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal",67.950000,-105.400000,-90.000000,top
@@ -178,7 +178,7 @@ Ref,Val,Package,PosX,PosY,Rot,Side
 "J431","thumb_turn sensors","Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal",85.700000,-126.050000,0.000000,top
 "J432","thumb_lift sensors","Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal",96.000000,-126.050000,0.000000,top
 "J433","thumb_bend sensors","Hirose_FH12-10S-0.5SH_1x10-1MP_P0.50mm_Horizontal",106.300000,-126.050000,0.000000,top
-"L1","6.8u 3A","L_Changjiang_FNR4030S",108.900000,-111.900000,180.000000,top
+"L1","6.8u 2A","L_Changjiang_FNR4030S",108.900000,-111.900000,180.000000,top
 "R7","18k","R_0402_1005Metric",112.100000,-108.700000,0.000000,top
 "R8","10k","R_0402_1005Metric",94.500000,-79.900000,-90.000000,top
 "U1","TPS54302","SOT-23-6",113.000000,-112.000000,0.000000,top

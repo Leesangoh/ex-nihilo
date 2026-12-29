@@ -39,15 +39,14 @@ quantity,value,maker part or requirement,footprint,note,references
 1,4.7,,R_0402_1005Metric,,R46
 1,1,,R_0402_1005Metric,,R47
 1,STPS10H100,,D_SMC,,D6
-5,40A 60V,Littelfuse 0456 series,FUSE456,,FB1 FB2 FB3 FB4 FB5
+7,40A 60V,Littelfuse 0456 series,FUSE456,,FB1 FB2 FB3 FB4 FB5 FB6 FB7
 1,KNEE_L,,AMASS_XT60-M_1x02_P7.20mm_Vertical,,J8
 1,LEG_L,,AMASS_XT60-M_1x02_P7.20mm_Vertical,,J9
 1,KNEE_R,,AMASS_XT60-M_1x02_P7.20mm_Vertical,,J10
 1,LEG_R,,AMASS_XT60-M_1x02_P7.20mm_Vertical,,J11
 1,WAIST,,AMASS_XT60-M_1x02_P7.20mm_Vertical,,J12
-2,30A 60V,Littelfuse 0456 series,FUSE456,,FB6 FB7
 1,ARM_L,,AMASS_XT60-M_1x02_P7.20mm_Vertical,,J13
 1,ARM_R,,AMASS_XT60-M_1x02_P7.20mm_Vertical,,J14
-1,5A 60V,Littelfuse 0456 series,FUSE456,,FB8
+1,5A 125V,"Schurter UMT 250, 5 A",FUSE456,,FB8
 1,NECK,,AMASS_XT30U-M_1x02_P5.0mm_Vertical,,J15
 1,LINK,,PinHeader_2x10_P2.00mm_Vertical_SMD,,J90

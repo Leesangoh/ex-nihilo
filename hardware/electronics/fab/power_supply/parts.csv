@@ -36,7 +36,7 @@ quantity,value,maker part or requirement,footprint,note,references
 2,22u 10V,,C_1206_3216Metric,,C41 C42
 1,TLV75533,TLV75533,SOT-23-5,,U11
 1,4.7u,,C_0603_1608Metric,,C44
-2,10A 86V,Littelfuse 0456 or 0881,FUSE456,,F24 F18
+2,10A 125V,"Schurter UMT 250, 10 A",FUSE456,,F24 F18
 2,LM5146,LM5146,Texas_RGY_R-PVQFN-N20_EP2.05x3.05mm,,U12 U13
 2,3.6k,,R_0402_1005Metric,,R76 R85
 2,33.2k 1%,,R_0402_1005Metric,,R77 R86

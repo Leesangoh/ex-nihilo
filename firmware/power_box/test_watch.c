@@ -20,6 +20,7 @@ int main(void) {
     UP(); in.computer_alive=false; run(&w,&in,&o,&b,.01f); check("computer silent: sit down", w.s==W_STOPPING, w.s); run(&w,&in,&o,&b,3); check("  then locked", w.s==W_FAULT, w.faults);
     UP(); in.t_cell=62; run(&w,&in,&o,&b,.01f); check("cell at 62 C: sit down and fans off", w.s==W_STOPPING && !o.fan, w.faults); run(&w,&in,&o,&b,3); check("  then the battery is cut off", !o.main_on, 0);
     UP(); in.brake_on=true; run(&w,&in,&o,&b,5); check("brake resistor stuck on: battery cut off", !o.main_on, w.faults);
+    UP(); for (float x = 0; x < 20 && o.main_on; x += .05f) { in.t_brake += 12.5f*.05f; run(&w,&in,&o,&b,.05f); } check("switch of the brake resistor fused shut (900 W): battery cut off before 200 C", !o.main_on && in.t_brake < 200, in.t_brake);
     UP(); in.v_bat=39; run(&w,&in,&o,&b,.1f); check("low battery: power limit falls", o.power_limit>.4f && o.power_limit<.6f, o.power_limit); UP(); in.fan_ok=false; run(&w,&in,&o,&b,.1f); check("fan stands still: half power", o.power_limit==.5f, o.power_limit);
     UP(); in.key=false; run(&w,&in,&o,&b,.01f); check("key off while running: sits down first", w.s==W_STOPPING, w.s); run(&w,&in,&o,&b,3); check("  then everything is off", w.s==W_OFF && !o.main_on && !in.sto_a, w.s);
     printf(bad ? "%d checks FAILED\n" : "all checks passed\n", bad); return bad;

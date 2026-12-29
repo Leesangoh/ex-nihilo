@@ -42,7 +42,11 @@ part "손 구동 기판" {{
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }
 ''')
-t=open(f'{P}/{pre}palm_shell.part.txt').read(); a=t.index('  let skin_z ='); b=t.index('  skin_body = sew'); skin=t[a:b]
+t=open(f'{P}/{pre}palm_shell.part.txt').read().replace('''  material "PA12"
+  color''','''  material "PA66-GF30, V-0" (density: 0.00137 g/mm3)
+  color''',1).replace('''  or made by print(process: "SLS"), material "PA12"
+''','''  or made by print(process: "SLS"), material "PA12", warning "보통 PA12는 불이 붙으면 계속 탑니다. V-0 등급 난연 분말만 쓰세요"
+''',1); a=t.index('  let skin_z ='); b=t.index('  skin_body = sew'); skin=t[a:b]
 add=f'''  // 구동 기판이 앉는 기둥 네 개. 가운데에 M2 황동 너트를 열로 심는다
   sketch board_post_plan on xz({f(-YB)}) {{ outline = {c4(2.4)} }}
   board_posts = extrude(board_post_plan, 3.7)
@@ -54,13 +58,13 @@ add=f'''  // 구동 기판이 앉는 기둥 네 개. 가운데에 M2 황동 너�
 '''
 if 'board_posts' not in t:
     i=t.index('  frame base'); t=t[:i]+add+t[i:]; open(f'{P}/{pre}palm_shell.part.txt','w').write(t)
-TOP=23.4; IN=22.1
+TOP=23.7; IN=22.1
 open(f'{P}/{pre}back_cover.part.txt','w').write(f'''partdown 2
 part "손등 덮개" {{
-  material "PA12"
+  material "PA66-GF30, V-0" (density: 0.00137 g/mm3)
   color "#2B2E33"
   made by injection_mold then coat
-  or made by print(process: "SLS"), material "PA12"
+  or made by print(process: "SLS"), material "PA12", warning "보통 PA12는 불이 붙으면 계속 탑니다. V-0 등급 난연 분말만 쓰세요"
   // 구동 기판을 덮는 판. 손등 곡면에 맞닿고 바깥은 납작하다
   sketch cover_plan on xz(-6) {{ outline = rect(79.6, 67.6, center: [0, {Z0}], corner: 9) }}
   cover = extrude(cover_plan, {f(TOP-6)}, down: true)

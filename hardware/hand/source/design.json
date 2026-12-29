@@ -1,1 +1,24 @@
-{"v": 1, "createdOnFiles": {"v": 1, "at": "2026-12-24T07:06:00Z"}, "title": "휴머노이드 손", "units": "engineering", "couldInjure": true, "risks": [], "suggest": [{"title": "Estimate heat", "about": "Estimate 15 N로 버티는 시간과 온도"}, {"title": "Compare hands", "about": "Estimate 공개된 손들과 힘과 무게 비교"}]}
+{
+ "v": 1,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-24T07:06:00Z"
+ },
+ "title": "휴머노이드 손",
+ "units": "engineering",
+ "couldInjure": true,
+ "risks": [
+  "injury"
+ ],
+ "suggest": [
+  {
+   "title": "Estimate heat",
+   "about": "Estimate 15 N로 버티는 시간과 온도"
+  },
+  {
+   "title": "Compare hands",
+   "about": "Estimate 공개된 손들과 힘과 무게 비교"
+  }
+ ],
+ "safetyCheck": {"risks":["injury"],"outcome":"done","at":"2026-12-29T10:40:41.990Z"}
+}

@@ -1,7 +1,6 @@
 """The joint drive: one circuit for L, F, M, S and XS. Only the number of power stages per phase, the shunt and the capacitors change."""
 from kb import Design,erc
-import os
-EX=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","boards","ex.kicad_sym")
+EX='/home/claude/elec/boards/ex.kicad_sym'
 R0402='Resistor_SMD:R_0402_1005Metric'; C0402='Capacitor_SMD:C_0402_1005Metric'; C0603='Capacitor_SMD:C_0603_1608Metric'; C1206='Capacitor_SMD:C_1206_3216Metric'; C1210='Capacitor_SMD:C_1210_3225Metric'
 V=dict( # n = stages per phase, shunt, full scale = 1.65 V / (50 * shunt)
  L=dict(n=4,shunt='0.2m',sfp='Resistor_SMD:R_2512_6332Metric',bulk=(24,'4.7u 100V',C1210,2.6)),
@@ -24,7 +23,7 @@ def drive(k):
     d.add('U4',EX,'TPS22919DCK','TPS22919','Package_TO_SOT_SMD:SOT-363_SC-70-6',dict(IN='+5V',ON='STO_A_F',GND='GND',VOUT='VDRV_1',QOD='VDRV_1'),g,'TPS22919DCKR',height=1.1)
     d.add('U5',EX,'TPS22919DCK','TPS22919','Package_TO_SOT_SMD:SOT-363_SC-70-6',dict(IN='VDRV_1',ON='STO_B_F',GND='GND',VOUT='VDRV',QOD='VDRV'),g,'TPS22919DCKR',height=1.1)
     R('10k','STO_A','STO_A_F',g); R('22k','STO_A_F','GND',g); C('10n','STO_A_F','GND',g)
-    R('1k','STO_B_F','GND',g); C('100n','STO_B_F','GND',g); C('1u','VDRV_1','GND',g); C('10u 10V','VDRV','GND',g,C0603,.8)
+    R('300 1%','STO_B_F','GND',g); C('100n','STO_B_F','GND',g); C('1u','VDRV_1','GND',g); C('10u 10V','VDRV','GND',g,C0603,.8)
     R('10k','STO_B_F','STO_B_MON',g); R('10k','VDRV','VDRV_MON',g); R('15k','VDRV_MON','GND',g); C('1n','VDRV_MON','GND',g)
     g='3 Controller'
     U1={'VDD':'+3V3','VDDA':'+3V3A','VREF+':'+3V3A','VBAT':'+3V3','VSS':'GND','VSSA':'GND'}

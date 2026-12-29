@@ -11,6 +11,7 @@ Designed from the motor windings up. Nothing here has been built or measured. Re
 | `hand` | the hand with its 16 motors | |
 | `robot` | the whole robot, 1.60 m, with all of the above in place | |
 | `suit` | the knitted suit and its mark, STL and the scripts that make it | |
+| `electronics` | nine circuit boards, order files, simulations, wiring list. See [../docs/electronics.md](../docs/electronics.md) | |
 | `generator` | the scripts that sized the motors and wrote most of the parts | |
 
 ## File types

@@ -6,7 +6,7 @@ void watch_step(watch_t *w, const watch_in_t *in, watch_out_t *o, float dt) {
     if (!in->key) { if (w->s == W_RUN) go(w, W_STOPPING); else if (w->s != W_STOPPING) { w->s = W_OFF; w->t = 0; w->faults = 0; } }
     if (w->s != W_OFF) {
         if (in->stop_a != in->stop_b) { w->t_mismatch += dt; if (w->t_mismatch > .5f) fail(w, WF_BUTTON); } else w->t_mismatch = 0;                    /* one contact welded or one wire broken */
-        if (!in->bms_ok) fail(w, WF_BATTERY); if (in->t_cell > 60 || in->t_cell < 0) fail(w, WF_BATTERY); if (in->t_brake > 150 || in->t_air > 60) { w->t_hot += dt; if (w->t_hot > 1) fail(w, WF_HOT); } else w->t_hot = 0;
+        if (!in->bms_ok) fail(w, WF_BATTERY); if (in->t_cell > 60 || in->t_cell < 0) fail(w, WF_BATTERY); if (in->t_brake > 130 || in->t_air > 60) { w->t_hot += dt; if (w->t_hot > 1) fail(w, WF_HOT); } else w->t_hot = 0;
         if (in->brake_on) { w->t_brake_on += dt; if (w->t_brake_on > 2) fail(w, WF_BRAKE); } else w->t_brake_on = 0;                                    /* brake resistor stuck on */
     }
     switch (w->s) {
@@ -23,7 +23,7 @@ void watch_step(watch_t *w, const watch_in_t *in, watch_out_t *o, float dt) {
     }
     static const bool ea[] = {false, true, false, false, false}, eb[] = {false, false, true, false, false};
     bool live = w->s == W_RUN || w->s == W_STOPPING; o->en_a = live || (w->s == W_TEST && ea[w->test]); o->en_b = live || (w->s == W_TEST && eb[w->test]);
-    o->precharge = w->s == W_PRECHARGE; o->main_on = w->s >= W_TEST && !(w->s == W_FAULT && (w->faults & (WF_BATTERY|WF_PRECHARGE|WF_BRAKE))); o->send_arm = w->s == W_RUN && w->t < .3f && w->t > .1f; o->send_stop = w->s == W_STOPPING;
+    o->precharge = w->s == W_PRECHARGE; o->main_on = w->s >= W_TEST && !(w->s == W_FAULT && (w->faults & (WF_BATTERY|WF_PRECHARGE|WF_BRAKE|WF_HOT))); o->send_arm = w->s == W_RUN && w->t < .3f && w->t > .1f; o->send_stop = w->s == W_STOPPING;
     o->fan = !(w->faults & WF_BATTERY) && w->s != W_OFF;                                                     /* a gassing cell must not be blown through the robot */
     float p = in->v_bat < 42 ? (in->v_bat-36)/6 : 1; if (in->t_cell > 50) { float q = (60-in->t_cell)/10; p = q < p ? q : p; } if (!in->fan_ok && p > .5f) p = .5f; o->power_limit = p < 0 ? 0 : p;
 }

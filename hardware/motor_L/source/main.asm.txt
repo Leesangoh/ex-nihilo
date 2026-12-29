@@ -18,7 +18,7 @@ assembly "300 Nm 무릎 액추에이터" {
   use wire_guide = part("wire_guide.part")
   use temp_sensor = part("temp_sensor.part", copies: 4)
   use heat_sheet = part("heat_sheet.part")
-  use board_screws = part("flat_screw.part", copies: 4, len: 5 mm)
+  use board_screws = part("low_screw.part", copies: 4, d: 2.5 mm, len: 5 mm)
   use badge = part("badge.part")
   use mid = part("mid.part")
   use front = part("front.part")

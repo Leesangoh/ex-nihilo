@@ -15,7 +15,7 @@ quantity,value,maker part or requirement,footprint,note,references
 10,10k,,R_0402_1005Metric,,R6 R9 R10 R15 R24 R25 R33 R34 R42 R43
 1,22k,,R_0402_1005Metric,,R7
 3,10n,,C_0402_1005Metric,,C6 C24 C25
-3,1k,,R_0402_1005Metric,,R8 R13 R16
+1,300 1%,,R_0402_1005Metric,,R8
 10,100n,,C_0402_1005Metric,,C7 C13 C14 C17 C18 C20 C23 C36 C48 C60
 1,10u 10V,,C_0603_1608Metric,,C9
 1,15k,,R_0402_1005Metric,,R11
@@ -25,6 +25,7 @@ quantity,value,maker part or requirement,footprint,note,references
 1,220,,R_0402_1005Metric,,R12
 2,10p C0G,,C_0402_1005Metric,,C11 C12
 1,600R,,L_0402_1005Metric,,FB1
+2,1k,,R_0402_1005Metric,,R13 R16
 1,200k,,R_0603_1608Metric,,R14
 1,green,,LED_0402_1005Metric,,D1
 1,TJA1042TK/3,TJA1042TK/3,DFN-8-1EP_3x3mm_P0.65mm_EP1.55x2.4mm,,U6

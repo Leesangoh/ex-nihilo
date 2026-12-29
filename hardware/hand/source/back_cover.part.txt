@@ -1,12 +1,12 @@
 partdown 2
 part "손등 덮개" {
-  material "PA12"
+  material "PA66-GF30, V-0" (density: 0.00137 g/mm3)
   color "#2B2E33"
   made by injection_mold then coat
-  or made by print(process: "SLS"), material "PA12"
+  or made by print(process: "SLS"), material "PA12", warning "보통 PA12는 불이 붙으면 계속 탑니다. V-0 등급 난연 분말만 쓰세요"
   // 구동 기판을 덮는 판. 손등 곡면에 맞닿고 바깥은 납작하다
   sketch cover_plan on xz(-6) { outline = rect(79.6, 67.6, center: [0, 60], corner: 9) }
-  cover = extrude(cover_plan, 17.4, down: true)
+  cover = extrude(cover_plan, 17.7, down: true)
   soft = fillet(edges(cover.end, cover.sides), 3)
   // 기판과 부품이 들어가는 방
   sketch room_plan on xz(-6) { outline = rect(76.4, 64.4, center: [0, 60], corner: 7.4) }

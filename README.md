@@ -5,7 +5,7 @@
 <p align="center"><img src="docs/img/hero.webp" width="100%" alt="Rows of our humanoid at kitchen counters, closing a dishwasher and handling bowls, all rendered"></p>
 
 <p align="center">
-<b>8</b> motor designs &nbsp;|&nbsp; <b>62</b> motors in one body &nbsp;|&nbsp; <b>16</b> of them inside each hand &nbsp;|&nbsp; <b>1.60 m, 70.9 kg</b> &nbsp;|&nbsp; <b>30</b> strength tests &nbsp;|&nbsp; CAD, training code, trained networks and films, all <b>MIT</b>
+<b>8</b> motor designs &nbsp;|&nbsp; <b>62</b> motors in one body &nbsp;|&nbsp; <b>16</b> of them inside each hand &nbsp;|&nbsp; <b>1.60 m, 70.9 kg</b> &nbsp;|&nbsp; <b>30</b> strength tests &nbsp;|&nbsp; <b>9</b> circuit boards &nbsp;|&nbsp; CAD, circuits, training code, trained networks and films, all <b>MIT</b>
 </p>
 
 <p align="center">
@@ -15,7 +15,7 @@
 <a href="https://claude.ai/artifact/Dju2gFdmFAk3QYZ6Udbw31">Drive the robot with your arrow keys</a>
 </p>
 
-> **Everything here is simulation and calculation. Do not build this robot.** It has no battery protection, fuse, emergency stop or brakes. Read [docs/safety_review.md](docs/safety_review.md) and [docs/review_followup.md](docs/review_followup.md) first.
+> **Everything here is simulation and calculation. Do not build this robot as it is.** Nothing was made or measured, no engineer has reviewed it, and it falls when its power is cut. Read [docs/safety_review.md](docs/safety_review.md) and [docs/review_followup.md](docs/review_followup.md) first.
 
 ## 1. It starts with a motor
 
@@ -69,7 +69,7 @@ No tendons, and no motors hidden in the forearm. All 16 motors sit in the palm a
 - 20 joints, 16 of them driven. The thumb has 4 motors. Each finger has 3: swing, bend at the root, bend in the middle. A rod carries the last joint along.
 - Up to 1.4 Nm at the finger root and 0.8 Nm at the middle joint.
 - A camera looks out of the palm.
-- In these pictures the joints follow a script, within their limits and without touching where they should not. For the hand working by physics and a trained network, see chapter 6.
+- In these pictures the joints follow a script, within their limits and without touching where they should not. For the hand working by physics and a trained network, see chapter 7.
 
 ## 4. Put together
 
@@ -85,7 +85,27 @@ More than 1,100 parts. Motors and bones first, then the covers.
 
 Red means 60 % of the yield strength or more. The bending is drawn much larger than it is. All 30 meet their targets by calculation, the closest one with 1.31 against 1.3. The factors leave out sharp inner corners and bolt rims, and that matters. All results: [docs/strength.md](docs/strength.md).
 
-## 6. It learns to work
+## 6. Its own electronics
+
+Nine circuit boards, drawn for this robot in KiCad. The joint drives are rings that sit inside the motors.
+
+<table><tr>
+<td width="50%"><img src="docs/img/board_drive_S.webp" alt="Ring-shaped drive board of motor S"></td>
+<td width="50%"><img src="docs/img/board_hand.webp" alt="Hand board with 16 sensor plugs along its edges"></td>
+</tr><tr>
+<td>Drive of the turning joints, 58 mm wide, 48 A peak</td>
+<td>One board drives all 16 motors of a hand</td>
+</tr></table>
+
+- Six motor drives, one hand board and two boards for the power box: 5,517 parts of 191 kinds in the whole robot, every one chosen, placed and routed.
+- Gallium nitride power chips, a 50 kHz control loop, two angle sensors per joint, CAN-FD.
+- Battery protection, a fuse for every limb, and an emergency stop with two separate hardware timers. It lets the robot sit down first and then cuts the power.
+- Programs for the joint drives and the power box in C, tested against simulated hardware.
+- Schematics, layouts, order files, parts lists, circuit simulations and the wiring list are all here: [docs/electronics.md](docs/electronics.md).
+
+The rule check finds no errors, but a second look found eight faults that it cannot see, and seven of them are changed so far. No board has been ordered or powered yet. Do not order them before an electronics engineer has been through them.
+
+## 7. It learns to work
 
 Two networks run together in MuJoCo. Nothing holds the robot or the dishes from outside. **Balance** moves legs and waist, walks, squats and leans whatever the arms do. **Dishes** moves the right arm and all 16 hand motors.
 
@@ -114,12 +134,12 @@ python whole_cup.py --body ../policies/balance.pt --cup ../policies/plate.pt --j
 
 No GPU is needed for this. Training: see [training/README.md](training/README.md).
 
-## 7. The films
+## 8. The films
 
 | Film | How the robots move |
 |---|---|
 | [loop/loop_in_simulation.mp4](loop/loop_in_simulation.mp4), 70 s, also the picture at the top | Follows Figure's film "The Loop" shot by shot. **The robots in front replay motion that we read from that film.** They are not controlled by a learned policy |
-| [film/dish_hall_film.mp4](film/dish_hall_film.mp4), 27 s, also the two pictures in chapter 6 | Every robot moves by physics and the trained networks in this repository |
+| [film/dish_hall_film.mp4](film/dish_hall_film.mp4), 27 s, also the two pictures in chapter 7 | Every robot moves by physics and the trained networks in this repository |
 
 Inspired by "The Loop" by Figure, in which hundreds of robots practise in hundreds of kitchens. Robot, motors, hand, suit, hall and controllers are our own work. No file, CAD model or logo of Figure is in here, and Figure has nothing to do with this project. Camera paths and foreground motion of the 70 second film were measured from their public video.
 
@@ -128,6 +148,8 @@ Inspired by "The Loop" by Figure, in which hundreds of robots practise in hundre
 | Folder | Content |
 |---|---|
 | `hardware/` | The robot, eight motor designs, the hand and the suit: STEP, editable sources, parts lists, calculations. Start with [hardware/README.md](hardware/README.md) |
+| `hardware/electronics/` | Nine boards: KiCad files, order files, simulations, wiring |
+| `firmware/` | Programs for the joint drives and the power box, with their tests |
 | `training/` | Physics models, planners, PPO, scoring |
 | `policies/` | The trained networks |
 | `film/` | The 27 second film: Blender scene and the recorded motion |
@@ -145,9 +167,11 @@ The robot, its motors, the code and this page were made in conversation with Cla
 - Once the plate stands, a fixed rule takes over the arm: the learned correction is held and fades out over a second. Left alone, the network pulled the hand away at 2 m/s, because it was never rewarded for a calm hand afterwards.
 - Nothing was built or measured. Masses, torques, heat and strength are calculated.
 - The strength factors leave out sharp inner corners and the rims of bolts. In 16 of the 30 tests, small spots at such corners are above the yield strength. They need a radius before anyone makes the parts.
-- Built today, it would not run. Battery and computer have a place in the chest, but circuits, wiring, fuses and brakes are not designed. The way there: [docs/buildable_plan.md](docs/buildable_plan.md).
+- Every part now has a design, but nobody has built or powered any of it. Expect the first boards to need changes. The way from here: [docs/buildable_plan.md](docs/buildable_plan.md).
 - The battery holds 0.47 kWh and the computer may use 60 W. The robot's own hands can still get close to its stop button. These and other open points of the chest: 19 to 24 in [docs/review_followup.md](docs/review_followup.md).
-- There are no circuits. The motors have room for a drive board and a list of what it must do, but no chip is chosen and no board is laid out. What is needed: [docs/electronics.md](docs/electronics.md).
+- When the power goes, the robot falls. In simulation its chest hits the ground at 3 to 5 m/s, or 2.4 to 3.4 m/s after the sitting motion of the emergency stop. There are no brakes. Every test needs a tether from the ceiling.
+- Not written yet: the program of the hand board, the settings of the battery chip, calibration, and the CAN driver on the computer. The hand board also lacks an input for the temperature sensors of its motors.
+- The moving pictures of the hand show it before its thumb was reshaped and before the board was put on its back.
 - The thumb pad meets the pads of the index and middle finger. It only brushes the side of the ring finger and misses the little finger by about 4 cm.
 - The robot knows where cup and plate are, within about 1.5 cm. There is no camera in the loop.
 - The rack and the door are already open, the dishes are clean and dry, and the plate stand is on the robot's right.

@@ -2,7 +2,7 @@
 from kb import Design,erc
 from drive import EX,R0402,C0402,C0603,C1206,C1210
 R0603='Resistor_SMD:R_0603_1608Metric'; R1206='Resistor_SMD:R_1206_3216Metric'; R2512='Resistor_SMD:R_2512_6332Metric'; C0805='Capacitor_SMD:C_0805_2012Metric'; SC='Package_TO_SOT_SMD:SOT-363_SC-70-6'; S23='Package_TO_SOT_SMD:SOT-23'; S235='Package_TO_SOT_SMD:SOT-23-5'; TOLL='Package_TO_SOT_SMD:Infineon_PG-HSOF-8-1'; TD='Package_TO_SOT_SMD:TDSON-8-1'
-BR=[('KNEE_L','40A'),('LEG_L','40A'),('KNEE_R','40A'),('LEG_R','40A'),('WAIST','40A'),('ARM_L','30A'),('ARM_R','30A'),('NECK','5A')]
+BR=[('KNEE_L','40A'),('LEG_L','40A'),('KNEE_R','40A'),('LEG_R','40A'),('WAIST','40A'),('ARM_L','40A'),('ARM_R','40A'),('NECK','5A')]
 def power():
     d=Design('power_box','Power box','13s2p, 46.8 V, 100 A fuse'); c=[0]; r=[0]; dd=[0]; q=[0]; u=[0]; j=[0]
     def C(val,a,b,fp=C0402,h=.55): c[0]+=1; d.add(f'C{c[0]}','Device','C',val,fp,{1:a,2:b},g,height=h)
@@ -58,7 +58,7 @@ def power():
     U('Regulator_Linear','TLV75533PDBV','TLV75533',S235,dict(IN='+5V',EN='+5V',OUT='+3V3',GND='GND',NC=None)); C('1u','+5V','GND'); C('4.7u','+3V3','GND',C0603)
     for nm,vo,rt,fu,ff,L,co in(('24','+24V','28.7k 1%','15A','10A','10u 15A','22u 35V'),('18','+18V','21.5k 1%','15A','10A','8.2u 15A','22u 35V')):
         g=f'6 {nm} V supply, 10 A, '+('computer, cameras' if nm=='24' else 'hands'); a=f'_{nm}'
-        d.add('F'+nm,'Device','Fuse',ff+' 86V','exn:FUSE456',{1:'VBUS',2:'VI'+a},g,'Littelfuse 0456 or 0881',height=3.2)
+        d.add('F'+nm,'Device','Fuse',ff+' 125V','exn:FUSE456',{1:'VBUS',2:'VI'+a},g,'Schurter UMT 250, 10 A',height=3.8)
         U(EX,'LM5146RGY','LM5146','Package_DFN_QFN:Texas_RGY_R-PVQFN-N20_EP2.05x3.05mm',{'VIN':'VI'+a,'EN':'EN'+a,'RT':'RT'+a,'SS':'SS'+a,'COMP':'COMP'+a,'FB':'FB'+a,'SYNCIN':'VCC'+a,'AGND':'GND','PGND':'GND','EP':'GND','PAD':'GND','VCC':'VCC'+a,'BST':'BST'+a,'HO':'HO'+a,'SW':'SW'+a,'LO':'LO'+a,'ILIM':'ILIM'+a,'PGOOD':'PG'+a,'SYNCOUT':None},1)
         R('100k','VI'+a,'EN'+a); R('3.6k','EN'+a,'GND'); R('33.2k 1%','RT'+a,'GND'); C('47n','SS'+a,'GND'); C('4.7u 16V','VCC'+a,'GND',C0805,1.25); C('100n','BST'+a,'SW'+a); R('499','ILIM'+a,'SW'+a); C('15p','ILIM'+a,'GND'); R('10k','PG'+a,'+3V3')
         Q('Transistor_FET','BSC035N10NS5','BSC035N10NS5',TD,{'G':'HO'+a,'S':'SW'+a,'D':'VI'+a}); Q('Transistor_FET','BSC035N10NS5','BSC035N10NS5',TD,{'G':'LO'+a,'S':'GND','D':'SW'+a})
@@ -68,9 +68,9 @@ def power():
         R('20k 1%' if nm=='24' else '20k 1%',vo,'FB'+a); R('690' if nm=='24' else '931','FB'+a,'GND'); R('1.05k 1%',vo,'ZF'+a); C('1n C0G','ZF'+a,'FB'+a); R('5.9k 1%','COMP'+a,'ZC'+a); C('6.8n','ZC'+a,'FB'+a); C('180p C0G','COMP'+a,'FB'+a)   # simulation/power_box.py
         J(2,f'{nm} V OUT','Connector_AMASS:AMASS_XT30PW-M_1x02_P2.50mm_Horizontal',[vo,'GND'])
     J(2,'24 V COMPUTER','Connector_JST:JST_VH_B2P-VH_1x02_P3.96mm_Vertical',['+24V','GND'],9)
-    g='7 Branches: one fuse each. The fuse protects the wire'
+    g='7 Branches: one fuse each. It protects the thick wire only. Where the wire gets thinner, the harness has another fuse'
     for i,(nm,a) in enumerate(BR):
-        d.add(f'FB{i+1}','Device','Fuse',a+' 60V','exn:FUSE456',{1:'VBUS',2:'B_'+nm},g,'Littelfuse 0456 series',height=3.2); J(2,nm,'Connector_AMASS:AMASS_XT60-M_1x02_P7.20mm_Vertical' if a!='5A' else 'Connector_AMASS:AMASS_XT30U-M_1x02_P5.0mm_Vertical',['B_'+nm,'GND'],16)
+        d.add(f'FB{i+1}','Device','Fuse',a+(' 60V' if a!='5A' else ' 125V'),'exn:FUSE456',{1:'VBUS',2:'B_'+nm},g,'Littelfuse 0456 series' if a!='5A' else 'Schurter UMT 250, 5 A',height=3.8); J(2,nm,'Connector_AMASS:AMASS_XT60-M_1x02_P7.20mm_Vertical' if a!='5A' else 'Connector_AMASS:AMASS_XT30U-M_1x02_P5.0mm_Vertical',['B_'+nm,'GND'],16)
     for i,b in enumerate(('LEFT LEG WAIST','RIGHT LEG NECK','LEFT ARM','RIGHT ARM')): J(6,b+' BUS','Connector_JST:JST_GH_BM06B-GHS-TBT_1x06-1MP_P1.25mm_Vertical',[f'CAN{i+1}_H',f'CAN{i+1}_L','STO_A','STO_B','GND','GND'],5)
     J(8,'COMPUTER CAN','Connector_JST:JST_GH_BM08B-GHS-TBT_1x08-1MP_P1.25mm_Vertical',[f'CAN{i+1}_{x}' for i in range(4) for x in 'HL'],5)
     for i in range(4): R('120',f'CAN{i+1}_H',f'CAN{i+1}_L',R0603)

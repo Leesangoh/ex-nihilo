@@ -100,7 +100,7 @@ part "{N} 신호 필름" {{
   material "Polyimide and FR4" (density: 0.0018 g/mm3)
   color "#a06a2c"
   bought
-  designation "네 줄 연성 기판 0.3 mm에 0.5 mm 보강판. CAN 두 줄, 접지, 비상 정지"
+  designation "네 줄 연성 기판 0.3 mm에 0.5 mm 보강판. CANH, CANL, STO_A, STO_B 순서. 신호 접지는 전원 마이너스 선을 함께 쓴다"
   // 통신과 비상 정지 신호가 하우징 밖으로 나가는 길. 바깥 끝에 0.05 mm2 선 네 가닥을 납땜한다
   sketch plan on xy({z}) {{ film = rect(1.5, {f(L)}, center: [0, {f(y)}]) }}
   film = extrude(plan, 0.8)
@@ -115,11 +115,33 @@ part "{N} 신호 필름" {{
     open(fn,'w').write(t)
 def lboard():
     fn=P+'l_board.part.txt'; t=open(fn).read(); i=t.index('  // 전력 스위치 12개'); j=t.index('  // 커버의 기둥'); a=t.index('  color phases.end'); b=t.index('  frame seats')
-    t=t[:i]+'  // 부품 자리와 높이는 회로 기판 파일에서 그대로 옮겼다. 전력 칩 12개는 커버 쪽에 있다\n'+re.sub(r'\n  color [^\n]*','',bodies('l',5.6,4))+'\n'+t[j:a]+'\n'.join(x for x in bodies('l',5.6,4).split('\n') if x.startswith('  color'))+'\n'+t[b:]
+    t=t[:i]+'  // 부품 자리와 높이는 회로 기판 파일에서 그대로 옮겼다. 전력 칩 12개는 커버 쪽에 있다\n'+re.sub(r'\n  color [^\n]*','',bodies('l',5.4,4))+'\n'+t[j:a]+'\n'.join(x for x in bodies('l',5.4,4).split('\n') if x.startswith('  color'))+'\n'+t[b:]
     t=t.replace('맞춤 FOC 구동 기판, 규격은 부품표','맞춤 FOC 구동 기판, KiCad 파일 drive_L. 여덟 층'); open(fn,'w').write(t)
     fn=P+'l_cover.part.txt'; t=open(fn).read(); t=t.replace('pad = extrude(pad_plan, 2.5 mm)','pad = extrude(pad_plan, 2.85 mm)'); open(fn,'w').write(t)
     fn=P+'l_heat_sheet.part.txt'; t=open(fn).read(); t=t.replace('xy(2.5 mm)','xy(2.85 mm)'); open(fn,'w').write(t)
     fn=P+'l_output_magnet.part.txt'; t=open(fn).read(); t=t.replace('다극 자석 링 60 x 46 x 1.4','자석 링 60 x 46 x 1.4, 지름 방향으로 한 번 착자'); open(fn,'w').write(t)
     fn=P+'l_output_encoder.part.txt'; t=open(fn).read(); t=t.replace('자기식 엔코더 칩, 14비트','MA600A 각도 센서를 얹은 6 x 6 x 0.8 기판, 여섯 가닥 선'); open(fn,'w').write(t)
+def screws():
+    open(P+'low_screw.part.txt','w').write('''partdown 2
+part "낮은 머리 볼트" {
+  material "Alloy steel" (density: 0.00785 g/mm3)
+  color "#53585f"
+  bought
+  designation "납작한 낮은 머리 볼트 M{d} x {len}, 머리 높이 0.8 mm. 접시머리는 쓰지 않는다"
+  param d: length = 2.5 in 1.4..4 "나사 지름"
+  param len: length = 5 in 2..20 "길이"
+  // 머리가 기판 겉면에 평평하게 앉는다. 접시머리는 기판 속 48 V 구리층을 파고들어 합선을 일으킨다
+  sketch half on xz { half = polygon([[0, 0.8], [d * 0.92, 0.8], [d * 0.92, 0], [d / 2, 0], [d / 2, -len], [0, -len]]) }
+  body = revolve(half, axis: y)
+  socket = hole(body.top, at: [0, 0], d: d * 0.7, depth: 0.45)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}
+''')
+    for k in 'smfxl':
+        fn=P+k+'_board.part.txt'; t=open(fn).read(); t=re.sub(r'(screws[_ab]* = hole\([^\n]*), countersink_d: [\d.]+ mm\)',r'\1)',t); assert 'countersink' not in t; open(fn,'w').write(t)
+        fn=P+k+'_motor.asm.txt'; t=open(fn).read(); t=re.sub(r'(use board_screws[_ab]* = part\()"flat_screw.part"',r'\1"low_screw.part"',t); t=t.replace('use board_screws = part("l_flat_screw.part", copies: 4, len: 5 mm)','use board_screws = part("low_screw.part", copies: 4, d: 2.5 mm, len: 5 mm)'); assert t.count('low_screw.part')>0; open(fn,'w').write(t)
+    fn=P+'l_board.part.txt'; t=open(fn).read(); t=t.replace('extrude(pcb_plan, 1.6 mm)','extrude(pcb_plan, 1.4 mm)').replace('22.6274 mm, 5.6 mm]','22.6274 mm, 5.4 mm]'); open(fn,'w').write(t)
+    fn=P+'l_cover.part.txt'; t=open(fn).read(); t=t.replace('spin(circle(r: 3.1 mm, center: [22.6274 mm, 22.6274 mm]), count: 4)','spin(circle(r: 2.4 mm, center: [22.6274 mm, 22.6274 mm]), count: 4)'); assert 'r: 2.4 mm' in t; open(fn,'w').write(t)
 for k in 'smfx': board_ring(k); front(k); sheet(k); sensor(k); scales(k); tabs(k)
 lboard()
+screws()

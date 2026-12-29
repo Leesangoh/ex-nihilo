@@ -4,9 +4,9 @@ part "손등 덮개 나사" {
   color "#53585f"
   bought
   designation "ISO 14580 M2 x 6, 낮은 머리"
-  sketch shank_plan on xz(-16.4) { outline = circle(r: 0.98, center: [-32.4, 33.6]) + circle(r: 0.98, center: [-32.4, 86.4]) + circle(r: 0.98, center: [32.4, 33.6]) + circle(r: 0.98, center: [32.4, 86.4]) }
+  sketch shank_plan on xz(-16.7) { outline = circle(r: 0.98, center: [-32.4, 33.6]) + circle(r: 0.98, center: [-32.4, 86.4]) + circle(r: 0.98, center: [32.4, 33.6]) + circle(r: 0.98, center: [32.4, 86.4]) }
   shanks = extrude(shank_plan, 6.9, down: true)
-  sketch head_plan on xz(-22.3) { outline = circle(r: 1.9, center: [-32.4, 33.6]) + circle(r: 1.9, center: [-32.4, 86.4]) + circle(r: 1.9, center: [32.4, 33.6]) + circle(r: 1.9, center: [32.4, 86.4]) }
+  sketch head_plan on xz(-22.6) { outline = circle(r: 1.9, center: [-32.4, 33.6]) + circle(r: 1.9, center: [-32.4, 86.4]) + circle(r: 1.9, center: [32.4, 33.6]) + circle(r: 1.9, center: [32.4, 86.4]) }
   heads = extrude(head_plan, 0.95, down: true)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
 }

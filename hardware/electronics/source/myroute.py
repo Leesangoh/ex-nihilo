@@ -69,6 +69,6 @@ def run(src,dst,only=None,use=None,layers=(0,2,4,5,6,7),planes=('GND','VBUS'),g=
         for i in range(36): o.Append(pcbnew.VECTOR2I(mm(OX+x+(r-.12)*math.cos(i*math.pi/18)),mm(OY-y+(r-.12)*math.sin(i*math.pi/18))))
         b.Add(z)
     print('not clean:',bad); pcbnew.ZONE_FILLER(b).Fill(b.Zones()); b.Save(dst); shutil.copy(src.replace('.kicad_pcb','.kicad_pro'),dst.replace('.kicad_pcb','.kicad_pro')); return bad
-CFG=dict(drive_W=dict(layers=(0,2,4,5,6,7),planes=('GND','VBUS')),hand_drive=dict(layers=(0,2,3,5),planes=('GND','+18V')),power_switch=dict(layers=(0,2,3,5),planes=('GND','VBUS')),power_supply=dict(layers=(0,2,3,5),planes=('GND','VBUS')))
+CFG=dict(drive_W=dict(layers=(0,2,4,5,6,7),planes=('GND','VBUS')),hand_drive=dict(layers=(0,2,3,5),planes=('GND','+18V')),relink=dict(layers=(0,2,3,5),planes=('GND','VBUS')),power_switch=dict(layers=(0,2,3,5),planes=('GND','VBUS')),power_supply=dict(layers=(0,2,3,5),planes=('GND','VBUS')))
 if __name__=='__main__' and len(sys.argv)>3: run(sys.argv[1]+'.kicad_pcb',sys.argv[1]+'_r.kicad_pcb',**{sys.argv[2]:sys.argv[3]},**CFG.get(sys.argv[1],{}))
 elif __name__=='__main__': run(sys.argv[1]+'.kicad_pcb',sys.argv[1]+'_r.kicad_pcb',it=int(sys.argv[2]) if len(sys.argv)>2 else 40)

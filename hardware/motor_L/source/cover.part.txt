@@ -18,7 +18,7 @@ part "뒤 커버" {
   sketch pad_plan on room.floor { pad = circle(r: 46 mm) - circle(r: 38 mm) }
   pad = extrude(pad_plan, 2.85 mm)
   // 기판을 받치는 기둥 네 개와 나사 구멍
-  sketch post_plan on room.floor { posts = spin(circle(r: 3.1 mm, center: [22.6274 mm, 22.6274 mm]), count: 4) }
+  sketch post_plan on room.floor { posts = spin(circle(r: 2.4 mm, center: [22.6274 mm, 22.6274 mm]), count: 4) }
   posts = extrude(post_plan, 4 mm)
   post_taps = hole(posts.top, at: ring(center: [0, 0], d: 64 mm, count: 4, start: 45 deg), thread: "M2.5", depth: 4 mm)
   // 소용돌이 모양 냉각 홈

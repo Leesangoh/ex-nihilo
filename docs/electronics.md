@@ -2,7 +2,7 @@
 
 Nine circuit boards, drawn in KiCad, with every part chosen, placed and routed. The program for the joint drives and the one for the power box are written and tested against simulated hardware.
 
-**Nothing here was ordered, soldered or powered.** The rule check of KiCad finds no error and no open connection on any board, and each board matches its schematic. That proves the drawing is consistent. It does not prove that the circuit works. An electronics engineer has to review all of it before the first board is ordered.
+**Nothing here was ordered, soldered or powered.** The rule check of KiCad finds no error and no open connection on any board, and each board matches its schematic. That shows the drawing is consistent. It does not show that the circuit works. A second look by another AI agent found eight faults that this check had missed, two of them a direct short in the knee and hip motors. They were changed on 29 December 2026, see the end of this page. An electronics engineer has to review all of it before the first board is ordered.
 
 <table><tr>
 <td width="50%"><img src="img/board_drive_S.webp" alt="Ring-shaped drive board of motor S with its parts"></td>
@@ -26,7 +26,7 @@ Nine circuit boards, drawn in KiCad, with every part chosen, placed and routed. 
 | `power_switch` | 1 | 82 x 65 mm | 6 | battery protection, main switch, fuses, brake resistor |
 | `power_supply` | 1 | 82 x 65 mm | 6 | emergency stop timers, 24 V, 18 V, 12 V and 5 V, watch controller |
 
-5,519 parts of 191 kinds in the whole robot: [hardware/electronics/fab/parts_whole_robot.csv](../hardware/electronics/fab/parts_whole_robot.csv). Order files (Gerber, drill, positions, parts) for each board are next to it.
+5,517 parts of 191 kinds in the whole robot: [hardware/electronics/fab/parts_whole_robot.csv](../hardware/electronics/fab/parts_whole_robot.csv). Order files (Gerber, drill, positions, parts) for each board are next to it.
 
 Where they sit in the 3D models: the drive boards are inside [the motors](https://claude.ai/artifact/FPbzr3dxVoXQi6XWB83Pso), each part at its place on the board, with pockets above the tall parts and a heat pad on every power chip. The least gap between a part and grounded metal is 0.4 mm. The hand board is in [the hand](https://claude.ai/artifact/EGcGBLandR4vnDNpkDtN1R), wrist boards and power box are in [the robot](https://claude.ai/artifact/C1p5j26NSbXdNQKrnUitdd). Wires are not drawn.
 
@@ -38,7 +38,7 @@ Where they sit in the 3D models: the drive boards are inside [the motors](https:
 | Power | EPC23102 gallium nitride half bridges, 4 in parallel per phase in L, F and M, 2 in S, 1 in XS and W |
 | Current | one shunt per phase with an INA241A3 amplifier |
 | Angle | MA600A, one on the motor side, one on the output side |
-| Temperature | PT1000 in the winding, NTC on the housing, three 130 °C PTC in the winding that cut the drive off without any program |
+| Temperature | PT1000 in the winding, NTC on the housing, three 130 °C PTC in the winding. When one of them passes 4 kΩ, at 145 °C at the latest, one stop line drops without any program. The program limits the current earlier |
 | Bus | CAN-FD, TJA1042TK/3 |
 | Stop | two separate lines. Each one alone takes the gate supply away from the power chips, with no program involved |
 
@@ -46,7 +46,7 @@ The loop runs at 50 kHz, the switches at 100 kHz.
 
 ## Power and stop
 
-Battery 13s2p, 46.8 V. A BQ76952 watches every cell. A 100 A fuse, six switches, a pre-charge path and one fuse per branch follow. When the robot brakes hard and the voltage climbs past 56.9 V, a comparator sends the energy into a brake resistor.
+Battery 13s2p, 46.8 V. A BQ76952 watches every cell. A 100 A fuse, six switches, a pre-charge path and one 40 A fuse per limb follow. Where the wire of a limb gets thinner, a second fuse of 20 A sits in the cable. When the robot brakes hard and the voltage climbs past 56.9 V, a comparator sends the energy into a brake resistor. If the switch of that resistor fails closed, a 10 A fuse in its wire should open, and the power box cuts the battery off when the resistor passes 130 °C, in simulation before it reaches 200 °C.
 
 **Pressing the stop button does not cut the power at once.** The drives first play a stored motion that lets the robot sit down, about 2.2 s. Two timers that have nothing to do with any program then switch the motors off, after 2.5 and 3.0 s (2.3 to 4.0 s with the tolerances of the parts).
 
@@ -60,7 +60,7 @@ The reason is that the robot falls when its motors go limp. In simulation the to
 | Brake resistor at 1 kW of returned power | bus stays between 55.6 and 56.9 V |
 | 24 V and 18 V supplies | loop 26 to 37 kHz, phase margin 46 to 50 degrees |
 | Bus ripple at peak torque, peak to peak | L 3.8 V, F 8.5 V, M 8.2 V, S 5.4 V, XS 1.6 V |
-| Wiring | 12.7 m of cable pairs, 0.98 kg, largest drop 1.6 V at the knee |
+| Wiring | 13.4 m of cable pairs, 1.0 kg, largest drop 1.6 V at the knee |
 | Bus load | commands at 489 to 732 Hz with 70 % load, four CAN-FD lines |
 
 ## Programs
@@ -80,9 +80,12 @@ Run the tests with a C compiler: see the first lines of `test_drive.c` and `test
 4. The hand board did not fit into the palm. It sits under a cover on the back of the hand, 6 mm above the skin. Its two low parts differ from the first order list: the coil must be 1.8 mm high or less, and the bus wires are soldered, without a plug.
 5. Not written: the program of the hand board, the settings of the battery chip, calibration of motors and sensors, the CAN driver on the computer.
 6. The time that the control loop needs on the real chip was never measured.
-7. The two boards of the power box are joined by a 20 wire ribbon cable. The rows of the two connectors are swapped, so one plug has to be pressed on from the other side of the ribbon. Check pin 1 to pin 1 with a meter before power.
-8. The hand board cannot read the temperature sensors of the hand motors. This was forgotten and is not fixed.
-9. No emission or insulation test, no functional safety assessment. The stop is built with two channels but was never judged against a standard.
+7. The two boards of the power box are joined by a straight 20 wire ribbon cable. Conductor 4 must stay unused. The wire to the key switch comes straight from the battery lug through its own 2 A fuse, because it stays live when everything else is off.
+8. The hand board cannot read the temperature sensors of the hand motors. This was forgotten and is not fixed. One way without a new board: a small transistor on the sensor film of each motor that takes the supply from the Hall sensors when the winding gets hot, so that the controller sees an impossible pattern and stops.
+9. **The boards must be coated.** The spacing between 48 V and other copper on the outer faces is 0.13 mm or more, a value for coated boards, except at about 40 places where it is 0.09 to 0.13 mm. `source/clearance_48v.py` lists them. Inside the board it is 0.1 mm.
+10. If all joints of a limb pull their continuous current at once, a leg takes 38 A and an arm 33 A, too much for a 40 A fuse in the long run. The program that keeps the average of a limb below 30 A, and below 15 A behind the 20 A fuse, is not written.
+11. The last 10 cm of wire into the M, S and XS motors is thinner than its fuse protects, because the holes in the housings are small.
+12. No emission or insulation test, no functional safety assessment. The stop is built with two channels but was never judged against a standard.
 
 ## Order of work
 
@@ -93,3 +96,16 @@ Run the tests with a C compiler: see the first lines of `test_drive.c` and `test
 5. The hand board, then the battery.
 
 A lithium battery of this size can burn and start fires, and 100 A at 50 V melts tools. This is work for people who have done it before.
+
+## Faults found in the second look
+
+| Fault | State |
+|---|---|
+| Countersunk screws cut into the 48 V layer of the L and F boards | Changed: flat low-head screws on straight holes, no copper pour within 0.6 mm of any screw hole, thinner posts in motor L |
+| 40 A fuses in front of wire that carries 22 A, and fuse sizes that do not exist | Changed: 20 A fuses in the cables, real parts for 5 A and 10 A |
+| Brake resistor stays on if its switch fails closed | Changed: fuse in its wire, battery cut off at 130 °C |
+| Heat cut-off without a program not certain near 130 °C | Changed: 300 Ω instead of 1 kΩ at the stop input, now certain by 145 °C with standard sensors |
+| 48 V copper 0.09 mm from other copper on the outer faces | Changed to 0.13 mm except at about 40 places. Coating required |
+| Battery voltage always live in the ribbon and in the key wires | Changed: own wire with a 2 A fuse, ribbon free of it |
+| Limb fuses run hot if every joint works hard at once | **Open**, see point 10 |
+| Hand cover and palm shell of a plastic that burns | Changed: V-0 grade, cover 1.6 mm |
