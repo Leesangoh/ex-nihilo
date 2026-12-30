@@ -268,7 +268,7 @@
           <inertial pos="0.00776 0.00411 -0.03783" quat="-0.518512 0.0837129 0.00513531 0.850947" mass="2.1323" diaginertia="0.0048664 0.00476281 0.00164528" />
           <joint name="left_hip_roll" range="-0.139626 0.523599" armature="0.18" axis="1 0 0" />
           <body name="left_hip_yaw" pos="0 0 -0.09">
-            <inertial pos="-0.001178017 -0.005916795 -0.1028969" mass="5.75121" fullinertia="0.03673709 0.03906239 0.01103581 -0.0001469655 0.0008703515 -0.001215056"/>
+            <inertial pos="-0.001180957 -0.005918744 -0.1029004" mass="5.75085" fullinertia="0.03673464 0.03905968 0.01103439 -0.0001463492 0.0008711458 -0.00121482"/>
             <joint name="left_hip_yaw" range="-0.523599 0.436332" armature="0.022" />
             <geom name="left_hip_yaw_0" class="body" size="0.0783 0.1746" pos="-0.0048 -0.0003 -0.0839" quat="0 1 0 0" type="capsule" conaffinity="12" />
             <body name="left_knee" pos="0 0 -0.28">
@@ -279,7 +279,7 @@
                 <inertial pos="-0.00019 -0 0" quat="0.500004 0.500002 -0.499999 0.499995" mass="0.0505" diaginertia="3.93563e-06 2.93779e-06 2.5565e-06" />
                 <joint name="left_ankle_pitch" range="-0.698132 0.610865" armature="0.18" axis="0 1 0" />
                 <body name="left_ankle_roll">
-                  <inertial pos="0.02730052 0.0009477407 -0.05732125" mass="0.962893" fullinertia="0.0008960045 0.002784676 0.002445015 6.280067e-05 0.0003927032 -5.434781e-05"/>
+                  <inertial pos="0.02730575 0.0009478803 -0.05732636" mass="0.962752" fullinertia="0.0008958331 0.002784326 0.002444836 6.280544e-05 0.0003925283 -5.435248e-05"/>
                   <joint name="left_ankle_roll" range="-0.349066 0.349066" armature="0.022" axis="1 0 0" />
                   <geom name="left_ankle_roll_0" class="foot" size="0.1165 0.0449 0.0371" pos="0.0505 -0.0017 -0.0529" type="box" conaffinity="12" />
                   <site name="left_sole" pos="0.0505 -0.0017 -0.09" rgba="0 0 0 0" />
@@ -298,7 +298,7 @@
           <inertial pos="0.00776 -0.00411 -0.03783" quat="-0.0837217 0.519054 0.850616 0.00508467" mass="2.1323" diaginertia="0.0048662 0.004763 0.00164527" />
           <joint name="right_hip_roll" range="-0.523599 0.139626" armature="0.18" axis="1 0 0" />
           <body name="right_hip_yaw" pos="0 0 -0.09">
-            <inertial pos="-0.001178099 0.005916915 -0.1030471" mass="5.75121" fullinertia="0.03670141 0.03902645 0.01103596 0.0001468185 0.0008688031 0.001200028"/>
+            <inertial pos="-0.001181039 0.005918894 -0.1030506" mass="5.75085" fullinertia="0.03669895 0.03902374 0.01103454 0.0001461958 0.0008696 0.001199773"/>
             <joint name="right_hip_yaw" range="-0.436332 0.523599" armature="0.022" />
             <geom name="right_hip_yaw_0" class="body" size="0.0783 0.1746" pos="-0.0048 0.0003 -0.0839" quat="0 1 0 0" type="capsule" conaffinity="12" />
             <body name="right_knee" pos="0 0 -0.28">
@@ -309,7 +309,7 @@
                 <inertial pos="-0.00019 -0 -0" quat="-0.5 0.500001 0.499998 0.500001" mass="0.0505" diaginertia="3.93563e-06 2.93779e-06 2.55649e-06" />
                 <joint name="right_ankle_pitch" range="-0.698132 0.610865" armature="0.18" axis="0 1 0" />
                 <body name="right_ankle_roll">
-                  <inertial pos="0.02730027 -0.0009477423 -0.05732116" mass="0.96289" fullinertia="0.0008959997 0.002784645 0.002444977 -6.279966e-05 0.0003926926 5.434713e-05"/>
+                  <inertial pos="0.0273055 -0.000947882 -0.05732628" mass="0.962748" fullinertia="0.0008958282 0.002784295 0.002444797 -6.280443e-05 0.0003925177 5.43518e-05"/>
                   <joint name="right_ankle_roll" range="-0.349066 0.349066" armature="0.022" axis="1 0 0" />
                   <geom name="right_ankle_roll_0" class="foot" size="0.1165 0.0449 0.0371" pos="0.0505 0.0017 -0.0529" type="box" conaffinity="12" />
                   <site name="right_sole" pos="0.0505 0.0017 -0.09" rgba="0 0 0 0" />

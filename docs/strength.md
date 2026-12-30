@@ -46,8 +46,8 @@ A second round on the shin found more. The wall beside the axle of the roll bell
 
 | Test | Load | Target | Factor |
 |---|---|---|---|
-| `thigh_knee_300` | knee motor at 300 Nm | 1.5 | 1.57 |
-| `thigh_knee_back` | the same, backwards | 1.5 | 2.40 |
+| `thigh_knee_300` | knee motor at 300 Nm | 1.5 | 2.01 |
+| `thigh_knee_back` | the same, backwards | 1.5 | 2.66 |
 | `thigh_side_210` | 210 Nm sideways at the hip | 1.5 | 2.55 |
 | `shin_ankle_158` | ankle motor at 158 Nm | 1.5 | 2.16 |
 | `shin_ankle_back` | the same, backwards | 1.5 | 1.84 |

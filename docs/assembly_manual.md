@@ -181,7 +181,7 @@ Build each leg lying on the bench from the top down, first dry. Left and right a
 3. Bring the post to the cross from the back, so that the front pin goes into its bore. Put `ankle_post_ear` on the rear pin, two pins 3 x 12, three M4 x 10 (`set_post_ear`).
 4. Hang the long rods on the post: front fork with `pin_8c`, side ball with `pin_10` and `ank_cap`.
 5. Put the shoe `foot` over the post from above, then bond the sole `sole` under it.
-6. Close the calf with `calf_cover`, sixteen M3 x 12 (`set_calf`) and one M3 x 8 at the bottom. **This lid carries load. The shin must not be loaded without it.** In the strength calculation the shin breaks if it is left out.
+6. Close the calf with `calf_cover`, sixteen M3 x 12 (`set_calf`, thread 6 to 7 mm deep in the shin) and one M3 x 8 at the bottom. **This lid carries load. The shin must not be loaded without it.** In the strength calculation the shin breaks if it is left out.
 
 **EXPERT, mechanical:** pull the foot with a hand winch to 1.5 kN and look at every ankle screw afterwards.
 
@@ -262,7 +262,7 @@ The robot can be tested without them, except `calf_cover`, which carries load. L
 
 1. White plates (`chest_front`, `chest_back`, `chest_wing`, `thigh_plate`, `shin_plate`, `forearm_plate`, `elbow_plate`, `knee_cap`, `elbow_cap`): clean both sides with alcohol, eight dots of neutral-cure silicone, 6 mm wide and 1 mm high, along the edge. Hold with tape for 24 hours. To take one off, pull a nylon thread through the dots.
 2. Thigh lids `thigh_lid_in` and `thigh_lid_out`: silicone all around. **They keep fingers out of the turning crank. Do not run the robot near people without them.**
-3. Fabrics (`waist_knit`, `pelvis_knit`, `hip_knit`, `hip_seat`, `hip_fill`, `knee_knit`, `elbow_knit`, `wrist_knit`, `neck`, `ankle_cuff`): hook and loop tape along the edges.
+3. Fabrics (`waist_knit`, `pelvis_knit`, `hip_knit`, `hip_seat`, `hip_fill`, `knee_knit`, `elbow_knit`, `wrist_knit`, `neck`, `ankle_cuff`): hook and loop tape along the edges. They are soft and are drawn up to 3 mm inside the hip motor and its yoke, so they stretch over them.
 4. Head: cameras `head_b_camera` into the head, 42 degrees down, four dots of silicone each. Cables down through the neck with a loop for 70 degrees both ways. Head on `neck_post`, six M4 x 14 (`set_ntop`). Front glass and side strips with silicone.
 5. Knitted suit: [hardware/suit](../hardware/suit/README.md).
 

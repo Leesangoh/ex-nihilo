@@ -22,4 +22,7 @@ part "outer cover of the thigh" {
   sketch vents_plan on yz(200) { outline = repeat(slot(from: [0, 0], to: [0, 24], width: 4), at: [[33, 620], [43, 625], [33, 665], [43, 665]]) }
   vents = cut(vents_plan, depth: 90)
   frame yaw = place(origin: [92, 0, 740], z: [0, 0, 1], x: [0, -1, 0])
+  // clear of the end of the knee motor
+  sketch motor_room_plan on yz(142.7) { outline = rect(7, 38, center: [-54, 653]) }
+  motor_room = cut(motor_room_plan, depth: 4)
 }

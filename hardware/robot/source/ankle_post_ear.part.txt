@@ -11,5 +11,8 @@ part "rear ear of the ankle post" {
   bore = cut(bore_plan, depth: 30)
   sketch holes_plan on xz(-9) { outline = circle(r: 2.15, center: [87, 52]) + circle(r: 2.15, center: [97, 52]) + circle(r: 2.15, center: [92, 67]) + circle(r: 1.5, center: [87, 60]) + circle(r: 1.5, center: [97, 60]) }
   holes = cut(holes_plan, depth: 10)
+  // the end of the upper screw also passes the foot of the ear
+  sketch top_hole_plan on xz(-7) { outline = circle(r: 2.15, center: [92, 67]) }
+  top_hole = cut(top_hole_plan, depth: 3)
   frame ankle_roll = place(origin: [92, 0, 90], z: [0, -1, 0], x: [0, 0, 1])
 }
