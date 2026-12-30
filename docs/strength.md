@@ -36,7 +36,7 @@ The short ankle link, its crank and the bell crank were cut back so that they no
 
 The chest and lifting tests are rough, because the part has very fine detail. `wr_piston_low` gave 7.2 in one run and 73 in the next with the same load of 110 N. We do not know why. Both are far above the target.
 
-Two more tests are in `hardware/robot/source`: one lifting eye carries the whole robot at 30 degrees with a factor of 5.99 (target 5), and the bar that holds the battery at 50 g forward has 2.58 (target 1.5).
+Two more tests are in `hardware/robot/source`: one lifting eye carries 71 kg at 30 degrees with a factor of 6.57 (target 5), so 5.9 at today's 79 kg, and the bar that holds the battery at 50 g forward has 2.58 (target 1.5).
 
 ## Limbs and changed parts, 30 December 2026
 
@@ -59,8 +59,8 @@ A second round on the shin found more. The wall beside the axle of the roll bell
 | `upper_arm_side` | 80 Nm sideways | 1.5 | 9.14 |
 | `forearm_158` | elbow at 158 Nm | 1.5 | 5.56 |
 | `forearm_side` | 80 Nm sideways | 1.5 | 12.6 |
-| `chest_waist_516` | waist at 516 Nm | 1.5 | 1.66 |
-| `chest_arm_158` | arm at 158 Nm, two ways at once | 1.5 | 4.59 |
+| `chest_waist_516` | waist at 516 Nm | 1.5 | 1.71 |
+| `chest_arm_158` | arm at 158 Nm, two ways at once | 1.5 | 5.54 |
 | `waist_cross_pins` | waist at 516 Nm, separate pins | 1.3 | 1.39 |
 | `ankle_post_pitch2` | ankle at 158 Nm | 1.5 | 2.13 |
 | `ankle_post_roll2` | ankle sideways at 48 Nm | 1.5 | 2.00 |
@@ -73,6 +73,11 @@ By hand: each M3 screw of the calf lid carries up to 194 N along the joint. Fric
 The long rod of ankle pitch is bent and gets pushed when the robot stands on its toes, so it was also calculated as a bent rod under 7 kN with its true section every 1.5 mm (`limb_tests/bent_rod.py`): it buckles at 18.4 kN, a factor of 2.62, and the stress with the growing bow is 580 MPa, a factor of 1.86. With the toes fully down (40 degrees) it stays 0.28 mm clear of the shin. Two degrees further it touches, so this limit must not be widened.
 
 The solver calls the shin, chest and arm figures rough, because the parts have very fine detail. Load cases: `hardware/robot/source/limb_tests`.
+
+The chest figures are those of the deeper chest for the computer board. Two flaws came up on the way and were drawn out: the room inside broke through the roof beside the neck (factor 1.42), and a thin lip behind the back lid buckled first (1.32).
+
+The knee motor after the change to the bearing 80 x 96 x 8, all at 300 Nm: output carrier 5.02 (target 2), end stop 1.63 (target 1.5), pins of the ring gear 7.11 (target 2), gear tooth 2.26 (target 1.5). Files: `hardware/motor_L/source`.
+
 
 ## Gear teeth of the joint motors
 

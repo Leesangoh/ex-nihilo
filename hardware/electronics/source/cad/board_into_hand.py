@@ -93,7 +93,7 @@ part "hand back cover screws" {{
   material "Alloy steel"
   color "#53585f"
   bought
-  designation "ISO 14580 M2 x 6, low head"
+  designation "ISO 14580 M2 x 6, low head, 4 pcs"
   sketch shank_plan on xz({f(-(TOP-7))}) {{ outline = {c4(.98)} }}
   shanks = extrude(shank_plan, 6.9, down: true)
   sketch head_plan on xz({f(-(TOP-1.1))}) {{ outline = {c4(1.9)} }}

@@ -1,0 +1,13 @@
+partdown 2
+part "two retaining rings of the output bearing" {
+  material "Spring steel" (density: 0.00785 g/mm3)
+  color "#5C6066"
+  bought
+  designation "2 spiral retaining rings for a shaft of 80 mm, groove 77.66 x 1.16 mm, ring 0.95 mm thick and 4.8 mm wide (Rotor Clip CLM-80)"
+  // keep the inner ring of the output bearing on the hub
+  sketch plan on xy(87.52) { outline = circle(d: 87.3) - circle(d: 77.7) }
+  ring = extrude(plan, 0.95)
+  sketch low_plan on xy(77.03) { outline = circle(d: 87.3) - circle(d: 77.7) }
+  low_ring = extrude(low_plan, 0.95)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

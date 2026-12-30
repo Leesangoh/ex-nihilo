@@ -4,11 +4,17 @@ part "computer tray" {
   color "#AEB4BB"
   made by laser then bend
   or made by machine
-  // the computer is screwed to the outer face, the power box to the inner face
-  sketch sheet_plan on xz(-43.2) { outline = rect(101, 100.5, center: [0, 1296.75], corner: 3) + rect(16, 6, center: [25, 1246.6]) + rect(16, 6, center: [-25, 1246.6]) }
+  // the computer stands on four 16.5 mm spacers on the outer face, the power box is screwed to the inner face
+  sketch sheet_plan on xz(-43.2) { outline = rect(101, 100.5, center: [0, 1296.75], corner: 3) + rect(120, 11.4, center: [0, 1252.3], corner: 3) + rect(13, 33, center: [55, 1350], corner: 3) + rect(20, 12, center: [-52, 1340.5], corner: 3) + rect(16, 6, center: [25, 1246.6]) + rect(16, 6, center: [-25, 1246.6]) }
   sheet = extrude(sheet_plan, 2, down: true)
-  // M4 holes for the chest and holes for wires
-  sketch holes_plan on xz(-40) { outline = repeat(circle(r: 2.2), at: [[15, 1341.5], [-15, 1341.5]]) + slot(from: [47, 1262], to: [47, 1318], width: 4) }
+  // free place for the tall USB socket of the carrier board
+  sketch socket_plan on xz(-40) { outline = rect(20, 20, center: [51.5, 1275], corner: 2) }
+  socket = cut(socket_plan, depth: 8)
+  // windows behind the thick wires and the signal wires of the power box. The edges get a rubber edging
+  sketch wires_plan on xz(-40) { outline = rect(81, 10.6, center: [0, 1298], corner: 2) + rect(37, 8.6, center: [18.5, 1272.5], corner: 1.5) }
+  wires = cut(wires_plan, depth: 8)
+  // M4 holes for the chest, M2.5 for the four spacers of the computer, M3 for the power box
+  sketch holes_plan on xz(-40) { outline = repeat(circle(r: 2.2), at: [[15, 1341.5], [-15, 1341.5]]) + repeat(circle(r: 1.35), at: [[55.7, 1251.4], [-55.7, 1251.4], [55.7, 1363.2], [-55.7, 1340]]) + repeat(circle(r: 1.6), at: [[25, 1317], [-25, 1317], [25, 1255.5], [-25, 1255.5]]) }
   holes = cut(holes_plan, depth: 8)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
 }

@@ -14,6 +14,11 @@ part "power box" {
   // ledges that carry the boards at four corners, lower and upper board
   sketch low_step_plan on xy(1261.5) { low_steps = (rect(4, 4, center: [-39.4, -22.4]) + rect(4, 4, center: [-39.4, 39.4]) + rect(4, 4, center: [39.4, -22.4]) + rect(4, 4, center: [39.4, 39.4])) }
   low_steps = extrude(low_step_plan, 4.3)
+  // four ears with M3 threaded inserts. The computer tray is screwed on from behind
+  sketch ears_plan on xz(-37.5) { outline = repeat(rect(10, 12, corner: 1.5), at: [[25, 1315.5], [-25, 1315.5]]) + repeat(rect(10, 11, corner: 1.5), at: [[25, 1256.5], [-25, 1256.5]]) }
+  ears = extrude(ears_plan, 5.5, down: true)
+  sketch ear_holes_plan on xz(-43) { outline = repeat(circle(r: 2), at: [[25, 1317], [-25, 1317], [25, 1255.5], [-25, 1255.5]]) }
+  ear_holes = cut(ear_holes_plan, depth: 5, from: -5)
   // holes for the eight pairs of thick wires that carry the battery current
   sketch wire_plan on xz(-40) { wires = circle(r: 4.4, center: [-35.6, 1298]) + circle(r: 4.4, center: [-25.4, 1298]) + circle(r: 4.4, center: [-15.3, 1298]) + circle(r: 4.4, center: [-5.1, 1298]) + circle(r: 4.4, center: [5.1, 1298]) + circle(r: 4.4, center: [15.2, 1298]) + circle(r: 4.4, center: [25.4, 1298]) + circle(r: 4.4, center: [35.6, 1298]) }
   wire_ways = cut(wire_plan, depth: 5)

@@ -6,6 +6,9 @@ part "power box lid" {
   // Plate over the top. Presses on the posts of the holder and so holds both boards
   sketch lid_plan on xy(1310.9) { outline = rect(86, 69, center: [0, 8.5], corner: 3) }
   lid = extrude(lid_plan, 2.1)
+  // free places for the ears of the box
+  sketch notch_plan on xy(1314) { outline = rect(10.6, 8, center: [25, 41]) + rect(10.6, 8, center: [-25, 41]) }
+  notch = cut(notch_plan, depth: 5)
   sketch vent_plan on xy(1313) { vents = rect(2, 26, center: [-6, 12], corner: 0.9) + rect(2, 26, center: [0, 12], corner: 0.9) + rect(2, 26, center: [6, 12], corner: 0.9) + rect(2, 26, center: [12, 12], corner: 0.9) + rect(2, 26, center: [18, 12], corner: 0.9) + rect(2, 26, center: [24, 12], corner: 0.9) + rect(2, 26, center: [30, 12], corner: 0.9) + rect(2, 26, center: [36, 12], corner: 0.9) }
   vents = cut(vent_plan, depth: 3)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])

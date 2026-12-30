@@ -44,9 +44,10 @@ chest_back,back plate,1,,injection_mold then coat,"print, material ""PolyMax PC-
 chest_back_door,chest back lid,1,,"print(process: ""DMLS"")",machine,6061-T6,,
 chest_door,chest front lid,1,,"print(process: ""DMLS"")",machine,6061-T6,,
 chest_front,chest plate,1,,injection_mold then coat,"print, material ""PolyMax PC-FR, UL94 V-0"" (density: 0.0012 g/mm3, modulus: 2634 MPa, yield: 46 MPa)","Bayblend FR3010 PC-ABS, UL94 V-0",,110 g
-chest_screws,22 chest screws,1,,bought,,alloy steel,"ISO 10642 M3x8, 16 pcs. ISO 4762 M5x12, 2 pcs. ISO 4762 M5x16, 2 pcs. ISO 7380 M4x8, 2 pcs",
+chest_screws,34 chest screws,1,,bought,,alloy steel,"ISO 10642 M3x8, 16 pcs. ISO 4762 M5x12, 2 pcs. ISO 4762 M5x16, 2 pcs. ISO 7380 M4x8, 2 pcs. ISO 7380 M3x6, 4 pcs. ISO 4762 M2.5x6, 8 pcs",
 chest_wing,shoulder plate,2,some mirrored,injection_mold then coat,"print, material ""PolyMax PC-FR, UL94 V-0"" (density: 0.0012 g/mm3, modulus: 2634 MPa, yield: 46 MPa)","Bayblend FR3010 PC-ABS, UL94 V-0",,89 g
-computer,main computer,1,,bought,,6061-T6,"Jetson T5000 module 100 x 87 mm (40 to 130 W, set to 60 W) on a custom carrier with 96 x 83 mm finned heat sink (thickness and 680 g assumed)",680 g
+computer,main computer,1,,bought,,6061-T6,"Jetson T5000 module 100 x 87 mm (40 to 130 W, set to 60 W) on the carrier board AVerMedia D333, 120 x 120 mm, with 96 x 83 mm finned heat sink (thickness and 800 g assumed)",800 g
+computer_spacers,spacers of the computer,1,,bought,,Brass,"4 spacers M2.5, 16 mm long, 5 mm wide, thread at both ends, each with a 0.5 mm washer",
 computer_tray,computer tray,1,,laser then bend,machine,6061-T6,,
 csk_m3x8,countersunk M3x8,14,,bought,,alloy steel,"ISO 10642 M3x8 10.9, thread lock",0.5 g
 csk_m4x12,countersunk M4x12,10,,bought,,alloy steel,"ISO 10642 M4x12 10.9, thread lock",1.2 g

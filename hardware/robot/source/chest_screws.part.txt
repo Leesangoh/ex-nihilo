@@ -1,9 +1,9 @@
 partdown 2
-part "22 chest screws" {
+part "34 chest screws" {
   material "alloy steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
   color "#5C6066"
   bought
-  designation "ISO 10642 M3x8, 16 pcs. ISO 4762 M5x12, 2 pcs. ISO 4762 M5x16, 2 pcs. ISO 7380 M4x8, 2 pcs"
+  designation "ISO 10642 M3x8, 16 pcs. ISO 4762 M5x12, 2 pcs. ISO 4762 M5x16, 2 pcs. ISO 7380 M4x8, 2 pcs. ISO 7380 M3x6, 4 pcs. ISO 4762 M2.5x6, 8 pcs"
   sketch lid_0_plan on place(origin: [103, -70.46, 1190.5], z: [1, 0, 0], x: [0, 1, 0]) { half = polygon([[0, 0], [0, 3], [0.15, 3], [1.65, 1.5], [7.6, 1.5], [7.6, 0]]) }
   lid_0 = revolve(lid_0_plan, axis: x)
   sketch lid_1_plan on place(origin: [45, -92.45, 1190.5], z: [1, 0, 0], x: [0, 1, 0]) { half = polygon([[0, 0], [0, 3], [0.15, 3], [1.65, 1.5], [7.6, 1.5], [7.6, 0]]) }
@@ -24,17 +24,17 @@ part "22 chest screws" {
   lid_8 = revolve(lid_8_plan, axis: x)
   sketch lid_9_plan on place(origin: [-30, -82.61, 1320.5], z: [1, 0, 0], x: [0, 1, 0]) { half = polygon([[0, 0], [0, 3], [0.15, 3], [1.65, 1.5], [7.6, 1.5], [7.6, 0]]) }
   lid_9 = revolve(lid_9_plan, axis: x)
-  sketch lid_10_plan on place(origin: [54.4, 92.56, 1249], z: [1, 0, 0], x: [0, -1, 0]) { half = polygon([[0, 0], [0, 3], [0.15, 3], [1.65, 1.5], [7.6, 1.5], [7.6, 0]]) }
+  sketch lid_10_plan on place(origin: [66.9, 110.59, 1249], z: [1, 0, 0], x: [0, -1, 0]) { half = polygon([[0, 0], [0, 3], [0.15, 3], [1.65, 1.5], [7.6, 1.5], [7.6, 0]]) }
   lid_10 = revolve(lid_10_plan, axis: x)
-  sketch lid_11_plan on place(origin: [54.4, 91.12, 1300], z: [1, 0, 0], x: [0, -1, 0]) { half = polygon([[0, 0], [0, 3], [0.15, 3], [1.65, 1.5], [7.6, 1.5], [7.6, 0]]) }
+  sketch lid_11_plan on place(origin: [66.9, 109.59, 1300], z: [1, 0, 0], x: [0, -1, 0]) { half = polygon([[0, 0], [0, 3], [0.15, 3], [1.65, 1.5], [7.6, 1.5], [7.6, 0]]) }
   lid_11 = revolve(lid_11_plan, axis: x)
-  sketch lid_12_plan on place(origin: [40, 66.78, 1351.5], z: [1, 0, 0], x: [0, -1, 0]) { half = polygon([[0, 0], [0, 3], [0.15, 3], [1.65, 1.5], [7.6, 1.5], [7.6, 0]]) }
+  sketch lid_12_plan on place(origin: [66.9, 95.48, 1347], z: [1, 0, 0], x: [0, -1, 0]) { half = polygon([[0, 0], [0, 3], [0.15, 3], [1.65, 1.5], [7.6, 1.5], [7.6, 0]]) }
   lid_12 = revolve(lid_12_plan, axis: x)
-  sketch lid_13_plan on place(origin: [-54.4, 92.56, 1249], z: [1, 0, 0], x: [0, -1, 0]) { half = polygon([[0, 0], [0, 3], [0.15, 3], [1.65, 1.5], [7.6, 1.5], [7.6, 0]]) }
+  sketch lid_13_plan on place(origin: [-66.9, 110.59, 1249], z: [1, 0, 0], x: [0, -1, 0]) { half = polygon([[0, 0], [0, 3], [0.15, 3], [1.65, 1.5], [7.6, 1.5], [7.6, 0]]) }
   lid_13 = revolve(lid_13_plan, axis: x)
-  sketch lid_14_plan on place(origin: [-54.4, 91.12, 1300], z: [1, 0, 0], x: [0, -1, 0]) { half = polygon([[0, 0], [0, 3], [0.15, 3], [1.65, 1.5], [7.6, 1.5], [7.6, 0]]) }
+  sketch lid_14_plan on place(origin: [-66.9, 109.59, 1300], z: [1, 0, 0], x: [0, -1, 0]) { half = polygon([[0, 0], [0, 3], [0.15, 3], [1.65, 1.5], [7.6, 1.5], [7.6, 0]]) }
   lid_14 = revolve(lid_14_plan, axis: x)
-  sketch lid_15_plan on place(origin: [-40, 66.78, 1351.5], z: [1, 0, 0], x: [0, -1, 0]) { half = polygon([[0, 0], [0, 3], [0.15, 3], [1.65, 1.5], [7.6, 1.5], [7.6, 0]]) }
+  sketch lid_15_plan on place(origin: [-66.9, 95.48, 1347], z: [1, 0, 0], x: [0, -1, 0]) { half = polygon([[0, 0], [0, 3], [0.15, 3], [1.65, 1.5], [7.6, 1.5], [7.6, 0]]) }
   lid_15 = revolve(lid_15_plan, axis: x)
   sketch pack_a_plan on place(origin: [52.5, -54, 1279], z: [1, 0, 0], x: [0, 1, 0]) { half = polygon([[-5, 0], [-5, 4.2], [0, 4.2], [0, 2.5], [11.5, 2.5], [11.5, 0]]) }
   pack_a = revolve(pack_a_plan, axis: x)
@@ -48,5 +48,18 @@ part "22 chest screws" {
   tray_a = revolve(tray_a_plan, axis: x)
   sketch tray_b_plan on place(origin: [-15, 45.2, 1341.5], z: [1, 0, 0], x: [0, -1, 0]) { half = polygon([[-2.2, 0], [-2.2, 3.6], [0, 3.6], [0, 2], [8.5, 2], [8.5, 0]]) }
   tray_b = revolve(tray_b_plan, axis: x)
+  // four M3 through the computer tray into the power box, four M2.5 through the tray and four through the board into the spacers
+  sketch box_heads_plan on xz(-45.2) { outline = repeat(circle(r: 2.8), at: [[25, 1317], [-25, 1317], [25, 1255.5], [-25, 1255.5]]) }
+  box_heads = extrude(box_heads_plan, 1.65, down: true)
+  sketch box_shanks_plan on xz(-39.2) { outline = repeat(circle(r: 1.5), at: [[25, 1317], [-25, 1317], [25, 1255.5], [-25, 1255.5]]) }
+  box_shanks = extrude(box_shanks_plan, 6, down: true)
+  sketch tray_heads_plan on xz(-40.7) { outline = repeat(circle(r: 2.2), at: [[55.7, 1251.4], [-55.7, 1251.4], [55.7, 1363.2], [-55.7, 1340]]) }
+  tray_heads = extrude(tray_heads_plan, 2.5, down: true)
+  sketch tray_shanks_plan on xz(-43.2) { outline = repeat(circle(r: 1.05), at: [[55.7, 1251.4], [-55.7, 1251.4], [55.7, 1363.2], [-55.7, 1340]]) }
+  tray_shanks = extrude(tray_shanks_plan, 6, down: true)
+  sketch board_heads_plan on xz(-63.3) { outline = repeat(circle(r: 2.2), at: [[55.7, 1251.4], [-55.7, 1251.4], [55.7, 1363.2], [-55.7, 1340]]) }
+  board_heads = extrude(board_heads_plan, 2.5, down: true)
+  sketch board_shanks_plan on xz(-57.3) { outline = repeat(circle(r: 1.05), at: [[55.7, 1251.4], [-55.7, 1251.4], [55.7, 1363.2], [-55.7, 1340]]) }
+  board_shanks = extrude(board_shanks_plan, 6, down: true)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
 }

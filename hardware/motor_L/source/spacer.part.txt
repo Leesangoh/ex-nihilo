@@ -6,8 +6,8 @@ part "spacer ring between ring gear and bearing" {
   or made by laser then grind
 
   // Passes the clamping of the front ring from the bearing to the ring gear. Ground to the right thickness at assembly
-  param t: length = 2 in 1.9..2.1 "thickness"
-  sketch plan on xy(75) { outline = circle(r: 47.45) - circle(r: 43.4) }
+  param t: length = 4 in 3.9..4.1 "thickness"
+  sketch plan on xy(75) { outline = circle(r: 47.45) - circle(r: 45.2) }
   spacer = extrude(plan, t)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
 }

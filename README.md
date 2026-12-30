@@ -70,7 +70,7 @@ A program takes the finished model apart again and looks for a way out for 97 pa
 Another one looks at the thread of each of the 635 screws.<br><br>
 Where a drawing cannot give the answer, such as fits, screw torque in printed metal or the battery, the manual says <b>EXPERT</b>. There a person of that trade has to decide.<br><br>
 <a href="docs/assembly_manual.md"><b>Assembly manual</b></a><br>
-<a href="hardware/shopping_list.csv">Shopping list: 795 lines, from the wires to the last screw</a>, <a href="docs/shopping.md">how to read it</a><br>
+<a href="hardware/shopping_list.csv">Shopping list: 803 lines, from the wires to the last screw</a>, <a href="docs/shopping.md">how to read it</a><br>
 <a href="docs/complete_list.md">Everything you need, on one page</a><br>
 <a href="docs/buildable_plan.md">The way to a first real robot</a>
 </td>

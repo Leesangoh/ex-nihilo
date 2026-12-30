@@ -17,11 +17,14 @@ part "gear housing" {
   sketch sleeve_plan on xy(54) { sleeve = circle(d: sleeve_od) }
   sleeve = extrude(sleeve_plan, 33)
   // collar that meets the front clamp ring
-  sketch collar_plan on xy(81) { collar = circle(d: 104) }
+  sketch collar_plan on xy(81) { collar = circle(d: 105.4) }
   collar = extrude(collar_plan, 6)
   // bore for ring gear, spacer ring and output bearing, one after the other
   sketch room_plan on xy(87) { room = circle(d: 95) }
   room = cut(room_plan, depth: 28)
+  // seat of the output bearing. The bearing stands on the spacer ring, not on this step
+  sketch seat_plan on xy(87) { seat = circle(d: 96) }
+  bearing_seat = cut(seat_plan, depth: 8.2)
   // shoulder for the ring gear and 2 stops that end the travel of the output
   // why: without stops the knee folds beyond -140 to 0 degrees when control is lost
   sketch stop_plan on xy(59) {
@@ -48,7 +51,7 @@ part "gear housing" {
   windows = spin(window, count: 12, about: z)
   bolts = hole(flange.top, at: ring(center: [0, 0], d: 117.4, count: 12, start: 15 deg), d: 3.3, counterbore_d: 6, counterbore_depth: 3.1)
   mounts = hole(flange.top, at: ring(center: [0, 0], d: 126, count: 6), d: 5.3)
-  trim_taps = hole(sleeve.top, at: ring(center: [0, 0], d: 98.4, count: 12), thread: "M2.5", depth: 7)
+  trim_taps = hole(sleeve.top, at: ring(center: [0, 0], d: 100.4, count: 12), thread: "M2.5", depth: 6)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
   frame case_seats = spin(place(origin: [56.69985, 15.19268, 55.9], z: [0, 0, 1]), count: 12, about: z)
   frame ring2_pin_seats = spin(place(origin: [47.5, 0, 54.2], z: [0, 0, 1]), count: 6, about: z)

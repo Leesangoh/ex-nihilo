@@ -1,0 +1,12 @@
+partdown 2
+part "spacers of the computer" {
+  material "Brass" (density: 0.0085 g/mm3)
+  color "#C9A24A"
+  bought
+  designation "4 spacers M2.5, 16 mm long, 5 mm wide, thread at both ends, each with a 0.5 mm washer"
+  sketch plan on xz(-45.2) { outline = repeat(circle(r: 2.5), at: [[55.7, 1251.4], [-55.7, 1251.4], [55.7, 1363.2], [-55.7, 1340]]) }
+  posts = extrude(plan, 16.5, down: true)
+  sketch bore_plan on xz(-45) { outline = repeat(circle(r: 1.1), at: [[55.7, 1251.4], [-55.7, 1251.4], [55.7, 1363.2], [-55.7, 1340]]) }
+  bores = cut(bore_plan, depth: 20)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
+}

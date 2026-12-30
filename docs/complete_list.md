@@ -13,7 +13,7 @@ What the robot consists of, from the battery to the program that puts a cup away
 | Screws, pins, snap rings | `parts_list.csv`, lines `set_*` | Listed with grade and length. Torques are table values |
 | Rubber stops | lines `stop_*` | Drawn, calculated |
 | White covers, fabrics, suit | `hardware/robot/source`, `hardware/suit` | Drawn. Held by silicone and hook and loop tape, not calculated |
-| Lifting eyes | `lift_eyes` | Calculated with a factor of 5.99 at the old weight of 72 kg. At 79 kg this is 5.5 |
+| Lifting eyes | `lift_eyes` | Calculated with a factor of 6.57 at 71 kg. At 79 kg this is 5.9 |
 
 ## Motors
 
@@ -31,7 +31,7 @@ What the robot consists of, from the battery to the program that puts a cup away
 | 19 boards, order files, 5,982 parts of 161 products with order numbers | Drawn, no rule error, no open connection. Review: expert |
 | Thick wires, thin wires, motor tails, fuses, plugs | `hardware/electronics/wiring`, every end named, products in the [shopping list](../hardware/shopping_list.csv) |
 | Battery 13s2p, 468 Wh | Drawn. Burst membrane not chosen. Expert |
-| Computer | Jetson T5000. **No carrier board on sale fits.** The AVerMedia D333 has the four CAN-FD ports, USB 3 and 12 to 36 V, but is 120 x 120 mm. The chest has room for about 106 mm in height. The Connect Tech Rogue-T5 (108 x 92 mm) nearly fits, has no CAN-FD and needs 12 V |
+| Computer | Jetson T5000 on the carrier board AVerMedia D333, 120 x 120 mm, 12 to 36 V, four CAN-FD, USB 3. The chest and its back lid are drawn for this board. Sockets and holes come from the picture in the data sheet |
 | Cameras in the palms | In the parts list. No wire and no program uses them |
 | Motion sensor, cameras, fans, key, buttons, charging socket | Chosen with order names |
 | Stop button without a cable | **Not in the design** |
@@ -49,7 +49,7 @@ What the robot consists of, from the battery to the program that puts a cup away
 
 ## Everything to buy or make
 
-[hardware/shopping_list.csv](../hardware/shopping_list.csv): 795 lines with number of pieces, maker, part number, shop and state. How to read it: [shopping.md](shopping.md).
+[hardware/shopping_list.csv](../hardware/shopping_list.csv): 803 lines with number of pieces, maker, part number, shop and state. How to read it: [shopping.md](shopping.md).
 
 ## Bought once
 

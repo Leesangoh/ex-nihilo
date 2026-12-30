@@ -18,7 +18,7 @@ wire_guide,wire guide channel,1,PA66-GF30,make,injection_mold,0.23,0.2,step_part
 temp_sensor,winding temperature sensor,4,Glass and epoxy,buy,"3 PTC 130 °C (DIN 44081) in series, one per phase, and 1 PT1000",0.04,0.2,step_parts/temp_sensor.step
 badge,copper coloured ring of the rear cover,1,6061-T6,make,machine,0.68,0.7,step_parts/badge.step
 mid,middle support plate,1,6061-T6,make,machine,163.5,163.5,step_parts/mid.step
-front,gear housing,1,7075-T6,make,machine,147.0,147.0,step_parts/front.step
+front,gear housing,1,7075-T6,make,machine,147.5,147.5,step_parts/front.step
 stator,stator core,1,Silicon steel 0.2 mm,make,"stamp then ""laminate stacking""",353.9,353.9,step_parts/stator.step
 coils,winding,1,Copper winding,make,"coil winding. Wire: 4 wires side by side of 0.63 mm bare, 0.679 mm over grade 1 enamel, 61.8 m per motor (172.5 g with 10 % spare). 27 places per side of a tooth, 24 needed",157.0,157.0,
 rotor,motor shaft with stage 1 sun gear 18T,1,20CrMnTi case-hardened steel,make,"machine then heat_treat then grind. Sun gear: lead relief 2.6 um at the driven end on both flanks, parabola to 0, lead error 4 um or less",48.0,48.0,step_parts/rotor.step
@@ -35,13 +35,15 @@ needle1,needle bearing K7x10x10,3,100Cr6 bearing steel,buy,K7x10x10,2.0,6.0,
 carrier1,stage 1 carrier with stage 2 sun gear,1,20CrMnTi case-hardened steel,make,"machine then heat_treat then grind. Sun gear: lead relief 4.8 um at the driven end on both flanks, parabola to 0, lead error 4 um or less",113.2,113.2,step_parts/carrier1.step
 ring2,stage 2 ring gear 83T,1,20CrMnTi case-hardened steel,make,machine then heat_treat then grind,206.2,206.2,step_parts/ring2.step
 ring2_pins,dowel pin,6,100Cr6 bearing steel,buy,ISO 8734 3 x 20,1.1,6.6,
-spacer,spacer ring between ring gear and bearing,1,7075-T6,make,machine then grind,6.5,6.5,step_parts/spacer.step
+spacer,spacer ring between ring gear and bearing,1,7075-T6,make,machine then grind,7.3,7.3,step_parts/spacer.step
 planet2,stage 2 planet gear 31T,4,20CrMnTi case-hardened steel,make,machine then heat_treat then grind,64.6,258.4,step_parts/planet2.step
 needle2,needle bearing K10x14x13,4,100Cr6 bearing steel,buy,K10x14x13,4.9,19.6,
 pin2,planet pin,4,100Cr6 bearing steel,buy,"ISO 8734 10 x 25, bored through",11.5,46.0,
-carrier2,output carrier,1,7075-T6,make,machine,219.6,219.6,step_parts/carrier2.step
-output_bearing,crossed roller bearing,1,100Cr6 bearing steel,buy,crossed roller 75 x 95 x 10,164.9,164.9,
-trim,copper coloured clamp ring,1,6061-T6,make,machine,27.3,27.3,step_parts/trim.step
+carrier2,output carrier,1,7075-T6,make,machine,239.9,239.9,step_parts/carrier2.step
+output_bearing,crossed roller bearing,1,100Cr6 bearing steel,buy,"IKO CRBS808V (80 x 96 x 8), full complement of rollers",110.8,110.8,
+hub_ring,retaining rings of the output bearing,2,Spring steel,buy,"spiral retaining ring for shaft 80 mm, groove 77.66 x 1.16 (Rotor Clip CLM-80)",9.3,18.6,
+hub_shim,"spacer rings 80.1 x 84, one 1 mm and one 0.5 mm thick",1,Stainless steel 1.4310,make,laser,6.0,6.0,step_parts/hub_shim.step
+trim,copper coloured clamp ring,1,6061-T6,make,machine,18.4,18.4,step_parts/trim.step
 bearing_rear,ball bearing 61803,1,100Cr6 bearing steel,buy,61803 (17 x 26 x 5),8.1,8.1,
 bearing_mid,ball bearing 61805,1,100Cr6 bearing steel,buy,61805 (25 x 37 x 7),20.7,20.7,
 bearing_nose1,ball bearing 688,1,100Cr6 bearing steel,buy,688 (8 x 16 x 4),3.3,3.3,
@@ -62,7 +64,7 @@ adhesive_rotor,rotor glue,1,,buy,"high temperature structural epoxy (120 °C or 
 retaining,retaining compound,1,,buy,"high temperature retaining compound for stator, middle plate, both ring gears and the pins",,,
 threadlock,thread lock,1,,buy,"medium strength, all screws",,,
 grease,gear grease,1,,buy,synthetic high load grease. Not in the weight,,,
-total,total (drawn parts only),,,,,,2793.6,
+total,total (drawn parts only),,,,,,2776.9,
 heat_sheet,insulating heat pad,1,Ceramic filled silicone,make,"die cutting, 0.5 mm thick",,,step_parts/heat_sheet.step
 board_screws,board screw,4,Steel,buy,flat head M2.5 x 5,,,
 magnet_holder,motor encoder magnet holder,1,304 stainless,make,"turn, pressed into the shaft and glued",,,step_parts/magnet_holder.step

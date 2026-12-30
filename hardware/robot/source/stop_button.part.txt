@@ -6,15 +6,15 @@ part "emergency stop button" {
   bought
   designation "EAO series 84, 22 mm hole, 2 NC, twist release, plug-in contacts, 26 mm deep"
   // short contact at the rear
-  sketch body_plan on xz(-72.38) { outline = circle(r: 10.2, center: [0, 1322]) }
+  sketch body_plan on xz(-92.69) { outline = circle(r: 10.2, center: [0, 1322]) }
   body = extrude(body_plan, 26.00, down: true)
   // outer rim
-  sketch collar_plan on xz(-98.38) { outline = circle(r: 14, center: [0, 1322]) }
+  sketch collar_plan on xz(-118.69) { outline = circle(r: 14, center: [0, 1322]) }
   collar = extrude(collar_plan, 2.50, down: true)
-  sketch neck_plan on xz(-100.88) { outline = circle(r: 9.5, center: [0, 1322]) }
+  sketch neck_plan on xz(-121.19) { outline = circle(r: 9.5, center: [0, 1322]) }
   neck = extrude(neck_plan, 6.00, down: true)
   // button that stops when pressed and is released by turning
-  sketch head_plan on xz(-106.88) { outline = circle(r: 15, center: [0, 1322]) }
+  sketch head_plan on xz(-127.19) { outline = circle(r: 15, center: [0, 1322]) }
   head = extrude(head_plan, 9.50, down: true)
   dome = fillet(edges(head.end, head.sides), 3)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])

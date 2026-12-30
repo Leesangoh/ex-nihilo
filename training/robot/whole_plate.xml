@@ -121,7 +121,7 @@
           <inertial pos="0.0246476 0.0135099 0.00124448" mass="1.21826" fullinertia="0.001657623 0.001000688 0.002201659 0.0003160613 8.424131e-05 -5.355421e-05"/>
           <joint name="waist_roll" range="-0.349066 0.349066" armature="0.18" axis="1 0 0" />
           <body name="waist_pitch">
-            <inertial pos="-0.003495625 0.004888123 0.2367809" mass="14.7132" fullinertia="0.1742283 0.1384662 0.08927588 -0.0003139303 0.0003580529 0.008274651"/>
+            <inertial pos="-0.006174369 0.00472745 0.2399007" mass="15.0979" fullinertia="0.1813338 0.148196 0.09413906 -0.0005291616 0.004164817 0.008612501"/>
             <joint name="waist_pitch" range="-0.349066 1.0472" armature="0.6789" axis="0 1 0" />
             <geom name="waist_pitch_0" class="body" size="0.0962 0.152 0.0948" pos="0.001 0 0.2872" type="box" conaffinity="12" />
             <geom name="waist_pitch_1" class="body" size="0.0899 0.1148 0.0961" pos="0.0023 -0.0028 0.088" type="box" conaffinity="12" />

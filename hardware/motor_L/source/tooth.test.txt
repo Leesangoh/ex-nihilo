@@ -1,6 +1,6 @@
 {
  "title": "stage 2 teeth 300 Nm",
- "format": "3.154",
+ "format": "5.163",
  "target": 1.5,
  "body": "planet2[0]",
  "inputs": [
@@ -9,10 +9,10 @@
  ],
  "partMaterial": "20CrMnTi case-hardened steel",
  "madeFor": {
-  "loads": "source=dbvk3fo2166136261;axis=z;parts=27i0z,1,0 32ynx,2,0 3flwx,1,1 3iv3f,1,0 4e1o2,1,0 5v8qi,3,2 76lht,4,1 8hk7m,1,0 8rcy7,1,0 b15f6,1,0 b2fxw,3,0 b5uka,1,0 ci4er,10,0 czyni,30,0 dibys,1,0 ea0h9,3,0 er48r,4,1 ho4lx,1,0 hplxq,1,0 jaa58,1,0 kew6k,1,0 l7ckd,2,0 lh1yv,1,0 lve58,1,0 modrc,18,0 mq8ii,1,0 msnhz,1,0 my38c,1,0 qhcak,1,0 qnuvs,1,0 qqin7,1,1 qusya,1,0 r1dzp,1,0 rqvxr,2,0 rxmmg,1,0 s2wjm,1,1 txdan,1,0 u0zxw,1,0 ujcke,1,1 uojy0,1,1 vmgrk,1,0 wqem2,1,0 z22gp,2,0 zwj7n,1,0;3flwx:contact=-16.447,16.5,-16.447,-2.7 -16.493,16.493,-16.493,16.493 60,74,60,74;5v8qi:contact=-16.447,16.5,-16.447,-16.447,-9.5,-9.5 -16.493,16.493,-16.493,9.507,-9.507,16.493 60,74,60,60,74,74;76lht:contact=-16.447,16.5,-4.991,5 -16.493,16.493,-4.998,4.998 60,74,60,74;er48r:contact=-16.447,16.5,-6.99,6.99 -16.493,16.493,-6.832,6.832 60,74,60.5,73.5;qqin7:contact=-16.447,16.5,-16.447,16.5 -16.493,16.493,-16.493,16.493 60,74,60,74;s2wjm:contact=-16.447,16.5,-16.447,16.5 -16.493,16.493,-16.493,16.493 60,74,60,74;ujcke:contact=-16.447,16.5,-16.447,16.5 -16.493,16.493,-16.493,16.493 60,74,60,74;uojy0:contact=-16.447,16.5,-16.447,16.5 -16.493,16.493,-16.493,16.493 60,74,74,74;qqin7:material=7075-T6;3flwx:material=20CrMnTi case-hardened steel;s2wjm:material=20CrMnTi case-hardened steel;er48r:material=100Cr6 bearing steel;76lht:material=100Cr6 bearing steel;ujcke:material=7075-T6;planet2.face_w=14;carrier2.pin_d=10;#=1m7ioh7",
+  "loads": "source=d5jqwfj2166136261@3;axis=z;parts=27i0z,1,0 2naxi,1,0 32ynx,4,0 3flwx,1,1 3iv3f,1,0 4e1o2,1,0 5v8qi,3,2 76lht,4,1 8hk7m,1,0 8rcy7,1,0 9x4sv,1,0 b15f6,1,0 b2fxw,3,0 b5uka,1,0 ci4er,10,0 ckhpz,1,0 czyni,30,0 dibys,1,0 ea0h9,3,0 er48r,4,1 f3i7y,1,0 ho4lx,1,0 hplxq,1,0 j30kh,4,0 jaa58,1,0 kew6k,1,0 l7ckd,2,0 lh1yv,1,0 lve58,1,0 modrc,18,0 mq8ii,1,0 msnhz,1,0 my38c,1,0 oxsf9,1,0 q2qj2,1,0 qhcak,1,0 qnuvs,1,0 qqin7,1,1 qusya,1,0 r1dzp,1,0 rqvxr,2,0 rxmmg,1,0 s2wjm,1,1 txdan,1,0 u0zxw,1,0 ujcke,1,1 uojy0,1,1 vmgrk,1,0 wqem2,1,0 z22gp,2,0 zwj7n,1,0;3flwx:contact=-16.447,16.5,-16.447,-2.7 -16.493,16.493,-16.493,16.493 60,74,60,74;5v8qi:contact=-16.447,16.5,-16.447,-16.447,-9.5,-9.5 -16.493,16.493,-16.493,9.507,-9.507,16.493 60,74,60,60,74,74;76lht:contact=-16.447,16.5,-4.991,5 -16.493,16.493,-4.998,4.998 60,74,60,74;er48r:contact=-16.447,16.5,-6.99,6.99 -16.493,16.493,-6.832,6.832 60,74,60.5,73.5;qqin7:contact=-16.447,16.5,-16.447,16.5 -16.493,16.493,-16.493,16.493 60,74,60,74;s2wjm:contact=-16.447,16.5,-16.447,16.5 -16.493,16.493,-16.493,16.493 60,74,60,74;ujcke:contact=-16.447,16.5,-16.447,16.5 -16.493,16.493,-16.493,16.493 60,74,60,74;uojy0:contact=-16.447,16.5,-16.447,16.5 -16.493,16.493,-16.493,16.493 60,74,74,74;qqin7:material=7075-T6;3flwx:material=20CrMnTi case-hardened steel;s2wjm:material=20CrMnTi case-hardened steel;er48r:material=100Cr6 bearing steel;76lht:material=100Cr6 bearing steel;ujcke:material=7075-T6;planet2.face_w @ planet2.face_w:mm1:14=14;carrier2.pin_d @ carrier2.pin_d:mm1:10=10;qqin7:layout=17500,0,-26,0.9,70.5,32.9,33,14;3flwx:layout=2360,0,-21.8,0,53.5,32.9,33,14;s2wjm:layout=9020,0,-26,0,67,32.9,33,14;5v8qi:layout=0,24,-34.7,0,0,32.9,33,14;ujcke:layout=7200,0,-26,0,72,32.9,33,14;#=3s7kgh",
   "touches": "0=1;0:qqin7=1;0:3flwx=0.42;0:s2wjm=1;0:er48r=1;0:76lht=0.33;0:ujcke=1;1=1;1:qqin7=1;1:3flwx=1;1:s2wjm=1;1:ujcke=1;2=1;2:qqin7=1;2:s2wjm=1;2:ujcke=1",
   "strength": "formed=heat_treat;settings=1o5yncp;layers=;figures=2429447906;yield=850",
-  "answer": "source=dbvk3fo2166136261;axis=z;solid=501784648;strength=258106646;up=[0,1,0];asked=4077174186;seconds=28"
+  "answer": "source=d5jqwfj2166136261@3;axis=z;solid=501784648;strength=258106646;up=[0,1,0];asked=2184084193;seconds=22"
  },
  "partBox": [
   [-16.45,-16.49,60],
@@ -35,7 +35,7 @@
     "gear_body convex [0,0,1] from [-16.45,0.89,60] to [-15.66,1.33,74] 0t7z-vtbn-114-79s5-7kfa-@sepm",
     "gear_body convex [0,0,1] from [-15.66,0.65,60] to [-15.06,0.89,74] 0t7z-5c6j-107-t6ch-va5z-@0p1l"
    ],
-   "newtons": [656.2,1802.9,0],
+   "force": ["656.2 N","1802.9 N",0],
    "supports": false
   },
   {
@@ -44,7 +44,7 @@
     "gear_body convex [0,0,1] from [15.67,-0.7,60] to [16.5,-0.34,74] 0t7z-2y4f-109-u88n-ef39-@g9l4",
     "gear_body convex [0,0,1] from [15.05,-0.87,60] to [15.67,-0.7,74] 0t7z-hk19-104-oz7t-13bj-@f79l"
    ],
-   "newtons": [-656.2,1802.9,0],
+   "force": ["-656.2 N","1802.9 N",0],
    "supports": false
   }
  ]

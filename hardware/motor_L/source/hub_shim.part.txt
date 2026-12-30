@@ -1,0 +1,12 @@
+partdown 2
+part "two spacer rings between output bearing and retaining rings" {
+  material "Stainless steel 1.4310" (density: 0.0079 g/mm3)
+  color "#A9AEB4"
+  made by laser
+  // narrow, so that only the inner ring of the bearing is touched. Below 1 mm thick, above 0.5 mm
+  sketch low_plan on xy(78) { outline = circle(d: 84) - circle(d: 80.1) }
+  low = extrude(low_plan, 1)
+  sketch top_plan on xy(87) { outline = circle(d: 84) - circle(d: 80.1) }
+  top = extrude(top_plan, 0.5)
+  frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
+}

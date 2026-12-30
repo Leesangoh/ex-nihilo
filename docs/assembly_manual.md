@@ -22,7 +22,7 @@ Room: a hoist or ceiling point rated for 250 kg over a clear area of 3 x 3 m wit
 
 Tools: hex keys 1.5 to 6 mm with long arms, torque screwdriver 0.2 to 3 Nm, torque wrench 2 to 25 Nm, arbor press, bearing press rings, dial gauge, calliper, feeler gauges, angle gauge (0.1 degree), soldering station, crimp tools for 10 mm2 lugs and for GH1.25, laboratory supply 0 to 60 V, 0 to 10 A with current limit, oscilloscope, multimeter, insulation tester, milliohm meter, ST-LINK/V3 programmer, spot welder for nickel, thermal camera.
 
-Consumables: thread lock medium (blue), bearing grease, gear grease, retaining compound for bearings, magnet epoxy, thermal paste and 0.5 mm insulating heat sheet, conformal coating, neutral-cure silicone, hook and loop tape, two-part epoxy for rubber stops and shells, glue for cloth, eight M2 brass heat-set inserts (3.2 mm outside, 3 mm long) with a few spare ones.
+Consumables: thread lock medium (blue), bearing grease, gear grease, retaining compound for bearings, magnet epoxy, thermal paste and 0.5 mm insulating heat sheet, conformal coating, neutral-cure silicone, hook and loop tape, two-part epoxy for rubber stops and shells, glue for cloth, eight M2 brass heat-set inserts (3.2 mm outside, 3 mm long) and four M3 ones (4 mm hole) with a few spare ones, rubber edging for 2 mm sheet.
 
 ### Screws
 
@@ -108,7 +108,16 @@ Numbers for the whole robot: F 3, M 11, S 7, XS 3, L 2, W 4. All of F, M, S and 
 
 ### L (knees)
 
-Same order, with these differences: the angle magnet sits in the shaft end (`motor_magnet` in its holder, glued and pressed). Ring gear 1 is held by the washer `retainer`. The power wires end in M4 lugs under `port_cap`. The output bearing is held by `trim`.
+Same order, with these differences: the angle magnet sits in the shaft end (`motor_magnet` in its holder, glued and pressed). Ring gear 1 is held by the washer `retainer`. The power wires end in M4 lugs under `port_cap`. 
+
+Output bearing of the L motor, in this order:
+
+1. Ring gear `ring2` with its pins into `front`, then the 4 mm spacer ring `spacer`.
+2. The output carrier `carrier2` with its planets from the motor side through the ring gear.
+3. From outside, wind the first retaining ring `hub_ring` into the lower groove of the hub. Lay the 1 mm ring of `hub_shim` on it.
+4. Press the crossed roller bearing `output_bearing` (80 x 96 x 8) onto the hub and into the housing at the same time, with a press ring that touches both of its rings, down to the spacer.
+5. Lay the 0.5 mm ring of `hub_shim` on the inner ring, wind in the second retaining ring.
+6. `trim` with twelve M2.5 x 9. It presses on the outer ring only. Turn the output by hand: nothing may rub.
 
 ### W (wrist screws)
 
@@ -200,7 +209,15 @@ Order matters here. The motor has to be in the waist before the cross, the cross
 8. Shoulder bearings: `ring_50` from the inside into the shoulder hole, then the ring `ring_50_spacer`, then the shoulder motor M (`shoulder_pitch`, numbers 4 and 9). The motor goes in turned by about 45 degrees and presses the bearing home through the spacer. Six M4 x 12 (`set_m_fix5`).
 9. Neck: motor XS (`neck_yaw`, number 3) into `neck_can` from below, six M2.5 x 8 (`set_x_fix`). `neck_hub` onto its output, six M2.5 x 8 (`set_nout`). Then `neck_can` into the chest from above, eight M4 x 12 (`set_can`). `neck_post` onto the hub, two M4 x 25 across with lock nuts (`set_ncross`).
 10. Brake resistors, eight M2.5 x 8 with lock nuts, thermal paste, on the side walls.
-11. Power box without its boards, computer tray with the computer, fans with the duct, emergency stop button with its guard in the back door. Where each of them sits is in [Small parts](#small-parts).
+11. Through the opening at the back, 142 x 113 mm, in this order:
+    1. Power box without its boards, with four M3 brass inserts melted into its ears.
+    2. On the bench: four spacers M2.5 x 16 (`computer_spacers`), each with a 0.5 mm washer, onto the outer face of `computer_tray` with M2.5 x 6. Rubber edging into its two windows.
+    3. Tilt the tray by about 50 degrees, top edge first, and set its tongues into the grooves. Two M4 x 8 at the top, four M3 x 6 into the power box. The thick wires and the signal wires of the box come through the windows.
+    4. Screw the module and its heat sink onto the carrier board on the bench. Plug in the right-angle USB adapters, the network lead if you use one, the 24 V lead and the CAN leads, and leave 25 cm of slack.
+    5. Tilt the board by about 40 degrees, top edge first, module towards you, and bring the bottom edge in. Four M2.5 x 6 into the spacers. The upper left screw needs a ball-end key.
+    6. Fans with the duct, emergency stop button with its guard in the back lid.
+    
+    Where each of them sits is in [Small parts](#small-parts).
 
 **EXPERT, mechanical:** the two waist pins carry up to 20 kN. Their fit in the cross (17 H7/p6) has to be measured and signed.
 
@@ -386,12 +403,13 @@ Parts that the steps above do not call by name. Together with the steps, every l
 | `lift_eyes` | 2 | lifting eye bolts M8 x 13, DIN 580, into the threads of `torso`, tight down to the collar | 6 step 6 |
 | `brake_resistor`, `brake_screws` | 1, 1 | two resistors on the inside of the side walls. Screws from the outside, lock nuts inside | 6 step 10 |
 | `battery_plug`, `battery_seal` | 1, 1 | contact block and 3 mm silicone sponge around the gas duct, in the battery bay | 6 step 11 |
-| `computer_tray` | 1 | its tongues go into the two grooves of `torso`, two M4 x 8 at the top. Computer on the outer face, power box on the inner face | 6 step 11 |
+| `computer_tray` | 1 | its tongues go into the two grooves of `torso`, two M4 x 8 at the top, four M3 x 6 into the power box. Computer on the outer face, power box on the inner face | 6 step 11 |
+| `computer`, `computer_spacers` | 1, 1 | Jetson T5000 on the carrier board AVerMedia D333. The wide optical socket is at the top, the USB sockets are on the robot's left. Four spacers M2.5 x 16 | 6 step 11 |
 | `power_box`, `power_boards`, `power_sleeves`, `power_lid` | 1 each | lower board (supply), posts, upper board (switch), lid. The lid presses on the posts and holds both boards | 6 step 11, 8 step 7 |
 | `air_fans`, `air_duct` | 1, 1 | two 50 mm fans on the heat sink of the computer, duct around it, foam on the edge that meets the lid | 6 step 11 |
 | `stop_button`, `stop_guard` | 1, 1 | button in the 22 mm hole at the back, rim around it | 6 step 11 |
 | `chest_back_door` | 1 | rear lid of the chest, six M3 x 8 of `chest_screws` | after 8 |
-| `chest_door`, `chest_screws` | 1, 1 | front lid. The set holds 16 M3 x 8, two M5 x 12, two M5 x 16, two M4 x 8 | 9 step 8 |
+| `chest_door`, `chest_screws` | 1, 1 | front lid. The set holds 16 M3 x 8, two M5 x 12, two M5 x 16, two M4 x 8, four M3 x 6, eight M2.5 x 6 | 9 step 8 |
 | `battery_cells`, `battery_bar` | 1, 1 | the 26 cells, and the crossbar in front of the pack | 9 |
 | `waist_door`, `set_door` | 1, 1 | lid over the waist motor, four M3 x 8 | after 8 |
 | `waist_panel` | 1 | key switch, start button, charging socket and lamp in `waist_door`. Wire it before the lid is closed | 8 |

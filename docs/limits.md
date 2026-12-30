@@ -17,10 +17,10 @@ Everything in this repository is drawn, calculated or simulated. This page is th
 - The rack and the door are already open, the dishes are clean and dry, and the plate stand is on the robot's right.
 - Fingers sink up to about 4 mm into cup and plate at the tightest moments. Real pads are softer than steel but this is still a simplification.
 - The hand does not collide with the legs in the physics. Checked afterwards in 63 plate trials: the hand stayed clear, the plate brushed the hip in 4.
-- The controllers were trained on an earlier version that is about 9 kg lighter. The moving pictures and films show the robot before the chest was opened up and before the calves became wider.
+- The controllers were trained on an earlier version that is about 9 kg lighter. The moving pictures and films show the robot before the chest was opened up and before the calves became wider. The still pictures show it before the back of the chest became 20 mm deeper.
 - In the film, 50 kitchens are simulated and shown eight times. Dishes that nobody touches are scenery.
-- No carrier board on sale for the computer fits into the chest and has four CAN-FD ports. One of the two has to change: the chest by about 15 mm, or a board of its own. The cameras in the palms have no wire and no program.
-- The [shopping list](../hardware/shopping_list.csv) has an order number for every electronic part, but about 40 magnets, pins and rings are sizes that somebody has to make, and nobody asked for an offer yet. For the big bearing of the knee (75 x 95 x 10) no maker was found.
+- The chest was made 20 mm deeper at the back so that a carrier board on sale fits (AVerMedia D333). Its sockets, holes and the thickness of the module are taken from pictures and from an older module, not from a 3D file of the maker. The way of the board through the back lid was checked without its cables. The cameras in the palms have no wire and no program.
+- The [shopping list](../hardware/shopping_list.csv) has an order number for every electronic part, but about 40 magnets, pins and rings are sizes that somebody has to make, and nobody asked for an offer yet. The knee motor was changed to a bearing on sale (IKO CRBS808V, 80 x 96 x 8).
 
 ## Scores before the weight was corrected
 

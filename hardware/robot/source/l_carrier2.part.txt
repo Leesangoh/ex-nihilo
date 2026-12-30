@@ -24,11 +24,14 @@ part "output carrier" {
   stop_lugs = extrude(stop_plan, 4.4)
   // why: the holes of the hub are turned 15.9 degrees from the stop tabs, so that with the crank on, the stops lie just outside 0 to 120 degrees of the knee
   // output hub for the link below the knee
-  sketch hub_plan on xy(75) { hub = circle(d: 75) }
+  sketch hub_plan on xy(75) { hub = circle(d: 80) }
   hub = extrude(hub_plan, 14.5)
-  // shoulder for the inner ring of the bearing
-  sketch step_plan on xy(75) { step = circle(d: 78.8) }
-  step = extrude(step_plan, 2)
+  // two grooves for retaining rings. They hold the inner ring of the output bearing from both sides.
+  // why: a solid shoulder would not pass the ring gear, which is 81 mm wide inside
+  sketch groove_low_plan on xy(78) { groove_low = circle(d: 90) - circle(d: 77.66) }
+  groove_low = cut(groove_low_plan, depth: 1.16)
+  sketch groove_top_plan on xy(88.66) { groove_top = circle(d: 90) - circle(d: 77.66) }
+  groove_top = cut(groove_top_plan, depth: 1.16)
   sketch sun_plan on xy(56) { sun_room = circle(d: 24.5) }
   sun_room = cut(sun_plan, depth: 4, from: -4)
   // bearing seat at the end of the sun gear

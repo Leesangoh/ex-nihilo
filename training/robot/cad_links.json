@@ -1,7 +1,7 @@
 {
  "what": "humanoid links and joints from the drawn CAD",
  "all_figures": "calculated estimates, nothing measured",
- "cad_version": "2026-12-30",
+ "cad_version": "assembly, drawn weights 2026-12-30",
  "hand_version": "1798107871-afd2",
  "units": "m, kg, kg m2, rad unless the key says deg, Nm",
  "frame": "x forward, y left, z up. Origin on the floor under the pelvis at zero pose",
@@ -134,19 +134,19 @@
   },
   {
    "name": "waist_pitch",
-   "mass": 13.86144,
+   "mass": 14.24617,
    "com": [
-    0.00208,
-    0.00395,
-    0.22937
+    -0.00091,
+    0.00381,
+    0.23288
    ],
    "inertia_about_com": {
-    "xx": 0.1774217147593464,
-    "yy": 0.1316840813874011,
-    "zz": 0.10041021997842828,
-    "xy": 0.00047182406223923316,
-    "xz": -0.001618100213626135,
-    "yz": 0.0055331506644871985
+    "xx": 0.18521415016436205,
+    "yy": 0.14254894616876024,
+    "zz": 0.10571324873667018,
+    "xy": 0.00028269546964459726,
+    "xz": 0.0027437471589106697,
+    "yz": 0.00584244344594767
    },
    "frame_origin_at_zero": [
     0.0,
