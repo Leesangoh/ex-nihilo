@@ -1,195 +1,161 @@
-<h1 align="center">Ex Nihilo</h1>
+<h1 align="center"><img src="docs/img/cover.webp" width="100%" alt="Ex Nihilo. A humanoid robot, half in its white covers, half clear so that the orange motors inside show"></h1>
 
-<p align="center"><b>A humanoid robot from nothing. Every motor, gear, finger and controller designed from zero, then put to work in simulation.</b></p>
+<p align="center"><b>A full-size humanoid robot, designed from the motors up, then taught to load a dishwasher in simulation.</b><br>
+CAD, circuits, firmware, training code, trained networks, build manual. All of it is here, under MIT.</p>
+
+<p align="center">
+<a href="https://claude.ai/artifact/Dju2gFdmFAk3QYZ6Udbw31"><img src="docs/img/btn_drive.svg" height="35" alt="Drive the robot"></a>
+<a href="https://claude.ai/artifact/C1p5j26NSbXdNQKrnUitdd"><img src="docs/img/btn_robot.svg" height="35" alt="Turn it in 3D"></a>
+<a href="https://claude.ai/artifact/FPbzr3dxVoXQi6XWB83Pso"><img src="docs/img/btn_motors.svg" height="35" alt="Open the motors"></a>
+<a href="https://claude.ai/artifact/EGcGBLandR4vnDNpkDtN1R"><img src="docs/img/btn_hand.svg" height="35" alt="Turn the hand"></a>
+<a href="docs/assembly_manual.md"><img src="docs/img/btn_build.svg" height="35" alt="Build manual"></a>
+</p>
+
+<p align="center"><img src="docs/img/numbers.webp" width="100%" alt="8 motor designs, 62 motors in total, 16 of them in each hand, 19 circuit boards, 46 strength tests, 1.60 m tall, 79 kg"></p>
+
+> [!WARNING]
+> **Simulation and calculation only. Nobody has built this robot, and no engineer has reviewed it.** Do not build it as it is. It falls when its power is cut. Read [safety_review.md](docs/safety_review.md) and [limits.md](docs/limits.md) first.
 
 <p align="center"><img src="docs/img/hero.webp" width="100%" alt="Rows of our humanoid at kitchen counters, closing a dishwasher and handling bowls, all rendered"></p>
+<p align="center"><sub>Rendered. Our robot, shot by shot after Figure's film "The Loop". The robots in front replay motion read from that film. Full film: <a href="loop/loop_in_simulation.mp4">70 seconds</a></sub></p>
 
-<p align="center">
-<b>8</b> motor designs &nbsp;|&nbsp; <b>62</b> motors in one body &nbsp;|&nbsp; <b>16</b> of them inside each hand &nbsp;|&nbsp; <b>1.60 m, 79 kg</b> &nbsp;|&nbsp; <b>46</b> strength tests &nbsp;|&nbsp; <b>19</b> circuit boards &nbsp;|&nbsp; CAD, circuits, training code, trained networks and films, all <b>MIT</b>
-</p>
+## It starts with a motor
 
-<p align="center">
-<a href="https://claude.ai/artifact/FPbzr3dxVoXQi6XWB83Pso">Take the motors apart</a> &nbsp;|&nbsp;
-<a href="https://claude.ai/artifact/C1p5j26NSbXdNQKrnUitdd">Turn the robot in 3D</a> &nbsp;|&nbsp;
-<a href="https://claude.ai/artifact/EGcGBLandR4vnDNpkDtN1R">Turn the hand in 3D</a> &nbsp;|&nbsp;
-<a href="https://claude.ai/artifact/Dju2gFdmFAk3QYZ6Udbw31">Drive the robot with your arrow keys</a>
-</p>
-
-> **Everything here is simulation and calculation. Do not build this robot as it is.** Nothing was made or measured, no engineer has reviewed it, and it falls when its power is cut. Read [docs/safety_review.md](docs/safety_review.md) and [docs/review_followup.md](docs/review_followup.md) first.
-
-> [!NOTE]
-> **Corrected on 30 December 2026.** The thighs, shins, arms, feet and head had been drawn solid but simulated with the weight of hollow parts, the shins failed their loads, and about 25 parts per side could not be put into place. They are drawn again: hollow, tested, and every part has a calculated way in. The robot weighs 79 kg now, not 72 kg. How to build it, from loose parts to the first step: [docs/assembly_manual.md](docs/assembly_manual.md). The scores in chapter 7 with hundreds of trials are from the old weight. New ones are under them.
-
-## 1. It starts with a motor
-
-No motor was picked from a catalogue. This is the knee motor: 262 parts, from the copper windings to the last screw, 300 Nm at the peak.
+The knee needs 300 Nm at its peak. No motor was picked from a catalogue, so here is one: 262 parts, from the copper windings to the last screw.
 
 <img src="docs/img/motor_build.webp" width="100%" alt="The 300 Nm motor going together and coming apart">
 
-Inside, two stages of planetary gears turn 23 turns of the rotor into one turn of the knee. The ring gears are drawn clear here so that you can see the planets run.
+Two stages of planetary gears turn 23 turns of the rotor into one turn of the knee.
 
 <img src="docs/img/motor_run.webp" width="100%" alt="Rotor, sun gears, planets and carriers turning">
 
-## 2. Then seven more
+## Then seven more
 
-One size does not fit a hip and a fingertip, so there are eight. Shown at the same scale, with peak torque, or push for the linear one.
+A hip and a fingertip need different motors. All eight at the same scale, with their peak torque, or push for the linear one.
 
 <img src="docs/img/motor_family.webp" width="100%" alt="Eight motors side by side, turning">
 
-<table><tr>
-<td width="34%"><img src="docs/img/wrist_run.webp" alt="Cut through the wrist motor while the rod moves"></td>
-<td><b>W, the wrist motor.</b> Cut open. The rotor is hollow and turns a ball nut, which pushes the rod down the middle with up to 870 N. Two of them side by side tilt the hand in two directions, so the wrist itself stays slim.<br><br>
-<table>
-<tr><th>Motor</th><th>Where</th><th>In the robot</th></tr>
-<tr><td>L</td><td>knees</td><td>2</td></tr>
-<tr><td>F</td><td>hips and waist, forward bend</td><td>3</td></tr>
-<tr><td>M</td><td>shoulders, elbows, ankles, hips and waist sideways</td><td>11</td></tr>
-<tr><td>S</td><td>turning waist, hips and upper arms, ankles sideways</td><td>7</td></tr>
-<tr><td>XS</td><td>neck, turning forearms</td><td>3</td></tr>
-<tr><td>W</td><td>wrists</td><td>4</td></tr>
-<tr><td>Palm, Finger</td><td>hands</td><td>32</td></tr>
-</table></td>
-</tr></table>
+## And this is where they go
 
-## 3. A dexterous hand with every motor inside it
+30 motors in the body, 32 more in the hands. Orange is a motor. The ones in the hands sit behind their covers here, so the hand gets its own chapter next.
 
-No tendons, and no motors hidden in the forearm. All 16 motors sit in the palm and the fingers.
+<img src="docs/img/anatomy.webp" width="100%" alt="The robot with clear covers. Lines name the motor of each joint: neck XS, shoulder M and M, upper arm S, elbow M, forearm XS, wrist W and W, hand 16 motors, waist F, M and S, hip F, M and S, knee L, ankle M and S">
+
+## A hand with every motor inside it
+
+No tendons, and no motors hidden in the forearm. 20 joints, 16 driven, a camera in the palm.
 
 <table><tr>
 <td width="50%"><img src="docs/img/hand_xray.webp" alt="The hand turns, its shell fades and 16 orange motors appear"></td>
-<td width="50%"><img src="docs/img/hand_build.webp" alt="The hand comes apart into its 98 parts and goes back together"></td>
+<td width="50%"><img src="docs/img/hand_build.webp" alt="The hand comes apart into its parts and goes back together"></td>
 </tr><tr>
-<td>The shell fades. Orange is a motor: 5 large ones and 11 small ones</td>
-<td>98 parts</td>
+<td align="center"><sub>5 larger motors in the palm, 11 small ones in thumb and fingers</sub></td>
+<td align="center"><sub>Every part, out and back in</sub></td>
 </tr><tr>
 <td><img src="docs/img/hand_move.webp" alt="Fingers close one after another, fist, pinch, open"></td>
 <td><img src="docs/img/hand_pinch.webp" alt="Thumb meets index finger, then middle finger, then both"></td>
 </tr><tr>
-<td>Every finger moves by itself</td>
-<td>Pinch with the index finger, with the middle finger, and with both</td>
+<td align="center"><sub>Each finger moves by itself</sub></td>
+<td align="center"><sub>Pinch with index finger, middle finger, both</sub></td>
 </tr></table>
 
-- 20 joints, 16 of them driven. The thumb has 4 motors. Each finger has 3: swing, bend at the root, bend in the middle. A rod carries the last joint along.
-- Up to 1.4 Nm at the finger root and 0.8 Nm at the middle joint.
-- A camera looks out of the palm.
-- In these pictures the joints follow a script, within their limits and without touching where they should not. For the hand working by physics and a trained network, see chapter 7.
+## It is meant to go together
 
-## 4. Put together
+<table><tr>
+<td width="46%"><img src="docs/img/robot_build.webp" alt="The robot assembles itself from its parts"></td>
+<td valign="top">
+<br>
+<b>From loose parts to the first step, in one manual.</b> Every part on the parts lists has its place in it.<br><br>
+A program takes the finished model apart again and looks for a way out for 97 pairs of parts that have to pass each other. It finds one for each.<br><br>
+Another one looks at the thread of each of the 635 screws.<br><br>
+Where a drawing cannot give the answer, such as fits, screw torque in printed metal or the battery, the manual says <b>EXPERT</b>. There a person of that trade has to decide.<br><br>
+<a href="docs/assembly_manual.md"><b>Assembly manual</b></a><br>
+<a href="docs/complete_list.md">Everything you need, on one page</a><br>
+<a href="docs/buildable_plan.md">The way to a first real robot</a>
+</td>
+</tr></table>
 
-More than 1,100 parts. Motors and bones first, then the covers.
+## Will it hold?
 
-<p align="center"><img src="docs/img/robot_build.webp" width="62%" alt="The robot assembles itself from its parts"></p>
-
-## 5. Will it hold?
-
-30 load cases at peak load. Six of them:
+46 load cases at peak load. These six, with the bending drawn much larger than it is:
 
 <img src="docs/img/stress.webp" width="100%" alt="Six metal parts bending under load, coloured by stress">
 
-Red means 60 % of the yield strength or more. The bending is drawn much larger than it is. All 30 meet their targets by calculation, the closest one with 1.53 against 1.5. The factors leave out sharp inner corners and bolt rims, and that matters. All results: [docs/strength.md](docs/strength.md).
+By calculation all of them reach their targets, the closest one with 1.53 against 1.5. The first shin did not. In the calculation it gave way at 15 % of its load, so it was drawn again. The figures leave out sharp inner corners and bolt rims, and that matters: [strength.md](docs/strength.md).
 
-## 6. Its own electronics
-
-Nineteen circuit boards, drawn for this robot in KiCad. The joint drives are rings that sit inside the motors.
+## Its own electronics
 
 <table><tr>
-<td width="50%"><img src="docs/img/board_drive_S.webp" alt="Ring-shaped drive board of motor S"></td>
-<td width="50%"><img src="docs/img/board_hand.webp" alt="Hand board with 16 sensor plugs along its edges"></td>
+<td width="33%"><img src="docs/img/board_drive_S.webp" alt="Ring-shaped drive board of motor S"></td>
+<td width="33%"><img src="docs/img/board_hand.webp" alt="Hand board with 16 sensor plugs along its edges"></td>
+<td width="33%"><img src="docs/img/board_power_switch.webp" alt="Power switch board with large contacts and capacitors"></td>
 </tr><tr>
-<td>Drive of the turning joints, 58 mm wide, 48 A peak</td>
-<td>One board drives all 16 motors of a hand</td>
+<td align="center"><sub>A 48 A drive, shaped as a ring to fit inside its motor</sub></td>
+<td align="center"><sub>One board for all 16 motors of a hand</sub></td>
+<td align="center"><sub>Battery protection, main switch and fuses</sub></td>
 </tr></table>
 
-- Six motor drives, one hand board, two boards for the power box and ten small ones for sensors and battery: 5,962 parts of 203 kinds in the whole robot, every one chosen, placed and routed.
-- Gallium nitride power chips, a 50 kHz control loop, two angle sensors per joint, CAN-FD.
-- Battery protection, a fuse for every limb, and an emergency stop with two separate hardware timers. It lets the robot sit down first and then cuts the power.
-- Programs for the joint drives and the power box in C, tested against simulated hardware.
-- Schematics, layouts, order files, parts lists, circuit simulations and the wiring list are all here: [docs/electronics.md](docs/electronics.md).
+Nineteen boards in KiCad with order files, 5,962 components in the whole robot, a 50 kHz control loop on gallium nitride chips, CAN-FD, and an emergency stop on two separate lines. The firmware is in C and was tested against simulated hardware. No board has been ordered or powered: [electronics.md](docs/electronics.md).
 
-The rule check finds no errors, but a second look found eight faults that it cannot see, and seven of them are changed so far. No board has been ordered or powered yet. Do not order them before an electronics engineer has been through them.
+## Then it does the dishes
 
-## 7. It learns to work
-
-Two networks run together in MuJoCo. Nothing holds the robot or the dishes from outside. **Balance** moves legs and waist, walks, squats and leans whatever the arms do. **Dishes** moves the right arm and all 16 hand motors.
+Two networks run together in MuJoCo. One keeps the whole body on its feet. The other moves the right arm and the 16 motors of its hand. Nothing holds the robot or the dishes from outside.
 
 <table><tr>
 <td width="50%"><img src="docs/img/cup.webp" alt="The robot takes a cup and sets it upside down in the rack"></td>
 <td width="50%"><img src="docs/img/plate.webp" alt="The robot takes a plate and stands it in the lower rack"></td>
 </tr></table>
 
-| Whole robot, random errors in place, weight, friction and sensors | motions used in training | motions never seen |
+| At 79 kg, with random errors in place, weight, friction and sensors | Cup | Plate |
 |---|---|---|
-| Cup into the upper rack | 758 / 760 (99.7 %) | 212 / 212 |
-| Plate into the lower rack | 499 / 524 (95 %) | 151 / 161 (94 %) |
-| Robot fell | 0 | 1, in a plate trial |
+| Whole robot in physics | **63&nbsp;/&nbsp;64** | **62&nbsp;/&nbsp;64** |
+| The same, with the real programs of motors, hands, power box and computer in the loop, from the key to the dish in the rack | **30&nbsp;/&nbsp;30** | **27&nbsp;/&nbsp;30** |
 
-1. A planner makes about a thousand reference motions with inverse kinematics and keeps those that work when played back with nothing disturbed.
-2. The balance network is frozen. Arm and hand learn small corrections to the plan while the whole robot stands on its own feet and sways.
-3. Weight, friction, places, sensor errors and delays change from robot to robot.
+The networks learned at a lower weight and were not trained again since. More scores, and how the training works: [limits.md](docs/limits.md), [training/README.md](training/README.md).
 
-With the plan alone, the plate job works 16 of 524 times. The table was measured at 72 kg, before the weight was corrected.
+## Run it
 
-**At the corrected weight of 79 kg**, without new training: cup 63 of 64, plate 62 of 64 with the commands below. With the real programs of motors, hands, power box and computer in the loop, from the key to the dish in the rack: cup 30 of 30, plate 27 of 30. The three plate trials that failed worked at the old weight. In two of them the plate fell. The networks should be trained again at the new weight.
-
- Learning with the whole body in the loop took the cup job from 603 to 696 of 700, on the version that it was trained on. One GPU, about 2 hours per job.
+No GPU needed.
 
 ```bash
-cd training && bash setup.sh && . ./env.sh
-python whole_cup.py --body ../policies/balance.pt --cup ../policies/cup.pt   --job cup   --trials 64 --jobs 8
-python whole_cup.py --body ../policies/balance.pt --cup ../policies/plate.pt --job plate --trials 64 --jobs 8
+git clone https://github.com/Leesangoh/ex-nihilo && cd ex-nihilo/training
+bash setup.sh && . ./env.sh
+python whole_cup.py --body ../policies/balance.pt --cup ../policies/cup.pt --job cup --trials 64 --jobs 8
 ```
 
-No GPU is needed for this. Training: see [training/README.md](training/README.md).
-
-## 8. The films
-
-| Film | How the robots move |
-|---|---|
-| [loop/loop_in_simulation.mp4](loop/loop_in_simulation.mp4), 70 s, also the picture at the top | Follows Figure's film "The Loop" shot by shot. **The robots in front replay motion that we read from that film.** They are not controlled by a learned policy |
-| [film/dish_hall_film.mp4](film/dish_hall_film.mp4), 27 s, also the two pictures in chapter 7 | Every robot moves by physics and the trained networks in this repository |
-
-Inspired by "The Loop" by Figure, in which hundreds of robots practise in hundreds of kitchens. Robot, motors, hand, suit, hall and controllers are our own work. No file, CAD model or logo of Figure is in here, and Figure has nothing to do with this project. Camera paths and foreground motion of the 70 second film were measured from their public video.
+Swap `cup` for `plate` to see the other job. To drive the robot with your arrow keys on your own computer, run `python -m http.server -d web` in the main folder and open `localhost:8000`.
 
 ## What is in here
 
-| Folder | Content |
+| Folder | |
 |---|---|
-| `hardware/` | The robot, eight motor designs, the hand and the suit: STEP, editable sources, parts lists, calculations. Start with [hardware/README.md](hardware/README.md) |
-| `hardware/electronics/` | 19 boards: KiCad files, order files, simulations, wiring |
-| `firmware/` | Programs for joint drives, hands and power box, with their tests |
-| `computer/` | Programs of the robot computer: data lines, walking, dishes, cameras, first set-up |
-| `simulation/` | The whole robot with these same programs, circuit by circuit |
-| `tools/` | Write the chips, print the markers, measure the lenses, check the assembly |
-| `training/` | Physics models, planners, PPO, scoring |
+| [`hardware/`](hardware/README.md) | Robot, eight motors, hand and suit: STEP files, editable sources, parts lists |
+| [`hardware/electronics/`](docs/electronics.md) | 19 boards: KiCad, order files, simulations, wiring |
+| `firmware/` | Joint drives, hands and power box, with their tests |
+| `computer/` | Walking, dishes, cameras, first set-up |
+| [`training/`](training/README.md) | Physics models, planners, PPO, scoring |
 | `policies/` | The trained networks |
-| `film/` | The 27 second film: Blender scene and the recorded motion |
-| `loop/` | The 70 second film: scene, cameras, motion and the scripts behind them |
-| `media/` | The scripts behind the moving pictures on this page |
-| `web/` | Drive the robot with the arrow keys in a browser |
-| `docs/` | Safety review, limits, third-party software |
-
-The robot, its motors, the code and this page were made in conversation with Claude, an AI model, by Sangoh Lee.
+| `simulation/` | The whole robot with the real programs, circuit by circuit |
+| `tools/` | Assembly and screw checks, chip writing, markers, lenses |
+| `film/`, `loop/`, `media/` | The [27 second film](film/dish_hall_film.mp4), the [70 second film](loop/loop_in_simulation.mp4), and the scripts behind every picture here |
+| `web/` | Drive the robot in a browser |
+| `docs/` | Build manual, strength, electronics, safety, limits |
 
 ## What is not true yet
 
-- Plates slip in about 1 of 15 trials, mostly when the hand is slippery, or land on top of a wire instead of between two.
-- Plate motions that bend the wrist to within 6 degrees of its limit were left out. The trained robot failed twice as often there.
-- Once the plate stands, a fixed rule takes over the arm: the learned correction is held and fades out over a second. Left alone, the network pulled the hand away at 2 m/s, because it was never rewarded for a calm hand afterwards.
-- Nothing was built or measured. Masses, torques, heat and strength are calculated.
-- The strength factors leave out sharp inner corners and the rims of bolts. In about half of the tests, small spots at such corners are above the yield strength. They need a radius before anyone makes the parts.
-- Every part now has a design, but nobody has built or powered any of it. Expect the first boards to need changes. The way from here: [docs/buildable_plan.md](docs/buildable_plan.md).
-- The battery holds 0.47 kWh and the computer may use 60 W. The robot's own hands can still get close to its stop button. These and other open points of the chest: 19 to 24 in [docs/review_followup.md](docs/review_followup.md).
-- When the power goes, the robot falls. In simulation its chest hits the ground at 3 to 5 m/s, or 2.4 to 3.4 m/s after the sitting motion of the emergency stop. There are no brakes. Every test needs a tether from the ceiling.
-- The programs ran against simulated hardware only, never on a real chip.
-- The moving pictures of the hand show it before its thumb was reshaped and before the board was put on its back.
-- The thumb pad meets the pads of the index and middle finger. It only brushes the side of the ring finger and misses the little finger by about 4 cm.
-- In the scores the robot knows where cup and plate are, within about 1.5 cm. A program that finds them with the two head cameras and printed markers exists. It worked in the few simulated runs that were made with it.
-- The rack and the door are already open, the dishes are clean and dry, and the plate stand is on the robot's right.
-- Fingers sink up to about 4 mm into cup and plate at the tightest moments. Real pads are softer than steel but this is still a simplification.
-- The hand does not collide with the legs in the physics. Checked afterwards in 63 plate trials: the hand stayed clear, the plate brushed the hip in 4.
-- The controllers were trained on an earlier version that is about 9 kg lighter. The moving pictures and films show the robot before the chest was opened up and before the calves became wider.
-- In the film, 50 kitchens are simulated and shown eight times. Dishes that nobody touches are scenery.
+- Nothing was built or measured. Weight, torque, heat and strength are calculated.
+- There are no brakes. When the power goes, the robot falls. Every test needs a tether from the ceiling.
+- The programs have never run on a real chip.
+- In the scores the robot knows where cup and plate are, within about 1.5 cm. Finding them with its cameras worked in a few simulated runs.
+- The rack and the door are already open, and the dishes are clean and dry.
+- The cover and the picture with the motor names show the robot as it is now. The films and the other moving pictures show an earlier version with slimmer calves.
 
-## Licence
+The full list is longer and worth reading: [limits.md](docs/limits.md).
 
-[MIT](LICENSE) for everything made for this project: designs, code, networks, films. Other people's software keeps its own licence, for example MuJoCo in `web/` (Apache-2.0). Textures come from Poly Haven (CC0) and are downloaded by a script. The motion and camera paths in `loop/` were measured from Figure's public video, so check the rights before you reuse those. Details: [docs/THIRD_PARTY.md](docs/THIRD_PARTY.md).
+## Thanks and licence
+
+Inspired by "The Loop" by Figure, in which hundreds of robots practise in hundreds of kitchens. Figure has nothing to do with this project, and no file, CAD model or logo of Figure is in here. Camera paths and foreground motion of the 70 second film were measured from their public video, so check the rights before you reuse `loop/`.
+
+Made by Sangoh Lee in conversation with Claude, an AI model.
+
+[MIT](LICENSE) for everything made for this project. Other people's software keeps its own licence: [THIRD_PARTY.md](docs/THIRD_PARTY.md).
