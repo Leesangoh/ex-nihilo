@@ -108,4 +108,4 @@ J Tools,"goggles, face shield, insulated gloves, fire blanket, metal box with sa
 J Tools,printed markers and chess board for the cameras,,,1,1,set,tool dealer,,,order,,"tools/lens.py, tools folder",,
 J Tools,screw jig that lowers the rotor into each motor,,,1,1,set,tool dealer,,,order,,"made, see magnet_jig",,
 E Screws and pins,countersunk screw M2 x 6,any,ISO 10642 M2 x 6,6,12,pcs,"Misumi, Accu, Bossard",,,order,thumb_post_head of both hands,Was in no list before,,
-E Screws and pins,"small screws and spacers M2.5 and M3 for the two power boards, computer, disk and fans",any,assortment,1,1,set,"Misumi, Accu, Bossard",,,choose,computer_tray and power_box,The tray has no holes for them yet. They depend on the carrier board,,
+E Screws and pins,"small screws M2.5 and M3 for disk and fans",any,assortment,1,1,set,"Misumi, Accu, Bossard",,,choose,computer_tray and power_box,Tray, spacers and power box have their holes and screws now. This line is for disk and fans,,

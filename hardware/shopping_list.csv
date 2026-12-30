@@ -223,7 +223,7 @@ no,group,item,maker,part number,needed,buy,unit,where to buy,order number,USD ea
 222,"D Plugs, lugs and fuses","fuse holder in the wire, MINI, 58 V, 20 A",Littelfuse,0FHM0001SXJ,10,12,pcs,"Digi-Key, Mouser",,8.65,order,for the ten blade fuses,14 AWG leads. The similar 0FHM0001ZXJ is for 32 V only
 223,"D Plugs, lugs and fuses","bolt fuse BF1, 100 A, 58 V, M5",Littelfuse,"BF1 series, 100 A, 58 V",1,3,pcs,"Mouser, Digi-Key",,,order,on battery_tap,
 224,E Screws and pins,countersunk screw M2 x 6,any,ISO 10642 M2 x 6,6,12,pcs,"Misumi, Accu, Bossard",,,order,thumb_post_head of both hands,Was in no list before
-225,E Screws and pins,"small screws and spacers M2.5 and M3 for the two power boards, computer, disk and fans",any,assortment,1,1,set,"Misumi, Accu, Bossard",,,choose,computer_tray and power_box,The tray has no holes for them yet. They depend on the carrier board
+225,E Screws and pins,small screws M2.5 and M3 for disk and fans,any,assortment,1,1,set,"Misumi, Accu, Bossard",,,choose,computer_tray and power_box,Tray
 226,E Screws and pins,set screw M10 x 6,"any, to the standard",DIN 913 M10 x 6,2,8,pcs,"Misumi, Accu, Bossard",,,order,grub_10,
 227,E Screws and pins,countersunk screw M1.4 x 2.5,"any, to the standard",ISO 10642 M1.4 x 2.5,18,25,pcs,"Misumi, Accu, Bossard",,,"order, then shorten",bell_screws,cut to 2.3 mm
 228,E Screws and pins,countersunk screw M1.6 x 4,"any, to the standard",ISO 10642 M1.6 x 4,12,19,pcs,"Misumi, Accu, Bossard",,,"order, then shorten","board_screws_a, board_screws_b",cut to 3.5 mm

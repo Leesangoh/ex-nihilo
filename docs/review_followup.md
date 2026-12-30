@@ -16,7 +16,7 @@
 | 8 Ball nut without return path | Fixed: path drawn, bearings as a DB pair |
 | 9 Gear teeth of M, S, XS at peak torque | Changed. The review was right, the plain teeth would fail. The sun gears are ground with a lead relief of 2 to 24 um now, and every gear stands at least a million peaks at full torque. Table in [strength.md](strength.md), to be repeated by a gear maker |
 | 10 Waist without a current limit | Parts reach their targets at 516 Nm, see [strength.md](strength.md). The waist bearing may not: the drive program holds the waist at 140 Nm. Tested against a simulated motor only |
-| 11 Frames drawn solid | **Partly.** The chest is a hollow metal skeleton with 2 mm walls, 4.2 kg. Pelvis, abdomen and the leg and arm frames still need real walls |
+| 11 Frames drawn solid | **Partly.** The chest is a hollow metal skeleton with 2 mm walls, 4.2 kg. Thighs, shins and arms are hollow since 30 December 2026. Pelvis and abdomen are still thick |
 | 12 Hip output bolts | Changed: four dowels carry the torque, in the robot and in the drawing of motor F |
 | 13 Sharp inner corners (found later, not in the review) | **Partly.** Waist cross: rounded and thickened, factor 1.41 with no point above yield away from bolts (it was 571 points). The factor of 1.55 given before was too good. Ten more parts got larger radii or thicker walls. A few points above yield are left in four parts, see [strength.md](strength.md) |
 | 14 Motor L: drive board not fastened (found in a check of the eight motors) | Changed: four posts with M2.5 screws, a 0.5 mm insulating sheet under the switches, 1.4 mm from the board edge to bare metal |
