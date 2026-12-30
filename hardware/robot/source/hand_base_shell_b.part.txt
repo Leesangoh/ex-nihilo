@@ -28,8 +28,8 @@ part "first phalanx shell" {
   // pin for the push rod
   sketch horn_pins_plan on yz(-6.8) { outline = circle(d: 2.6, center: [6.156, -6.837]) }
   horn_pins = extrude(horn_pins_plan, 13.6)
-  sketch bend_pin_plan on yz(7.9) { outline = circle(d: 4) }
-  bend_pin = cut(bend_pin_plan, depth: 15.8)
+  sketch bend_pin_plan on yz(12) { outline = circle(d: 4) }
+  bend_pin = cut(bend_pin_plan, depth: 24)
   // place where the motor neck is screwed on
   sketch seat_plan on yz(-8.8) { outline = rect(11.4, 3, center: [0, 28.95]) }
   seat = extrude(seat_plan, 17.6)

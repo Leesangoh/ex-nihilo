@@ -1,5 +1,5 @@
 partdown 2
-part "palm shell" {
+part "palm shell front" {
   material "PA66-GF30, V-0" (density: 0.00137 g/mm3)
   color "#F1ECE4"
   made by injection_mold then coat
@@ -98,5 +98,7 @@ part "palm shell" {
   sketch insert_plan on xz(-15.9) { outline = circle(r: 1.6, center: [-32.4, 33.6]) + circle(r: 1.6, center: [-32.4, 86.4]) + circle(r: 1.6, center: [32.4, 33.6]) + circle(r: 1.6, center: [32.4, 86.4]) }
   insert_seats = cut(insert_plan, depth: 3.1)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  // why: it wraps around the wrist frame, so it is made in two halves, front and rear, and glued
+  split = cut(above: xz(0))
   frame base_flip = place(origin: [0, 0, 0], z: [-0, -0, -1], x: [1, 0, 0])
 }

@@ -1,19 +1,19 @@
 partdown 2
-part "middle phalanx shell" {
+part "middle phalanx shell front" {
   material "7075-T6"
   color "#F1ECE4"
   made by machine then coat
   or made by print(process: "DMLS"), material "AlSi10Mg" (density: 0.00268 g/mm3)
   param half_w: length = 9.7 "half width"
   // smooth phalanx seen from the side
-  sketch side_plan on yz { outline = path([-8.2, 0], line([-7.5, 23]), arc([8.5, 23], through: [0.5, 31.0]), arc([8.95, 0], through: [8.9, 11.5]), arc([-8.2, 0], through: [0.375, -8.575])) }
+  sketch side_plan on yz { outline = path([-8.2, 0], line([-7.5, 27]), arc([8.5, 27], through: [0.5, 35.0]), arc([8.95, 0], through: [8.9, 13.5]), arc([-8.2, 0], through: [0.375, -8.575])) }
   body = extrude(side_plan, 2 * half_w, both: true)
   soft = fillet(edges(body.start) + edges(body.end), 4)
   // hollow, for skeleton and wires
-  sketch channel_plan on xy(43.0) { outline = rect(14.2, 8.6, center: [0.0, 0.0], corner: 0.3) }
-  channel = cut(channel_plan, depth: 43.0)
+  sketch channel_plan on xy(47.0) { outline = rect(14.2, 8.6, center: [0.0, 0.0], corner: 0.3) }
+  channel = cut(channel_plan, depth: 47.0)
   // where the scale of the next phalanx slides in
-  sketch far_room_plan on yz { outline = circle(r: 7.45, center: [0, 23]) + polygon([[0.0, 23.0], [54.378, 48.357], [30.0, 83.0], [-30.0, 83.0], [-30.0, -9.171]]) }
+  sketch far_room_plan on yz { outline = circle(r: 7.45, center: [0, 27]) + polygon([[0.0, 27.0], [54.378, 52.357], [30.0, 87.0], [-30.0, 87.0], [-30.0, -5.171]]) }
   far_room = cut(far_room_plan)
   // thin scale over the joint in front
   sketch near_room_plan on yz { outline = circle(r: 8.15) + polygon([[0.0, 0.0], [41.68, -43.16], [-30.0, -60.0], [-30.0, 32.171]]) }
@@ -25,7 +25,7 @@ part "middle phalanx shell" {
   fork_room = cut(fork_room_plan)
   sketch hook_room_plan on yz(2.9) { outline = rect(12, 13, center: [-6, 10]) }
   hook_room = cut(hook_room_plan, depth: 2.4)
-  sketch link_slot_plan on yz(2.9) { outline = rect(15.2, 33, center: [0, 6.5]) }
+  sketch link_slot_plan on yz(2.9) { outline = rect(15, 37, center: [0, 8.5]) }
   link_slot = cut(link_slot_plan, depth: 4.0)
   sketch link_dent_plan on yz(1.0) { outline = rect(1.4, 6.6, center: [7.55, 20.2]) }
   link_dent = cut(link_dent_plan, depth: 1.8)
@@ -35,7 +35,9 @@ part "middle phalanx shell" {
   sketch rocker_room_plan on yz(2.7) { outline = rect(9.7, 14, center: [3.35, 17.6]) }
   rocker_room = cut(rocker_room_plan, depth: 1.9)
   frame base = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
-  frame tip = place(origin: [0, 0, 23], z: [1, 0, 0], x: [0, 0, 1])
+  frame tip = place(origin: [0, 0, 27], z: [1, 0, 0], x: [0, 0, 1])
+  // why: it wraps around the skeleton, so it is made in two halves, front and rear, and glued
+  split = cut(above: xz(0))
   frame base_flip = place(origin: [0, 0, 0], z: [-1, -0, -0], x: [0, 0, 1])
-  frame tip_flip = place(origin: [0, 0, 23], z: [-1, -0, -0], x: [0, 0, 1])
+  frame tip_flip = place(origin: [0, 0, 27], z: [-1, -0, -0], x: [0, 0, 1])
 }
