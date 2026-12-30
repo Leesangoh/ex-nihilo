@@ -1,0 +1,26 @@
+id,name,count,material,kind,size or process
+housing,W housing,1,7075-T6,make,turn then machine then coat
+bearing_ab,W thrust bearings,1,100Cr6 bearing steel,buy,"SKF 71801 ACD/P4 DB (12 x 21 x 5), 25 degrees, matched pair back to back, preload 100 N"
+bearing_top,W upper bearing,1,100Cr6 bearing steel,buy,6700 (10 x 15 x 3)
+ring,W bearing clamp ring,1,4340 steel,make,turn
+rotor,W rotor shaft with ball nut,1,100Cr6 bearing steel,make,"turn then heat_treat then grind. Groove: lead 1 mm, right hand, gothic arch, for 0.8 mm balls"
+balls,W screw balls,100,100Cr6 bearing steel,buy,"ball 0.8 mm, grade G10"
+return,W ball return pins and plug,1,100Cr6 bearing steel,make,"machine then heat_treat, 2 pins and 1 plug"
+locknut,W bearing lock nut,1,4340 steel,make,turn
+wiper,W dust wiper,1,PTFE,make,turn
+stop,W upper stop plate,1,100Cr6 bearing steel,make,turn then heat_treat then grind
+stop_pad,W upper stop rubber,1,polyurethane 90A,make,mold then glue
+magnets,10 W magnets,1,NdFeB N42SH,buy,"NdFeB N42SH 25 x 3.6 x 2 mm, curved, 10 pieces"
+stator,"W stator core, 12 slots",1,Silicon steel 0.2 mm,make,"stamp then ""laminate stacking"", 120 sheets"
+coils,W winding,1,"Copper winding, class 200 wire",make,"coil winding, 21 turns on each of the 12 teeth. Wire: 0.335 mm bare, 0.372 mm over grade 1 enamel, 18.2 m per motor (14.3 g with 10 % spare). 23 places per side of a tooth, 21 needed"
+sensor,W winding temperature sensors,4,Glass and epoxy,buy,"130 °C PTC on teeth 0, 2, 4 (one per phase), PT1000 in the fourth place"
+cap,W upper lid,1,7075-T6,make,turn then machine then coat
+enc_magnet,W angle magnet ring,1,Ferrite ring magnet,buy,"ring magnet 10 x 12.8 x 1.2, 2 poles across the diameter"
+board,W angle sensor board,1,FR4 board,buy,sense_wrist_motor (hardware/electronics)
+plug,W wire exit,1,"PA66-GF30, V-0",make,injection_mold
+lid,W cover,1,"PA66-GF30, V-0",make,injection_mold
+screw,wrist screw rod 6x1,1,100Cr6 bearing steel,make,grind then heat_treat (also in the parts list of the robot)
+out_washer,W lower stop washer,1,100Cr6 bearing steel,make,turn then heat_treat then grind
+out_sleeve,W lower stop rubber,1,Polyurethane 95A,make,mold
+out_nut,W lower stop nut,1,4340 steel,make,turn then thread M4 x 0.5
+slot_liner,slot liner,12,,buy,"0.10 mm thick, 180 °C or better. Between winding and core"

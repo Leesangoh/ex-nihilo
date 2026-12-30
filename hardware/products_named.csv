@@ -1,0 +1,111 @@
+text,item,maker,part number,pieces per line,spare,unit,where to buy,order number,USD each,state,remark
+2 x Delta AFB0512HHB,"fan 50 x 50 x 15 mm, 12 V",Delta,AFB0512HHB-F00,2,1.5,pcs,"Digi-Key, Mouser",,,order,
+"6806,",ball bearing 61806 (6806),"NSK, SKF, NMB, EZO or other","61806 (6806), 30 x 42 x 7",1,1.1,pcs,bearing dealer,,,order,
+"6707,",ball bearing 6707,"NSK, SKF, NMB, EZO or other","6707, 35 x 44 x 5",1,1.1,pcs,bearing dealer,,,order,
+61803,ball bearing 61803,"NSK, SKF, NMB, EZO or other","61803, 17 x 26 x 5",1,1.1,pcs,bearing dealer,,,order,
+61805,ball bearing 61805,"NSK, SKF, NMB, EZO or other","61805, 25 x 37 x 7",1,1.1,pcs,bearing dealer,,,order,
+61800,ball bearing 61800,"NSK, SKF, NMB, EZO or other","61800, 10 x 19 x 5",1,1.1,pcs,bearing dealer,,,order,
+688 (8 x 16 x 4),ball bearing 688,"NSK, SKF, NMB, EZO or other","688, open, 8 x 16 x 4",1,1.1,pcs,bearing dealer,,,order,
+688 (8 x 16 x 5),ball bearing 688-ZZ,"NSK, SKF, NMB, EZO or other","688-ZZ, 8 x 16 x 5",1,1.1,pcs,bearing dealer,,,order,
+693,ball bearing 693,"NSK, SKF, NMB, EZO or other","693, 3 x 8 x 3",1,1.1,pcs,bearing dealer,,,order,
+MR95,ball bearing MR95,"NSK, SKF, NMB, EZO or other","MR95, 5 x 9 x 3",1,1.1,pcs,bearing dealer,,,order,
+MR126,ball bearing MR126,"NSK, SKF, NMB, EZO or other","MR126, 6 x 12 x 4",1,1.1,pcs,bearing dealer,,,order,
+MR52,ball bearing MR52,"NSK, SKF, NMB, EZO or other","MR52, 2 x 5 x 2.3",1,1.1,pcs,bearing dealer,,,order,
+MR63,ball bearing MR63,"NSK, SKF, NMB, EZO or other","MR63, 3 x 6 x 2.5",1,1.1,pcs,bearing dealer,,,order,
+MR84,ball bearing MR84,"NSK, SKF, NMB, EZO or other","MR84, 4 x 8 x 3",1,1.1,pcs,bearing dealer,,,order,
+6700,ball bearing 6700,"NSK, SKF, NMB, EZO or other","6700, 10 x 15 x 3",1,1.1,pcs,bearing dealer,,,order,
+6701,ball bearing 6701,"NSK, SKF, NMB, EZO or other","6701, 12 x 18 x 4",1,1.1,pcs,bearing dealer,,,order,
+672 (,ball bearing 672,"NSK, SKF, NMB, EZO or other","672, 2 x 4 x 1.2",1,1.1,pcs,bearing dealer,,,order,
+682 (,ball bearing 682,"NSK, SKF, NMB, EZO or other","682, 2 x 5 x 1.5",1,1.1,pcs,bearing dealer,,,order,
+SKF 71801,pair of angular contact bearings 12 x 21 x 5,SKF,71801 ACD/P4 DB,1,1.1,pcs,bearing dealer,,,order,The maker may supply them single: then ask for a matched pair with 100 N preload
+HK1012,needle bearing 10 x 14 x 12,"INA, IKO",HK1012,1,1.1,pcs,bearing dealer,,,order,
+NA4902,needle bearing 15 x 28 x 13,"INA, SKF",NA4902,1,1.1,pcs,bearing dealer,,,order,
+K7x10x10,needle cage 7 x 10 x 10,"INA, IKO",K7x10x10TN,1,1.1,pcs,bearing dealer,,,order,
+two K7x10x10,"needle cage 7 x 10 x 10, for motor M","INA, IKO",K7x10x10TN,2,1.1,pcs,bearing dealer,,,order,
+K8x11x10,needle cage 8 x 11 x 10,"INA, IKO",K8x11x10TN,1,1.1,pcs,bearing dealer,,,order,
+K10x14x13,needle cage 10 x 14 x 13,"INA, IKO",K10x14x13TN,1,1.1,pcs,bearing dealer,,,order,
+MB0606,dry bush 6 x 8 x 6,GGB,DU MB0606DU,1,1.1,pcs,bearing dealer,,,order,
+MB0508,dry bush 5 x 7 x 8,GGB,DU MB0508DU,1,1.1,pcs,bearing dealer,,,order,
+crossed roller 60 x 76 x 8,crossed roller bearing 60 x 76 x 8,IKO,CRBS608V,1,1,pcs,bearing dealer,,,order,
+crossed roller 50 x 66 x 8,"crossed roller bearing 50 x 66 x 8, motor M",IKO,CRBS508V,1,1,pcs,bearing dealer,,,order,
+crossed roller 40 x 51 x 5,crossed roller bearing 40 x 51 x 5,IKO,CRBT405A,1,1,pcs,bearing dealer,,,order,
+crossed roller 20 x 31 x 5,crossed roller bearing 20 x 31 x 5,IKO,CRBT205A,1,1,pcs,bearing dealer,,,order,
+crossed roller ring 50 x 66 x 8,"crossed roller bearing 50 x 66 x 8, shoulder",IKO,CRBS508,1,1,pcs,bearing dealer,,,order,
+crossed roller ring 70 x 86 x 8,crossed roller bearing 70 x 86 x 8,IKO,CRBS708,1,1,pcs,bearing dealer,,,order,
+crossed roller 75 x 95 x 10,"crossed roller bearing 75 x 95 x 10, knee",,crossed roller 75 x 95 x 10,1,1,pcs,bearing dealer,,,choose with expert,"No catalogue number found for this size. A bearing maker has to confirm it, or the seat changes to a size on sale"
+PTFE lined plain bush 10 x 12 x 7.6,dry bush 10 x 12 x 7.6,GGB,MB1008DU,1,1.1,pcs,bearing dealer,,,"order, then shorten",cut to 7.6 mm. Same kind from other makers works
+PTFE lined plain bush 12 x 14 x 4.5,dry bush 12 x 14 x 4.5,GGB,MB1206DU,1,1.1,pcs,bearing dealer,,,"order, then shorten",cut to 4.5 mm. Same kind from other makers works
+PTFE lined plain bush 12 x 14 x 6.6,dry bush 12 x 14 x 6.6,GGB,MB1208DU,1,1.1,pcs,bearing dealer,,,"order, then shorten",cut to 6.6 mm. Same kind from other makers works
+PTFE lined plain bush 12 x 14 x 12,dry bush 12 x 14 x 12,GGB,MB1212DU,1,1.1,pcs,bearing dealer,,,order,Same kind from other makers works
+PTFE lined plain bush 8 x 10 x 10,dry bush 8 x 10 x 10,GGB,MB0810DU,1,1.1,pcs,bearing dealer,,,order,Same kind from other makers works
+PTFE lined plain bush 12 x 14 x 7,dry bush 12 x 14 x 7,GGB,MB1208DU,1,1.1,pcs,bearing dealer,,,"order, then shorten",cut to 7 mm. Same kind from other makers works
+PTFE lined plain bush 15 x 17 x 8,dry bush 15 x 17 x 8,GGB,MB1510DU,1,1.1,pcs,bearing dealer,,,"order, then shorten",cut to 8 mm. Same kind from other makers works
+PTFE lined plain bush 16 x 18 x 8,dry bush 16 x 18 x 8,GGB,MB1610DU,1,1.1,pcs,bearing dealer,,,"order, then shorten",cut to 8 mm. Same kind from other makers works
+PTFE lined plain bush 17 x 19 x 10,dry bush 17 x 19 x 10,igus or other,17 x 19 x 10,1,1.1,pcs,bearing dealer,,,choose,17 mm is not in every catalogue. A turned bush of iglidur works too
+PTFE lined plain bush 17 x 19 x 7.2,dry bush 17 x 19 x 7.2,igus or other,17 x 19 x 7.2,1,1.1,pcs,bearing dealer,,,choose,17 mm is not in every catalogue. A turned bush of iglidur works too
+PTFE lined plain bush 5 x 7,dry bush 5 x 7 x 5,GGB,MB0505DU,4,1.1,pcs,bearing dealer,,,"order, then shorten",cut to 3.1 mm
+"DIN 472 type retaining ring, bore 74.8","retaining ring, bore 74.8 mm",Smalley or other,,1,1.3,pcs,ring maker,,,made to order,Size or thickness is not the one of the standard
+"DIN 471 type retaining ring, shaft 79","retaining ring, shaft 79 mm",Smalley or other,,1,1.3,pcs,ring maker,,,made to order,Size or thickness is not the one of the standard
+"DIN 472 type retaining ring, bore 46","retaining ring, bore 46 mm",Smalley or other,,1,1.3,pcs,ring maker,,,made to order,Size or thickness is not the one of the standard
+"DIN 471 type retaining ring, shaft 50","retaining ring, shaft 50 mm",Smalley or other,,1,1.3,pcs,ring maker,,,made to order,Size or thickness is not the one of the standard
+"DIN 472 type retaining ring, bore 30.8","retaining ring, bore 30.8 mm",Smalley or other,,1,1.3,pcs,ring maker,,,made to order,Size or thickness is not the one of the standard
+"DIN 471 type retaining ring, shaft 35","retaining ring, shaft 35 mm",Smalley or other,,1,1.3,pcs,ring maker,,,made to order,Size or thickness is not the one of the standard
+"DIN 472 type retaining ring, bore 17.6","retaining ring, bore 17.6 mm",Smalley or other,,1,1.3,pcs,ring maker,,,made to order,Size or thickness is not the one of the standard
+"DIN 471 type retaining ring, shaft 20.8","retaining ring, shaft 20.8 mm",Smalley or other,,1,1.3,pcs,ring maker,,,made to order,Size or thickness is not the one of the standard
+retaining ring for bores 19,retaining ring 19 x 1,any,"DIN 472, 19 x 1",1,2,pcs,"Misumi, Bossard",,,order,
+spacer 5 x 5.8,E-clip 4 and spacers,any,DIN 6799-4 and turned spacer 5 x 5.8 x 2,1,2,set,"Misumi, Bossard",,,order,"per wrist: two clips, four turned spacers"
+ISO 8734 8 x 19.9,"planet pin 8 x 19.9 mm, hardened, DLC coated",made to order,8 x 19.9,1,1.1,pcs,pin maker or grinding shop,,,made to order,Length is not in the standard
+ISO 8734 7 x 33.4,"planet pin 7 x 33.4 mm, hardened, DLC coated",made to order,7 x 33.4,1,1.1,pcs,pin maker or grinding shop,,,made to order,Length is not in the standard
+ISO 8734 4.2 x 33,"planet pin 4.2 x 33 mm, hardened, DLC coated",made to order,4.2 x 33,1,1.1,pcs,pin maker or grinding shop,,,made to order,Length and diameter are not in the standard
+ISO 8734 2.5 x 27.4,"planet pin 2.5 x 27.4 mm, hardened, DLC coated",made to order,2.5 x 27.4,1,1.1,pcs,pin maker or grinding shop,,,made to order,Length is not in the standard
+"ISO 8734 10 x 25, bored","planet pin 10 x 25, hardened, bored through",made to order,10 x 25,1,1.1,pcs,pin maker or grinding shop,,,made to order,A through hardened pin cannot be drilled easily: order it with the hole
+"3 mm diameter, length",dowel pin 3 mm into the links,any,ISO 8734 3 x 9,1,0,pcs,"Misumi, Bossard",,,covered twice,"Already counted in the screw sets of the robot, buy only for spare motors"
+"2 mm diameter, length",dowel pin 2 mm into the links,any,ISO 8734 2 x 8,1,0,pcs,"Misumi, Bossard",,,covered twice,"Already counted in the screw sets of the robot, buy only for spare motors"
+loader slot spherical bearing ball 6 x 10,"inner ball of the rod end, 6 x 10",made to order,,1,1.1,pcs,bearing maker or grinding shop,,,made to order,The outer race is ground into the rod
+loader slot spherical bearing ball 8 x 12,"inner ball of the rod end, 8 x 12",made to order,,1,1.1,pcs,bearing maker or grinding shop,,,made to order,The outer race is ground into the rod
+loader slot spherical bearing ball 8 x 13,"inner ball of the rod end, 8 x 13",made to order,,1,1.1,pcs,bearing maker or grinding shop,,,made to order,The outer race is ground into the rod
+loader slot spherical bearing ball 8 x 14,"inner ball of the rod end, 8 x 14",made to order,,1,1.1,pcs,bearing maker or grinding shop,,,made to order,The outer race is ground into the rod
+loader slot spherical bearing ball 5 x 10,"inner ball of the rod end, 5 x 10",made to order,,1,1.1,pcs,bearing maker or grinding shop,,,made to order,The outer race is ground into the rod
+loader slot spherical bearing ball 4 x 7,"inner ball of the rod end, 4 x 7",made to order,,1,1.1,pcs,bearing maker or grinding shop,,,made to order,The outer race is ground into the rod
+NdFeB N42SH 21 x 6.6,"curved magnet 21 x 6.6 x 2.8 mm, N42SH, knee",made to order,,42,1.05,pcs,magnet maker,,,made to order,
+NdFeB N42SH 22.9,"curved magnet 22.9 x 6.6 x 2.8 mm, N42SH, motor F",made to order,,42,1.05,pcs,magnet maker,,,made to order,
+NdFeB N42SH 34.5,"curved magnet 34.5 x 6.7 x 2 mm, N42SH, motor M",made to order,,28,1.05,pcs,magnet maker,,,made to order,
+NdFeB N42SH 33.5,"curved magnet 33.5 x 5.1 x 2 mm, N42SH, motor S",made to order,,28,1.05,pcs,magnet maker,,,made to order,
+NdFeB N42SH 28.9,"curved magnet 28.9 x 6.8 x 1.8 mm, N42SH, motor XS",made to order,,14,1.05,pcs,magnet maker,,,made to order,
+NdFeB N42SH 25 x,"curved magnet 25 x 3.6 x 2 mm, N42SH, motor W",made to order,,10,1.05,pcs,magnet maker,,,made to order,
+6 x 2.5 diameter,"disc magnet 6 x 2.5 mm, magnetised across",made to order,,1,1.05,pcs,magnet maker,,,made to order,
+magnet ring 60 x 46,"magnet ring 60 x 46 x 1.4 mm, magnetised across",made to order,,1,1.05,pcs,magnet maker,,,made to order,
+magnet ring 65 x,"magnet ring 65 x 60.64 x 1.5 mm, magnetised across",made to order,,1,1.05,pcs,magnet maker,,,made to order,
+magnet ring 44.2,"magnet ring 44.2 x 40.84 x 1.4 mm, magnetised across",made to order,,1,1.05,pcs,magnet maker,,,made to order,
+magnet ring 29 x,"magnet ring 29 x 26.24 x 1.4 mm, magnetised across",made to order,,1,1.05,pcs,magnet maker,,,made to order,
+magnet ring 15.8,"magnet ring 15.8 x 13.44 x 1.4 mm, magnetised across",made to order,,1,1.05,pcs,magnet maker,,,made to order,
+multipole magnet ring 108.4,"magnet ring 108.4 x 104.8 x 1 mm, 21 pole pairs",made to order,,1,1.05,pcs,magnet maker,,,made to order,
+multipole magnet ring 74.2,"magnet ring 74.2 x 71.2 x 1 mm, 14 pole pairs",made to order,,1,1.05,pcs,magnet maker,,,made to order,
+multipole magnet ring 57.8,"magnet ring 57.8 x 55.2 x 1 mm, 14 pole pairs",made to order,,1,1.05,pcs,magnet maker,,,made to order,
+multipole magnet ring 40.2,"magnet ring 40.2 x 36.8 x 1 mm, 7 pole pairs",made to order,,1,1.05,pcs,magnet maker,,,made to order,
+ring magnet 10 x 12.8,"magnet ring 12.8 x 10 x 1.2 mm, 1 pole pair",made to order,,1,1.05,pcs,magnet maker,,,made to order,
+NdFeB N50H 10 pole ring 7.9,"magnet ring 7.9 x 5.4 x 4.9 mm, 10 poles, N50H",made to order,,1,1.05,pcs,magnet maker,,,made to order,
+NdFeB N50H 10 pole ring 9.9,"magnet ring 9.9 x 6.7 x 7.6 mm, 10 poles, N50H",made to order,,1,1.05,pcs,magnet maker,,,made to order,
+ring magnetised across its diameter 14.7,"magnet ring 14.7 x 12.6 x 1 mm, magnetised across",made to order,,1,1.05,pcs,magnet maker,,,made to order,
+ring magnetised across its diameter 14.4,"magnet ring 14.4 x 12 x 1.2 mm, magnetised across",made to order,,1,1.05,pcs,magnet maker,,,made to order,
+Molicel,"battery cell 21700, 5.0 Ah",Molicel,INR-21700-P50B,26,1.16,pcs,battery cell dealer,,,order,Take cells of one batch. Shipping of lithium cells is restricted
+Breathing burst,"battery gas membrane, opens near 10 kPa",,40 x 16 mm,1,3,pcs,"Donaldson, Gore",,,choose with expert,
+Silicone sponge,silicone sponge for the gas duct,any,"3 mm, UL94 V-0",1,2,pcs,seal dealer,,,order,
+HS50,"braking resistor 1.5 ohm, 50 W, aluminium case",Arcol,HS50 1R5 J,2,1.5,pcs,"Digi-Key, Mouser, RS",,,order,
+8 low head M2.5x8,low head screw M2.5 x 8 with locking nut,any,M2.5 x 8 low head with locking nut,8,1.5,pcs,"Misumi, Accu, Bossard",,,order,
+wide angle camera module,"palm camera, 13 mm",,13 mm,1,1,pcs,camera supplier,,,choose,No wire and no program uses it yet. Leave it out of the first robot
+Arducam B0627,"head camera, 3.2 MP, global shutter, USB 3",Arducam,B0627,1,1.5,pcs,Arducam,,,order,
+Xsens MTi-630,motion sensor,Movella Xsens,MTi-630,1,1,pcs,"Movella, Digi-Key, Mouser",,,order,
+DIN 580,lifting eye M8,any,"DIN 580 M8, C15E",2,1,pcs,lifting gear dealer,,,order,Buy with a certificate
+EAO series 84,emergency stop button,EAO,"series 84, 22 mm, 2 NC, twist release",1,2,pcs,"Digi-Key, Mouser, RS",,,choose,The type key of EAO gives the full number
+12 mm key switch,parts of the lower back panel,,"12 mm key switch 1 NO, 12 mm push button 1 NO, GX12 socket 2 pins, lamp 8 mm red and green 5 V",1,1.5,set,"Digi-Key, LCSC",,,choose,
+ISO 4035 M4,thin nut M4,any,ISO 4035 M4,1,2,pcs,"Misumi, Accu, Bossard",,,order,
+ring terminal JST R5.5-4,"ring lug M4 for AWG 12, knee",JST,R5.5-4,1,0,pcs,LCSC,C594908,,covered twice,In group D
+GH1.25 4 pin,"GH header, 4 pins, knee",JST,BM04B-GHS-TBT(LF)(SN),1,2,pcs,LCSC,C161692,,order,
+2.5 mm2 silicone wire,"winding lead of the knee, 0.2 m each",,"2.5 mm2, PTFE or thin silicone, 3.4 mm at most, 200 C",1,1.1,pcs,wire dealer,,,choose,
+flat head M2.5 x 5,"board screw M2.5 x 5, knee",any,ISO 10642 M2.5 x 5,1,1.5,pcs,"Misumi, Accu, Bossard",,,order,
+stuck to the side,hot surface label,any,"hot surface, 20 mm",1,1.1,pcs,label dealer,,,order,
+ball 0.8 mm,steel ball 0.8 mm,any,"0.8 mm, G10, 100Cr6",1,1.5,pcs,ball maker,,,order,
+NTC 0402 10k,"NTC 10 k 0402, for finger windings",Murata,NCP15XH103F03RC,1,1.5,pcs,LCSC,C77131,0.017,order,
+PTC 0402 120,PTC 0402 for the heat cut-off in the fingers,Murata,PRF15BB102RB6RC,1,1.3,pcs,LCSC,C914168,,choose with expert,Compare its curve with the 120 C cut-off of the hand board
+M1 x 1.6,screw M1 x 1.6 with washer head,any,M1 x 1.6 with washer head,1,2,pcs,"Accu, Bossard",,,order,

@@ -72,7 +72,7 @@ hand_bend_dowel,finger bend axle pin,16,some mirrored,bought,,100Cr6 bearing ste
 hand_camera,palm camera,2,some mirrored,bought,,Glass,"wide angle camera module, 13 mm diameter",4 g
 hand_camera_ring,camera copper ring,2,some mirrored,turn then coat,,7075-T6,,
 hand_chassis,palm frame,2,some mirrored,machine then coat,"print(process: ""DMLS""), material ""AlSi10Mg"" (density: 0.00268 g/mm3)",7075-T6,,605 g
-hand_cover_screws,hand back cover screws,2,some mirrored,bought,,Alloy steel,"ISO 14580 M2 x 6, low head",
+hand_cover_screws,hand back cover screws,2,some mirrored,bought,,Alloy steel,"ISO 14580 M2 x 6, low head, 4 pcs",
 hand_hand_board,hand drive board,2,some mirrored,bought,,FR4 board,"own FOC drive board of the hand 72 x 60 x 1.0, KiCad file hand_drive. Six layers, 18 V supply",
 hand_mid_frame_a,middle phalanx skeleton,4,some mirrored,machine then coat,"print(process: ""DMLS""), material ""Ti-6Al-4V"" (density: 0.00443 g/mm3)",Ti-6Al-4V,,
 hand_mid_frame_b,middle phalanx skeleton,2,some mirrored,machine then coat,"print(process: ""DMLS""), material ""Ti-6Al-4V"" (density: 0.00443 g/mm3)",Ti-6Al-4V,,

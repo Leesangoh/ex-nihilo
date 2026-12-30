@@ -7,8 +7,8 @@ busbar_a,copper strip terminal,1,C110 copper,make,laser,2.4,2.4,step_parts/busba
 busbar_b,copper strip terminal,1,C110 copper,make,laser,2.4,2.4,step_parts/busbar.step
 nut_a,thin M4 nut,1,Alloy steel,buy,"ISO 4035 M4, height 2.2",0.45,0.5,
 nut_b,thin M4 nut,1,Alloy steel,buy,"ISO 4035 M4, height 2.2",0.45,0.5,
-terminal_a,M4 ring terminal,1,C110 copper,buy,"R10-4 ring terminal, 10 mm2",0.73,0.7,
-terminal_b,M4 ring terminal,1,C110 copper,buy,"R10-4 ring terminal, 10 mm2",0.73,0.7,
+terminal_a,M4 ring terminal,1,C110 copper,buy,"ring terminal JST R5.5-4, for the AWG 12 wire of the knee",0.73,0.7,
+terminal_b,M4 ring terminal,1,C110 copper,buy,"ring terminal JST R5.5-4, for the AWG 12 wire of the knee",0.73,0.7,
 port_screw_a,socket head screw,1,Alloy steel,buy,ISO 4762 M4 x 5,1.6,1.6,
 port_screw_b,socket head screw,1,Alloy steel,buy,ISO 4762 M4 x 5,1.6,1.6,
 port_cap,power terminal cover,1,PA66-GF30 V-0,make,injection_mold,0.38,0.4,step_parts/port_cap.step
@@ -20,7 +20,7 @@ badge,copper coloured ring of the rear cover,1,6061-T6,make,machine,0.68,0.7,ste
 mid,middle support plate,1,6061-T6,make,machine,163.5,163.5,step_parts/mid.step
 front,gear housing,1,7075-T6,make,machine,147.0,147.0,step_parts/front.step
 stator,stator core,1,Silicon steel 0.2 mm,make,"stamp then ""laminate stacking""",353.9,353.9,step_parts/stator.step
-coils,winding,1,Copper winding,make,"""coil winding""",157.0,157.0,
+coils,winding,1,Copper winding,make,"coil winding. Wire: 4 wires side by side of 0.63 mm bare, 0.679 mm over grade 1 enamel, 61.8 m per motor (172.5 g with 10 % spare). 27 places per side of a tooth, 24 needed",157.0,157.0,
 rotor,motor shaft with stage 1 sun gear 18T,1,20CrMnTi case-hardened steel,make,"machine then heat_treat then grind. Sun gear: lead relief 2.6 um at the driven end on both flanks, parabola to 0, lead error 4 um or less",48.0,48.0,step_parts/rotor.step
 bell,rotor disc,1,7075-T6,make,machine,32.6,32.6,step_parts/bell.step
 back_iron,iron ring behind the magnets,1,1018 steel,make,machine then heat_treat then grind,118.1,118.1,step_parts/back_iron.step

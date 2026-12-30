@@ -36,7 +36,7 @@ def areas_A(L):
     A=[('BATP',(0,2,3,5),hullp(L,[('J20','1'),('F1','1')]),6),('BATF',(3,5),hullp(L,[('F1','2')]+[(r,'2') for r in ch]),5),('MID',(3,5),hullp(L,[(r,'3') for r in ch+ds]),5),('B0',(0,2,5),hullp(L,[('J21','1'),('RS1','1')]),4),('VBUS',(0,3),hullp(L,[(f,'1') for f in fu]),4),('VBUS',(3,5),hullp(L,[(r,'2') for r in ds]+[(f,'1') for f in fu[2:4]+fu[6:]]),3)]
     for f in fu:
         c=[p['ref'] for p in L.d.parts if p['nets'].get('1')==net[f]['2'] and p['ref'][0]=='J'][0]; A.append((net[f]['2'],(0,5),hullp(L,[(f,'2'),(c,'1')]),6))
-    d=[p['ref'] for p in L.d.parts if p['val']=='STPS10H100'][0]; j=[p['ref'] for p in L.d.parts if p['nets'].get('2')=='BR_R' and p['ref'][0]=='J'][0]; A.append(('BR_R',(5,),hullp(L,[(br,'3'),(d,'2')]),6)); return A
+    d=[p['ref'] for p in L.d.parts if p['val']=='SK1010C'][0]; j=[p['ref'] for p in L.d.parts if p['nets'].get('2')=='BR_R' and p['ref'][0]=='J'][0]; A.append(('BR_R',(5,),hullp(L,[(br,'3'),(d,'2')]),6)); return A
 def areas_B(L):
     A=[]; n=lambda f:[p['ref'] for p in L.d.parts if f(p)]
     for a,v in(('_24','+24V'),('_18','+18V')):

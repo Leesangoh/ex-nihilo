@@ -1,0 +1,29 @@
+joint,motor,wire that arrives AWG,wire that leaves AWG,tail AWG,tail wire,its diameter mm,hole mm,length mm,copper in the splice mm2,crimp splice,splices,data and stop wires of the tail,their hole mm,length mm,note
+left_hip_pitch,F,10,12,12,Alpha Wire 6718,2.97,3.5,120,11.88,JST P-14,2,"4 x AWG 30 PTFE, Alpha Wire 2841/7, two twisted pairs",2.3,80,
+left_hip_roll,M,12,16,12,Alpha Wire 6718,2.97,3.4,120,7.93,JST P-8,2,"4 x AWG 30 PTFE, Alpha Wire 2841/7, two twisted pairs",2.1,80,this wire first passes the 20 A fuse
+left_hip_yaw,S,16,16,16,Alpha Wire 6716,2.06,2.4,120,3.93,JST P-5.5,2,"4 x AWG 30 PTFE, Alpha Wire 2841/7, two twisted pairs",1.7,80,
+left_ankle_pitch,M,16,16,12,Alpha Wire 6718,2.97,3.4,120,5.93,JST P-5.5,2,"4 x AWG 30 PTFE, Alpha Wire 2841/7, two twisted pairs",2.1,80,
+left_ankle_roll,S,16,,16,Alpha Wire 6716,2.06,2.4,120,2.62,JST P-2,2,"4 x AWG 30 PTFE, Alpha Wire 2841/7, two twisted pairs",1.7,80,
+waist_pitch,F,12,16,12,Alpha Wire 6718,2.97,3.5,120,7.93,JST P-8,2,"4 x AWG 30 PTFE, Alpha Wire 2841/7, two twisted pairs",2.3,80,this wire first passes the 20 A fuse
+waist_roll,M,16,16,12,Alpha Wire 6718,2.97,3.4,120,5.93,JST P-5.5,2,"4 x AWG 30 PTFE, Alpha Wire 2841/7, two twisted pairs",2.1,80,
+waist_yaw,S,16,,16,Alpha Wire 6716,2.06,2.4,120,2.62,JST P-2,2,"4 x AWG 30 PTFE, Alpha Wire 2841/7, two twisted pairs",1.7,80,
+left_shoulder_pitch,M,10,12,12,Alpha Wire 6718,2.97,3.4,120,11.88,JST P-14,2,"4 x AWG 30 PTFE, Alpha Wire 2841/7, two twisted pairs",2.1,80,
+left_shoulder_roll,M,12,16,12,Alpha Wire 6718,2.97,3.4,120,7.93,JST P-8,2,"4 x AWG 30 PTFE, Alpha Wire 2841/7, two twisted pairs",2.1,80,this wire first passes the 20 A fuse
+left_shoulder_yaw,S,16,16,16,Alpha Wire 6716,2.06,2.4,120,3.93,JST P-5.5,2,"4 x AWG 30 PTFE, Alpha Wire 2841/7, two twisted pairs",1.7,80,
+left_elbow,M,16,16,12,Alpha Wire 6718,2.97,3.4,120,5.93,JST P-5.5,2,"4 x AWG 30 PTFE, Alpha Wire 2841/7, two twisted pairs",2.1,80,
+left_wrist_yaw,XS,16,16,18,Alpha Wire 6715,1.7,1.7,120,3.44,JST P-5.5,2,"4 x AWG 30 PTFE, Alpha Wire 2841/7, two twisted pairs",1.4,80,
+left_wrist_pitch,W,16,16,18,Alpha Wire 6715,1.7,no clamp,120,3.44,JST P-5.5,2,"4 x AWG 30 PTFE, Alpha Wire 2841/7, two twisted pairs",no clamp,80,
+left_wrist_side,W,16,,18,Alpha Wire 6715,1.7,no clamp,120,2.13,JST P-2,2,"4 x AWG 30 PTFE, Alpha Wire 2841/7, two twisted pairs",no clamp,80,
+neck_yaw,XS,22,,18,Alpha Wire 6715,1.7,1.7,120,1.15,JST P-2,2,"4 x AWG 30 PTFE, Alpha Wire 2841/7, two twisted pairs",1.4,80,
+right_hip_pitch,F,10,12,12,Alpha Wire 6718,2.97,3.5,120,11.88,JST P-14,2,"4 x AWG 30 PTFE, Alpha Wire 2841/7, two twisted pairs",2.3,80,
+right_hip_roll,M,12,16,12,Alpha Wire 6718,2.97,3.4,120,7.93,JST P-8,2,"4 x AWG 30 PTFE, Alpha Wire 2841/7, two twisted pairs",2.1,80,this wire first passes the 20 A fuse
+right_hip_yaw,S,16,16,16,Alpha Wire 6716,2.06,2.4,120,3.93,JST P-5.5,2,"4 x AWG 30 PTFE, Alpha Wire 2841/7, two twisted pairs",1.7,80,
+right_ankle_pitch,M,16,16,12,Alpha Wire 6718,2.97,3.4,120,5.93,JST P-5.5,2,"4 x AWG 30 PTFE, Alpha Wire 2841/7, two twisted pairs",2.1,80,
+right_ankle_roll,S,16,,16,Alpha Wire 6716,2.06,2.4,120,2.62,JST P-2,2,"4 x AWG 30 PTFE, Alpha Wire 2841/7, two twisted pairs",1.7,80,
+right_shoulder_pitch,M,10,12,12,Alpha Wire 6718,2.97,3.4,120,11.88,JST P-14,2,"4 x AWG 30 PTFE, Alpha Wire 2841/7, two twisted pairs",2.1,80,
+right_shoulder_roll,M,12,16,12,Alpha Wire 6718,2.97,3.4,120,7.93,JST P-8,2,"4 x AWG 30 PTFE, Alpha Wire 2841/7, two twisted pairs",2.1,80,this wire first passes the 20 A fuse
+right_shoulder_yaw,S,16,16,16,Alpha Wire 6716,2.06,2.4,120,3.93,JST P-5.5,2,"4 x AWG 30 PTFE, Alpha Wire 2841/7, two twisted pairs",1.7,80,
+right_elbow,M,16,16,12,Alpha Wire 6718,2.97,3.4,120,5.93,JST P-5.5,2,"4 x AWG 30 PTFE, Alpha Wire 2841/7, two twisted pairs",2.1,80,
+right_wrist_yaw,XS,16,16,18,Alpha Wire 6715,1.7,1.7,120,3.44,JST P-5.5,2,"4 x AWG 30 PTFE, Alpha Wire 2841/7, two twisted pairs",1.4,80,
+right_wrist_pitch,W,16,16,18,Alpha Wire 6715,1.7,no clamp,120,3.44,JST P-5.5,2,"4 x AWG 30 PTFE, Alpha Wire 2841/7, two twisted pairs",no clamp,80,
+right_wrist_side,W,16,,18,Alpha Wire 6715,1.7,no clamp,120,2.13,JST P-2,2,"4 x AWG 30 PTFE, Alpha Wire 2841/7, two twisted pairs",no clamp,80,

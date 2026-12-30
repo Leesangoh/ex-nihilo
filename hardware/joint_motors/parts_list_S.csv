@@ -5,7 +5,7 @@ ring,S ring gear 51T,1,18CrNiMo7-6 case-hardened,make,"""wire EDM"" then heat_tr
 ring_snap,S ring gear retaining ring,1,Spring steel,buy,"DIN 472 type retaining ring, bore 30.8 x 1",1.1,1.1
 core_snap,S stator retaining ring,1,Spring steel,buy,"DIN 471 type retaining ring, shaft 35 x 0.9",1.4,1.4
 stator,"S stator core, 24 slots",1,Silicon steel 0.2 mm,make,"stamp then ""laminate stacking""",165.5,165.5
-coils,S winding,1,"Copper winding, class 200 wire",make,"enamelled wire of class 200 °C (polyimide), 10 turns on each of the 24 teeth, 2 parallel. Winding order: pairs of neighbouring teeth repeat A, B, C, and within a pair the winding direction is opposite. 0.15 mm aramid or polyimide slot liner in every slot, insulating plates at both ends",48.7,48.7
+coils,S winding,1,"Copper winding, class 200 wire",make,"enamelled wire of class 200 °C (polyimide), 10 turns on each of the 24 teeth, 2 parallel. Winding order: pairs of neighbouring teeth repeat A, B, C, and within a pair the winding direction is opposite. 0.15 mm aramid or polyimide slot liner in every slot, insulating plates at both ends. Wire: 2 wires side by side of 0.425 mm bare, 0.466 mm over grade 1 enamel, 41.9 m per motor (53.3 g with 10 % spare). 20 places per side of a tooth, 20 needed",48.7,48.7
 main_bearing,S crossed roller bearing,1,100Cr6 bearing steel,buy,crossed roller 40 x 51 x 5 (IKO CRBT405A),24.4,24.4
 trim,S front clamp ring with stop,1,"42CrMo4 steel, hardened",make,laser then heat_treat then grind,17.4,17.4
 bumpers,S stop bumper,1,Polyurethane 95A,make,"""water jet"" then glue",0.03,0.03
@@ -14,7 +14,7 @@ out_sensor,S output angle sensor with flex,1,Polyimide and silicon,buy,"MA600A a
 board,S drive board,1,FR4 board,buy,"drive_S (hardware/electronics). Eight layers, 6 EPC23102, STM32G431, input 40 to 58 V, parts of the 100 V class",2.3,2.3
 heat_sheet,S insulating heat pad,1,Ceramic filled silicone,make,"""die cutting"", one piece per chip",0.83,0.83
 power_tabs,S power terminal,1,"C110 copper, tinned",make,stamp,0.4,0.4
-signal_tab,S signal flex,1,Polyimide and FR4,buy,four line flex board 0.3 mm with 0.5 mm stiffener,,
+signal_tab,S signal flex,1,Polyimide and FR4,buy,not needed, the four signal wires go straight to J5 of the board,,
 cable_exit,S wire exit block,1,"PA66-GF30, V-0",make,injection_mold,0.83,0.83
 cable_cover,S wire clamp cover,1,"PA66-GF30, V-0",make,injection_mold,0.37,0.37
 rotor,S rotor shaft with stage 1 sun gear 17T,1,18CrNiMo7-6 case-hardened,make,"machine then heat_treat then grind. Sun gear: lead relief 2.2 um at the driven end on both flanks, parabola to 0, lead error 4 um or less",9.5,9.5
@@ -45,8 +45,8 @@ case_temp,housing temperature sensor,1,,buy,"front of the board, touches the hea
 hot_label,hot surface label,1,,buy,stuck to the side of the housing,,
 fuse,power fuse,1,,buy,At the battery end of the wire. 58 V DC or more. Check with the curve of the maker that it carries about 17 A of battery current at peak torque for 3 s and opens on a short,,
 tvs,surge absorbing diode,1,,buy,"58 V stand-off class, clamps at about 94 V, below the 100 V class parts",,
-power_wire,2 power wires,2,,buy,"silicone wire, outer diameter 2.6 mm or less. Held down by the clamp cover",,
-signal_wire,signal wire,1,,buy,"outer diameter 1.8 mm or less, 4 cores",,
+power_wire,2 power wires,2,,buy,"AWG 16, Alpha Wire 6716, 2.06 mm, 120 mm. The clamp cover has holes of 2.4 mm. Crimped to the thick wire of the limb outside the motor, see electronics/wiring/tails.csv",,
+signal_wire,signal wire,1,,buy,"four PTFE wires AWG 30, Alpha Wire 2841/7, 0.61 mm each, two twisted pairs, 80 mm, soldered to J5 of the board",,
 adhesive,high temperature structural epoxy,1,,buy,"for magnets and iron ring, and the fixed axle bearings. 120 °C or better",,
 magnet_jig,magnet assembly jig,1,,make,screw driven jig that pushes the magnet ring into the can under control. Fitting it by hand can injure fingers,,
 retaining,retaining compound,1,,buy,"for stator, ring gear and pins",,

@@ -126,7 +126,7 @@
 				)
 			)
 		)
-		(property "Value" "0.5A 125V"
+		(property "Value" "0.5A 63V"
 			(at 0 1.83 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -704,7 +704,7 @@
 				)
 			)
 		)
-		(property "Value" "0.5A 125V"
+		(property "Value" "0.5A 63V"
 			(at 0 1.83 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -841,7 +841,7 @@
 				)
 			)
 		)
-		(property "Value" "0.5A 125V"
+		(property "Value" "0.5A 63V"
 			(at 0 1.83 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -1104,7 +1104,7 @@
 				)
 			)
 		)
-		(property "Value" "0.5A 125V"
+		(property "Value" "0.5A 63V"
 			(at 0 1.83 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -1304,7 +1304,7 @@
 				)
 			)
 		)
-		(property "Value" "0.5A 125V"
+		(property "Value" "0.5A 63V"
 			(at 0 1.83 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -1504,7 +1504,7 @@
 				)
 			)
 		)
-		(property "Value" "0.5A 125V"
+		(property "Value" "0.5A 63V"
 			(at 0 1.83 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -1775,7 +1775,7 @@
 				)
 			)
 		)
-		(property "Value" "0.5A 125V"
+		(property "Value" "0.5A 63V"
 			(at 0 1.83 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -2038,7 +2038,7 @@
 				)
 			)
 		)
-		(property "Value" "0.5A 125V"
+		(property "Value" "0.5A 63V"
 			(at 0 1.83 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -2301,7 +2301,7 @@
 				)
 			)
 		)
-		(property "Value" "0.5A 125V"
+		(property "Value" "0.5A 63V"
 			(at 0 1.83 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -2438,7 +2438,7 @@
 				)
 			)
 		)
-		(property "Value" "0.5A 125V"
+		(property "Value" "0.5A 63V"
 			(at 0 1.83 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -2701,7 +2701,7 @@
 				)
 			)
 		)
-		(property "Value" "0.5A 125V"
+		(property "Value" "0.5A 63V"
 			(at 0 1.83 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -2838,7 +2838,7 @@
 				)
 			)
 		)
-		(property "Value" "0.5A 125V"
+		(property "Value" "0.5A 63V"
 			(at 0 1.83 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -3172,7 +3172,7 @@
 				)
 			)
 		)
-		(property "Value" "0.5A 125V"
+		(property "Value" "0.5A 63V"
 			(at 0 1.83 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -3309,7 +3309,7 @@
 				)
 			)
 		)
-		(property "Value" "0.5A 125V"
+		(property "Value" "0.5A 63V"
 			(at 0 1.83 90)
 			(layer "F.Fab")
 			(hide yes)

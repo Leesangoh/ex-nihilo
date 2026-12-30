@@ -2,10 +2,10 @@
 from kb import Design,erc
 EX='./ex.kicad_sym'
 R0402='Resistor_SMD:R_0402_1005Metric'; C0402='Capacitor_SMD:C_0402_1005Metric'; C0603='Capacitor_SMD:C_0603_1608Metric'; C1206='Capacitor_SMD:C_1206_3216Metric'; C1210='Capacitor_SMD:C_1210_3225Metric'
-V=dict( # n = stages per phase, shunt, full scale = 1.65 V / (50 * shunt)
+V=dict( # n = stages per phase, shunt, full scale = 1.65 V / (gain * shunt), gain 50 with an INA241A3 and 10 with an INA241A1 on M, because a 2010 resistor is not sold below 1 mohm
  L=dict(n=4,shunt='0.2m',sfp='Resistor_SMD:R_2512_6332Metric',bulk=(24,'4.7u 100V',C1210,2.6)),
  F=dict(n=4,shunt='0.2m',sfp='Resistor_SMD:R_2512_6332Metric',bulk=(20,'2.2u 100V',C1206,1.6)),
- M=dict(n=4,shunt='0.25m',sfp='Resistor_SMD:R_2010_5025Metric',bulk=(16,'2.2u 100V',C1206,1.6)),
+ M=dict(n=4,shunt='1m',amp='A1',sfp='Resistor_SMD:R_2010_5025Metric',bulk=(16,'2.2u 100V',C1206,1.6)),
  S=dict(n=2,shunt='0.5m',sfp='Resistor_SMD:R_1206_3216Metric',bulk=(12,'2.2u 100V',C1206,1.6)),
  XS=dict(n=1,shunt='4m',sfp='Resistor_SMD:R_0805_2012Metric',bulk=(5,'2.2u 100V',C1206,1.6)))
 def drive(k):
@@ -56,7 +56,7 @@ def drive(k):
             C('2.2u','VDRV','GND',g); C('2.2u',f'VDD_{n}','GND',g); C('2.2u',f'VB_{n}',f'VPH_{n}',g); R('10',f'RDRV_{n}','VDRV',g); R('10',f'RB_{n}',f'VB_{n}',g); C('100n 100V','VBUS','GND',g,C0603,.8); C('100n 100V','VBUS','GND',g,C0603,.8)
         R('10k',f'H{p}','GND',g); R('10k',f'L{p}','GND',g)
         d.add(f'RS{p}','Device','R',v['shunt']+' 1%',v['sfp'],{1:f'SW_{p}',2:f'PH_{p}'},g,'metal strip shunt',height=.8)
-        d.add(f'UI{p}','Amplifier_Current','INA241A3xDDF','INA241A3','Package_TO_SOT_SMD:TSOT-23-8',{1:f'SN_{p}',2:'GND',3:'+3V3A',4:'GND',5:f'IOUT_{p}',6:'+3V3',7:'GND',8:f'SP_{p}'},g,'INA241A3IDDFR',height=1.1)
+        d.add(f'UI{p}','Amplifier_Current',f'INA241{v.get("amp","A3")}xDDF',f'INA241{v.get("amp","A3")}','Package_TO_SOT_SMD:TSOT-23-8',{1:f'SN_{p}',2:'GND',3:'+3V3A',4:'GND',5:f'IOUT_{p}',6:'+3V3',7:'GND',8:f'SP_{p}'},g,f'INA241{v.get("amp","A3")}IDDFR',height=1.1)
         R('10',f'SW_{p}',f'SP_{p}',g); R('10',f'PH_{p}',f'SN_{p}',g); C('100n','+3V3','GND',g); R('100',f'IOUT_{p}',f'ISNS_{p}',g); C('470p C0G',f'ISNS_{p}','GND',g)
         d.add(f'J{p}',EX,'PAD1',f'PHASE {p}','exn:PHASE',{1:f'PH_{p}'},g,height=0)
     g='8 Power input and bus capacitors'

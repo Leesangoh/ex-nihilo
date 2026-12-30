@@ -97,7 +97,7 @@ void drive_step(drive_t *d, const input_t *in, output_t *out) {
     }
     d->q = qm; d->dq = d->w_m/m->gear*j->dir; if (d->state != ST_CALIB && fabsf(wrap(qm-qj)) > .06f) { if (++d->pair_bad > 250) fail(d, F_ENCODER_PAIR); } else d->pair_bad = 0;
     /* currents */
-    float s = in->ia+in->ib+in->ic, full = 1.5f/(50*m->shunt);
+    float s = in->ia+in->ib+in->ic, full = 1.5f/(m->amp*m->shunt);
     if (fabsf(s) > .08f*full) { if (++d->sum_bad > 5) fail(d, F_CURRENT_SUM); } else d->sum_bad = 0;
     float amax = fmaxf(fabsf(in->ia), fmaxf(fabsf(in->ib), fabsf(in->ic)));
     if (amax > 1.25f*m->i_max) { if (++d->oc_bad > 2) fail(d, F_OVERCURRENT); } else d->oc_bad = 0;

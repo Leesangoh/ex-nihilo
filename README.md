@@ -70,6 +70,7 @@ A program takes the finished model apart again and looks for a way out for 97 pa
 Another one looks at the thread of each of the 635 screws.<br><br>
 Where a drawing cannot give the answer, such as fits, screw torque in printed metal or the battery, the manual says <b>EXPERT</b>. There a person of that trade has to decide.<br><br>
 <a href="docs/assembly_manual.md"><b>Assembly manual</b></a><br>
+<a href="hardware/shopping_list.csv">Shopping list: 795 lines, from the wires to the last screw</a>, <a href="docs/shopping.md">how to read it</a><br>
 <a href="docs/complete_list.md">Everything you need, on one page</a><br>
 <a href="docs/buildable_plan.md">The way to a first real robot</a>
 </td>
@@ -95,7 +96,7 @@ By calculation all of them reach their targets, the closest one with 1.53 agains
 <td align="center"><sub>Battery protection, main switch and fuses</sub></td>
 </tr></table>
 
-Nineteen boards in KiCad with order files, 5,962 components in the whole robot, a 50 kHz control loop on gallium nitride chips, CAN-FD, and an emergency stop on two separate lines. The firmware is in C and was tested against simulated hardware. No board has been ordered or powered: [electronics.md](docs/electronics.md).
+Nineteen boards in KiCad with order files, 5,982 components in the whole robot, a 50 kHz control loop on gallium nitride chips, CAN-FD, and an emergency stop on two separate lines. The firmware is in C and was tested against simulated hardware. No board has been ordered or powered: [electronics.md](docs/electronics.md).
 
 ## Then it does the dishes
 

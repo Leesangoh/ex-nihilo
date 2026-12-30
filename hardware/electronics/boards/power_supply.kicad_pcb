@@ -6687,7 +6687,7 @@
 				)
 			)
 		)
-		(property "Value" "690"
+		(property "Value" "698"
 			(at 0 1.17 270)
 			(layer "F.Fab")
 			(hide yes)
@@ -9762,7 +9762,7 @@
 				)
 			)
 		)
-		(property "Value" "68u 1.8A"
+		(property "Value" "68u 1.5A"
 			(at 0 4.5 90)
 			(layer "F.Fab")
 			(hide yes)

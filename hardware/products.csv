@@ -1,0 +1,108 @@
+group,item,maker,part number,needed,buy,unit,where to buy,order number,USD each,state,goes to,remark,layers,thickness
+board,drive_L,,,2,,,,,,,,1.4 mm is not in the standard range of every board maker. Review by an electronics expert before ordering,8,1.4
+board,drive_F,,,3,,,,,,,,1.4 mm is not in the standard range of every board maker. Review by an electronics expert before ordering,8,1.4
+board,drive_M,,,11,,,,,,,,1.4 mm is not in the standard range of every board maker. Review by an electronics expert before ordering,8,1.4
+board,drive_S,,,7,,,,,,,,1.4 mm is not in the standard range of every board maker. Review by an electronics expert before ordering,8,1.4
+board,drive_XS,,,3,,,,,,,,1.4 mm is not in the standard range of every board maker. Review by an electronics expert before ordering,8,1.4
+board,drive_W,,,4,,,,,,,,Review by an electronics expert before ordering,8,1.2
+board,hand_drive,,,2,,,,,,,,Review by an electronics expert before ordering,6,1.0
+board,power_switch,,,1,,,,,,,,2 oz copper. Review by an electronics expert before ordering,6,1.6
+board,power_supply,,,1,,,,,,,,Review by an electronics expert before ordering,6,1.6
+board,sense_out_F,,,3,,,,,,,,Flexible film (polyimide). Review by an electronics expert before ordering,2,0.2
+board,sense_out_M,,,11,,,,,,,,Flexible film (polyimide). Review by an electronics expert before ordering,2,0.2
+board,sense_out_S,,,12,,,,,,,,Flexible film (polyimide). Review by an electronics expert before ordering,2,0.2
+board,sense_finger,,,22,,,,,,,,Flexible film (polyimide). Review by an electronics expert before ordering,2,0.2
+board,sense_palm,,,10,,,,,,,,Flexible film (polyimide). Review by an electronics expert before ordering,2,0.2
+board,sense_palm_angle,,,10,,,,,,,,Review by an electronics expert before ordering,2,0.4
+board,sense_wrist_motor,,,4,,,,,,,,Review by an electronics expert before ordering,2,0.8
+board,sense_wrist_rods,,,2,,,,,,,,Review by an electronics expert before ordering,2,1.2
+board,battery_tap,,,1,,,,,,,,Review by an electronics expert before ordering,2,1.6
+board,battery_contacts,,,4,,,,,,,,Hard gold pads. Review by an electronics expert before ordering,2,1.0
+C Wire,"silicone wire AWG 10, 600 V, 150 C, red and black",Alpha Wire,391000,len:AWG 10,len:AWG 10*1.2,m,"Mouser, Digi-Key, Farnell",,,order,legs and arms up to the first motor,Diameter 5.4 mm. Soft silicone wire from model building is thinner but comes without a data sheet,,
+C Wire,"silicone wire AWG 12, red and black",Alpha Wire,391265,len:AWG 12,len:AWG 12*1.2,m,"Mouser, Digi-Key, Farnell",,,order,"knees, waist, second motor of legs and arms",Diameter 4.8 mm. Soft silicone wire from model building is thinner but comes without a data sheet,,
+C Wire,"silicone wire AWG 16, red and black",Alpha Wire,391626,len:AWG 16,len:AWG 16*1.2,m,"Mouser, Digi-Key, Farnell",,,order,"from the 20 A fuses to the ends of the limbs, hands, brake",Diameter 3.9 mm. Soft silicone wire from model building is thinner but comes without a data sheet,,
+C Wire,"silicone wire AWG 14, red and black",Alpha Wire,391441,len:AWG 14,len:AWG 14*1.2,m,"Mouser, Digi-Key, Farnell",,,order,link between the two power boards,,,
+C Wire,"silicone wire AWG 8, red and black",Alpha Wire,398133,len:AWG 8,len:AWG 8*1.2,m,"Mouser, Digi-Key, Farnell",,,order,battery socket to the switch board,,,
+C Wire,thin wall wire AWG 22,Alpha Wire,6713,len:AWG 22+2.1,len:AWG 22+2.1*1.2,m,"Mouser, Digi-Key, Farnell",,,order,"neck, key switch, cell wires",1.24 mm. Also the 14 wires from the cells to battery_tap,,
+C Wire,"thin wall wire AWG 12, red and black",Alpha Wire,6718,tail:6718,tail:6718*1.2,m,"Mouser, Digi-Key, Farnell",,,order,tails of motors F and M,"2.97 mm, goes through the clamps of F and M. Slip a piece of heat shrink over it where the clamp holds it. 105 C",,
+C Wire,"thin wall wire AWG 16, red and black",Alpha Wire,6716,tail:6716,tail:6716*1.2,m,"Mouser, Digi-Key, Farnell",,,order,tails of motors S,2.06 mm,,
+C Wire,"thin wall wire AWG 18, red and black",Alpha Wire,6715,tail:6715+len:AWG 18,tail:6715+len:AWG 18*1.2,m,"Mouser, Digi-Key, Farnell",,,order,"tails of motors XS and W, computer supply, charging socket","1.70 mm. Fits the VH contacts, silicone wire of this size does not",,
+C Wire,"thin wall wire AWG 26, eight colours",Alpha Wire,6711,len:AWG 26,len:AWG 26*1.2,m,"Mouser, Digi-Key, Farnell",,,order,"stop button, start button, lamp, temperatures, data to the computer","0.97 mm, just inside the limit of the GH contacts",,
+C Wire,"PTFE wire AWG 28, 250 V",Alpha Wire,2842/7,len:AWG 28+3.2,len:AWG 28+3.2*1.2,m,"Mouser, Digi-Key, Farnell",,,order,cell taps,0.69 mm. Also inside the pack,,
+C Wire,"PTFE wire AWG 30, 250 V, four colours",Alpha Wire,2841/7,len:AWG 30,len:AWG 30*1.2,m,"Mouser, Digi-Key, Farnell",,,order,"data and stop wires of the motor tails, winding sensors, wrists",0.61 mm,,
+C Wire,wire AWG 24,Alpha Wire,6712,len:AWG 24,len:AWG 24*1.2,m,"Mouser, Digi-Key, Farnell",,,order,windings of motors W,1.09 mm,,
+C Wire,"shielded data cable, two twisted pairs 0.14 mm2",LAPP,"UNITRONIC ROBUST C (TP) 2x2x0,14, 1032100",len:CAN,len:CAN*1.2,m,"Mouser, Digi-Key, Farnell",,,choose with expert,four CAN lines from motor to motor,"Sold as flexible, no number of bending cycles found. The torsion rated cable with 5 million cycles, HELUDATA ROBOFLEX-PAIR-D 3x2x0,14 (11022463), is 6.8 mm thick",,
+C Wire,"USB 3 cable, type A to screw lock type C, 1 m, thin",any,,len:USB,len:USB*1.5,pcs,camera supplier,,,choose,head cameras,"2 pieces, one on each USB controller",,
+C Wire,"cable of the motion sensor, RS232 to USB",Movella Xsens,,len:IMU,len:IMU*1.2,m,Movella,,,order,motion sensor,"ask Xsens for the cable that belongs to the MTi-630, at least 0.7 m",,
+C Wire,ribbon 20 x 1.0 mm,Samtec,with one 2 mm plug for pins (Samtec TCSD-10) and one for sockets (Samtec TCMD-10),len:ribbon,len:ribbon*1.2,m,Samtec,,,choose with expert,between the two power boards,"0.06 m, conductor 4 cut. Order it as a finished cable. The two boards carry a pin header and a socket, so the two plugs differ",,
+"D Plugs, lugs and fuses","plug for the limbs, socket side",Amass,XT60H-F.G.Y,7,10,pcs,LCSC,C30170202,,order,"switch board to legs, arms, waist, knees",30 A continuous. The program keeps the average of a limb below that,,
+"D Plugs, lugs and fuses",plug for the neck,Amass,XT30U-F,1,3,pcs,LCSC,C99102,0.205,order,switch board to neck,,,
+"D Plugs, lugs and fuses",plug for the 18 V output,Amass,XT30U-F,1,3,pcs,LCSC,C99102,0.205,order,supply board to both hands,The 24 V output of the same kind stays empty,,
+"D Plugs, lugs and fuses","VH housing, 2 pins",JST,VHR-2N,2,5,pcs,LCSC,C495204,,order,"key switch, computer supply",,,
+"D Plugs, lugs and fuses","VH contact, AWG 18 to 22",JST,SVH-21T-P1.1,3,20,pcs,LCSC,C160349,0.022,order,,Wire diameter 1.7 to 3.0 mm,,
+"D Plugs, lugs and fuses","GH housing, 4 pins",JST,GHR-04V-S,6,10,pcs,LCSC,C160418,,order,"stop button, two fans, chip programming, two knees",,,
+"D Plugs, lugs and fuses","GH housing, 6 pins",JST,GHR-06V-S,4,8,pcs,LCSC,C22465348,,order,four CAN lines,,,
+"D Plugs, lugs and fuses","GH housing, 8 pins",JST,GHR-08V-S,2,5,pcs,LCSC,C49213882,,order,"computer data, start button and lamps",,,
+"D Plugs, lugs and fuses","GH contact, AWG 26 to 30",JST,SSHL-002T-P0.2,58,100,pcs,LCSC,C189897,0.011,order,,Wire diameter 0.76 to 1.0 mm. Needs the crimp tool of the maker,,
+"D Plugs, lugs and fuses","SHL housing, 16 pins",JST,SHLP-16V-S-B,2,4,pcs,LCSC,C566644,,order,"cell taps, both ends",,,
+"D Plugs, lugs and fuses","SHL contact, AWG 28 to 32",JST,SSHL-003T-P0.2,32,60,pcs,LCSC,C493101,0.019,choose with expert,cell taps,"Listed for the related NSH plug, check the fit with SHLP",,
+"D Plugs, lugs and fuses",spring pin for a 1.8 x 1.2 mm pad,,"spring contact, 1 A or more, 1.2 mm wide at most",16,20,pcs,"Mill-Max, Digi-Key",,,choose with expert,two of the four battery_contacts boards,Height and force have to match the socket of the power box,,
+"D Plugs, lugs and fuses","crimp splice P-2, 0.5 to 2.6 mm2",JST,P-2,splice:P-2,splice:P-2*1.25,pcs,JST distributor,,,order,"tail of each motor to the passing wires, see electronics/wiring/tails.csv",Bare. Cover with glue lined heat shrink. Needs the crimp tool of the maker,,
+"D Plugs, lugs and fuses","crimp splice P-5.5, 2.6 to 6.6 mm2",JST,P-5.5,splice:P-5.5,splice:P-5.5*1.25,pcs,JST distributor,,,order,"tail of each motor to the passing wires, see electronics/wiring/tails.csv",Bare. Cover with glue lined heat shrink. Needs the crimp tool of the maker,,
+"D Plugs, lugs and fuses","crimp splice P-8, 6.6 to 10.5 mm2",JST,P-8,splice:P-8,splice:P-8*1.25,pcs,JST distributor,,,order,"tail of each motor to the passing wires, see electronics/wiring/tails.csv",Bare. Cover with glue lined heat shrink. Needs the crimp tool of the maker,,
+"D Plugs, lugs and fuses","crimp splice P-14, 10.5 to 16.8 mm2",JST,P-14,splice:P-14,splice:P-14*1.25,pcs,JST distributor,,,order,"tail of each motor to the passing wires, see electronics/wiring/tails.csv",Bare. Cover with glue lined heat shrink. Needs the crimp tool of the maker,,
+"D Plugs, lugs and fuses",ring lug M5 for AWG 8,JST,R8-5,2,5,pcs,LCSC,C717288,0.194,order,battery socket to the switch board,,,
+"D Plugs, lugs and fuses",ring lug M4 for AWG 12,JST,R5.5-4,4,8,pcs,LCSC,C594908,,order,power terminals of the knee motors,,,
+"D Plugs, lugs and fuses",ring lug M3.5 for AWG 14 to 16,JST,R2-3.5,4,8,pcs,LCSC,C161921,0.046,order,link between the two power boards,"Hole 3.7 mm, use a washer on the M3 studs",,
+"D Plugs, lugs and fuses",ring lug M3 for AWG 18,JST,R1.25-3,2,5,pcs,JST distributor,,,order,charging socket,,,
+"D Plugs, lugs and fuses",ring lug M5 for AWG 22,JST,R1.25-5,1,5,pcs,JST distributor,,,order,key switch,,,
+"D Plugs, lugs and fuses","blade fuse 20 A, 58 V",Littelfuse,0997020.WXN,5,10,pcs,LCSC,C207028,,order,where the wire of a limb gets thinner,,,
+"D Plugs, lugs and fuses","blade fuse 10 A, 58 V",Littelfuse,0997010.WXN,4,8,pcs,LCSC,C207026,,order,"both hands, brake resistor, charging socket",,,
+"D Plugs, lugs and fuses","blade fuse 2 A, 58 V",Littelfuse,0997002.WXN,1,3,pcs,LCSC,C3661386,,order,"key switch, within 5 cm of the battery lug",,,
+"D Plugs, lugs and fuses","fuse holder in the wire, MINI, 58 V, 20 A",Littelfuse,0FHM0001SXJ,10,12,pcs,"Digi-Key, Mouser",,8.65,order,for the ten blade fuses,14 AWG leads. The similar 0FHM0001ZXJ is for 32 V only,,
+"D Plugs, lugs and fuses","bolt fuse BF1, 100 A, 58 V, M5",Littelfuse,"BF1 series, 100 A, 58 V",1,3,pcs,"Mouser, Digi-Key",,,order,on battery_tap,,,
+G Devices,computer module,NVIDIA,Jetson T5000,1,1,pcs,NVIDIA distributor,,,order,chest,Limited to 60 W here,,
+G Devices,carrier board of the computer,AVerMedia,D333,1,1,pcs,AVerMedia,,,does not fit yet,chest,"Fits electrically: 12 to 36 V, four CAN-FD, USB 3. DOES NOT FIT THE CHEST: it is 120 x 120 mm and the room is about 106 mm high. The smaller Connect Tech Rogue-T5 (108 x 92 mm) has no CAN-FD and needs 12 V. Ask whether the CAN pins have transceivers",,
+G Devices,"solid state disk, M.2 2280, 1 TB",any,NVMe,1,1,pcs,any,,,order,computer,,,
+G Devices,heat sink 96 x 83 mm for the module,,,1,1,pcs,heat sink maker,,,made to order,computer,Shape in robot/source/computer.part.txt. Weight and height are assumed,,
+G Devices,"charger 54.6 V, 5 A, for 13 lithium cells in series",,,1,1,pcs,battery supplier,,,choose with expert,,"Plug GX12, 2 pins",,
+G Devices,plug for the charging socket,,"GX12, 2 pins, male contacts",1,2,pcs,"LCSC, AliExpress",,,order,charger,,,
+"F Bearings, magnets and other bought parts","NTC 10 k, bead with wires",Semitec,103AT-2,4,6,pcs,"Mouser, Digi-Key",,,order,"brake resistor, outgoing air, two between the cells",,,
+"F Bearings, magnets and other bought parts",triple PTC 130 C for windings,TDK,B59300M1130A070,30,33,pcs,"Farnell, Digi-Key",,8.28,order,"motors L, F, M, S, XS, W","One set of three per motor, one in each phase. Check that the beads fit between the winding heads",,
+"F Bearings, magnets and other bought parts","PT1000 with wires, 2.3 mm wide or less","Heraeus, IST","thin film, 200 C or more",30,33,pcs,"Digi-Key, Mouser",,,choose,"motors L, F, M, S, XS, W",,,
+H Supplies,"enamelled copper wire 0.63 mm, class 200, grade 1","Elektrisola, Essex or other",IEC 60317-13 or -46,cu:0.63,cu:0.63*1.3,kg,magnet wire dealer,,,order,motors L and F,Table: hardware/joint_motors/magnet_wire.csv,,
+H Supplies,"enamelled copper wire 0.425 mm, class 200, grade 1","Elektrisola, Essex or other",IEC 60317-13 or -46,cu:0.425,cu:0.425*1.3,kg,magnet wire dealer,,,order,motors M and S,Table: hardware/joint_motors/magnet_wire.csv,,
+H Supplies,"enamelled copper wire 0.25 mm, class 200, grade 1","Elektrisola, Essex or other",IEC 60317-13 or -46,cu:0.25,cu:0.25*1.3,kg,magnet wire dealer,,,order,motors XS,Table: hardware/joint_motors/magnet_wire.csv,,
+H Supplies,"enamelled copper wire 0.335 mm, class 200, grade 1","Elektrisola, Essex or other",IEC 60317-13 or -46,cu:0.335,cu:0.335*1.3,kg,magnet wire dealer,,,order,motors W,Table: hardware/joint_motors/magnet_wire.csv,,
+H Supplies,"enamelled copper wire 0.17 mm, class 200, grade 1","Elektrisola, Essex or other",IEC 60317-13 or -46,cu:0.17,cu:0.17*1.3,kg,magnet wire dealer,,,order,finger motors,Table: hardware/joint_motors/magnet_wire.csv,,
+H Supplies,"enamelled copper wire 0.28 mm, class 200, grade 1","Elektrisola, Essex or other",IEC 60317-13 or -46,cu:0.28,cu:0.28*1.3,kg,magnet wire dealer,,,order,palm motors,Table: hardware/joint_motors/magnet_wire.csv,,
+H Supplies,"slot liner, polyimide or aramid 0.15 mm, 180 C",DuPont or other,Nomex 410 or Kapton,624,700,pcs,insulation dealer,,,order,all joint motors,"Strips, cut to the slots. 0.10 mm for the 48 slots of the motors W",,
+H Supplies,"magnet and structural epoxy, 120 C or more",,for example 3M DP490 or Loctite EA 9497,6,6,50 ml,any,,,choose,,Check the temperature with the data sheet,,
+H Supplies,retaining compound,,Loctite 638,2,2,50 ml,any,,,order,,,,
+H Supplies,"thread lock, medium",,Loctite 243,3,3,50 ml,any,,,order,,,,
+H Supplies,"gear grease, synthetic",,for example Kluber Isoflex Topas NB 52,1,1,kg,any,,,choose,,A gear maker should confirm it,,
+H Supplies,grease for the finger gears,,"PAO, soft, NLGI 0 to 1",1,1,100 g,any,,,order,,,,
+H Supplies,"silicone, neutral cure",,for example Dow 744 or 3145,3,3,90 ml,any,,,choose,,"covers, cameras",,
+H Supplies,conformal coating,,for example Electrolube HPA,1,1,200 ml,any,,,choose,,"not optional, some 48 V gaps need it",,
+H Supplies,thermal paste,,"any, 3 W/mK or more",1,1,20 g,any,,,order,,,,
+H Supplies,"hook and loop tape 20 mm, self adhesive",,3M or Velcro,5,5,m,any,,,order,,covers,,
+H Supplies,"heat shrink, 3:1, glue lined, 1.5 to 24 mm",,set,2,2,set,any,,,order,,"splices, tails, fuse holders",,
+H Supplies,"impregnating resin, class 200",,,1,1,kg,any,,,choose,,chosen by the motor winder,,
+H Supplies,"brass insert M2, 3.2 x 3 mm",,heat set,8,20,pcs,any,,,order,,back shell of the palms,,
+H Supplies,"cloth for the suit, black, elastic, 220 g/m2",,,1.5,1.5,m2,any,,,choose,,"flat patterns do not exist yet, see hardware/suit/README.md",,
+J Tools,"hoist with rope and hook, 250 kg",,,1,1,set,tool dealer,,,order,,and a ceiling point or frame that carries it,,
+J Tools,"laboratory supply 0 to 60 V, 0 to 10 A, current limit",,,1,1,set,tool dealer,,,order,,,,
+J Tools,ST-LINK/V3 programmer,,,1,1,set,tool dealer,,,order,,,,
+J Tools,"oscilloscope, multimeter, milliohm meter, insulation tester 500 V",,,1,1,set,tool dealer,,,order,,one each,,
+J Tools,spot welder for nickel strip,,,1,1,set,tool dealer,,,order,,battery specialist,,
+J Tools,"crimp tools for JST GH, SHL and VH contacts, P splices and ring lugs",,,1,1,set,tool dealer,,,order,,one each,,
+J Tools,"torque screwdriver 0.2 to 3 Nm, torque wrench 2 to 25 Nm",,,1,1,set,tool dealer,,,order,,one each,,
+J Tools,arbor press with bearing rings,,,1,1,set,tool dealer,,,order,,,,
+J Tools,"dial gauge, calliper, feeler gauges, angle gauge 0.1 degree",,,1,1,set,tool dealer,,,order,,one each,,
+J Tools,thermal camera,,,1,1,set,tool dealer,,,order,,,,
+J Tools,soldering station and hot air,,,1,1,set,tool dealer,,,order,,,,
+J Tools,"goggles, face shield, insulated gloves, fire blanket, metal box with sand",,,1,1,set,tool dealer,,,order,,one each,,
+J Tools,printed markers and chess board for the cameras,,,1,1,set,tool dealer,,,order,,"tools/lens.py, tools folder",,
+J Tools,screw jig that lowers the rotor into each motor,,,1,1,set,tool dealer,,,order,,"made, see magnet_jig",,
+E Screws and pins,countersunk screw M2 x 6,any,ISO 10642 M2 x 6,6,12,pcs,"Misumi, Accu, Bossard",,,order,thumb_post_head of both hands,Was in no list before,,
+E Screws and pins,"small screws and spacers M2.5 and M3 for the two power boards, computer, disk and fans",any,assortment,1,1,set,"Misumi, Accu, Bossard",,,choose,computer_tray and power_box,The tray has no holes for them yet. They depend on the carrier board,,

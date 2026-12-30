@@ -19,6 +19,8 @@ Everything in this repository is drawn, calculated or simulated. This page is th
 - The hand does not collide with the legs in the physics. Checked afterwards in 63 plate trials: the hand stayed clear, the plate brushed the hip in 4.
 - The controllers were trained on an earlier version that is about 9 kg lighter. The moving pictures and films show the robot before the chest was opened up and before the calves became wider.
 - In the film, 50 kitchens are simulated and shown eight times. Dishes that nobody touches are scenery.
+- No carrier board on sale for the computer fits into the chest and has four CAN-FD ports. One of the two has to change: the chest by about 15 mm, or a board of its own. The cameras in the palms have no wire and no program.
+- The [shopping list](../hardware/shopping_list.csv) has an order number for every electronic part, but about 40 magnets, pins and rings are sizes that somebody has to make, and nobody asked for an offer yet. For the big bearing of the knee (75 x 95 x 10) no maker was found.
 
 ## Scores before the weight was corrected
 

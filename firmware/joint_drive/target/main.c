@@ -65,7 +65,7 @@ static float pt1000(float v) { float r = 4700*v/(3.3f-v); return (r-1000)/3.85f;
 static float ntc(float v) { float r = 10000*v/(3.3f-v); if (r < 100) return 200; if (r > 1e6f) return -60; float l = 0; float x = r/10000; int n = 0; while (x > 1.5f) { x *= .6666667f; n++; } while (x < .6666667f) { x *= 1.5f; n--; } float y = (x-1)/(x+1); l = 2*y*(1+y*y/3)+n*.4054651f; return 1/(1/298.15f+l/3380)-273.15f; }
 static input_t in; static float zero[3] = {2048, 2048, 2048};
 void ADC1_2_IRQHandler(void) {                                   /* 50 kHz */
-    ADC1->ISR = ADC_ISR_JEOS; float g = ADC_LSB/(50*D.m->shunt); float raw[3] = {ADC1->JDR1, ADC2->JDR1, ADC1->JDR2};
+    ADC1->ISR = ADC_ISR_JEOS; float g = ADC_LSB/(D.m->amp*D.m->shunt); float raw[3] = {ADC1->JDR1, ADC2->JDR1, ADC1->JDR2};
     if (D.state == ST_OFF || D.state == ST_READY) for (int i = 0; i < 3; i++) { zero[i] += .002f*(raw[i]-zero[i]); if (zero[i] > 2098) zero[i] = 2098; if (zero[i] < 1998) zero[i] = 1998; }   /* amplifier zero, at most 2.4 % of the range */
     in.ia = (raw[0]-zero[0])*g; in.ib = (raw[1]-zero[1])*g; in.ic = (raw[2]-zero[2])*g;
     in.vbus = ADC1->JDR3*ADC_LSB*21; in.t_winding = pt1000(ADC1->JDR4*ADC_LSB); if (tick % 50 == 0) in.t_case = ntc(ADC2->JDR2*ADC_LSB); in.gate_supply = ADC2->JDR3*ADC_LSB > 2.6f;      /* 5 V through 10k and 15k gives 3.0 V */

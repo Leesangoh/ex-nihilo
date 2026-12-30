@@ -672,7 +672,7 @@
 				)
 			)
 		)
-		(property "Value" "40A 60V"
+		(property "Value" "40A 125V"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -4696,7 +4696,7 @@
 				)
 			)
 		)
-		(property "Value" "LM393"
+		(property "Value" "LM2903"
 			(at 0 3.4 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -5655,7 +5655,7 @@
 				)
 			)
 		)
-		(property "Value" "40A 60V"
+		(property "Value" "40A 125V"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -6494,7 +6494,7 @@
 				)
 			)
 		)
-		(property "Value" "40A 60V"
+		(property "Value" "40A 125V"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -6565,7 +6565,7 @@
 				)
 			)
 		)
-		(property "Value" "40A 60V"
+		(property "Value" "40A 125V"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -14526,7 +14526,7 @@
 				)
 			)
 		)
-		(property "Value" "40A 60V"
+		(property "Value" "40A 125V"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -14597,7 +14597,7 @@
 				)
 			)
 		)
-		(property "Value" "40A 60V"
+		(property "Value" "40A 125V"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -14805,7 +14805,7 @@
 				)
 			)
 		)
-		(property "Value" "40A 60V"
+		(property "Value" "40A 125V"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -29084,7 +29084,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "STPS10H100"
+		(property "Value" "SK1010C"
 			(at 0 -4.2 180)
 			(layer "B.Fab")
 			(hide yes)

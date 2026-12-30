@@ -3,7 +3,7 @@ finger motor,body,finger motor body with ring gear,1,Ti-6Al-4V,make,machine then
 finger motor,cap,rear cover with fixed axle,1,Ti-6Al-4V,make,machine,0.89,step_parts/finger_cap.step
 finger motor,board,sensor board,1,Polyimide FR4,buy,"sensor board, 3 Hall sensors, 3 x 3 mm magnetic angle chip",0.35,
 finger motor,stator,stator core,1,Silicon steel 0.1 mm,make,wire EDM then laminate stacking,2.2,step_parts/finger_stator.step
-finger motor,coils,12 windings,1,Copper winding,make,coil winding,1.4,
+finger motor,coils,12 windings,1,Copper winding,make,"coil winding. Wire: 0.17 mm bare, 0.201 mm over grade 1 enamel, 7.3 m per motor (1.5 g with 10 % spare). 38 places per side of a tooth, 33 needed",1.4,
 finger motor,probe,winding temperature sensor,1,Ceramic,buy,"NTC 0402 10k, glued to the winding with heat conducting glue",0.0014,
 finger motor,divider,plate between motor and gears,1,PEEK,make,machine,0.11,step_parts/finger_divider.step
 finger motor,output_bearing,output bearing,1,100Cr6 bearing steel,buy,6700 (10 x 15 x 3),1.4,
@@ -29,7 +29,7 @@ palm motor,body,palm motor body with ring gear,1,Ti-6Al-4V,make,machine then hea
 palm motor,cap,rear cover with fixed axle,1,Ti-6Al-4V,make,machine,2.3,step_parts/palm_cap.step
 palm motor,board,sensor board,1,Polyimide FR4,buy,"sensor board, 3 Hall sensors",1.0,
 palm motor,stator,stator core,1,Silicon steel 0.1 mm,make,wire EDM then laminate stacking,5.7,step_parts/palm_stator.step
-palm motor,coils,12 windings,1,Copper winding,make,coil winding,3.2,
+palm motor,coils,12 windings,1,Copper winding,make,"coil winding. Wire: 0.28 mm bare, 0.315 mm over grade 1 enamel, 6.4 m per motor (3.5 g with 10 % spare). 23 places per side of a tooth, 20 needed",3.2,
 palm motor,probe,winding temperature sensor,1,Ceramic,buy,"NTC 0402 10k, glued to the winding with heat conducting glue",0.0014,
 palm motor,divider,plate between motor and gears,1,PEEK,make,machine,0.23,step_parts/palm_divider.step
 palm motor,output_bearing,output bearing,1,100Cr6 bearing steel,buy,6701 (12 x 18 x 4),2.6,

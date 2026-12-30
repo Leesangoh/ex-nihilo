@@ -67,7 +67,7 @@ static double motor(int n, bool gate, double bus) {
 }
 static uint16_t turn16(double a) { return (uint16_t)(int32_t)lrint(fmod(a, 2*M_PI)/(2*M_PI)*65536); }
 static void sense(int n, bool gate) {
-    motor_state_t *p = &G->mot[n]; input_t *in = &G->in[n]; const motor_t *m = G->node[n].d.m; float th = (float)fmod(p->th*m->pole_pairs, 2*M_PI), c = cosf(th), s = sinf(th), al = p->id*c-p->iq*s, be = p->id*s+p->iq*c, k = 1.f/(50*m->shunt)*.0015f;
+    motor_state_t *p = &G->mot[n]; input_t *in = &G->in[n]; const motor_t *m = G->node[n].d.m; float th = (float)fmod(p->th*m->pole_pairs, 2*M_PI), c = cosf(th), s = sinf(th), al = p->id*c-p->iq*s, be = p->id*s+p->iq*c, k = 1.f/(m->amp*m->shunt)*.0015f;
     in->ia = al+k*rnd(); in->ib = -.5f*al+.8660254f*be+k*rnd(); in->ic = -.5f*al-.8660254f*be+k*rnd(); if (p->swap) { float x = in->ib; in->ib = in->ic; in->ic = x; } in->vbus = (float)G->vbus+.05f*rnd(); in->t_winding = 45; in->t_case = 40; in->gate_supply = gate; in->enc_ok = true;
     in->enc_motor = turn16(p->th*m->enc_periods+p->off+8e-4*rnd()); double q = p->th/m->gear*p->dir;
     if (G->k % 10 != 5) return; node_t *N = &G->node[n];

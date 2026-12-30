@@ -130,7 +130,7 @@ def rods():
 def pack():
     s=B('battery_tap','Battery pack board','a 0.5 A fuse in every cell wire, two temperature sensors, seat for the 100 A bolt fuse. The battery current never touches the copper of this board',box(-37,-31.25,37,31.25).difference(unary_union([circ(2.7,x,-20.) for x in(-15,15)]+[circ(1.6,x,y) for x in(-33.5,33.5) for y in(-27.7,27.7)])),1.6,.25,.25,.5)
     for i in range(14):
-        x=(i-6.5)*4.5; s.add('J','PAD1',f'cell wire B{i}','exn:ROW_1x3x2.4x4',{1:f'C{i}'},x,24.6,0,0,EX); s.add('F','Fuse','0.5A 125V','Fuse:Fuse_1206_3216Metric',{1:f'C{i}',2:f'B{i}'},x,17.6,90,0,'Device','Littelfuse 0466.500NRHF',.7)
+        x=(i-6.5)*4.5; s.add('J','PAD1',f'cell wire B{i}','exn:ROW_1x3x2.4x4',{1:f'C{i}'},x,24.6,0,0,EX); s.add('F','Fuse','0.5A 63V','Fuse:Fuse_1206_3216Metric',{1:f'C{i}',2:f'B{i}'},x,17.6,90,0,'Device','Littelfuse 0466.500NRHF',.7)
     s.grid=(.2,.3,.15)
     for i,x in ((1,-29.5),(2,29.5)): s.add('J','CONN2',f'temperature sensor {i}, 103AT-2','exn:ROW_2x3x2x3',{1:f'NTC{i}',2:'B0'},x,4,90,0,EX)
     s.add('J','CONN16','to CELL TAPS of the switch board','Connector_JST:JST_SHL_SM16B-SHLS-TF_1x16-1MP_P1.00mm_Horizontal',{i+1:n for i,n in enumerate([f'B{i}' for i in range(14)]+['NTC1','NTC2'])},0,-4.,0,0,EX); return s

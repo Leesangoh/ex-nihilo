@@ -2,7 +2,7 @@
 
 Nineteen circuit boards, drawn in KiCad, with every part chosen, placed and routed: nine for power and control, ten small ones for sensors and the battery. All programs are written and tested against simulated hardware.
 
-**Nothing here was ordered, soldered or powered.** The rule check of KiCad finds no error and no open connection on any board, and each board matches its schematic. That shows the drawing is consistent. It does not show that the circuit works. A second look by another AI agent found eight faults that this check had missed, two of them a direct short in the knee and hip motors. They were changed on 29 December 2026, see the end of this page. An electronics engineer has to review all of it before the first board is ordered.
+**Nothing here was ordered, soldered or powered.** The board check of KiCad finds no error and no open connection, and each board matches its schematic. The schematic check complains only about the outputs of the power chips that are joined on purpose in L, F, M and S. That shows the drawing is consistent. It does not show that the circuit works. A second look by another AI agent found eight faults that this check had missed, two of them a direct short in the knee and hip motors. They were changed on 29 December 2026, see the end of this page. An electronics engineer has to review all of it before the first board is ordered.
 
 <table><tr>
 <td width="50%"><img src="img/board_drive_S.webp" alt="Ring-shaped drive board of motor S with its parts"></td>
@@ -28,7 +28,7 @@ Nineteen circuit boards, drawn in KiCad, with every part chosen, placed and rout
 
 The ten small boards (`sense_out_F`, `sense_out_M`, `sense_out_S`, `sense_finger`, `sense_palm`, `sense_palm_angle`, `sense_wrist_motor`, `sense_wrist_rods`, `battery_tap`, `battery_contacts`) carry the angle chips, the finger sensors with their temperature switch, and the fuses of the 14 cell wires.
 
-5,962 parts of 203 kinds in the whole robot: [hardware/electronics/fab/parts_whole_robot.csv](../hardware/electronics/fab/parts_whole_robot.csv). Order files (Gerber, drill, positions, parts) for each board are next to it.
+5,982 parts in the whole robot, 161 different products, each with the number of its maker, a second source where one was found, and the LCSC number: [hardware/electronics/fab/parts_whole_robot.csv](../hardware/electronics/fab/parts_whole_robot.csv). Makers, stock and prices of 21 December 2026 are in [products.csv](../hardware/electronics/fab/products.csv). Order files (Gerber, drill, positions, parts) for each board are next to it.
 
 Where they sit in the 3D models: the drive boards are inside [the motors](https://claude.ai/artifact/FPbzr3dxVoXQi6XWB83Pso), each part at its place on the board, with pockets above the tall parts and a heat pad on every power chip. The least gap between a part and grounded metal is 0.4 mm. The hand board is in [the hand](https://claude.ai/artifact/EGcGBLandR4vnDNpkDtN1R), wrist boards, the power box with its two boards and the two brake resistors are in [the robot](https://claude.ai/artifact/C1p5j26NSbXdNQKrnUitdd). Wires are not drawn. Their weight is in the physics model.
 
@@ -38,7 +38,7 @@ Where they sit in the 3D models: the drive boards are inside [the motors](https:
 |---|---|
 | Controller | STM32G431, 170 MHz, 3.1 mm wide |
 | Power | EPC23102 gallium nitride half bridges, 4 in parallel per phase in L, F and M, 2 in S, 1 in XS and W |
-| Current | one shunt per phase with an INA241A3 amplifier |
+| Current | one shunt per phase. Amplifier INA241A3 (gain 50), on M an INA241A1 (gain 10), because its shunt of 1 mOhm is four times larger |
 | Angle | MA600A, one on the motor side, one on the output side |
 | Temperature | PT1000 in the winding, NTC on the housing, three 130 °C PTC in the winding. When one of them passes 4 kΩ, at 145 °C at the latest, one stop line drops without any program. The program limits the current earlier |
 | Bus | CAN-FD, TJA1042TK/3 |
@@ -80,7 +80,7 @@ Run the tests with a C compiler: see the first lines of `test_drive.c` and `test
 
 1. No board exists. Heat, noise, switching spikes and current sharing between parallel power chips can only be found on a bench. The maker's data sheet does not describe parallel use.
 2. The large copper of the switch board was not checked for heat at 100 A. It needs 2 oz copper.
-3. Motor W: its winding data are assumed, so its drive is a copy of the XS circuit.
+3. Motor W: its winding was calculated and fits its slots (`hardware/joint_motors/magnet_wire.csv`), but nobody wound one. Its drive is a copy of the XS circuit.
 4. The hand board did not fit into the palm. It sits under a cover on the back of the hand, 6 mm above the skin. Its two low parts differ from the first order list: the coil must be 1.8 mm high or less, and the bus wires are soldered, without a plug.
 5. The programs of the hand board, the battery chip settings, the first set-up of motors and sensors and the CAN program of the computer are written now, and pass against simulated hardware. None of them ever ran on a real chip.
 6. The time that the control loop needs on the real chip was never measured.
@@ -88,8 +88,10 @@ Run the tests with a C compiler: see the first lines of `test_drive.c` and `test
 8. Changed: each finger motor has a sensor board with a small transistor that takes the supply from its Hall sensors when the winding gets hot. The controller sees an impossible pattern and stops.
 9. **The boards must be coated.** The spacing between 48 V and other copper on the outer faces is 0.13 mm or more, a value for coated boards, except at about 40 places where it is 0.09 to 0.13 mm. `source/clearance_48v.py` lists them. Inside the board it is 0.1 mm.
 10. If all joints of a limb pull their continuous current at once, a leg takes 38 A and an arm 33 A, too much for a 40 A fuse in the long run. The program keeps the average of a limb below 30 A, and below 15 A behind the 20 A fuse. In the simulated walk and dish jobs the highest average was 1 A.
-11. The last 10 cm of wire into the M, S and XS motors is thinner than its fuse protects, because the holes in the housings are small.
-12. No emission or insulation test, no functional safety assessment. The stop is built with two channels but was never judged against a standard.
+11. The thick wires of the limbs do not fit through the wire clamps of F, M, S and XS. Each motor has a tail of 12 cm, AWG 12, 16 or 18, crimped to the passing wire: [tails.csv](../hardware/electronics/wiring/tails.csv). Behind their fuse of 40 or 20 A these tails survive a short circuit by estimate only. Expert. Nobody checked that each splice has room beside its motor.
+12. The power chip EPC23102 is the narrow point of the order: the robot needs 255, and LCSC had 27 on 21 December 2026.
+13. The 40 A limb fuses are a type that fits the pads (JDT JFC1032). Whether they can break the short circuit current of this battery has to be calculated by an expert.
+14. No emission or insulation test, no functional safety assessment. The stop is built with two channels but was never judged against a standard.
 
 ## Order of work
 
@@ -113,3 +115,15 @@ A lithium battery of this size can burn and start fires, and 100 A at 50 V melts
 | Battery voltage always live in the ribbon and in the key wires | Changed: own wire with a 2 A fuse, ribbon free of it |
 | Limb fuses run hot if every joint works hard at once | Changed: limit in the program, see point 10 |
 | Hand cover and palm shell of a plastic that burns | Changed: V-0 grade, cover 1.6 mm |
+
+## Faults found when every part had to be a product on sale
+
+| Fault | State |
+|---|---|
+| Current shunts of motor M: 0.25 mOhm in size 2010 is made by nobody | Changed to 1 mOhm (Vishay WSLP2010) with an amplifier of gain 10. The program has a gain for each motor now. All tests repeated |
+| 40 A fuses (Littelfuse 0456) are 12.5 mm long, the pads are for 10 mm | Changed to JDT JFC1032 |
+| Schottky diode and 68 uH coil that are not made in these cases, and a 690 Ohm resistor | Changed to SK1010C, a coil of 1.5 A and 698 Ohm. The 24 V supply gives 23.7 V now |
+| Comparator LM393 is specified for 0 to 70 °C only | Changed to LM2903, same pins |
+| Fuses of the cell wires were marked 125 V but are made for 63 V | Label corrected. The battery has 54.6 V at most |
+| The schematics lacked eight capacitors and showed old values of six resistors that slow down the start of the supplies. In the battery circuit three unused cell inputs were drawn on the wrong cell. The boards were right | Schematics drawn again, both agree now |
+| The parts list counted 20 finger and 12 palm sensor boards instead of 22 and 10, and left out the angle chip of the finger boards | Corrected |

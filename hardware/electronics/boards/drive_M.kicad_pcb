@@ -6031,7 +6031,7 @@
 				)
 			)
 		)
-		(property "Value" "INA241A3"
+		(property "Value" "INA241A1"
 			(at 0 2.4 11.10008947)
 			(layer "F.Fab")
 			(hide yes)
@@ -15152,7 +15152,7 @@
 				)
 			)
 		)
-		(property "Value" "INA241A3"
+		(property "Value" "INA241A1"
 			(at 0 2.4 70.89196867)
 			(layer "F.Fab")
 			(hide yes)
@@ -16240,7 +16240,7 @@
 				)
 			)
 		)
-		(property "Value" "INA241A3"
+		(property "Value" "INA241A1"
 			(at 0 2.4 124.8315101)
 			(layer "F.Fab")
 			(hide yes)
@@ -16941,7 +16941,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "0.25m 1%"
+		(property "Value" "1m 1%"
 			(at 0 -2.28 160.5)
 			(layer "B.Fab")
 			(hide yes)
@@ -25350,7 +25350,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "0.25m 1%"
+		(property "Value" "1m 1%"
 			(at 0 -2.28 214.3)
 			(layer "B.Fab")
 			(hide yes)
@@ -30125,7 +30125,7 @@
 				(justify mirror)
 			)
 		)
-		(property "Value" "0.25m 1%"
+		(property "Value" "1m 1%"
 			(at 0 -2.28 280.5)
 			(layer "B.Fab")
 			(hide yes)

@@ -21,7 +21,7 @@ static void plant(plant_t *p, const output_t *o, bool gate) {            /* 10 s
     }
 }
 static void sense(plant_t *p, input_t *in, bool gate) {
-    const motor_t *m = p->m; float th = p->thm*m->pole_pairs, al = p->id*cosf(th)-p->iq*sinf(th), be = p->id*sinf(th)+p->iq*cosf(th), n = 1.f/(50*m->shunt)*.0015f;
+    const motor_t *m = p->m; float th = p->thm*m->pole_pairs, al = p->id*cosf(th)-p->iq*sinf(th), be = p->id*sinf(th)+p->iq*cosf(th), n = 1.f/(m->amp*m->shunt)*.0015f;
     in->ia = al+n*rnd(); in->ib = -.5f*al+.8660254f*be+n*rnd(); in->ic = -.5f*al-.8660254f*be+n*rnd(); if (p->swap) { float x = in->ib; in->ib = in->ic; in->ic = x; } in->vbus = p->vbus+.05f*rnd(); in->t_winding = p->t_w; in->t_case = 45; in->gate_supply = gate; in->enc_ok = true;
     in->enc_motor = (uint16_t)(int32_t)lrintf(fmodf(p->thm*m->enc_periods+(m->enc_periods == m->pole_pairs ? p->off : p->off/m->pole_pairs), 2*M_PI)/(2*M_PI)*65536+8*rnd()); in->enc_joint = (uint16_t)(int32_t)lrintf((p->thm/m->gear*p->dir+p->zero)*p->jdir/(2*M_PI)*65536+20*rnd());
 }

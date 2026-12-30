@@ -37,9 +37,9 @@ def power():
     g='3 Brake resistor: comparator alone, no firmware. On at 56.9 V, off at 55.6 V'
     R('215k 0.1%','VBUS','OV_P',R0603); R('10k 0.1%','OV_P','GND'); R('820k','OV_P','OV_OUT'); R('4.7k','OV_OUT','+5V'); C('100p','OV_P','GND'); R('1k','+5V','REF25'); C('100n','REF25','GND')
     U('Reference_Voltage','TL431DBZ','TL431B 0.5%',S23,{'K':'REF25','REF':'REF25','A':'GND'})
-    d.add('U20',EX,'LM393S','LM393','Package_SO:SOIC-8_3.9x4.9mm_P1.27mm',{1:'OV_OUT',2:'REF25',3:'OV_P',4:'GND',5:'STOPA_RC',6:'REF25',7:'SCH_A',8:'+5V'},g,height=1.75)
+    d.add('U20',EX,'LM393S','LM2903','Package_SO:SOIC-8_3.9x4.9mm_P1.27mm',{1:'OV_OUT',2:'REF25',3:'OV_P',4:'GND',5:'STOPA_RC',6:'REF25',7:'SCH_A',8:'+5V'},g,height=1.75)
     U('Driver_FET','UCC27511ADBV','UCC27511A','Package_TO_SOT_SMD:SOT-23-6',{'V_{DD}':'+12V','GND':'GND','IN+':'OV_OUT','IN-':'GND','OUTH':'BR_GH','OUTL':'BR_GL'}); C('1u 25V','+12V','GND',C0603); R('4.7','BR_GH','BR_G'); R('1','BR_GL','BR_G'); R('10k','BR_G','GND')
-    Q('Transistor_FET','IPT015N10N5','IPT015N10N5',TOLL,{'G':'BR_G','S':'GND','D':'BR_R'},2.4); D('D_Schottky','STPS10H100','VBUS','BR_R','Diode_SMD:D_SMC',2.6); J(2,'BRAKE RESISTOR 3R 100W','exn:PWR2',['VBUS','BR_R'],0)
+    Q('Transistor_FET','IPT015N10N5','IPT015N10N5',TOLL,{'G':'BR_G','S':'GND','D':'BR_R'},2.4); D('D_Schottky','SK1010C','VBUS','BR_R','Diode_SMD:D_SMC',2.6); J(2,'BRAKE RESISTOR 3R 100W','exn:PWR2',['VBUS','BR_R'],0)
     g='4 Stop chain: two channels, each with its own contact, timer, gate and switch. Off 2.4 s after the button opens'
     J(4,'STOP BUTTON 2x NC','Connector_JST:JST_GH_BM04B-GHS-TBT_1x04-1MP_P1.25mm_Vertical',['+5V','STOP_A','+5V','STOP_B'],5)
     for ch,cc,rr in(('A','22u 16V tant','205k 1%'),('B','47u 16V tant','51k 1%')):
@@ -51,7 +51,7 @@ def power():
     g='5 12 V, 5 V, 3.3 V: live as soon as the key switch is on'
     J(2,'KEY SWITCH','Connector_JST:JST_VH_B2P-VH_1x02_P3.96mm_Vertical',['BATF','KEYED'],9)
     U('Regulator_Switching','LM5164DDA','LM5164','Package_SO:HTSOP-8-1EP_3.9x4.9mm_P1.27mm_EP2.4x3.2mm',{'VIN':'KEYED','EN/UVLO':'UV12','RON':'RON12','FB':'FB12','PGOOD':None,'BST':'BST12','SW':'SW12','GND':'GND','EP':'GND'},1.7)
-    C('2.2u 100V','KEYED','GND',C1210,2.5); C('2.2u 100V','KEYED','GND',C1210,2.5); R('1M','KEYED','UV12'); R('43k','UV12','GND'); R('100k 1%','RON12','GND'); C('2.2n','BST12','SW12'); d.add('L1','Device','L','68u 1.8A','Inductor_SMD:L_Bourns_SRP7028A_7.3x6.6mm',{1:'SW12',2:'+12V'},g,height=3); R('453k 1%','+12V','FB12'); R('49.9k 1%','FB12','GND'); R('220k','SW12','RIP12'); C('3.3n','RIP12','+12V'); C('56p','RIP12','FB12')
+    C('2.2u 100V','KEYED','GND',C1210,2.5); C('2.2u 100V','KEYED','GND',C1210,2.5); R('1M','KEYED','UV12'); R('43k','UV12','GND'); R('100k 1%','RON12','GND'); C('2.2n','BST12','SW12'); d.add('L1','Device','L','68u 1.5A','Inductor_SMD:L_Bourns_SRP7028A_7.3x6.6mm',{1:'SW12',2:'+12V'},g,height=3); R('453k 1%','+12V','FB12'); R('49.9k 1%','FB12','GND'); R('220k','SW12','RIP12'); C('3.3n','RIP12','+12V'); C('56p','RIP12','FB12')
     for i in range(2): C('22u 25V','+12V','GND',C1210,2.5)
     U('Regulator_Switching','TPS54302','TPS54302','Package_TO_SOT_SMD:SOT-23-6',{'VIN':'+12V','EN':'+12V_EN','GND':'GND','SW':'SW5','BOOT':'BST5','FB':'FB5'}); R('100k','+12V','+12V_EN'); C('100n','BST5','SW5'); C('10u 25V','+12V','GND',C1206,1.6); d.add('L2','Device','L','10u 4A','Inductor_SMD:L_Bourns_SRP7028A_7.3x6.6mm',{1:'SW5',2:'+5V'},g,height=3); R('100k 1%','+5V','FB5'); R('13.3k 1%','FB5','GND')
     for i in range(2): C('22u 10V','+5V','GND',C1206,1.6)
@@ -65,12 +65,12 @@ def power():
         for i in range(5): C('4.7u 100V','VI'+a,'GND',C1210,2.5)
         d.add('L'+nm,'Device','L',L,'Inductor_SMD:L_Bourns_SRP1245A',{1:'SW'+a,2:vo},g,height=6.5)
         for i in range(5): C(co,vo,'GND',C1210,2.5)
-        R('20k 1%' if nm=='24' else '20k 1%',vo,'FB'+a); R('690' if nm=='24' else '931','FB'+a,'GND'); R('1.05k 1%',vo,'ZF'+a); C('1n C0G','ZF'+a,'FB'+a); R('5.9k 1%','COMP'+a,'ZC'+a); C('6.8n','ZC'+a,'FB'+a); C('180p C0G','COMP'+a,'FB'+a)   # simulation/power_box.py
+        R('20k 1%' if nm=='24' else '20k 1%',vo,'FB'+a); R('698' if nm=='24' else '931','FB'+a,'GND'); R('1.05k 1%',vo,'ZF'+a); C('1n C0G','ZF'+a,'FB'+a); R('5.9k 1%','COMP'+a,'ZC'+a); C('6.8n','ZC'+a,'FB'+a); C('180p C0G','COMP'+a,'FB'+a)   # simulation/power_box.py
         J(2,f'{nm} V OUT','Connector_AMASS:AMASS_XT30PW-M_1x02_P2.50mm_Horizontal',[vo,'GND'])
     J(2,'24 V COMPUTER','Connector_JST:JST_VH_B2P-VH_1x02_P3.96mm_Vertical',['+24V','GND'],9)
     g='7 Branches: one fuse each. It protects the thick wire only. Where the wire gets thinner, the harness has another fuse'
     for i,(nm,a) in enumerate(BR):
-        d.add(f'FB{i+1}','Device','Fuse',a+(' 60V' if a!='5A' else ' 125V'),'exn:FUSE456',{1:'VBUS',2:'B_'+nm},g,'Littelfuse 0456 series' if a!='5A' else 'Schurter UMT 250, 5 A',height=3.8); J(2,nm,'Connector_AMASS:AMASS_XT60-M_1x02_P7.20mm_Vertical' if a!='5A' else 'Connector_AMASS:AMASS_XT30U-M_1x02_P5.0mm_Vertical',['B_'+nm,'GND'],16)
+        d.add(f'FB{i+1}','Device','Fuse',a+(' 125V' if a!='5A' else ' 125V'),'exn:FUSE456',{1:'VBUS',2:'B_'+nm},g,'JDT JFC1032' if a!='5A' else 'Schurter UMT 250, 5 A',height=3.8); J(2,nm,'Connector_AMASS:AMASS_XT60-M_1x02_P7.20mm_Vertical' if a!='5A' else 'Connector_AMASS:AMASS_XT30U-M_1x02_P5.0mm_Vertical',['B_'+nm,'GND'],16)
     for i,b in enumerate(('LEFT LEG WAIST','RIGHT LEG NECK','LEFT ARM','RIGHT ARM')): J(6,b+' BUS','Connector_JST:JST_GH_BM06B-GHS-TBT_1x06-1MP_P1.25mm_Vertical',[f'CAN{i+1}_H',f'CAN{i+1}_L','STO_A','STO_B','GND','GND'],5)
     J(8,'COMPUTER CAN','Connector_JST:JST_GH_BM08B-GHS-TBT_1x08-1MP_P1.25mm_Vertical',[f'CAN{i+1}_{x}' for i in range(4) for x in 'HL'],5)
     for i in range(4): R('120',f'CAN{i+1}_H',f'CAN{i+1}_L',R0603)

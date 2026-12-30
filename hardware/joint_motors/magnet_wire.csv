@@ -1,0 +1,9 @@
+motor,motors,slots,turns_per_tooth,groups_in_parallel,wires_side_by_side,bare_diameter_mm,over_enamel_mm,wires_that_fit_per_tooth_side,needed,fit,layers,copper_per_turn_mm2,assumed_before_mm2,resistance_phase_20C_ohm,continuous_torque_factor,wire_length_per_motor_m,copper_per_motor_g,copper_robot_g
+L,2,36,6,2,4,0.63,0.679,27,24,ok,13+12+2,1.247,1.24,0.0161,1.0,61.8,172.5,345
+F,3,36,6,2,3,0.63,0.679,19,18,ok,8+7+4,0.935,0.919,0.0201,1.01,43.3,121.0,363
+M,11,24,6,2,5,0.425,0.466,32,30,ok,9+9+9+5,0.709,0.683,0.0245,1.02,66.8,84.9,933
+S,7,24,10,2,2,0.425,0.466,20,20,"tight, no place left over",9+8+3,0.284,0.285,0.0962,1.0,41.9,53.3,373
+XS,3,12,24,1,2,0.25,0.284,48,48,"tight, no place left over",9+9+9+9+7+4+1,0.098,0.093,1.2237,1.03,46.1,20.3,61
+W,4,12,21,1,1,0.335,0.372,23,21,ok,6+5+6+4+2,0.088,0.086,1.0742,1.02,18.2,14.3,57
+finger,22,12,33,1,1,0.17,0.201,38,33,ok,9+8+9+7+4+1,0.023,0.023,1.6733,0.99,7.3,1.5,33
+palm,10,12,20,1,1,0.28,0.315,23,20,ok,7+6+7+3,0.062,0.06,0.5403,1.01,6.4,3.5,35

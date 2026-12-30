@@ -44,12 +44,13 @@ Tighten in a cross, first to half, then to the full value. Mark each finished he
 
 | List | What is in it |
 |---|---|
+| [hardware/shopping_list.csv](../hardware/shopping_list.csv) | **start here**: everything to buy or make in one table, with order numbers. How to read it: [shopping.md](shopping.md). The lists below are its sources |
 | [hardware/robot/parts_list.csv](../hardware/robot/parts_list.csv) | every part of the robot, how it is made, its material, order names of bought parts |
 | [hardware/hand/parts_list.csv](../hardware/hand/parts_list.csv) | one hand |
 | `hardware/joint_motors/parts_list_F.csv`, `_M`, `_S`, `_XS`, [hardware/motor_L/parts_list.csv](../hardware/motor_L/parts_list.csv) | the motors |
 | [hardware/hand_motors/parts_list.csv](../hardware/hand_motors/parts_list.csv) | the motors of the hands |
 | [hardware/electronics/fab/parts_whole_robot.csv](../hardware/electronics/fab/parts_whole_robot.csv) | all electronic parts |
-| [hardware/electronics/wiring/harness.csv](../hardware/electronics/wiring/harness.csv), [signals.csv](../hardware/electronics/wiring/signals.csv) | every wire with both ends, length and kind |
+| [hardware/electronics/wiring/harness.csv](../hardware/electronics/wiring/harness.csv), [signals.csv](../hardware/electronics/wiring/signals.csv), [tails.csv](../hardware/electronics/wiring/tails.csv) | every wire with both ends, length and kind |
 | [docs/complete_list.md](complete_list.md) | all of it on one page, with what is missing |
 
 Shapes come from the STEP files. The names in this manual are the names in the lists.
@@ -80,11 +81,11 @@ python tools/flash.py box           # power box
 | Board | Pieces | Goes into |
 |---|---|---|
 | drive_L 2, drive_F 3, drive_M 11, drive_S 7, drive_XS 3 | 26 | the back of each joint motor |
-| sense_out_F 3, sense_out_M 11, sense_out_S 7 | 21 | at the output of the same motor |
+| sense_out_F 3, sense_out_M 11, sense_out_S 12 | 26 | at the output of the same motor, sense_out_S in S, XS and L |
 | drive_W 4, sense_wrist_motor 4, sense_wrist_rods 2 | 10 | forearms |
 | hand_drive 2, sense_palm 10, sense_finger 22, sense_palm_angle 10 | 44 | hands |
 | power_supply, power_switch | 2 | power box |
-| battery_tap, battery_contacts | 2 | battery and its socket |
+| battery_tap 1, battery_contacts 4 | 5 | battery, its plug and its socket |
 
 ## 3 Motors
 
@@ -100,7 +101,7 @@ Numbers for the whole robot: F 3, M 11, S 7, XS 3, L 2, W 4. All of F, M, S and 
 4. **Gearbox.** Put the ring gear `ring` with its pins `ring_pins` into the front housing `front`, set `ring_snap`. Press the big crossed roller bearing `main_bearing` in and fix it with `trim` and `trim_screws`.
 5. Put the needle bearings `needle2` into the planets `planet2`, the planets with their pins `pin2` into the output carrier `carrier2`. Grease. Put the carrier through the bearing and close it with `clamp` and `hold_screws`. The lugs of `clamp` are the end stops. Put the rubber pieces `bumpers` in their pockets.
 6. First stage: planets `planet1` with bushes on `carrier1`, then into the ring gear.
-7. **Board.** Heat sheet `heat_sheet` onto the housing, board on top, screws. Solder the three phase wires, plug the sensor film. Solder the power tabs. Measure again: no contact between 48 V and the housing.
+7. **Board.** Heat sheet `heat_sheet` onto the housing, board on top, screws. Solder the three phase wires, plug the sensor film. Solder the two power wires of the tail to the power tabs and its four thin wires to J5, lead them through `cable_exit` and close `cable_cover`. Sizes for each motor: [tails.csv](../hardware/electronics/wiring/tails.csv). Measure again: no contact between 48 V and the housing.
 8. **Rotor in.** Use a screw jig that holds the rotor in the middle. Lower it with the screw, never by hand. Turn it: no rubbing, gap even.
 9. Close the housing with `case_screws`. Bond `out_scale` to the output, screw the output sensor board on, 0.6 to 1.0 mm away from it.
 10. Turn the output by hand through the full travel. It must run smoothly and end softly at both stops.
@@ -223,12 +224,13 @@ Every wire with both ends is in [harness.csv](../hardware/electronics/wiring/har
 
 1. Make each branch on the table: cut, strip, crimp, label both ends with the names in the list. Red is plus.
 2. The fuse of a branch sits at the power box. Where the wire gets thinner, the 20 A fuse sits in the cable at that place, in a holder that is taped to a bone of the robot.
-3. Lead the wires through the slots next to the motors. Leave a loop at each joint. Move the joint through its full travel by hand and look: nothing pulls, nothing is pinched. Tie the wire on both sides of the joint, never at the joint.
-4. The thin line carries data and both stop wires: `CANH`, `CANL`, `STO_A`, `STO_B`, shield. It goes from motor to motor. The last motor of each line gets the 120 ohm resistor.
-5. Lines: 1 waist and left leg, 2 neck and right leg, 3 left arm and hand, 4 right arm and hand.
-6. Emergency stop: two separate contacts, one for each stop line.
-7. Ribbon between the two boards of the power box: 20 wires, straight. Conductor 4 stays cut.
-8. Measure before you go on. Write the numbers down.
+3. The thick wires pass each motor on the outside. Crimp the 12 cm tail of the motor to them with the splice named in [tails.csv](../hardware/electronics/wiring/tails.csv), one for plus and one for minus, then shrink a tube with glue over it. Pull hard on each splice. Join the four thin wires in the same place, each under its own tube.
+4. Lead the wires through the slots next to the motors. Leave a loop at each joint. Move the joint through its full travel by hand and look: nothing pulls, nothing is pinched. Tie the wire on both sides of the joint, never at the joint.
+5. The thin line carries data and both stop wires: `CANH`, `CANL`, `STO_A`, `STO_B`, shield. It goes from motor to motor. The last motor of each line gets the 120 ohm resistor.
+6. Lines: 1 waist and left leg, 2 neck and right leg, 3 left arm and hand, 4 right arm and hand.
+7. Emergency stop: two separate contacts, one for each stop line.
+8. Ribbon between the two boards of the power box: 20 wires, straight. Conductor 4 stays cut.
+9. Measure before you go on. Write the numbers down.
 
 | Between | Must be |
 |---|---|

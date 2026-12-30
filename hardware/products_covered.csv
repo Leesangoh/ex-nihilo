@@ -1,0 +1,39 @@
+skip,why
+robot/motor_f,built from its own parts
+robot/motor_m,built from its own parts
+robot/motor_s,built from its own parts
+robot/motor_w,built from its own parts
+robot/motor_xs,built from its own parts
+robot/w_screw,in the list of motor W
+robot/battery_board,board battery_tap and its bolt fuse
+robot/hand_hand_board,board hand_drive
+robot/power_boards,boards power_switch and power_supply
+robot/wr_board,board drive_W
+robot/wr_sense,board sense_wrist_rods
+robot/computer,"computer module, carrier board, heat sink"
+hands/finger_motor,built from its own parts
+hands/palm_motor,built from its own parts
+*/board,boards of group B
+*/out_sensor,boards sense_out
+motor L/output_encoder,board sense_out_S
+*/signal_tab,replaced by the four thin wires of the motor tail
+*/sensor,triple PTC and PT1000
+motor L/temp_sensor,triple PTC and PT1000
+*/case_temp,NTC on the drive board
+*/fuse,fuses on power_switch and in the cables
+*/tvs,SMDJ58A on power_switch
+motor L/bus_clamp,brake circuit on power_switch
+motor L/battery_cable,AWG 12 wire of the harness
+*/power_wire,motor tails
+*/signal_wire,motor tails
+*/slot_liner,group H
+*/adhesive,group H
+*/adhesive_rotor,group H
+*/retaining,group H
+*/threadlock,group H
+*/grease,group H
+finger motor/glue_1,group H
+palm motor/angle_chip,board sense_palm_angle
+common/driver,board hand_drive
+motor L/drive_bench,only an alternative for the test bench
+*/magnet_jig,group J
