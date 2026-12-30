@@ -43,7 +43,7 @@
    },
    "peak_1s": {
     "value": 1.1,
-    "basis": "rare use only: tooth surface about 1990 MPa (finger) or 1770 MPa (palm); output pin test passes with a factor above 2"
+    "basis": "do not use, the teeth of stage 2 reach 2,440 MPa even with the ground lead relief. Stay at the ten second torque, where they reach 2,270 MPa and stand about 200,000 peaks; output pin test passes with a factor above 2"
    }
   },
   "speed_rad_s": {
@@ -114,7 +114,7 @@
    },
    "peak_1s": {
     "value": 2.2,
-    "basis": "rare use only: tooth surface about 1990 MPa (finger) or 1770 MPa (palm); output pin test passes with a factor above 2"
+    "basis": "rare use only: tooth surface about 2,110 MPa with the ground lead relief, about 600,000 peaks; output pin test passes with a factor above 2"
    }
   },
   "speed_rad_s": {

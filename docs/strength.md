@@ -91,6 +91,8 @@ The sun gears are thin and long and are turned in at one end. Under load they tw
 | XS stage 1 | 11 | 4.32 | 2,702 | 4.1 | 2.3 | 1,973 | 573 | 1,000,000 |
 | XS stage 2 | 11 | 5.88 | 3,463 | 21.4 | 1.49 | 1,745 | 418 | 7,000,000 |
 
+The hand motors have the same trouble in stage 2. With a relief of 6.5 um (finger) and 10.8 um (palm) and a lead error of 2 um they reach 2,270 MPa at 0.95 Nm and 2,110 MPa at 2.2 Nm. The finger motor must not be used at its former one second peak of 1.1 Nm.
+
 Load peaks are times that the full peak torque passes over one tooth, by ISO 6336-2 for steel of grade MQ. A lead error of 4 um is included. The model has springs for the teeth, elastic shafts and a rigid ring gear: `hardware/joint_motors/gear_teeth.py`. **EXPERT, gears:** a gear maker has to repeat this with a full ISO 6336 calculation and measure the lead of the first sun gears. Module 0.25 of XS is at the edge of what can be ground.
 
 Fatigue, falls and impact are in none of these numbers.

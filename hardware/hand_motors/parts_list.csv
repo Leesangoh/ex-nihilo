@@ -8,10 +8,10 @@ finger motor,probe,winding temperature sensor,1,Ceramic,buy,"NTC 0402 10k, glued
 finger motor,divider,plate between motor and gears,1,PEEK,make,machine,0.11,step_parts/finger_divider.step
 finger motor,output_bearing,output bearing,1,100Cr6 bearing steel,buy,6700 (10 x 15 x 3),1.4,
 finger motor,stop_ring,copper coloured clamp ring with stop,1,Ti-6Al-4V,make,machine then coat,0.55,step_parts/finger_stop_ring.step
-finger motor,rotor,rotor shaft with stage 1 sun gear 9T,1,18CrNiMo7-6 case-hardened,make,gear hobbing then heat_treat then grind,0.63,step_parts/finger_rotor.step
+finger motor,rotor,rotor shaft with stage 1 sun gear 9T,1,18CrNiMo7-6 case-hardened,make,gear hobbing then heat_treat then grind. Sun gear: lead error 2 um or less,0.63,step_parts/finger_rotor.step
 finger motor,magnet,10 pole ring magnet,1,NdFeB N50H,buy,NdFeB N50H 10 pole ring 7.9 x 5.4 x 4.9 mm,0.96,
 finger motor,post_washer,shaft end washer and M1 screw,1,Alloy steel,buy,"M1 x 1.6 washer head screw, thread lock",0.023,
-finger motor,carrier1,stage 1 carrier with stage 2 sun gear 9T,1,18CrNiMo7-6 case-hardened,make,gear hobbing then heat_treat then grind,0.41,step_parts/finger_carrier1.step
+finger motor,carrier1,stage 1 carrier with stage 2 sun gear 9T,1,18CrNiMo7-6 case-hardened,make,"gear hobbing then heat_treat then grind. Sun gear: lead relief 6.5 um at the driven end on both flanks, parabola to 0, lead error 2 um or less",0.41,step_parts/finger_carrier1.step
 finger motor,hub,stage 2 carrier with output shaft,1,18Ni300 maraging steel,make,machine then heat_treat then grind,2.6,step_parts/finger_hub.step
 finger motor,arm,fork that carries the middle phalanx,1,7075-T6,make,machine,3.1,step_parts/finger_arm.step
 finger motor,ring_magnet,ring magnet for the joint angle,1,NdFeB N42,buy,ring magnetised across its diameter 14.7 x 12.6 x 1 mm,0.33,
@@ -35,10 +35,10 @@ palm motor,divider,plate between motor and gears,1,PEEK,make,machine,0.23,step_p
 palm motor,output_bearing,output bearing,1,100Cr6 bearing steel,buy,6701 (12 x 18 x 4),2.6,
 palm motor,stop_ring,copper coloured clamp ring with stop,1,Ti-6Al-4V,make,machine then coat,2.2,step_parts/palm_stop_ring.step
 palm motor,angle_chip,output angle chip,1,Electronics,buy,"3 x 3 mm magnetic angle chip, reads from the side of the ring magnet",0.027,
-palm motor,rotor,rotor shaft with stage 1 sun gear 9T,1,18CrNiMo7-6 case-hardened,make,gear hobbing then heat_treat then grind,1.3,step_parts/palm_rotor.step
+palm motor,rotor,rotor shaft with stage 1 sun gear 9T,1,18CrNiMo7-6 case-hardened,make,gear hobbing then heat_treat then grind. Sun gear: lead error 2 um or less,1.3,step_parts/palm_rotor.step
 palm motor,magnet,10 pole ring magnet,1,NdFeB N50H,buy,NdFeB N50H 10 pole ring 9.9 x 6.7 x 7.6 mm,2.4,
 palm motor,post_washer,shaft end washer and M1 screw,1,Alloy steel,buy,"M1 x 1.6 washer head screw, thread lock",0.023,
-palm motor,carrier1,stage 1 carrier with stage 2 sun gear 9T,1,18CrNiMo7-6 case-hardened,make,gear hobbing then heat_treat then grind,0.95,step_parts/palm_carrier1.step
+palm motor,carrier1,stage 1 carrier with stage 2 sun gear 9T,1,18CrNiMo7-6 case-hardened,make,"gear hobbing then heat_treat then grind. Sun gear: lead relief 10.8 um at the driven end on both flanks, parabola to 0, lead error 2 um or less",0.95,step_parts/palm_carrier1.step
 palm motor,hub,stage 2 carrier with output shaft,1,18Ni300 maraging steel,make,machine then heat_treat then grind,6.3,step_parts/palm_hub.step
 palm motor,arm,output crank,1,7075-T6,make,machine,1.7,step_parts/palm_arm.step
 palm motor,ring_magnet,ring magnet for the output angle,1,NdFeB N42,buy,ring magnetised across its diameter 14.4 x 12 x 1.2 mm,0.44,
