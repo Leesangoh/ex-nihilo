@@ -20,8 +20,8 @@ for r in rd('electronics/fab/parts_whole_robot.csv'):
 for k, e in sorted(E.items(), key=lambda x: -x[1]['n']):
     p = P[k]; n = e['n']; usd = p['USD each']; small = usd and float(usd) < .06; buy = max(20, math.ceil(n * 1.1) + 10) if small else math.ceil(n * 1.05) + 1; stock = int(p['stock 2026-12-21'] or 0)
     v = list(dict.fromkeys(e['v'])); note = [x for x in dict.fromkeys(e['r']) if x and 'order' not in x.lower()]; low = stock < buy
-    add('A Electronic parts', v[0] if len(v) < 4 else f'{v[0]} and {len(v) - 1} more', p['maker'], k, n, buy, 'pcs', 'Digi-Key or Mouser' if low else 'LCSC', '' if low else p['LCSC number'], usd, 'order early' if low else 'order', ' '.join(dict.fromkeys(e['b'])),
-        '. '.join(note + ([f'only {stock} at LCSC on 2026-12-21'] if low else []) + ([f"second source {e['alt']}"] if e['alt'] else [])))
+    add('A Electronic parts', v[0] if len(v) < 4 else f'{v[0]} and {len(v) - 1} more', p['maker'], k, n, buy, 'pcs', 'PROSEMI, the maker, or its dealers' if k == 'DHC45-40A' else 'Digi-Key or Mouser' if low else 'LCSC', '' if low else p['LCSC number'], usd, 'order early' if low else 'order', ' '.join(dict.fromkeys(e['b'])),
+        '. '.join(note + ([f'only {stock} at LCSC on 2026-12-21'] if low and p['stock 2026-12-21'] else []) + ([f"second source {e['alt']}"] if e['alt'] else [])))
 # bare boards
 for r in rd('products.csv'):
     if r['group'] == 'board': add('B Bare boards', f"{r['item']}, {r['layers']} copper layers, {r['thickness']} mm", 'made to order', f"electronics/fab/{r['item']}/gerbers.zip", int(r['needed']), max(5, int(r['needed']) + 1), 'pcs', 'JLCPCB, PCBWay or another board maker', '', '', 'expert first', 'see docs/electronics.md', r['remark'])

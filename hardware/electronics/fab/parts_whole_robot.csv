@@ -6,7 +6,7 @@ quantity,value,maker part,second source,LCSC number,footprint,note,boards
 355,2.2u 100V,CC1206KKX7R0BB225,CL31B225KCHSNNE,C577211,C_1206_3216Metric,,"drive_F 60, drive_M 176, drive_S 84, drive_XS 15, drive_W 20"
 339,10k,RC0402FR-0710KL,,C60490,R_0402_1005Metric,,"drive_L 20, drive_F 30, drive_M 110, drive_S 70, drive_XS 30, drive_W 40, hand_drive 14, power_switch 9, power_supply 16"
 258,1u,GRM155C81E105KE11D,CL05X105KA5NQNC,C182246,C_0402_1005Metric,"25 V, X6S","drive_L 10, drive_F 15, drive_M 55, drive_S 35, drive_XS 15, drive_W 16, hand_drive 40, power_switch 1, power_supply 5, sense_out_F 3, sense_out_M 11, sense_out_S 12, sense_finger 22, sense_palm_angle 10, sense_wrist_motor 4, sense_wrist_rods 4"
-255,EPC23102,EPC23102,EPC23102ENGRT,C5160232,EPC_QFN-13-3EP_3.5x5mm_P0.5mm,The robot needs 255. Order early from Digi-Key,"drive_L 24, drive_F 36, drive_M 132, drive_S 42, drive_XS 9, drive_W 12"
+255,EPC23102,EPC23102,,C5160232,EPC_QFN-13-3EP_3.5x5mm_P0.5mm,The robot needs 255. Digi-Key 917-EPC23102CT-ND. The older number ending in ENGRT is no longer made,"drive_L 24, drive_F 36, drive_M 132, drive_S 42, drive_XS 9, drive_W 12"
 107,10n,CL05B103KB5NNNC,CC0402KRX7R9BB103,C15195,C_0402_1005Metric,50 V,"drive_L 6, drive_F 9, drive_M 33, drive_S 21, drive_XS 9, drive_W 12, power_supply 1, sense_wrist_rods 16"
 96,DRV5011DMR,DRV5011ADDMRR,,C2152499,Texas_X2SON-4-1EP_1.1x1.4mm_P0.5mm_EP0.8x0.6mm,,"sense_finger 66, sense_palm 30"
 94,100,RC0402FR-07100RL,,C106232,R_0402_1005Metric,,"drive_L 6, drive_F 9, drive_M 33, drive_S 21, drive_XS 9, drive_W 12, power_switch 2, power_supply 2"
@@ -69,7 +69,7 @@ quantity,value,maker part,second source,LCSC number,footprint,note,boards
 7,200k,RC0402FR-07200KL,,C114763,R_0402_1005Metric,,drive_S 7
 7,4.7u 6.3V,GRM035R60J475ME15D,JDK063BBJ475MV-AT,C335103,C_0201_0603Metric,,drive_S 7
 7,IPT015N10N5,IPT015N10N5,,C108964,Infineon_PG-HSOF-8-1,,power_switch 7
-7,40A 125V,JFC1032-2400FS,SF-3812F3500T-2,C48783185,FUSE456,"10.3 x 3.2 mm, fits the pads. The Littelfuse 0456040 is 12.5 mm long and does not. Breaking capacity: expert",power_switch 7
+7,40A 60V 1.5kA,DHC45-40A,,,FUSE45,"PROSEMI, 11.2 x 5 x 5 mm, breaks 1500 A at 60 V DC. The first choice JFC1032-2400FS breaks only 500 A at 72 V, less than a short circuit of this battery can give",power_switch 7
 4,100k,RC0402FR-07100KL,,C60491,R_0402_1005Metric,,"hand_drive 2, power_supply 2"
 4,100k 1%,RC0402FR-07100KL,,C60491,R_0402_1005Metric,,"hand_drive 2, power_supply 2"
 4,18k,RC0402FR-0718KL,,C138044,R_0402_1005Metric,,hand_drive 4
@@ -157,7 +157,7 @@ quantity,value,maker part,second source,LCSC number,footprint,note,boards
 1,WAIST,XT60-M,,C98733,AMASS_XT60-M_1x02_P7.20mm_Vertical,,power_switch 1
 1,ARM_L,XT60-M,,C98733,AMASS_XT60-M_1x02_P7.20mm_Vertical,,power_switch 1
 1,ARM_R,XT60-M,,C98733,AMASS_XT60-M_1x02_P7.20mm_Vertical,,power_switch 1
-1,5A 125V,3403.0173.24,,C3165823,FUSE456,Schurter UMT 250,power_switch 1
+1,5A 500V 1.5kA,0885005.DR,,,FUSE45,"Littelfuse, 10.86 x 4.78 mm, breaks 1500 A. The first choice, Schurter UMT 250, breaks 200 A at 63 V",power_switch 1
 1,NECK,XT30U-M,,C99101,AMASS_XT30U-M_1x02_P5.0mm_Vertical,,power_switch 1
 1,LINK,TMM-110-01-L-D-SM,,C6718704,PinHeader_2x10_P2.00mm_Vertical_SMD,,power_switch 1
 1,STOP BUTTON 2x NC,BM04B-GHS-TBT(LF)(SN),,C161692,JST_GH_BM04B-GHS-TBT_1x04-1MP_P1.25mm_Vertical,,power_supply 1

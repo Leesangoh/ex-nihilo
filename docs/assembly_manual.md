@@ -95,20 +95,20 @@ Numbers for the whole robot: F 3, M 11, S 7, XS 3, L 2, W 4. All of F, M, S and 
 
 ### F, M, S, XS
 
-1. **Stator.** Stack and bond the laminations (`stator`). Insulate the slots, wind the coils as written in the line `coils` of the parts list, put three switches (PTC 130 degrees) and one PT1000 into the winding heads, bind and impregnate. **EXPERT, motor winder.** Measure: the three phases equal within 2 %, insulation to the iron over 100 MOhm at 500 V.
-2. Warm the rear housing `cup` to 100 degrees, let the stator slide in, set the snap ring `core_snap`.
-3. **Rotor.** Press the iron ring `iron` onto the plate `bell`. Bond the magnets one by one, north and south in turn. Check with a pole finder. Bond the magnet ring `motor_scale`. Screw the plate to the shaft `rotor` with `bell_screws`.
+1. **Stator.** Stack and bond the laminations (`stator`). Insulate the slots, wind the coils by the tables in [winding.md](winding.md), put three switches (PTC 130 degrees) and one PT1000 into the winding heads, bind and impregnate. **EXPERT, motor winder.** Measure: the three phases equal within 2 %, insulation to the iron over 100 MOhm at 500 V.
+2. Warm the wound stator to 120 degrees and let it slide onto the hub of the cold front housing `front`, down to the shoulder. The rotor turns around the stator, so the stator sits on a hub and not in a bore. Set the snap ring `core_snap`. Three phase wires point to the rear.
+3. **Rotor.** Press the iron ring `iron` onto the plate `bell`. Put the comb for this motor ([hardware/jigs](../hardware/jigs/README.md)) into the ring: its thin teeth hold the magnets apart. Bond the magnets one by one, north and south in turn. Check with a pole finder. Pull the comb out when the glue is hard. Bond the magnet ring `motor_scale`. Screw the plate to the shaft `rotor` with `bell_screws`.
 4. **Gearbox.** Put the ring gear `ring` with its pins `ring_pins` into the front housing `front`, set `ring_snap`. Press the big crossed roller bearing `main_bearing` in and fix it with `trim` and `trim_screws`.
 5. Put the needle bearings `needle2` into the planets `planet2`, the planets with their pins `pin2` into the output carrier `carrier2`. Grease. Put the carrier through the bearing and close it with `clamp` and `hold_screws`. The lugs of `clamp` are the end stops. Put the rubber pieces `bumpers` in their pockets.
 6. First stage: planets `planet1` with bushes on `carrier1`, then into the ring gear.
 7. **Board.** Heat sheet `heat_sheet` onto the housing, board on top, screws. Solder the three phase wires, plug the sensor film. Solder the two power wires of the tail to the power tabs and its four thin wires to J5, lead them through `cable_exit` and close `cable_cover`. Sizes for each motor: [tails.csv](../hardware/electronics/wiring/tails.csv). Measure again: no contact between 48 V and the housing.
-8. **Rotor in.** Use a screw jig that holds the rotor in the middle. Lower it with the screw, never by hand. Turn it: no rubbing, gap even.
+8. **Rotor in.** Use the jig of this motor, holder, ring and plate, as [hardware/jigs](../hardware/jigs/README.md) shows. The nut lets the rotor down onto the stator, never do it by hand. Turn it: no rubbing, gap even.
 9. Close the housing with `case_screws`. Bond `out_scale` to the output, screw the output sensor board on, 0.6 to 1.0 mm away from it.
 10. Turn the output by hand through the full travel. It must run smoothly and end softly at both stops.
 
 ### L (knees)
 
-Same order, with these differences: the angle magnet sits in the shaft end (`motor_magnet` in its holder, glued and pressed). Ring gear 1 is held by the washer `retainer`. The power wires end in M4 lugs under `port_cap`. 
+Same order, with these differences: the stator goes onto the hub of the middle plate `mid` in place of `front`. The angle magnet sits in the shaft end (`motor_magnet` in its holder, glued and pressed). Ring gear 1 is held by the washer `retainer`. The power wires end in M4 lugs under `port_cap`. 
 
 Output bearing of the L motor, in this order:
 
@@ -138,7 +138,7 @@ Two hands, mirrored. Work on a white tray, the smallest screw is M2.
 5. Glue the two halves `mid_shell_..._front` and `mid_shell_..._back` round the bone. The back half of the little finger is two small pieces. Turn `tip_shell` over the tip, bond the pad `tip_pad`.
 6. **Join.** Turn the finger over its root. Press the two pins `bend_dowel` (4 x 5) from the outside through the first part into the ring, with retaining compound on the ring side only. The finger must swing 10 degrees to each side and bend by 85.
 7. **Thumb.** `thumb_post` from above into the bore of `wrist_frame`. From below the disc `thumb_post_head`, three M2 x 6 countersunk screws. Slide the fifth palm motor from the open side into the post. `thumb_gear`, `thumb_pinion` and the pin `thumb_pin`, then `thumb_base`, `thumb_mid_frame` and `thumb_tip_frame` with their motors as in a finger. `turn_crank` and its rod last.
-8. Melt four M2 brass inserts into the posts on the outside of `palm_shell_back` with a soldering iron at about 250 degrees, flush, never deeper. Camera with its ring, then the two halves `palm_shell_front` and `palm_shell_back` round the wrist frame, glued along the edge. `palm_pad`, `web`, `thumb_muscle`.
+8. Melt four M2 brass inserts into the posts on the outside of `palm_shell_back` with a soldering iron at about 250 degrees, flush, never deeper. Window `hand_camera` into its copper ring, glued, then the two halves `palm_shell_front` and `palm_shell_back` round the wrist frame, glued along the edge. `palm_pad`, `web`, `thumb_muscle`.
 9. **Board.** Solder the data wires and the 18 V wires to `hand_drive`, plug the 16 motor films, screw the board to the back of the frame, close `back_cover` with four M2 x 6.
 10. The ball of the hand, `wrist_ball` in the hand folder and `hand_wrist_ball` in the robot folder, meets the arm in chapter 7.
 
@@ -215,7 +215,7 @@ Order matters here. The motor has to be in the waist before the cross, the cross
     3. Tilt the tray by about 50 degrees, top edge first, and set its tongues into the grooves. Two M4 x 8 at the top, four M3 x 6 into the power box. The thick wires and the signal wires of the box come through the windows.
     4. Screw the module and its heat sink onto the carrier board on the bench. Plug in the right-angle USB adapters, the network lead if you use one, the 24 V lead and the CAN leads, and leave 25 cm of slack.
     5. Tilt the board by about 40 degrees, top edge first, module towards you, and bring the bottom edge in. Four M2.5 x 6 into the spacers. The upper left screw needs a ball-end key.
-    6. Fans with the duct, emergency stop button with its guard in the back lid.
+    6. Fans with the duct, emergency stop button with its guard in the back lid. The fuse holder of the link between the two power boards lies under the lid of the power box.
     
     Where each of them sits is in [Small parts](#small-parts).
 
@@ -270,10 +270,10 @@ Every wire with both ends is in [harness.csv](../hardware/electronics/wiring/har
 4. Solder the 14 measuring wires of `battery_tap` from minus upwards. Measure 3.6 V steps before you plug them in. Two temperature sensors between the cells.
 5. Insulators `battery_insulator`, the 100 A bolt fuse, then `battery_board`. Coat.
 6. Slide all into `battery_case`, seal, gas membrane `battery_film` in front of the hole. Weld or bond the lid.
-7. First charge with a laboratory supply at 1 A up to 50 V, then with the 54.6 V, 5 A charger. Never leave it alone. Look with the thermal camera.
+7. First charge with a laboratory supply at 1 A up to 50 V, then with the charger NPB-450-48. Before that set it with its programmer SBP-001 to constant voltage 54.6 V and constant current 5 A, switch the lead acid stages off, and measure the voltage at the GX12 plug. Never leave it alone. Look with the thermal camera.
 8. The contacts at the bottom slide into `battery_contacts` in the chest. Two M5 x 12 at the front hold the pack (`chest_screws`). Then the crossbar `battery_bar`, two M5 x 16. Then the front lid `chest_door`, ten M3 x 8.
 
-The membrane has to be chosen and tested with a real pack. There is no safety test of this pack.
+The membrane is cut and tested as [made_to_order.md](made_to_order.md) says, and after that with a real pack. There is no safety test of this pack.
 
 ## 10 Covers
 
@@ -295,6 +295,8 @@ The robot hangs on the hoist by both eyes `lift_eyes`, soles 10 cm above the flo
 2. Measure 24 V, 18 V, 12 V and 5 V on the supply board.
 3. Press the stop button. Both stop lines must go to zero. Release it, press start. The lamp turns green.
 4. Pull the button cable off while the lamp is green. The robot must stop. Put it back.
+   Then the socket of the remote stop at the back, bottom right. With the red bridge plug in it the robot starts. Pull the plug: the robot must stop, and must not start without it. For all tests on the hoist plug in the hand button (`XALK178F` on 5 m of cable: contact 1 on pins 1 and 2, contact 2 on pins 3 and 4). Press it: both stop lines go to zero.
+   Before the robot walks without a rope: receiver FORT VSC-006 in place of the bridge plug, relay 1 on pins 1 and 2, relay 2 on pins 3 and 4, 24 V on pins 5 (+) and 6 (-). Its own two emergency inputs need their bridges, see its manual. Test: press the wireless button, switch its power off, carry it out of range. Each time both stop lines go to zero. The receiver weighs 0.45 kg and measures about 150 x 81 x 64 mm. It hangs on the hoist frame at first. **EXPERT, safety engineer:** a place for it on the robot, and the judgement of the whole stop chain.
 5. Computer: `sudo computer/start.sh`. Then `python set_up.py list`. All 30 drives, both hands, the power box and the motion sensor have to answer. A drive that is missing has no power, a broken data wire or a wrong number.
 6. Only now the battery. **EXPERT, electronics and battery.**
 
@@ -412,7 +414,7 @@ Parts that the steps above do not call by name. Together with the steps, every l
 | `chest_door`, `chest_screws` | 1, 1 | front lid. The set holds 16 M3 x 8, two M5 x 12, two M5 x 16, two M4 x 8, four M3 x 6, eight M2.5 x 6 | 9 step 8 |
 | `battery_cells`, `battery_bar` | 1, 1 | the 26 cells, and the crossbar in front of the pack | 9 |
 | `waist_door`, `set_door` | 1, 1 | lid over the waist motor, four M3 x 8 | after 8 |
-| `waist_panel` | 1 | key switch, start button, charging socket and lamp in `waist_door`. Wire it before the lid is closed | 8 |
+| `waist_panel` | 1 | key switch, start button, lamp, charging socket and socket of the remote stop in `waist_door`. Wire it before the lid is closed | 8 |
 | `stop_elbow`, `stop_elbow_f` | 2, 2 | rubber stops, bonded into the pockets of `upper_arm` before the lever goes in | 7 step 5 |
 | `set_ecrank_l`, `set_ecrank_r` | 1, 1 | two M4 x 14 and three pins 3 x 9, `elbow_crank` | 7 step 5 |
 | `elbow_rod`, `joint_e`, `rod_cap_12` | 4, 8, 8 | two rods per elbow, a plain bush 12 x 14 x 7 in each eye, a cap on each pin. The lip of the cap sits in the groove of the pin | 7 steps 5 and 7 |
@@ -440,6 +442,6 @@ Hands, count per hand: `finger_motor` (11) and `palm_motor` (5) of step 1. `mid_
 | Whether a hand with a key reaches every screw | first leg made of plastic prints |
 | Torque of screws in printed metal | pull-out tests |
 | Heat of motors and boards at full load | bench |
-| Whether the emergency stop is good enough | safety engineer. A stop button without a cable is not in the design |
-| Burst membrane of the battery | battery specialist |
+| Whether the emergency stop is good enough | safety engineer. A stop button without a cable is prepared: socket, wiring and product are chosen, the receiver has no place on the robot yet |
+| Gas membrane of the battery: size of the window, test | battery specialist |
 | How the real joints differ from the simulation | measurements in chapter 13 |

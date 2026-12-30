@@ -1,0 +1,15 @@
+piece,what,size of the cut piece mm,cloth cm2,length of the seam line mm,"stretch by laying flat, low end %",high end %,openings
+top_front,front of trunk and arms,847 x 498,2403,2252,-11.4,+12.2,
+top_back,back of trunk and arms,852 x 463,2365,2236,-11.8,+10.6,"window for the back lid, fans and stop button; window for key, start, lamp and sockets"
+left_sleeve_front,front of the left sleeve,140 x 207,254,563,-7.3,+4.5,
+left_sleeve_back,back of the left sleeve,144 x 207,257,568,-5.7,+3.5,
+left_thigh_front,front of the left thigh,260 x 319,726,985,-8.8,+6.0,
+left_thigh_back,back of the left thigh,251 x 316,665,949,-7.6,+8.5,
+left_shin_front,front of the left shin,184 x 325,531,884,-3.3,+2.6,
+left_shin_back,back of the left shin,175 x 325,456,835,-9.4,+5.9,
+right_sleeve_front,front of the right sleeve,141 x 207,255,564,-7.5,+4.6,
+right_sleeve_back,back of the right sleeve,143 x 207,255,567,-5.2,+3.4,
+right_thigh_front,front of the right thigh,260 x 320,726,987,-8.4,+6.1,
+right_thigh_back,back of the right thigh,251 x 316,664,949,-7.8,+8.3,
+right_shin_front,front of the right shin,184 x 323,530,881,-2.8,+2.2,
+right_shin_back,back of the right shin,174 x 326,455,836,-10.6,+6.8,

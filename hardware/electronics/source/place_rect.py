@@ -13,6 +13,7 @@ class RLay(Lay):
         if n=='PADS3': return simplefp(n,[(i+1,(i-1)*2.1,0,1.5,2.4) for i in range(3)])
         if n=='LUG': return simplefp(n,[(1,0,0,13,13)])
         if n=='FUSE881': return simplefp(n,[(1,-5.6,0,5.2,8.6),(2,5.6,0,5.2,8.6)])
+        if n=='FUSE45': return simplefp(n,[(1,-4.4,0,3.,3.8),(2,4.4,0,3.,3.8)])      # PROSEMI DHC45, 11.2 x 5 x 5 mm. Final pads: limb_fuses.py
         if n=='FUSE456': return simplefp(n,[(1,-3.7,0,3.4,3.4),(2,3.7,0,3.4,3.4)])
         if n=='STUD': return simplefp(n,[(1,0,0,8,8)])
         return load('S',fp)

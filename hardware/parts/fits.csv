@@ -1,0 +1,356 @@
+set,part,face,diameter mm,length mm,fit,lower um,upper um,mating part,reason,places
+finger_motor,f_body,hole,15.000,6.85,H7,+0,+18,stator core,"stator core, housing warmed to 100 C",1
+finger_motor,f_body,hole,15.000,3.00,H6,+0,+11,output bearing,"ball bearing, with retaining compound",1
+finger_motor,f_cap,shaft,11.800,1.20,f7,-34,-16,rear plain bush,dry bush,1
+finger_motor,f_cap,shaft,2.000,5.30,js5,-2,+2,rotor bearing,"ball bearing, with retaining compound",1
+finger_motor,f_cap,shaft,14.940,1.05,h6,-11,+0,finger motor body with ring gear,"ring gear, with retaining compound",1
+finger_motor,f_stator,shaft,15.000,4.30,n6,+12,+23,finger motor body with ring gear,"stator core, housing warmed to 100 C",1
+finger_motor,f_divider,shaft,14.960,1.50,h6,-11,+0,finger motor body with ring gear,"ring gear, with retaining compound",1
+finger_motor,f_rotor,shaft,5.400,4.90,e8,-38,-20,10 pole ring magnet,"magnet, glued",1
+finger_motor,f_rotor,hole,4.000,5.00,H6,+0,+8,rotor bearing,"ball bearing, with retaining compound",1
+finger_motor,f_magnet,hole,5.400,4.90,H7,+0,+12,rotor shaft with stage 1 sun gear 9T,centring,1
+finger_motor,f_carrier1,shaft,1.500,1.10,g6,-8,-2,stage 1 planet gear 30T,centring,3
+finger_motor,f_hub,shaft,2.000,3.37,g6,-8,-2,stage 2 planet gear 30T,centring,3
+finger_motor,f_hub,shaft,10.000,3.90,js5,-3,+3,output bearing,"ball bearing, with retaining compound",1
+finger_motor,f_ring_magnet,shaft,14.660,1.00,g6,-17,-6,rear support ring,centring,1
+finger_motor,f_ring_magnet,hole,12.600,1.00,H7,+0,+18,rear plain bush,dry bush,1
+finger_motor,f_rear_arm,hole,14.700,1.10,H9,+0,+43,ring magnet for the joint angle,"magnet, glued",1
+finger_motor,f_bush,shaft,12.580,1.00,e8,-59,-32,ring magnet for the joint angle,"magnet, glued",1
+finger_motor,f_bush,hole,11.840,1.00,H7,+0,+18,rear cover with fixed axle,centring,1
+finger_motor,f_planet1,hole,1.520,1.00,H7,+0,+10,stage 1 carrier with stage 2 sun gear 9T,centring,1
+finger_motor,f_planet2,hole,2.020,3.35,H7,+0,+10,stage 2 carrier with output shaft,centring,1
+hand,end_hook,shaft,1.600,3.00,g6,-8,-2,end joint link 1,centring,1
+hand,end_link1,hole,1.600,1.40,H7,+0,+10,end joint loop,centring,1
+hand,end_rocker,shaft,1.500,1.60,g6,-8,-2,end joint link 2,centring,1
+hand,end_link2_a,hole,1.500,1.40,H7,+0,+10,end joint rocker,centring,1
+hand,end_link2_a,hole,1.500,1.40,H7,+0,+10,,"hinge or finger pin, reamed",1
+hand,end_link2_b,hole,1.500,1.40,H7,+0,+10,end joint rocker,centring,1
+hand,end_link2_b,hole,1.500,1.40,H7,+0,+10,,"hinge or finger pin, reamed",1
+hand,end_link2_c,hole,1.500,1.40,H7,+0,+10,end joint rocker,centring,1
+hand,end_link2_c,hole,1.500,1.40,H7,+0,+10,,"hinge or finger pin, reamed",1
+motor_F,f_front,hole,74.800,24.40,H7,+0,+30,F ring gear 87T,"ring gear, with retaining compound",1
+motor_F,f_front,shaft,79.000,22.05,n6,+20,+39,"F stator core, 36 slots","stator core warmed to 120 C, housing cold",1
+motor_F,f_front,hole,76.000,8.00,H7,+0,+30,F crossed roller bearing,crossed roller bearing,1
+motor_F,f_front,hole,2.000,21.60,H7,+0,+10,dowel pin,pin ISO 8734 m6,7
+motor_F,f_front,hole,2.000,19.30,H7,+0,+10,dowel pin,pin ISO 8734 m6,1
+motor_F,f_cup,shaft,10.000,5.00,js5,-3,+3,F ball bearing,"ball bearing, with retaining compound",1
+motor_F,f_ring,hole,2.000,24.40,H7,+0,+10,dowel pin,pin ISO 8734 m6,8
+motor_F,f_ring,shaft,74.800,24.40,h6,-19,+0,F front housing,"ring gear, with retaining compound",1
+motor_F,f_stator,hole,79.000,21.90,H7,+0,+30,F front housing,"stator core warmed to 120 C, housing cold",1
+motor_F,f_rotor,shaft,23.000,2.40,g6,-20,-7,F rotor disc,centring,1
+motor_F,f_rotor,hole,19.000,5.10,H6,+0,+13,F ball bearing,"ball bearing, with retaining compound",1
+motor_F,f_rotor,shaft,8.000,5.30,js5,-3,+3,F ball bearing,"ball bearing, with retaining compound",1
+motor_F,f_bell,hole,23.000,2.40,H7,+0,+21,F rotor shaft with stage 1 sun gear 21T,centring,1
+motor_F,f_bell,shaft,104.740,2.60,e8,-126,-72,F iron ring behind the magnets,"magnet, glued",1
+motor_F,f_iron,hole,104.800,30.10,H9,+0,+87,F 42 magnets,"magnet, glued",1
+motor_F,f_magnets,shaft,104.800,22.90,e8,-126,-72,F iron ring behind the magnets,"magnet, glued",1
+motor_F,f_carrier1,shaft,6.000,6.40,f7,-22,-10,F stage 1 dry bush,dry bush,4
+motor_F,f_carrier1,shaft,10.000,5.10,js5,-3,+3,F ball bearing,"ball bearing, with retaining compound",1
+motor_F,f_carrier1,hole,16.000,5.15,H6,+0,+11,F ball bearing,"ball bearing, with retaining compound",1
+motor_F,f_carrier2,shaft,60.600,3.20,e8,-106,-60,F output angle magnet ring,"magnet, glued",1
+motor_F,f_carrier2,shaft,60.000,8.00,h5,-13,+0,F crossed roller bearing,crossed roller bearing,1
+motor_F,f_carrier2,hole,19.000,5.10,H6,+0,+13,F ball bearing,"ball bearing, with retaining compound",1
+motor_F,f_carrier2,hole,8.000,3.00,H7,+0,+15,F planet pin,"pin ISO 8734 m6, reamed together with the mating part",5
+motor_F,f_carrier2,hole,8.000,5.50,H7,+0,+15,F planet pin,"pin ISO 8734 m6, reamed together with the mating part",5
+motor_F,f_carrier2,hole,4.000,7.40,H7,+0,+12,,"pin ISO 8734 m6, reamed together with the mating part",5
+motor_F,f_out_scale,hole,60.640,1.38,H7,+0,+30,F output carrier,centring,1
+motor_F,f_planet1,hole,8.000,5.80,H7,+0,+15,F stage 1 dry bush,dry bush,1
+motor_F,f_planet2,hole,11.000,10.90,G6,+6,+17,F needle bearing,"outer race of the needle cage, hardened 58 HRC and ground",1
+motor_F,f_pin2,shaft,8.000,19.90,h5,-6,+0,F output carrier,runs in a needle cage or a bush,1
+motor_L,body,hole,26.000,5.00,H6,+0,+13,ball bearing 61803,"ball bearing, with retaining compound",1
+motor_L,mid,hole,62.000,13.35,H7,+0,+30,stage 1 ring gear 66T,"ring gear, with retaining compound",1
+motor_L,mid,shaft,70.600,20.05,n6,+20,+39,stator core,"stator core warmed to 120 C, housing cold",1
+motor_L,mid,hole,37.000,7.50,H6,+0,+16,ball bearing 61805,"ball bearing, with retaining compound",1
+motor_L,mid,hole,2.500,12.50,H7,+0,+10,dowel pin,pin ISO 8734 m6,4
+motor_L,front,hole,95.000,19.80,H7,+0,+35,stage 2 ring gear 83T,"ring gear, with retaining compound",1
+motor_L,front,hole,96.000,8.20,H7,+0,+35,crossed roller bearing,crossed roller bearing,1
+motor_L,front,hole,3.000,21.00,H7,+0,+10,dowel pin,pin ISO 8734 m6,6
+motor_L,stator,hole,70.600,20.00,H7,+0,+30,middle support plate,"stator core warmed to 120 C, housing cold",1
+motor_L,rotor,shaft,17.000,10.60,js5,-4,+4,ball bearing 61803,"ball bearing, with retaining compound",1
+motor_L,rotor,shaft,8.000,5.00,js5,-3,+3,ball bearing 688,"ball bearing, with retaining compound",1
+motor_L,rotor,hole,9.000,13.00,H9,+0,+36,motor encoder magnet holder,"magnet, glued",1
+motor_L,bell,hole,17.000,2.20,H7,+0,+18,motor shaft with stage 1 sun gear 18T,centring,1
+motor_L,bell,shaft,104.740,3.00,e8,-126,-72,iron ring behind the magnets,"magnet, glued",1
+motor_L,back_iron,hole,104.800,25.00,H9,+0,+87,42 magnets,"magnet, glued",1
+motor_L,magnets,shaft,104.800,21.00,e8,-126,-72,iron ring behind the magnets,"magnet, glued",1
+motor_L,motor_magnet,shaft,6.000,2.50,e8,-38,-20,motor encoder magnet holder,"magnet, glued",1
+motor_L,magnet_holder,shaft,9.000,5.40,g6,-14,-5,motor shaft with stage 1 sun gear 18T,centring,1
+motor_L,magnet_holder,hole,6.050,6.20,H9,+0,+36,motor encoder magnet plug,"magnet, glued",1
+motor_L,magnet_plug,shaft,6.050,3.00,e8,-47,-25,motor encoder magnet holder,"magnet, glued",1
+motor_L,ring1,hole,2.500,13.25,H7,+0,+10,dowel pin,pin ISO 8734 m6,4
+motor_L,ring1,shaft,62.000,13.25,h6,-19,+0,middle support plate,"ring gear, with retaining compound",1
+motor_L,planet1,hole,10.000,11.00,G6,+5,+14,needle bearing K7x10x10,"outer race of the needle cage, hardened 58 HRC and ground",1
+motor_L,carrier1,shaft,25.000,10.50,js5,-4.5,+4.5,ball bearing 61805,"ball bearing, with retaining compound",1
+motor_L,carrier1,hole,16.000,5.20,H6,+0,+11,ball bearing 688,"ball bearing, with retaining compound",1
+motor_L,carrier1,shaft,10.000,6.50,js5,-3,+3,ball bearing 61800,"ball bearing, with retaining compound",1
+motor_L,ring2,shaft,95.000,16.00,h6,-22,+0,gear housing,"ring gear, with retaining compound",1
+motor_L,ring2,hole,3.000,16.00,H7,+0,+10,dowel pin,pin ISO 8734 m6,6
+motor_L,planet2,hole,14.000,14.00,G6,+6,+17,,"outer race of the needle cage, hardened 58 HRC and ground",1
+motor_L,pin2,shaft,10.000,25.00,h5,-6,+0,output carrier,runs in a needle cage or a bush,1
+motor_L,carrier2,shaft,80.000,9.50,h5,-13,+0,crossed roller bearing,crossed roller bearing,1
+motor_L,carrier2,hole,10.000,3.40,H7,+0,+15,planet pin,"pin ISO 8734 m6, reamed together with the mating part",4
+motor_L,carrier2,hole,10.000,7.00,H7,+0,+15,planet pin,"pin ISO 8734 m6, reamed together with the mating part",4
+motor_L,carrier2,shaft,77.660,1.16,h11,-190,+0,two retaining rings of the output bearing,groove of the retaining ring,2
+motor_L,carrier2,hole,19.000,6.50,H6,+0,+13,ball bearing 61800,"ball bearing, with retaining compound",1
+motor_L,carrier2,hole,5.000,7.00,H7,+0,+12,,"pin ISO 8734 m6, reamed together with the mating part",4
+motor_M,m_front,hole,46.000,40.90,H7,+0,+25,M ring gear 83T,"ring gear, with retaining compound",1
+motor_M,m_front,shaft,50.000,33.65,n6,+17,+33,"M stator core, 24 slots","stator core warmed to 120 C, housing cold",1
+motor_M,m_front,hole,66.000,8.00,H7,+0,+30,M crossed roller bearing,crossed roller bearing,1
+motor_M,m_front,hole,2.000,37.40,H7,+0,+10,dowel pin,pin ISO 8734 m6,7
+motor_M,m_front,hole,2.000,35.40,H7,+0,+10,dowel pin,pin ISO 8734 m6,1
+motor_M,m_front,hole,3.000,5.00,H7,+0,+10,,"pin ISO 8734 m6, reamed together with the mating part",2
+motor_M,m_cup,shaft,8.000,5.00,js5,-3,+3,M ball bearing,"ball bearing, with retaining compound",1
+motor_M,m_ring,hole,2.000,40.90,H7,+0,+10,dowel pin,pin ISO 8734 m6,8
+motor_M,m_ring,shaft,46.000,40.90,h6,-16,+0,M front housing,"ring gear, with retaining compound",1
+motor_M,m_stator,hole,50.000,33.50,H7,+0,+25,M front housing,"stator core warmed to 120 C, housing cold",1
+motor_M,m_rotor,shaft,18.800,1.80,g6,-20,-7,M rotor disc,centring,1
+motor_M,m_rotor,hole,16.000,5.10,H6,+0,+11,M ball bearing,"ball bearing, with retaining compound",1
+motor_M,m_rotor,shaft,3.000,3.30,js5,-2,+2,M ball bearing,"ball bearing, with retaining compound",1
+motor_M,m_bell,hole,18.800,1.80,H7,+0,+21,M rotor shaft with stage 1 sun gear 17T,centring,1
+motor_M,m_bell,shaft,71.140,2.60,e8,-106,-60,M iron ring behind the magnets,"magnet, glued",1
+motor_M,m_iron,hole,71.200,41.70,H9,+0,+74,M 28 magnets,"magnet, glued",1
+motor_M,m_magnets,shaft,71.200,34.50,e8,-106,-60,M iron ring behind the magnets,"magnet, glued",1
+motor_M,m_carrier1,shaft,5.000,8.60,f7,-22,-10,M stage 1 dry bush,dry bush,4
+motor_M,m_carrier1,shaft,5.000,3.10,js5,-2.5,+2.5,M ball bearing,"ball bearing, with retaining compound",1
+motor_M,m_carrier1,hole,8.000,3.15,H6,+0,+9,M ball bearing,"ball bearing, with retaining compound",1
+motor_M,m_carrier2,shaft,40.800,3.30,e8,-89,-50,M output angle magnet ring,"magnet, glued",1
+motor_M,m_carrier2,shaft,50.000,8.00,h5,-11,+0,M crossed roller bearing,crossed roller bearing,1
+motor_M,m_carrier2,hole,7.000,3.00,H7,+0,+15,M planet pin,"pin ISO 8734 m6, reamed together with the mating part",4
+motor_M,m_carrier2,hole,7.000,4.10,H7,+0,+15,M planet pin,"pin ISO 8734 m6, reamed together with the mating part",4
+motor_M,m_carrier2,hole,3.000,4.00,H7,+0,+10,,"pin ISO 8734 m6, reamed together with the mating part",4
+motor_M,m_carrier2,hole,9.000,2.80,H6,+0,+9,M ball bearing,"ball bearing, with retaining compound",1
+motor_M,m_out_scale,hole,40.840,1.30,H7,+0,+25,M output carrier,centring,1
+motor_M,m_planet1,hole,7.000,8.00,H7,+0,+15,M stage 1 dry bush,dry bush,1
+motor_M,m_planet2,hole,10.000,25.50,G6,+5,+14,M needle bearing,"outer race of the needle cage, hardened 58 HRC and ground",1
+motor_M,m_pin2,shaft,7.000,33.40,h5,-6,+0,M output carrier,runs in a needle cage or a bush,1
+motor_S,s_front,shaft,35.000,32.65,n6,+17,+33,"S stator core, 24 slots","stator core warmed to 120 C, housing cold",1
+motor_S,s_front,hole,51.000,5.00,H7,+0,+30,S crossed roller bearing,crossed roller bearing,1
+motor_S,s_front,hole,30.800,39.40,H7,+0,+25,S ring gear 51T,"ring gear, with retaining compound",1
+motor_S,s_front,hole,2.000,31.30,H7,+0,+10,dowel pin,pin ISO 8734 m6,6
+motor_S,s_front,hole,2.500,5.00,H7,+0,+10,,"pin ISO 8734 m6, reamed together with the mating part",2
+motor_S,s_cup,shaft,6.000,4.00,js5,-2.5,+2.5,S ball bearing,"ball bearing, with retaining compound",1
+motor_S,s_ring,shaft,30.800,39.40,h6,-16,+0,S front housing,"ring gear, with retaining compound",1
+motor_S,s_ring,hole,2.000,39.40,H7,+0,+10,dowel pin,pin ISO 8734 m6,6
+motor_S,s_stator,hole,35.000,32.50,H7,+0,+25,S front housing,"stator core warmed to 120 C, housing cold",1
+motor_S,s_rotor,shaft,14.600,1.60,g6,-17,-6,S rotor disc,centring,1
+motor_S,s_rotor,hole,12.000,4.10,H6,+0,+11,S ball bearing,"ball bearing, with retaining compound",1
+motor_S,s_rotor,shaft,2.000,2.60,js5,-2,+2,S ball bearing,"ball bearing, with retaining compound",1
+motor_S,s_bell,hole,14.600,1.60,H7,+0,+18,S rotor shaft with stage 1 sun gear 17T,centring,1
+motor_S,s_bell,shaft,55.140,2.60,e8,-106,-60,S iron ring behind the magnets,"magnet, glued",1
+motor_S,s_iron,hole,55.200,39.30,H9,+0,+74,S 28 magnets,"magnet, glued",1
+motor_S,s_magnets,shaft,55.200,33.50,e8,-106,-60,S iron ring behind the magnets,"magnet, glued",1
+motor_S,s_carrier1,shaft,4.000,7.60,g6,-12,-4,S stage 1 planet gear 17T,centring,4
+motor_S,s_carrier1,shaft,3.000,2.60,js5,-2,+2,S ball bearing,"ball bearing, with retaining compound",1
+motor_S,s_carrier1,hole,5.000,2.45,H6,+0,+8,S ball bearing,"ball bearing, with retaining compound",1
+motor_S,s_carrier2,shaft,26.200,3.20,e8,-73,-40,S output angle magnet ring,"magnet, glued",1
+motor_S,s_carrier2,shaft,40.000,5.00,h5,-11,+0,S crossed roller bearing,crossed roller bearing,1
+motor_S,s_carrier2,hole,4.200,3.00,H7,+0,+12,S planet pin,"pin ISO 8734 m6, reamed together with the mating part",3
+motor_S,s_carrier2,hole,4.200,3.70,H7,+0,+12,S planet pin,"pin ISO 8734 m6, reamed together with the mating part",3
+motor_S,s_carrier2,hole,2.000,4.00,H7,+0,+10,,"pin ISO 8734 m6, reamed together with the mating part",2
+motor_S,s_carrier2,hole,6.000,2.30,H6,+0,+8,S ball bearing,"ball bearing, with retaining compound",1
+motor_S,s_out_scale,hole,26.240,1.30,H7,+0,+21,S output carrier,centring,1
+motor_S,s_planet1,hole,4.040,7.00,H7,+0,+12,S stage 1 carrier with stage 2 sun gear 21T,centring,1
+motor_S,s_planet2,hole,4.240,25.50,H7,+0,+12,S planet pin,"pin ISO 8734 m6, reamed together with the mating part",1
+motor_S,s_pin2,shaft,4.200,33.00,h5,-5,+0,S output carrier,runs in a needle cage or a bush,1
+motor_W,w_housing,hole,23.000,31.05,H7,+0,+21,"W stator core, 12 slots","stator core, housing warmed to 100 C",1
+motor_W,w_housing,hole,21.000,10.05,H6,+0,+13,W thrust bearing 2,"ball bearing, with retaining compound",1
+motor_W,w_rotor,hole,1.100,2.99,H7,+0,+10,W ball return pins and plug,centring,2
+motor_W,w_rotor,shaft,10.000,34.80,js5,-3,+3,W upper bearing,"ball bearing, with retaining compound",1
+motor_W,w_rotor,shaft,12.000,11.90,js5,-4,+4,W thrust bearing 1,"ball bearing, with retaining compound",1
+motor_W,w_rotor,hole,1.000,3.17,H7,+0,+10,W ball return pins and plug,centring,1
+motor_W,w_locknut,hole,11.960,1.75,H7,+0,+18,W rotor shaft with ball nut,centring,1
+motor_W,w_return,shaft,1.080,0.85,g6,-8,-2,W rotor shaft with ball nut,centring,2
+motor_W,w_magnets,hole,10.040,25.00,H7,+0,+18,W rotor shaft with ball nut,centring,1
+motor_W,w_stator,shaft,22.960,24.00,n6,+15,+28,W housing,"stator core, housing warmed to 100 C",1
+motor_W,w_cap,hole,15.000,3.25,H6,+0,+11,W upper bearing,"ball bearing, with retaining compound",1
+motor_W,w_screw,shaft,4.000,10.40,g6,-12,-4,W lower stop nut,centring,1
+motor_XS,x_front,hole,17.600,37.00,H7,+0,+18,XS ring gear 57T,"ring gear, with retaining compound",1
+motor_XS,x_front,shaft,20.800,28.05,n6,+15,+28,"XS stator core, 12 slots","stator core warmed to 120 C, housing cold",1
+motor_XS,x_front,hole,31.000,5.00,H7,+0,+25,XS crossed roller bearing,crossed roller bearing,1
+motor_XS,x_front,hole,1.500,25.20,H7,+0,+10,dowel pin,pin ISO 8734 m6,3
+motor_XS,x_front,hole,1.500,23.40,H7,+0,+10,dowel pin,pin ISO 8734 m6,1
+motor_XS,x_front,hole,2.000,5.00,H7,+0,+10,,"pin ISO 8734 m6, reamed together with the mating part",2
+motor_XS,x_cup,shaft,4.000,3.00,js5,-2.5,+2.5,XS ball bearing,"ball bearing, with retaining compound",1
+motor_XS,x_ring,hole,1.500,37.00,H7,+0,+10,dowel pin,pin ISO 8734 m6,4
+motor_XS,x_ring,shaft,17.600,37.00,h6,-11,+0,XS front housing,"ring gear, with retaining compound",1
+motor_XS,x_stator,hole,20.800,27.90,H7,+0,+21,XS front housing,"stator core warmed to 120 C, housing cold",1
+motor_XS,x_rotor,shaft,9.600,1.40,g6,-14,-5,XS rotor disc,centring,1
+motor_XS,x_rotor,hole,8.000,3.10,H6,+0,+9,XS ball bearing,"ball bearing, with retaining compound",1
+motor_XS,x_rotor,shaft,1.600,2.30,g6,-8,-2,XS stage 1 carrier with stage 2 sun gear 21T,centring,1
+motor_XS,x_bell,hole,9.600,1.40,H7,+0,+15,XS rotor shaft with stage 1 sun gear 15T,centring,1
+motor_XS,x_bell,shaft,36.740,2.60,e8,-89,-50,XS iron ring behind the magnets,"magnet, glued",1
+motor_XS,x_iron,hole,36.800,35.90,H9,+0,+62,XS 14 magnets,"magnet, glued",1
+motor_XS,x_magnets,shaft,36.800,28.90,e8,-89,-50,XS iron ring behind the magnets,"magnet, glued",1
+motor_XS,x_carrier1,shaft,2.400,6.60,g6,-8,-2,XS stage 1 planet gear 21T,centring,4
+motor_XS,x_carrier1,shaft,2.000,2.50,g6,-8,-2,XS output carrier,centring,1
+motor_XS,x_carrier1,hole,1.660,2.15,H7,+0,+10,XS rotor shaft with stage 1 sun gear 15T,centring,1
+motor_XS,x_carrier2,shaft,13.400,7.70,e8,-59,-32,XS output angle magnet ring,"magnet, glued",1
+motor_XS,x_carrier2,shaft,20.000,5.00,h5,-9,+0,XS crossed roller bearing,crossed roller bearing,1
+motor_XS,x_carrier2,hole,2.060,2.20,H7,+0,+10,XS stage 1 carrier with stage 2 sun gear 21T,centring,1
+motor_XS,x_carrier2,hole,2.500,3.00,H7,+0,+10,XS planet pin,"pin ISO 8734 m6, reamed together with the mating part",3
+motor_XS,x_carrier2,hole,2.500,3.70,H7,+0,+10,XS planet pin,"pin ISO 8734 m6, reamed together with the mating part",3
+motor_XS,x_out_scale,hole,13.440,1.30,H7,+0,+18,XS output carrier,centring,1
+motor_XS,x_planet1,hole,2.440,6.00,H7,+0,+10,XS stage 1 carrier with stage 2 sun gear 21T,centring,1
+motor_XS,x_planet2,hole,2.540,19.90,H7,+0,+10,XS planet pin,"pin ISO 8734 m6, reamed together with the mating part",1
+motor_XS,x_pin2,shaft,2.500,27.40,h5,-4,+0,XS output carrier,runs in a needle cage or a bush,1
+palm_motor,p_body,hole,18.800,10.35,H7,+0,+21,stator core,"stator core, housing warmed to 100 C",1
+palm_motor,p_body,hole,18.000,4.00,H6,+0,+11,output bearing,"ball bearing, with retaining compound",1
+palm_motor,p_cap,shaft,18.740,1.40,h6,-13,+0,palm motor body with ring gear,"ring gear, with retaining compound",1
+palm_motor,p_cap,shaft,2.000,8.00,js5,-2,+2,rotor bearing,"ball bearing, with retaining compound",1
+palm_motor,p_stator,shaft,18.800,7.00,n6,+15,+28,palm motor body with ring gear,"stator core, housing warmed to 100 C",1
+palm_motor,p_divider,shaft,18.760,1.95,h6,-13,+0,palm motor body with ring gear,"ring gear, with retaining compound",1
+palm_motor,p_rotor,shaft,6.700,7.60,e8,-47,-25,10 pole ring magnet,"magnet, glued",1
+palm_motor,p_rotor,hole,5.000,7.70,H6,+0,+8,rotor bearing,"ball bearing, with retaining compound",1
+palm_motor,p_magnet,hole,6.700,7.60,H7,+0,+15,rotor shaft with stage 1 sun gear 9T,centring,1
+palm_motor,p_carrier1,shaft,2.000,1.65,g6,-8,-2,stage 1 planet gear 30T,centring,3
+palm_motor,p_hub,shaft,2.800,5.47,g6,-8,-2,stage 2 planet gear 30T,centring,3
+palm_motor,p_hub,shaft,12.000,6.40,js5,-4,+4,output bearing,"ball bearing, with retaining compound",1
+palm_motor,p_ring_magnet,hole,12.040,1.20,H7,+0,+18,stage 2 carrier with output shaft,centring,1
+palm_motor,p_planet1,hole,2.020,1.50,H7,+0,+10,stage 1 carrier with stage 2 sun gear 9T,centring,1
+palm_motor,p_planet2,hole,2.820,5.40,H7,+0,+10,stage 2 carrier with output shaft,centring,1
+robot,pelvis,shaft,70.000,24.60,h5,-13,+0,crossed roller bearing 70,crossed roller bearing,1
+robot,abdomen,hole,86.000,8.00,H7,+0,+35,crossed roller bearing 70,crossed roller bearing,1
+robot,abdomen,hole,86.000,9.60,H7,+0,+35,crossed roller bearing 70,crossed roller bearing,1
+robot,abdomen,hole,2.000,2.20,H7,+0,+10,waist yaw output screws,"pin ISO 8734 m6, reamed together with the mating part",2
+robot,waist_cross,shaft,16.000,6.80,f7,-34,-16,plain bush 16,dry bush,1
+robot,waist_cross,hole,17.000,11.00,H7,+0,+18,waist axle pin,centring,1
+robot,waist_cross,hole,17.000,18.00,H7,+0,+18,waist axle pin,centring,1
+robot,waist_cross,hole,3.000,3.40,H7,+0,+10,waist roll output screws,"pin ISO 8734 m6, reamed together with the mating part",4
+robot,torso,hole,66.000,13.00,H7,+0,+30,crossed roller bearing 50,crossed roller bearing,2
+robot,hip_link,hole,28.000,13.00,M6,-17,-4,needle bearing 15,needle bearing,1
+robot,hip_link,hole,4.000,5.20,H7,+0,+12,6 output screws and 4 pins of hip pitch,"pin ISO 8734 m6, reamed together with the mating part",4
+robot,hip_link_2,hole,28.000,13.00,M6,-17,-4,needle bearing 15,needle bearing,1
+robot,hip_link_2,hole,4.000,5.20,H7,+0,+12,6 output screws and 4 pins of hip pitch,"pin ISO 8734 m6, reamed together with the mating part",4
+robot,hip_cup,hole,15.000,8.66,H7,+0,+18,far side hip axle,centring,1
+robot,hip_cup,hole,15.000,9.00,H7,+0,+18,far side hip axle,centring,1
+robot,hip_cup,hole,3.000,3.40,H7,+0,+10,hip roll output screws left,"pin ISO 8734 m6, reamed together with the mating part",4
+robot,thigh,hole,28.000,13.20,M6,-17,-4,needle bearing 15,needle bearing,1
+robot,thigh,hole,28.000,13.40,M6,-17,-4,needle bearing 15,needle bearing,1
+robot,thigh,hole,86.000,18.00,H7,+0,+35,crossed roller bearing 70,crossed roller bearing,1
+robot,thigh,hole,2.000,2.30,H7,+0,+10,leg twist output screws,"pin ISO 8734 m6, reamed together with the mating part",2
+robot,knee_crank,shaft,16.000,6.70,f7,-34,-16,plain bush 16,dry bush,2
+robot,knee_crank,hole,5.000,3.60,H7,+0,+12,2 screws and 4 pins of the knee crank,"pin ISO 8734 m6, reamed together with the mating part",4
+robot,knee_lever,shaft,15.000,6.70,f7,-34,-16,plain bush 15,dry bush,2
+robot,knee_lever,hole,15.000,9.00,H7,+0,+18,knee axle,centring,1
+robot,knee_axle,shaft,15.000,62.40,k5,+1,+9,needle bearing 15,needle bearing,1
+robot,shin,hole,12.000,4.00,H7,+0,+18,pin 12x52.2,centring,1
+robot,shin,hole,12.000,13.83,H7,+0,+18,pin 12x52.2,centring,1
+robot,shin,hole,15.000,7.50,H7,+0,+18,knee axle,centring,1
+robot,shin,hole,8.000,9.00,H7,+0,+15,pin 8x45.5,centring,1
+robot,shin,hole,8.000,6.10,H7,+0,+15,pin 8x45.5,centring,1
+robot,shin_2,hole,12.000,4.00,H7,+0,+18,pin 12x52.2,centring,1
+robot,shin_2,hole,12.000,13.83,H7,+0,+18,pin 12x52.2,centring,1
+robot,shin_2,hole,15.000,7.50,H7,+0,+18,knee axle,centring,1
+robot,shin_2,hole,8.000,9.00,H7,+0,+15,pin 8x45.5,centring,1
+robot,shin_2,hole,8.000,6.10,H7,+0,+15,pin 8x45.5,centring,1
+robot,ankle_ball,shaft,12.000,5.70,f7,-34,-16,plain bush 12,dry bush,2
+robot,ankle_ball,shaft,12.000,6.43,f7,-34,-16,plain bush 12,dry bush,1
+robot,ankle_ball,shaft,12.000,7.23,f7,-34,-16,plain bush 12,dry bush,1
+robot,arm_top,shaft,89.800,55.70,g6,-34,-12,shoulder shell rear,centring,1
+robot,arm_top,shaft,70.000,10.15,h5,-13,+0,crossed roller bearing 70,crossed roller bearing,1
+robot,arm_top_2,shaft,89.800,55.70,g6,-34,-12,shoulder shell front,centring,1
+robot,arm_plate,hole,89.800,1.90,H7,+0,+35,upper arm top,centring,1
+robot,arm_plate,hole,3.000,3.40,H7,+0,+10,shoulder roll output screws,"pin ISO 8734 m6, reamed together with the mating part",4
+robot,upper_arm,hole,86.000,8.00,H7,+0,+35,crossed roller bearing 70,crossed roller bearing,1
+robot,upper_arm,hole,14.000,6.70,R6,-31,-20,needle bearing 10,drawn cup needle bearing,1
+robot,upper_arm,hole,14.000,12.40,R6,-31,-20,needle bearing 10,drawn cup needle bearing,1
+robot,upper_arm,hole,2.000,2.20,H7,+0,+10,leg twist output screws,"pin ISO 8734 m6, reamed together with the mating part",2
+robot,elbow_crank,shaft,12.000,5.95,f7,-34,-16,plain bush 12,dry bush,2
+robot,elbow_crank,hole,3.000,4.00,H7,+0,+10,2 screws and 3 pins of the elbow crank,"pin ISO 8734 m6, reamed together with the mating part",2
+robot,elbow_crank,hole,3.000,1.40,H7,+0,+10,2 screws and 3 pins of the elbow crank,"pin ISO 8734 m6, reamed together with the mating part",1
+robot,elbow_lever,shaft,12.000,5.95,f7,-34,-16,plain bush 12,dry bush,2
+robot,elbow_lever,hole,10.000,6.30,H7,+0,+15,elbow axle,centring,1
+robot,elbow_lever,hole,10.000,7.50,H7,+0,+15,elbow axle,centring,1
+robot,elbow_axle,shaft,10.000,40.30,h5,-6,+0,needle bearing 10,drawn cup needle bearing,1
+robot,forearm,hole,44.000,5.60,H6,+0,+16,thin ball bearing 35,"ball bearing, with retaining compound",1
+robot,wrist_sleeve,hole,5.000,4.00,H7,+0,+12,wrist pitch axle pin,centring,2
+robot,wrist_ball,hole,7.000,3.20,H7,+0,+15,four plain bushes 5,dry bush,4
+robot,knee_rod,hole,18.000,8.00,H7,+0,+18,plain bush 16,dry bush,1
+robot,knee_rod,hole,17.000,8.00,H7,+0,+18,plain bush 15,dry bush,1
+robot,elbow_rod,hole,14.000,7.00,H7,+0,+18,plain bush 12,dry bush,2
+robot,hip_roll_pin,shaft,15.000,35.20,k5,+1,+9,needle bearing 15,needle bearing,1
+robot,l_carrier2,hole,5.000,7.00,H7,+0,+12,2 screws and 4 pins of the knee crank,"pin ISO 8734 m6, reamed together with the mating part",4
+robot,l_carrier2,hole,5.000,9.00,H7,+0,+12,2 screws and 4 pins of the knee crank,"pin ISO 8734 m6, reamed together with the mating part",2
+robot,hand_chassis,hole,3.000,4.80,H7,+0,+10,finger spread axle pin,"pin ISO 8734 m6, reamed together with the mating part",4
+robot,hand_thumb_post,hole,5.000,2.55,H7,+0,+12,,"hinge or finger pin, reamed",2
+robot,hand_thumb_base,hole,5.000,16.00,H7,+0,+12,,"hinge or finger pin, reamed",1
+robot,hand_wrist_ball,hole,5.000,3.00,H7,+0,+12,wrist roll axle pin,centring,1
+robot,hand_wrist_ball,hole,5.000,1.80,H7,+0,+12,wrist roll axle pin,centring,1
+robot,hand_wrist_ball,hole,5.000,6.20,H7,+0,+12,wrist rod pin 5,centring,1
+robot,hand_root_index,hole,3.960,2.30,H7,+0,+12,finger bend axle pin,"pin ISO 8734 m6, reamed together with the mating part",2
+robot,hand_root_index,hole,2.960,2.30,H7,+0,+10,finger spread axle pin,"pin ISO 8734 m6, reamed together with the mating part",2
+robot,hand_base_shell_a,hole,4.000,3.50,H7,+0,+12,finger bend axle pin,"pin ISO 8734 m6, reamed together with the mating part",2
+robot,hand_mid_frame_a,hole,3.000,4.40,H7,+0,+10,,"hinge or finger pin, reamed",1
+robot,hand_mid_frame_a,hole,3.000,2.70,H7,+0,+10,,"hinge or finger pin, reamed",1
+robot,hand_tip_frame,hole,3.000,3.10,H7,+0,+10,,"hinge or finger pin, reamed",2
+robot,hand_tip_frame,hole,3.000,1.40,H7,+0,+10,,"hinge or finger pin, reamed",1
+robot,hand_root_middle,hole,3.960,2.30,H7,+0,+12,finger bend axle pin,"pin ISO 8734 m6, reamed together with the mating part",2
+robot,hand_root_middle,hole,2.960,2.30,H7,+0,+10,finger spread axle pin,"pin ISO 8734 m6, reamed together with the mating part",2
+robot,hand_base_shell_b,hole,4.000,3.50,H7,+0,+12,finger bend axle pin,"pin ISO 8734 m6, reamed together with the mating part",2
+robot,hand_mid_frame_b,hole,2.000,4.30,H7,+0,+10,,"hinge or finger pin, reamed",1
+robot,hand_mid_frame_b,hole,2.000,2.60,H7,+0,+10,,"hinge or finger pin, reamed",1
+robot,hand_mid_frame_b,hole,3.000,4.40,H7,+0,+10,,"hinge or finger pin, reamed",1
+robot,hand_mid_frame_b,hole,3.000,2.70,H7,+0,+10,,"hinge or finger pin, reamed",1
+robot,hand_root_ring,hole,3.960,2.30,H7,+0,+12,finger bend axle pin,"pin ISO 8734 m6, reamed together with the mating part",2
+robot,hand_root_ring,hole,2.960,2.30,H7,+0,+10,finger spread axle pin,"pin ISO 8734 m6, reamed together with the mating part",2
+robot,hand_root_little,hole,3.960,2.30,H7,+0,+12,finger bend axle pin,"pin ISO 8734 m6, reamed together with the mating part",2
+robot,hand_root_little,hole,2.960,2.30,H7,+0,+10,finger spread axle pin,"pin ISO 8734 m6, reamed together with the mating part",2
+robot,hand_base_shell_c,hole,4.000,3.50,H7,+0,+12,finger bend axle pin,"pin ISO 8734 m6, reamed together with the mating part",2
+robot,hand_mid_frame_c,hole,2.000,4.40,H7,+0,+10,,"hinge or finger pin, reamed",1
+robot,hand_mid_frame_c,hole,2.000,2.70,H7,+0,+10,,"hinge or finger pin, reamed",1
+robot,hand_mid_frame_c,hole,3.000,4.40,H7,+0,+10,,"hinge or finger pin, reamed",1
+robot,hand_mid_frame_c,hole,3.000,2.70,H7,+0,+10,,"hinge or finger pin, reamed",1
+robot,hip_yaw_tube,shaft,70.000,27.90,h5,-13,+0,crossed roller bearing 70,crossed roller bearing,1
+robot,hip_yaw_tube_2,shaft,70.000,27.90,h5,-13,+0,crossed roller bearing 70,crossed roller bearing,1
+robot,shoulder_neck,shaft,50.000,12.20,h5,-11,+0,crossed roller bearing 50,crossed roller bearing,1
+robot,shoulder_neck,hole,3.000,3.40,H7,+0,+10,shoulder pitch output screws,"pin ISO 8734 m6, reamed together with the mating part",4
+robot,shoulder_cap,hole,42.000,8.20,H6,+0,+16,ball bearing 30,"ball bearing, with retaining compound",1
+robot,arm_plate_back,hole,89.800,1.90,H7,+0,+35,upper arm top,centring,1
+robot,arm_plate_back,shaft,30.000,16.29,js5,-4.5,+4.5,ball bearing 30,"ball bearing, with retaining compound",1
+robot,waist_crank,shaft,16.000,6.80,f7,-34,-16,plain bush 16,dry bush,1
+robot,waist_rod,hole,18.000,8.00,H7,+0,+18,plain bush 16,dry bush,2
+robot,ank_crank_p,hole,8.000,5.80,H7,+0,+15,pin 8x17.6,centring,1
+robot,ank_crank_p,hole,8.000,3.80,H7,+0,+15,pin 8x17.6,centring,1
+robot,ank_crank_p,hole,3.000,3.00,H7,+0,+10,ankle pitch crank screws,"pin ISO 8734 m6, reamed together with the mating part",3
+robot,ank_crank_p,hole,3.000,1.40,H7,+0,+10,ankle pitch crank screws,"pin ISO 8734 m6, reamed together with the mating part",1
+robot,ank_bell_p,hole,14.000,36.00,H7,+0,+18,plain bush 12,dry bush,1
+robot,ank_bell_p,hole,8.000,4.50,H7,+0,+15,pin 8x20.8,centring,2
+robot,ank_bell_p,hole,10.000,3.80,H7,+0,+15,pin 10x20,centring,2
+robot,ank_rod_p,hole,12.000,7.80,H7,+0,+18,plain bush 10,dry bush,1
+robot,ank_crank_r,shaft,8.000,11.60,g6,-14,-5,inner ball of round bearing 14,ball of the rod end,1
+robot,ank_crank_r,hole,2.000,2.20,H7,+0,+10,ankle roll crank screws,"pin ISO 8734 m6, reamed together with the mating part",2
+robot,ank_bell_r,hole,10.000,23.00,H7,+0,+15,plain bush 8,dry bush,1
+robot,ank_bell_r,hole,6.000,2.80,H7,+0,+12,pin 6x15.6,centring,4
+robot,ankle_post,hole,14.000,6.50,H7,+0,+18,plain bush 12,dry bush,1
+robot,ankle_post,hole,3.000,13.00,H7,+0,+10,three screws and two pins of the ankle post ear,"pin ISO 8734 m6, reamed together with the mating part",2
+robot,ankle_post,hole,8.000,3.50,H7,+0,+15,pin 8x22.8,centring,2
+robot,sph_12w,hole,8.000,7.40,H7,+0,+15,pin 8x17.6,pin of the joint,1
+robot,sph_13w,hole,8.000,9.40,H7,+0,+15,pin 8x22.8,pin of the joint,1
+robot,sph_14,hole,8.000,7.40,H7,+0,+15,ankle roll crank,pin of the joint,1
+robot,sph_10,hole,6.000,6.00,H7,+0,+12,pin 6x15.6,pin of the joint,1
+robot,pin_8a,shaft,8.000,17.60,g6,-14,-5,"inner ball of round bearing 12, thick axle",ball of the rod end,1
+robot,pin_8b,shaft,8.000,17.30,g6,-14,-5,"inner ball of round bearing 12, thick axle",ball of the rod end,1
+robot,pin_10,shaft,10.000,16.50,f7,-28,-13,plain bush 10,dry bush,1
+robot,pin_8c,shaft,8.000,19.30,g6,-14,-5,"inner ball of round bearing 13, wide",ball of the rod end,1
+robot,pin_6a,shaft,6.000,12.10,g6,-12,-4,inner ball of round bearing 10,ball of the rod end,1
+robot,pin_12,shaft,12.000,52.20,f7,-34,-16,plain bush 12,dry bush,1
+robot,pin_8d,shaft,8.000,45.50,f7,-28,-13,plain bush 8,dry bush,1
+robot,wr_guide,shaft,34.960,4.95,js5,-5.5,+5.5,thin ball bearing 35,"ball bearing, with retaining compound",1
+robot,wr_piston,hole,4.000,3.80,H7,+0,+12,upper rod pin 4,centring,2
+robot,wr_piston,hole,3.000,4.50,H7,+0,+10,piston stop pin,centring,1
+robot,wr_piston,hole,3.000,2.20,H7,+0,+10,piston stop pin,centring,1
+robot,w_screw,hole,3.000,4.90,H7,+0,+10,piston stop pin,centring,1
+robot,wr_pin4,shaft,3.960,12.20,g6,-12,-4,inner ball of round bearing 7,ball of the rod end,1
+robot,wr_ball7,hole,4.000,5.00,H7,+0,+12,upper rod pin 4,pin of the joint,1
+robot,wr_ball10,hole,5.000,6.00,H7,+0,+12,wrist rod pin 5,pin of the joint,1
+robot,wr_axle_x,shaft,4.960,4.17,g6,-12,-4,wrist cuff,centring,2
+robot,wr_axle_x,shaft,4.960,3.25,f7,-22,-10,four plain bushes 5,dry bush,2
+robot,wr_axle_y,shaft,4.960,19.90,f7,-22,-10,four plain bushes 5,dry bush,1
+robot,wr_horn_pin,shaft,4.960,26.40,g6,-12,-4,"inner ball of round bearing 10, bore 5",ball of the rod end,1
+robot,wr_horn_pin,shaft,4.000,0.60,js5,-2.5,+2.5,rod pin rings,"ball bearing, with retaining compound",2
+robot,ankle_ear,hole,14.000,4.50,H7,+0,+18,plain bush 12,dry bush,1
+robot,ankle_post_ear,hole,14.000,7.60,H7,+0,+18,plain bush 12,dry bush,1
+robot,ankle_post_ear,hole,3.000,5.95,H7,+0,+10,three screws and two pins of the ankle post ear,"pin ISO 8734 m6, reamed together with the mating part",2
+robot,waist_pin,shaft,17.000,30.00,f7,-34,-16,waist pin bush left,dry bush,1
+robot,waist_bush_l,hole,17.040,10.00,H7,+0,+18,waist axle pin,centring,1
+robot,waist_bush_r,hole,17.040,7.20,H7,+0,+18,waist axle pin,centring,1

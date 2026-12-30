@@ -6,7 +6,8 @@ Everything in this repository is drawn, calculated or simulated. This page is th
 - Plate motions that bend the wrist to within 6 degrees of its limit were left out. The trained robot failed twice as often there.
 - Once the plate stands, a fixed rule takes over the arm: the learned correction is held and fades out over a second. Left alone, the network pulled the hand away at 2 m/s, because it was never rewarded for a calm hand afterwards.
 - Nothing was built or measured. Masses, torques, heat and strength are calculated.
-- The strength factors leave out sharp inner corners and the rims of bolts. In about half of the tests, small spots at such corners are above the yield strength. They need a radius before anyone makes the parts.
+- The strength factors leave out sharp inner corners and the rims of bolts. In three tests a few points are still above the yield strength, see [strength.md](strength.md).
+- The drawings, fits and tolerances were made by a program from rules. No engineer checked them, and no shop has seen them. The same is true for the gear data, the winding tables, the sewing patterns and the specifications of the special parts.
 - Every part now has a design, but nobody has built or powered any of it. Expect the first boards to need changes. The way from here: [docs/buildable_plan.md](buildable_plan.md).
 - The battery holds 0.47 kWh and the computer may use 60 W. The robot's own hands can still get close to its stop button. These and other open points of the chest: 19 to 24 in [docs/review_followup.md](review_followup.md).
 - When the power goes, the robot falls. In simulation its chest hits the ground at 3 to 5 m/s, or 2.4 to 3.4 m/s after the sitting motion of the emergency stop. There are no brakes. Every test needs a tether from the ceiling.
@@ -19,8 +20,9 @@ Everything in this repository is drawn, calculated or simulated. This page is th
 - The hand does not collide with the legs in the physics. Checked afterwards in 63 plate trials: the hand stayed clear, the plate brushed the hip in 4.
 - The controllers were trained on an earlier version that is about 9 kg lighter. The moving pictures and films show the robot before the chest was opened up and before the calves became wider. The still pictures show it before the back of the chest became 20 mm deeper.
 - In the film, 50 kitchens are simulated and shown eight times. Dishes that nobody touches are scenery.
-- The chest was made 20 mm deeper at the back so that a carrier board on sale fits (AVerMedia D333). Its sockets, holes and the thickness of the module are taken from pictures and from an older module, not from a 3D file of the maker. The way of the board through the back lid was checked without its cables. The cameras in the palms have no wire and no program.
-- The [shopping list](../hardware/shopping_list.csv) has an order number for every electronic part, but about 40 magnets, pins and rings are sizes that somebody has to make, and nobody asked for an offer yet. The knee motor was changed to a bearing on sale (IKO CRBS808V, 80 x 96 x 8).
+- The chest was made 20 mm deeper at the back so that a carrier board on sale fits (AVerMedia D333). Its sockets, holes and the thickness of the module are taken from pictures and from an older module, not from a 3D file of the maker. The way of the board through the back lid was checked without its cables. There are no cameras in the palms.
+- The wires have both ends, their kind and a length with slack, but their way along the limbs is not drawn in 3D. The first robot will show where a clip or a longer wire is needed.
+- The [shopping list](../hardware/shopping_list.csv) has an order number for every electronic part, but 41 magnets, pins, rings and balls are sizes that somebody has to make. They are specified, and nobody asked for an offer yet. The knee motor was changed to a bearing on sale (IKO CRBS808V, 80 x 96 x 8).
 
 ## Scores before the weight was corrected
 

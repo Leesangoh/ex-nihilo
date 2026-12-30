@@ -32,6 +32,8 @@ part "front hip bracket" {
   finger_way = cut(finger_way_plan, depth: 18.4)
   sketch finger_eye_plan on xz(47.4) { outline = circle(r: 19.4, center: [92, 830]) }
   finger_eye = cut(finger_eye_plan, depth: 18.4)
+  // why: the slot had square inner corners in which load gathered
+  slot_round = fillet(edges(finger_way.walls, finger_way.floor) + edges(finger_way.walls, finger_way.start), 1)
   // far side axle hole
   sketch pin_hole_plan on xz(70) { outline = circle(r: 7.5, center: [92, 830]) }
   pin_hole = cut(pin_hole_plan, depth: 50)

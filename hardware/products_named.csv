@@ -43,8 +43,8 @@ PTFE lined plain bush 8 x 10 x 10,dry bush 8 x 10 x 10,GGB,MB0810DU,1,1.1,pcs,be
 PTFE lined plain bush 12 x 14 x 7,dry bush 12 x 14 x 7,GGB,MB1208DU,1,1.1,pcs,bearing dealer,,,"order, then shorten",cut to 7 mm. Same kind from other makers works
 PTFE lined plain bush 15 x 17 x 8,dry bush 15 x 17 x 8,GGB,MB1510DU,1,1.1,pcs,bearing dealer,,,"order, then shorten",cut to 8 mm. Same kind from other makers works
 PTFE lined plain bush 16 x 18 x 8,dry bush 16 x 18 x 8,GGB,MB1610DU,1,1.1,pcs,bearing dealer,,,"order, then shorten",cut to 8 mm. Same kind from other makers works
-PTFE lined plain bush 17 x 19 x 10,dry bush 17 x 19 x 10,igus or other,17 x 19 x 10,1,1.1,pcs,bearing dealer,,,choose,17 mm is not in every catalogue. A turned bush of iglidur works too
-PTFE lined plain bush 17 x 19 x 7.2,dry bush 17 x 19 x 7.2,igus or other,17 x 19 x 7.2,1,1.1,pcs,bearing dealer,,,choose,17 mm is not in every catalogue. A turned bush of iglidur works too
+PTFE lined plain bush 17 x 19 x 10,dry bush 17 x 19 x 10,made to order,"docs/made_to_order.md, item 7",1,1.1,pcs,bearing dealer,,,made to order,"Turned from iglidur J bar, or a catalogue bush 17 x 19 shortened"
+PTFE lined plain bush 17 x 19 x 7.2,dry bush 17 x 19 x 7.2,made to order,"docs/made_to_order.md, item 7",1,1.1,pcs,bearing dealer,,,made to order,"Turned from iglidur J bar, or a catalogue bush 17 x 19 shortened"
 PTFE lined plain bush 5 x 7,dry bush 5 x 7 x 5,GGB,MB0505DU,4,1.1,pcs,bearing dealer,,,"order, then shorten",cut to 3.1 mm
 "DIN 472 type retaining ring, bore 74.8","retaining ring, bore 74.8 mm",Smalley or other,,1,1.3,pcs,ring maker,,,made to order,Size or thickness is not the one of the standard
 "DIN 471 type retaining ring, shaft 79","retaining ring, shaft 79 mm",Smalley or other,,1,1.3,pcs,ring maker,,,made to order,Size or thickness is not the one of the standard
@@ -91,23 +91,22 @@ NdFeB N50H 10 pole ring 9.9,"magnet ring 9.9 x 6.7 x 7.6 mm, 10 poles, N50H",mad
 ring magnetised across its diameter 14.7,"magnet ring 14.7 x 12.6 x 1 mm, magnetised across",made to order,,1,1.05,pcs,magnet maker,,,made to order,
 ring magnetised across its diameter 14.4,"magnet ring 14.4 x 12 x 1.2 mm, magnetised across",made to order,,1,1.05,pcs,magnet maker,,,made to order,
 Molicel,"battery cell 21700, 5.0 Ah",Molicel,INR-21700-P50B,26,1.16,pcs,battery cell dealer,,,order,Take cells of one batch. Shipping of lithium cells is restricted
-Breathing burst,"battery gas membrane, opens near 10 kPa",,40 x 16 mm,1,3,pcs,"Donaldson, Gore",,,choose with expert,
+Breathing burst,"battery gas membrane, opens near 10 kPa",made to order,"docs/made_to_order.md, item 2",1,3,pcs,"Donaldson, Gore",,,made to order,Cut from ePTFE membrane with an adhesive frame. Test 10 pieces as described. Battery expert has to agree
 Silicone sponge,silicone sponge for the gas duct,any,"3 mm, UL94 V-0",1,2,pcs,seal dealer,,,order,
 HS50,"braking resistor 1.5 ohm, 50 W, aluminium case",Arcol,HS50 1R5 J,2,1.5,pcs,"Digi-Key, Mouser, RS",,,order,
 8 low head M2.5x8,low head screw M2.5 x 8 with locking nut,any,M2.5 x 8 low head with locking nut,8,1.5,pcs,"Misumi, Accu, Bossard",,,order,
-wide angle camera module,"palm camera, 13 mm",,13 mm,1,1,pcs,camera supplier,,,choose,No wire and no program uses it yet. Leave it out of the first robot
 Arducam B0627,"head camera, 3.2 MP, global shutter, USB 3",Arducam,B0627,1,1.5,pcs,Arducam,,,order,
 Xsens MTi-630,motion sensor,Movella Xsens,MTi-630,1,1,pcs,"Movella, Digi-Key, Mouser",,,order,
 DIN 580,lifting eye M8,any,"DIN 580 M8, C15E",2,1,pcs,lifting gear dealer,,,order,Buy with a certificate
-EAO series 84,emergency stop button,EAO,"series 84, 22 mm, 2 NC, twist release",1,2,pcs,"Digi-Key, Mouser, RS",,,choose,The type key of EAO gives the full number
-12 mm key switch,parts of the lower back panel,,"12 mm key switch 1 NO, 12 mm push button 1 NO, GX12 socket 2 pins, lamp 8 mm red and green 5 V",1,1.5,set,"Digi-Key, LCSC",,,choose,
+EAO series 84,emergency stop button,EAO,84-5340.0020,1,2,pcs,"Digi-Key, Mouser, RS",,,order,"Series 84, 2 contacts that open, 32 mm head, hole 22.3 mm, twist to release. Compare its depth with the 26 mm of the model before the lid is made"
+12 mm key switch,parts of the lower back panel,,"12 mm key switch 1 NO, 12 mm push button 1 NO, GX12 socket 2 pins, GX12 socket 6 pins, both with female contacts, lamp 8 mm red and green 5 V",1,1.5,set,"Digi-Key, LCSC",,,by description,
 ISO 4035 M4,thin nut M4,any,ISO 4035 M4,1,2,pcs,"Misumi, Accu, Bossard",,,order,
 ring terminal JST R5.5-4,"ring lug M4 for AWG 12, knee",JST,R5.5-4,1,0,pcs,LCSC,C594908,,covered twice,In group D
 GH1.25 4 pin,"GH header, 4 pins, knee",JST,BM04B-GHS-TBT(LF)(SN),1,2,pcs,LCSC,C161692,,order,
-2.5 mm2 silicone wire,"winding lead of the knee, 0.2 m each",,"2.5 mm2, PTFE or thin silicone, 3.4 mm at most, 200 C",1,1.1,pcs,wire dealer,,,choose,
+2.5 mm2 silicone wire,"winding lead of the knee, 0.2 m each",,"2.5 mm2, PTFE or thin silicone, 3.4 mm at most, 200 C",1,1.1,pcs,wire dealer,,,by description,
 flat head M2.5 x 5,"board screw M2.5 x 5, knee",any,ISO 10642 M2.5 x 5,1,1.5,pcs,"Misumi, Accu, Bossard",,,order,
 stuck to the side,hot surface label,any,"hot surface, 20 mm",1,1.1,pcs,label dealer,,,order,
 ball 0.8 mm,steel ball 0.8 mm,any,"0.8 mm, G10, 100Cr6",1,1.5,pcs,ball maker,,,order,
 NTC 0402 10k,"NTC 10 k 0402, for finger windings",Murata,NCP15XH103F03RC,1,1.5,pcs,LCSC,C77131,0.017,order,
-PTC 0402 120,PTC 0402 for the heat cut-off in the fingers,Murata,PRF15BB102RB6RC,1,1.3,pcs,LCSC,C914168,,choose with expert,Compare its curve with the 120 C cut-off of the hand board
+PTC 0402 120,PTC 0402 for the heat cut-off in the fingers,Murata,PRF15BB102RB6RC,1,1.3,pcs,LCSC,C914168,,"by description, with expert",Compare its curve with the 120 C cut-off of the hand board
 M1 x 1.6,screw M1 x 1.6 with washer head,any,M1 x 1.6 with washer head,1,2,pcs,"Accu, Bossard",,,order,

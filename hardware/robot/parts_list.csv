@@ -70,7 +70,7 @@ hand_base_shell_a,first phalanx shell,4,some mirrored,machine then coat,"print(p
 hand_base_shell_b,first phalanx shell,2,some mirrored,machine then coat,"print(process: ""DMLS""), material ""AlSi10Mg"" (density: 0.00268 g/mm3)",7075-T6,,
 hand_base_shell_c,first phalanx shell,2,some mirrored,machine then coat,"print(process: ""DMLS""), material ""AlSi10Mg"" (density: 0.00268 g/mm3)",7075-T6,,
 hand_bend_dowel,finger bend axle pin,16,some mirrored,bought,,100Cr6 bearing steel,ISO 8734 4 x 5,
-hand_camera,palm camera,2,some mirrored,bought,,Glass,"wide angle camera module, 13 mm diameter",4 g
+hand_camera,palm window,2,some mirrored,machine,,Polycarbonate,,
 hand_camera_ring,camera copper ring,2,some mirrored,turn then coat,,7075-T6,,
 hand_chassis,palm frame,2,some mirrored,machine then coat,"print(process: ""DMLS""), material ""AlSi10Mg"" (density: 0.00268 g/mm3)",7075-T6,,605 g
 hand_cover_screws,hand back cover screws,2,some mirrored,bought,,Alloy steel,"ISO 14580 M2 x 6, low head, 4 pcs",
@@ -249,7 +249,7 @@ waist_crank,waist crank,1,,machine then heat_treat,,4340 steel,,
 waist_cross,waist cross,1,,machine then heat_treat,,18Ni300 maraging steel,,
 waist_door,waist motor door,1,,"print(process: ""SLS"")",,PA12,,110 g
 waist_knit,belly cloth,1,,injection_mold,"print, material ""TPU"" (density: 0.0012 g/mm3)",TPU,,
-waist_panel,lower back control panel,1,,bought,,nickel-plated brass,"12 mm key switch 1 NO 60 V 1 A (key removable when off), 12 mm push button 1 NO flush, GX12 2-pin socket with female contacts and cap (charging, 54.6 V, 5 A), 8 mm red/green lamp 5 V",62 g
+waist_panel,lower back control panel,1,,bought,,nickel-plated brass,"12 mm key switch 1 NO 60 V 1 A (key removable when off), 12 mm push button 1 NO flush, GX12 2-pin socket with female contacts and cap (charging, 54.6 V, 5 A), GX12 6-pin socket with bridge plug (remote stop), 8 mm red/green lamp 5 V",74 g
 waist_pin,waist axle pin,2,,turn then heat_treat then grind,,18Ni300 maraging steel,,
 waist_rod,waist rod,1,,machine then heat_treat,,18Ni300 maraging steel,,
 waist_snap,retaining ring of the waist pin,2,,bought,,spring steel,"retaining ring for bores 19 x 1, DIN 472",

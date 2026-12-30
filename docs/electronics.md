@@ -89,9 +89,43 @@ Run the tests with a C compiler: see the first lines of `test_drive.c` and `test
 9. **The boards must be coated.** The spacing between 48 V and other copper on the outer faces is 0.13 mm or more, a value for coated boards, except at about 40 places where it is 0.09 to 0.13 mm. `source/clearance_48v.py` lists them. Inside the board it is 0.1 mm.
 10. If all joints of a limb pull their continuous current at once, a leg takes 38 A and an arm 33 A, too much for a 40 A fuse in the long run. The program keeps the average of a limb below 30 A, and below 15 A behind the 20 A fuse. In the simulated walk and dish jobs the highest average was 1 A.
 11. The thick wires of the limbs do not fit through the wire clamps of F, M, S and XS. Each motor has a tail of 12 cm, AWG 12, 16 or 18, crimped to the passing wire: [tails.csv](../hardware/electronics/wiring/tails.csv). Behind their fuse of 40 or 20 A these tails survive a short circuit by estimate only. Expert. Nobody checked that each splice has room beside its motor.
-12. The power chip EPC23102 is the narrow point of the order: the robot needs 255, and LCSC had 27 on 21 December 2026.
-13. The 40 A limb fuses are a type that fits the pads (JDT JFC1032). Whether they can break the short circuit current of this battery has to be calculated by an expert.
+12. The power chip EPC23102: the robot needs 255. The older number EPC23102ENGRT is no longer made. Digi-Key had 15,947 of the present one on 30 December 2026, LCSC only 27.
+13. Short circuit of the battery: see below. The fuses were chosen again for it. An expert has to confirm the calculation, and a test with one battery has to show it.
 14. No emission or insulation test, no functional safety assessment. The stop is built with two channels but was never judged against a standard.
+
+## Short circuit of the battery
+
+The battery is 13 rows of 2 cells Molicel P50B, 54.6 V when full. One cell has about 12.8 milliohm (direct current, half full) or 6.5 milliohm (1 kHz). Strips, wires, plugs, switches and the main fuse add a few milliohm.
+
+| Case | Resistance | Current |
+|---|---:|---:|
+| Direct current value of the cells | 83 + 5 milliohm | about 620 A |
+| 1 kHz value of the cells, the worst first moment | 42 + 5 to 10 milliohm | about 1,050 to 1,200 A |
+
+What opens it, in this order:
+
+| Protection | Opens at | Breaks at most |
+|---|---|---|
+| Battery chip with six switches on `power_switch` | 250 A after 30 millionths of a second | current of the switches |
+| Fuse of a limb, FB1 to FB7, PROSEMI DHC45-40A | melts at 1,200 A2s, about 1 ms at 1,100 A | 1,500 A at 60 V DC, by the word of the maker. 1,000 A at 63 to 85 V, tested by UL or TUV |
+| Neck, FB8, Littelfuse 0885005 | 5 A | 1,500 A |
+| Both supplies, F24 and F18, Schurter UMT 250, 10 A | 166 A2s | only 200 A at 63 V. For that reason a 20 A fuse (Littelfuse 997, 380 A2s, 1,000 A at 58 V) now sits in the wire that joins the two boards |
+| Fuses in the cables, Littelfuse 997 | 2, 10, 20 A | 1,000 A at 58 V |
+| Main fuse on the board, Littelfuse 881, and on the battery, BF1 | 100 A | 1,500 A at 75 V, 2,000 A at 58 V |
+| Fuses of the cell wires, Littelfuse 466, 0.5 A | | 50 A at 63 V. The thin wires behind them limit the current. **Expert** |
+
+At the 1,200 A of the worst moment two values are tight: the 1,000 A of the cable fuses, and the tested 1,000 A of the limb fuses. Cable, plug and connector resistance bring the current at their places below that by estimate only.
+
+## Remote stop
+
+The stop button has two contacts that open. Each is wired in series with a socket of six pins at the back (GX12). Pins 1 and 2 belong to line A, 3 and 4 to line B, 5 and 6 give 24 V behind a 2 A fuse.
+
+- Red bridge plug in: the button of the robot works alone.
+- Hand button on 5 m of cable in: both buttons work. For all tests on the hoist.
+- Receiver FORT VSC-006 in: its two relays are closed in normal work and open when its button is pressed, when the radio is lost or when its supply fails.
+- Nothing in: both lines are open, the robot stops and cannot start.
+
+The receiver measures about 150 x 81 x 64 mm and does not fit into the chest. It has no place on the robot yet.
 
 ## Order of work
 
@@ -121,7 +155,7 @@ A lithium battery of this size can burn and start fires, and 100 A at 50 V melts
 | Fault | State |
 |---|---|
 | Current shunts of motor M: 0.25 mOhm in size 2010 is made by nobody | Changed to 1 mOhm (Vishay WSLP2010) with an amplifier of gain 10. The program has a gain for each motor now. All tests repeated |
-| 40 A fuses (Littelfuse 0456) are 12.5 mm long, the pads are for 10 mm | Changed to JDT JFC1032 |
+| 40 A fuses (Littelfuse 0456) are 12.5 mm long, the pads are for 10 mm | Changed to JDT JFC1032, and later to PROSEMI DHC45-40A with new pads, because JFC1032 breaks only 500 A at 72 V |
 | Schottky diode and 68 uH coil that are not made in these cases, and a 690 Ohm resistor | Changed to SK1010C, a coil of 1.5 A and 698 Ohm. The 24 V supply gives 23.7 V now |
 | Comparator LM393 is specified for 0 to 70 °C only | Changed to LM2903, same pins |
 | Fuses of the cell wires were marked 125 V but are made for 63 V | Label corrected. The battery has 54.6 V at most |

@@ -6,7 +6,7 @@ base_shell_c,first phalanx shell,1,,machine then coat,"print(process: ""DMLS""),
 bend_crank_l,bend crank,2,,machine then heat_treat then coat,"print(process: ""DMLS""), material ""17-4PH stainless"" (density: 0.00775 g/mm3)",17-4PH stainless,,
 bend_crank_r,bend crank,2,,machine then heat_treat then coat,"print(process: ""DMLS""), material ""17-4PH stainless"" (density: 0.00775 g/mm3)",17-4PH stainless,,
 bend_dowel,finger bend axle pin,8,,bought,,100Cr6 bearing steel,ISO 8734 4 x 5,
-camera,palm camera,1,,bought,,Glass,"wide angle camera module, 13 mm diameter",4 g
+camera,palm window,1,,machine,,Polycarbonate,,
 camera_ring,camera copper ring,1,,turn then coat,,7075-T6,,
 chassis,palm frame,1,,machine then coat,"print(process: ""DMLS""), material ""AlSi10Mg"" (density: 0.00268 g/mm3)",7075-T6,,
 cover_screws,hand back cover screws,1,,bought,,Alloy steel,"ISO 14580 M2 x 6, low head, 4 pcs",

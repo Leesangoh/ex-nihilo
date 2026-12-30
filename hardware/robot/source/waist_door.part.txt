@@ -126,12 +126,12 @@ part "waist motor door" {
   hole_3 = cut(hole_3_plan, axis: y, at: 0)
   sketch heads_plan on xz(-69.8) { outline = repeat(circle(r: 3.3), at: [[-56, 1075], [-56, 1185], [2.5, 1075], [2.5, 1185]]) }
   heads = cut(heads_plan, depth: 60.2)
-  // Place of the key, start button, charging socket and lamp. Recessed so that a touch does not press the button
-  sketch pocket_plan on xz(-60) { outline = rect(39, 38, center: [-28, 1089], corner: 3) }
+  // Place of the key, start button, lamp, charging socket and socket of the remote stop. Recessed so that a touch does not press the button
+  sketch pocket_plan on xz(-60) { outline = rect(39, 46, center: [-28, 1089], corner: 3) }
   pocket = cut(pocket_plan, depth: 15)
-  sketch flats_plan on xz(-79.5) { outline = circle(r: 8.6, center: [-38.5, 1098]) + circle(r: 8.6, center: [-19.5, 1098]) + circle(r: 8.6, center: [-38.5, 1080]) + circle(r: 8.6, center: [-19.5, 1080]) }
+  sketch flats_plan on xz(-79.5) { outline = circle(r: 8, center: [-38.5, 1099.5]) + circle(r: 8, center: [-19.5, 1099.5]) + circle(r: 7, center: [-29, 1087.5]) + circle(r: 8.6, center: [-38.5, 1075.5]) + circle(r: 8.6, center: [-19.5, 1075.5]) }
   flats = cut(flats_plan, depth: 12)
-  sketch holes_plan on xz(-60) { outline = circle(r: 6.1, center: [-38.5, 1098]) + circle(r: 6.1, center: [-19.5, 1098]) + circle(r: 6.1, center: [-38.5, 1080]) + circle(r: 4.1, center: [-19.5, 1080]) }
+  sketch holes_plan on xz(-60) { outline = circle(r: 6.1, center: [-38.5, 1099.5]) + circle(r: 6.1, center: [-19.5, 1099.5]) + circle(r: 4.1, center: [-29, 1087.5]) + circle(r: 6.1, center: [-38.5, 1075.5]) + circle(r: 6.1, center: [-19.5, 1075.5]) }
   holes = cut(holes_plan, depth: 30)
   frame seat = place(origin: [-26.75, 66, 1130], z: [0, 1, 0], x: [1, 0, 0])
 }

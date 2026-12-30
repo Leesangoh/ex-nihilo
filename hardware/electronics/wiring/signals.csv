@@ -36,12 +36,14 @@ HAND 18 V,"power_supply J6, through a Y",right hand_drive J1,"1 +18 V red, 2 GND
 COMPUTER CAN,power_supply J20,"computer, four CAN-FD plugs","1-2 CAN 1, 3-4 CAN 2, 5-6 CAN 3, 7-8 CAN 4, each pair twisted, H first",250,four twisted pairs AWG 26,120 ohm at the computer end of each pair. The boards of the power box have the other one
 COMPUTER 24 V,power_supply J7,computer power input,"1 +24 V, 2 GND",250,AWG 18 thin wall,
 RIBBON,power_switch J90,power_supply J90,"straight, conductor 4 cut out",60,"20 wire ribbon, 1 mm pitch, 2 mm plugs",the two plugs mirror each other: board pin 1 meets pin 2
-VBUS LINK,"power_switch J91, J92","power_supply J91, J92","VBUS to VBUS, GND to GND, M3 ring lugs",60,AWG 14 silicone,
+VBUS LINK,"power_switch J91, J92","power_supply J91, J92","VBUS to VBUS through a 20 A 58 V fuse, GND to GND, M3 ring lugs",160,AWG 14 silicone,"the fuse holder lies under the lid of the power box. It backs up F18 and F24, which break only 200 A"
 PACK,"socket of the power box, 6 mm pins","power_switch J20 (+), J21 (-)","+ red, - black, M5 ring lugs",90,AWG 8 silicone,"crimped lugs, no solder"
 CELL TAPS,"socket of the power box, two battery_contacts boards with spring pins",power_switch J1,"left board W1 to W8: B0 to B7. Right board W1 to W8: B8 to B13, NTC1, NTC2. J1 pin 1 to 16 in the same order",120,"AWG 28, 100 V",measure every pin with the battery in and this plug out: each step one cell higher
 KEY,power_switch J20 through its own 2 A fuse,key switch (panel at the back),one wire,510,AWG 22 thin wall,live whenever the battery is in: fuse within 5 cm of the lug
 KEY,key switch,power_supply J4 pin 2,KEYED. J4 pin 1 stays empty,510,AWG 22 thin wall,
-STOP BUTTON,power_supply J3,"stop button, two contacts that open","contact A on pins 1 and 2, contact B on pins 3 and 4",220,four wires AWG 26 thin wall,A and B must never share a wire
+STOP BUTTON,power_supply J3,"stop button, two contacts that open","pin 1 to contact A, pin 3 to contact B. The other sides go on to the socket of the remote stop",220,four wires AWG 26 thin wall,A and B must never share a wire
+REMOTE STOP,stop button (second side of A and B) and power_supply J3 pins 2 and 4,"socket with 6 pins, female contacts (panel at the back)","pin 1 from contact A, pin 2 to J3 pin 2, pin 3 from contact B, pin 4 to J3 pin 4",620,four wires AWG 26 thin wall,in series with the button. The bridge plug joins 1 with 2 and 3 with 4. Without any plug the robot cannot start
+REMOTE STOP SUPPLY,"the 24 V plug of the computer, through its own 2 A fuse",socket with 6 pins,"pin 5 +24 V, pin 6 GND",510,AWG 22 thin wall,"for a receiver: 9 to 36 V, at most 8 W"
 START AND LAMP,power_supply J23 pins 1 to 4,"start button, lamp (panel at the back)","1 START and 2 GND to the button. 3 red +, 4 green +, their common - to 2",510,four wires AWG 26 thin wall,
 TEMPERATURES,power_supply J23 pins 5 to 8,"NTC on a brake resistor (5, 6), NTC in the outgoing air (7, 8)",10 kOhm NTC 103AT-2,300,four wires AWG 26 thin wall,
 "FAN 1, FAN 2","power_supply J21, J22",fans,"1 GND black, 2 +12 V red, 3 tacho blue, 4 empty",200,wires of the fan,

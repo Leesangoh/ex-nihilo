@@ -70,7 +70,7 @@ def power():
     J(2,'24 V COMPUTER','Connector_JST:JST_VH_B2P-VH_1x02_P3.96mm_Vertical',['+24V','GND'],9)
     g='7 Branches: one fuse each. It protects the thick wire only. Where the wire gets thinner, the harness has another fuse'
     for i,(nm,a) in enumerate(BR):
-        d.add(f'FB{i+1}','Device','Fuse',a+(' 125V' if a!='5A' else ' 125V'),'exn:FUSE456',{1:'VBUS',2:'B_'+nm},g,'JDT JFC1032' if a!='5A' else 'Schurter UMT 250, 5 A',height=3.8); J(2,nm,'Connector_AMASS:AMASS_XT60-M_1x02_P7.20mm_Vertical' if a!='5A' else 'Connector_AMASS:AMASS_XT30U-M_1x02_P5.0mm_Vertical',['B_'+nm,'GND'],16)
+        d.add(f'FB{i+1}','Device','Fuse','40A 60V 1.5kA' if a!='5A' else '5A 500V 1.5kA','exn:FUSE45',{1:'VBUS',2:'B_'+nm},g,'PROSEMI DHC45-40A' if a!='5A' else 'Littelfuse 0885005.DR',height=3.8); J(2,nm,'Connector_AMASS:AMASS_XT60-M_1x02_P7.20mm_Vertical' if a!='5A' else 'Connector_AMASS:AMASS_XT30U-M_1x02_P5.0mm_Vertical',['B_'+nm,'GND'],16)
     for i,b in enumerate(('LEFT LEG WAIST','RIGHT LEG NECK','LEFT ARM','RIGHT ARM')): J(6,b+' BUS','Connector_JST:JST_GH_BM06B-GHS-TBT_1x06-1MP_P1.25mm_Vertical',[f'CAN{i+1}_H',f'CAN{i+1}_L','STO_A','STO_B','GND','GND'],5)
     J(8,'COMPUTER CAN','Connector_JST:JST_GH_BM08B-GHS-TBT_1x08-1MP_P1.25mm_Vertical',[f'CAN{i+1}_{x}' for i in range(4) for x in 'HL'],5)
     for i in range(4): R('120',f'CAN{i+1}_H',f'CAN{i+1}_L',R0603)

@@ -2,29 +2,33 @@ partdown 2
 part "lower back control panel" {
   material "nickel-plated brass" (density: 0.0085 g/mm3)
   color "#B9BEC4"
-  mass 62 g
+  mass 74 g
   bought
-  designation "12 mm key switch 1 NO 60 V 1 A (key removable when off), 12 mm push button 1 NO flush, GX12 2-pin socket with female contacts and cap (charging, 54.6 V, 5 A), 8 mm red/green lamp 5 V"
-  // key top left, start button top right, charging socket bottom left, lamp bottom right
-  sketch necks_plan on xz(-79.5) { outline = circle(r: 5.9, center: [-38.5, 1098]) + circle(r: 5.9, center: [-19.5, 1098]) + circle(r: 5.9, center: [-38.5, 1080]) + circle(r: 3.9, center: [-19.5, 1080]) }
+  designation "12 mm key switch 1 NO 60 V 1 A (key removable when off), 12 mm push button 1 NO flush, GX12 2-pin socket with female contacts and cap (charging, 54.6 V, 5 A), GX12 6-pin socket with bridge plug (remote stop), 8 mm red/green lamp 5 V"
+  // key top left, start button top right, lamp in the middle, charging socket bottom left, socket of the remote stop bottom right with its bridge plug
+  sketch necks_plan on xz(-79.5) { outline = circle(r: 5.9, center: [-38.5, 1099.5]) + circle(r: 5.9, center: [-19.5, 1099.5]) + circle(r: 5.9, center: [-38.5, 1075.5]) + circle(r: 5.9, center: [-19.5, 1075.5]) + circle(r: 3.9, center: [-29, 1087.5]) }
   necks = extrude(necks_plan, 22)
-  sketch nuts_plan on xz(-75) { outline = circle(r: 7.2, center: [-38.5, 1098]) + circle(r: 7.2, center: [-19.5, 1098]) + circle(r: 7.2, center: [-38.5, 1080]) + circle(r: 5.4, center: [-19.5, 1080]) }
+  sketch nuts_plan on xz(-75) { outline = circle(r: 7.2, center: [-38.5, 1099.5]) + circle(r: 7.2, center: [-19.5, 1099.5]) + circle(r: 7.2, center: [-38.5, 1075.5]) + circle(r: 7.2, center: [-19.5, 1075.5]) + circle(r: 5.4, center: [-29, 1087.5]) }
   nuts = extrude(nuts_plan, 3)
-  sketch rims_plan on xz(-79.5) { outline = circle(r: 7.4, center: [-38.5, 1098]) + circle(r: 7.4, center: [-19.5, 1098]) + circle(r: 7.4, center: [-38.5, 1080]) + circle(r: 5.2, center: [-19.5, 1080]) }
+  sketch rims_plan on xz(-79.5) { outline = circle(r: 7.4, center: [-38.5, 1099.5]) + circle(r: 7.4, center: [-19.5, 1099.5]) + circle(r: 7.4, center: [-38.5, 1075.5]) + circle(r: 7.4, center: [-19.5, 1075.5]) + circle(r: 5.2, center: [-29, 1087.5]) }
   rims = extrude(rims_plan, 2, down: true)
-  sketch key_plan on xz(-81.5) { outline = rect(1.6, 9, center: [-38.5, 1098]) + rect(9, 1.6, center: [-38.5, 1098]) }
+  sketch key_plan on xz(-81.5) { outline = rect(1.6, 9, center: [-38.5, 1099.5]) + rect(9, 1.6, center: [-38.5, 1099.5]) }
   key = extrude(key_plan, 0.6, down: true)
-  sketch button_plan on xz(-81.5) { outline = circle(r: 4.6, center: [-19.5, 1098]) }
+  sketch button_plan on xz(-81.5) { outline = circle(r: 4.6, center: [-19.5, 1099.5]) }
   button = extrude(button_plan, 0.8, down: true)
-  sketch lamp_plan on xz(-81.5) { outline = circle(r: 3.4, center: [-19.5, 1080]) }
+  sketch lamp_plan on xz(-81.5) { outline = circle(r: 3.4, center: [-29, 1087.5]) }
   lamp = extrude(lamp_plan, 1.5, down: true)
-  sketch cap_plan on xz(-81.5) { outline = circle(r: 6.6, center: [-38.5, 1080]) }
+  sketch cap_plan on xz(-81.5) { outline = circle(r: 6.6, center: [-38.5, 1075.5]) }
   cap = extrude(cap_plan, 2.5, down: true)
+  sketch bridge_plan on xz(-81.5) { outline = circle(r: 7.3, center: [-19.5, 1075.5]) }
+  bridge = extrude(bridge_plan, 16, down: true)
   color button.end "#2FA35A"
   color button.sides "#2FA35A"
   color lamp.end "#D8E8DA"
   color lamp.sides "#D8E8DA"
   color cap.end "#23262A"
   color cap.sides "#23262A"
+  color bridge.end "#D8432B"
+  color bridge.sides "#D8432B"
   frame seat = place(origin: [-26.75, 66, 1130], z: [0, 1, 0], x: [1, 0, 0])
 }

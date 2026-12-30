@@ -1,0 +1,21 @@
+tool,kind,motor,pieces,material,what,size mm
+L_comb,comb,L,1,"polypropylene or PA12, printed. Rub the teeth with wax so that the glue does not hold them","42 teeth, 0.7 mm thick, 2.3 mm high",103.7 x 103.4 x 18.6
+L_holder,holder,L,1,"6061-T6 or 1.4301, turned. Not magnetic","shank with thread M12 x 1.75 from 8 mm up, 74 mm long. Six holes 2.8 mm on a circle of 23.5 mm",32.5 x 32.5 x 82.0
+L_ring,ring,L,1,"6061-T6, turned, or PA12 with glass, printed",slides 6 mm over the housing of 120.4 mm. Three threads M6,142.4 x 142.4 x 14.0
+L_plate,plate,L,1,"6061-T6, 10 mm",hole 12.2 mm for the rod. Three holes for M6,142.4 x 142.4 x 10.0
+F_comb,comb,F,1,"polypropylene or PA12, printed. Rub the teeth with wax so that the glue does not hold them","42 teeth, 0.7 mm thick, 2.3 mm high",103.7 x 103.4 x 19.7
+F_holder,holder,F,1,"6061-T6 or 1.4301, turned. Not magnetic","shank with thread M12 x 1.75 from 8 mm up, 74 mm long. Six holes 2.8 mm on a circle of 28.8 mm",37.8 x 37.8 x 82.0
+F_ring,ring,F,1,"6061-T6, turned, or PA12 with glass, printed",slides 6 mm over the housing of 118.8 mm. Three threads M6,140.8 x 140.8 x 14.0
+F_plate,plate,F,1,"6061-T6, 10 mm",hole 12.2 mm for the rod. Three holes for M6,140.8 x 140.8 x 10.0
+M_comb,comb,M,1,"polypropylene or PA12, printed. Rub the teeth with wax so that the glue does not hold them","28 teeth, 0.72 mm thick, 1.5 mm high",70.0 x 70.0 x 26.7
+M_holder,holder,M,1,"6061-T6 or 1.4301, turned. Not magnetic","shank with thread M12 x 1.75 from 8 mm up, 85 mm long. Six holes 2.3 mm on a circle of 23.4 mm",32.4 x 32.4 x 93.0
+M_ring,ring,M,1,"6061-T6, turned, or PA12 with glass, printed",slides 6 mm over the housing of 82.4 mm. Three threads M6,104.4 x 104.4 x 14.0
+M_plate,plate,M,1,"6061-T6, 10 mm",hole 12.2 mm for the rod. Three holes for M6,104.4 x 104.4 x 10.0
+S_comb,comb,S,1,"polypropylene or PA12, printed. Rub the teeth with wax so that the glue does not hold them","28 teeth, 0.52 mm thick, 1.5 mm high",54.0 x 54.0 x 26.1
+S_holder,holder,S,1,"6061-T6 or 1.4301, turned. Not magnetic","shank with thread M12 x 1.75 from 8 mm up, 82 mm long. Six holes 2.3 mm on a circle of 18.6 mm",27.6 x 27.6 x 90.0
+S_ring,ring,S,1,"6061-T6, turned, or PA12 with glass, printed",slides 6 mm over the housing of 64.8 mm. Three threads M6,86.8 x 86.8 x 14.0
+S_plate,plate,S,1,"6061-T6, 10 mm",hole 12.2 mm for the rod. Three holes for M6,86.8 x 86.8 x 10.0
+XS_comb,comb,XS,1,"polypropylene or PA12, printed. Rub the teeth with wax so that the glue does not hold them","14 teeth, 0.53 mm thick, 1.3 mm high",35.6 x 34.9 x 23.3
+XS_holder,holder,XS,1,"6061-T6 or 1.4301, turned. Not magnetic","shank with thread M12 x 1.75 from 8 mm up, 79 mm long. Six holes 1.9 mm on a circle of 12.4 mm",21.4 x 21.4 x 87.0
+XS_ring,ring,XS,1,"6061-T6, turned, or PA12 with glass, printed",slides 6 mm over the housing of 47.2 mm. Three threads M6,69.2 x 69.2 x 14.0
+XS_plate,plate,XS,1,"6061-T6, 10 mm",hole 12.2 mm for the rod. Three holes for M6,69.2 x 69.2 x 10.0

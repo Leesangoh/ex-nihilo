@@ -10,6 +10,9 @@ Designed from the motor windings up. Nothing here has been built or measured. Re
 | `hand_motors` | palm motor and finger motor of the hand | see `motors.json` |
 | `hand` | the hand with its 16 motors | |
 | `robot` | the whole robot, 1.60 m, with all of the above in place | |
+| `parts` | **3D file and drawing of every part that has to be made**, with fits, threads and a list | |
+| `gears` | order data for all gears | |
+| `jigs` | tools for putting the motors together | |
 | `suit` | the knitted suit and its mark, STL and the scripts that make it | |
 | `electronics` | 19 circuit boards, order files, simulations, wiring list. See [../docs/electronics.md](../docs/electronics.md) | |
 | `generator` | the scripts that sized the motors and wrote most of the parts | |

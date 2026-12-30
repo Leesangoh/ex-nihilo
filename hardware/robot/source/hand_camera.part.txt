@@ -1,11 +1,9 @@
 partdown 2
-part "palm camera" {
-  material "Glass" (density: 0.0025 g/mm3)
+part "palm window" {
+  material "Polycarbonate"
   color "#0E1013"
-  mass 4 g
-  bought
-  designation "wide angle camera module, 13 mm diameter"
-  // lens and body
+  made by machine
+  // A dark blank glued into the copper ring. The room behind it is 13 mm wide and 5 mm deep, kept for a camera. No camera on sale with a USB plug is that flat, and no program needs one, so the first robot has none
   sketch lens_plan on xz { half = path([0, 0], line([6.4, 0]), line([6.4, 3.4]), arc([0, 5], radius: 14, way: ccw)) }
   lens = revolve(lens_plan, axis: y)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

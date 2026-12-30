@@ -6,7 +6,7 @@ Calculated on the drawn parts, nothing measured. The factor is yield strength di
 |---|---|---|---|---|
 | `ank_bell_p_158` | 1.5 | 1.72 | 0 of 22,018 | 0.47 |
 | `ank_crank_p_158` | 1.5 | 1.69 | 0 of 41,256 | 0.79 |
-| `ank_link_p_158` | 1.5 | 1.53 | 3 of 32,054 | 1.03 |
+| `ank_link_p_158` | 1.5 | 1.54 | 11 of 30,517 | 1.10 |
 | `ank_rod_p_7000` | 1.5 | 1.57 | 0 of 71,947 | 0.64 |
 | `ank_rod_r_48` | 1.5 | 1.53 | 0 of 19,113 | 0.32 |
 | `arm_plate_158` | 1.3 | 4.76 | 0 of 52,084 | 0.14 |
@@ -14,7 +14,7 @@ Calculated on the drawn parts, nothing measured. The factor is yield strength di
 | `elbow_lever_158` | 1.3 | 1.37 | 0 of 39,198 | 0.69 |
 | `elbow_rod_158` | 1.3 | 1.65 | 0 of 14,997 | 0.61 |
 | `foot_frame_158` | 1.5 | 1.72 | 0 of 13,626 | 0.61 |
-| `hip_cup_210` | 1.3 | 3.02 | 1 of 65,626 | 1.12 |
+| `hip_cup_210` | 1.3 | 3.05 | 0 of 72,219 | 0.71 |
 | `hip_link_pitch` | 1.3 | 1.47 | 1 of 84,340 | 1.26 |
 | `hip_link_roll` | 1.3 | 1.73 | 4 of 76,186 | 1.51 |
 | `hip_ring_stop` | 1.5 | 1.62 | 0 of 24,138 | 0.62 |
@@ -30,7 +30,7 @@ Calculated on the drawn parts, nothing measured. The factor is yield strength di
 | `wr_piston_low` | 1.5 | 73.37 | 0 of 11,551 | 0.01 |
 | `wr_rod_pull` | 1.5 | 3.07 | 0 of 36,224 | 0.27 |
 
-All 25 in this table reach their target. 21 have no point above yield. The other 4 have a few: 3 in `ank_link_p_158`, 1 in `hip_cup_210`, 1 in `hip_link_pitch`, 4 in `hip_link_roll`. Under a single load such a spot yields a little and passes the load on. Under many thousand steps it is where a crack starts. The spot in the chest sits at the foot of the waist stop. Rounding it was tried and could not be tested, because the solver gives only a rough answer for a part with so much detail.
+All 25 in this table reach their target. 22 have no point above yield. The other 3 have a few: 11 in `ank_link_p_158`, 1 in `hip_link_pitch`, 4 in `hip_link_roll`. In the ankle link a step of 0.2 mm beside the ball had reached 2.7 times the yield strength. It is gone, and so are the square corners of the slot for the ball. What is left lies at the end of a rounding and is 10 % above. The spots of `hip_link` lie on the rim of one screw hole, under the head of the screw. The head clamps that place, which the calculation leaves out. The slot in `hip_cup` got round corners. Under a single load such a spot yields a little and passes the load on. Under many thousand steps it is where a crack starts. The spot in the chest sits at the foot of the waist stop. Rounding it was tried and could not be tested, because the solver gives only a rough answer for a part with so much detail.
 
 The short ankle link, its crank and the bell crank were cut back so that they no longer touch at the ends of the travel, and tested again after that.
 

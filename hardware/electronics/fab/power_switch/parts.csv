@@ -39,7 +39,7 @@ quantity,value,maker part,second source,LCSC number,footprint,note,references
 1,4.7,RC0402FR-074R7L,,C137962,R_0402_1005Metric,,R46
 1,1,RC0402FR-071RL,,C185446,R_0402_1005Metric,,R47
 1,SK1010C,SK1010C,SS10100-SMC,C65020,D_SMC,"was STPS10H100, which ST does not make in this case",D6
-7,40A 125V,JFC1032-2400FS,SF-3812F3500T-2,C48783185,FUSE456,"10.3 x 3.2 mm, fits the pads. The Littelfuse 0456040 is 12.5 mm long and does not. Breaking capacity: expert",FB1 FB2 FB3 FB4 FB5 FB6 FB7
+7,40A 60V 1.5kA,DHC45-40A,,,FUSE45,"PROSEMI, 11.2 x 5 x 5 mm, breaks 1500 A at 60 V DC. The first choice JFC1032-2400FS breaks only 500 A at 72 V, less than a short circuit of this battery can give",FB1 FB2 FB3 FB4 FB5 FB6 FB7
 1,KNEE_L,XT60-M,,C98733,AMASS_XT60-M_1x02_P7.20mm_Vertical,,J8
 1,LEG_L,XT60-M,,C98733,AMASS_XT60-M_1x02_P7.20mm_Vertical,,J9
 1,KNEE_R,XT60-M,,C98733,AMASS_XT60-M_1x02_P7.20mm_Vertical,,J10
@@ -47,6 +47,6 @@ quantity,value,maker part,second source,LCSC number,footprint,note,references
 1,WAIST,XT60-M,,C98733,AMASS_XT60-M_1x02_P7.20mm_Vertical,,J12
 1,ARM_L,XT60-M,,C98733,AMASS_XT60-M_1x02_P7.20mm_Vertical,,J13
 1,ARM_R,XT60-M,,C98733,AMASS_XT60-M_1x02_P7.20mm_Vertical,,J14
-1,5A 125V,3403.0173.24,,C3165823,FUSE456,Schurter UMT 250,FB8
+1,5A 500V 1.5kA,0885005.DR,,,FUSE45,"Littelfuse, 10.86 x 4.78 mm, breaks 1500 A. The first choice, Schurter UMT 250, breaks 200 A at 63 V",FB8
 1,NECK,XT30U-M,,C99101,AMASS_XT30U-M_1x02_P5.0mm_Vertical,,J15
 1,LINK,TMM-110-01-L-D-SM,,C6718704,PinHeader_2x10_P2.00mm_Vertical_SMD,,J90

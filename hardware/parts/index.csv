@@ -1,0 +1,389 @@
+part,name,state,pieces in one assembly,mirrored of these,pieces for the robot,material,made by,or made by,size mm,volume mm3,faces with a fit,threads,variant,source,fingerprint
+finger_motor/f_arm,fork that carries the middle phalanx,make,1,0,22,7075-T6,machine,print(process: SLM) then machine,24.1 x 16.7 x 18.1,1102,0,6,,hand_motors/source/f_arm.part.txt,acca9c2ce3f0
+finger_motor/f_body,finger motor body with ring gear,make,1,0,22,Ti-6Al-4V,machine then heat_treat then coat,"wire EDM then heat_treat, material 18Ni300 maraging steel (density: 0.008 g/mm3, modulus: 190000 MPa, yield: 1600 MPa)",21.5 x 16.0 x 15.5,1242,2,8,,hand_motors/source/f_body.part.txt,4476ae30a226
+finger_motor/f_bush,rear plain bush,make,1,0,22,Iglidur polymer,machine,print(process: SLA),12.6 x 12.6 x 1.0,14,2,0,,hand_motors/source/f_bush.part.txt,dde385015be4
+finger_motor/f_cap,rear cover with fixed axle,make,1,0,22,Ti-6Al-4V,machine,print(process: SLM) then machine,21.5 x 16.0 x 6.5,201,3,0,,hand_motors/source/f_cap.part.txt,43c0068bd0a4
+finger_motor/f_carrier1,stage 1 carrier with stage 2 sun gear 9T,make,1,0,22,18CrNiMo7-6 case-hardened,gear hobbing then heat_treat then grind,wire EDM then heat_treat,9.6 x 9.6 x 5.1,52,3,0,,hand_motors/source/f_carrier1.part.txt,eaa1595dc900
+finger_motor/f_coils,12 windings,make,1,0,22,Copper winding,coil winding,,12.9 x 12.9 x 6.3,225,0,0,,hand_motors/source/f_coils.part.txt,9766fe4a16f2
+finger_motor/f_divider,plate between motor and gears,make,1,0,22,PEEK,machine,injection_mold,15.0 x 15.0 x 1.5,86,1,0,,hand_motors/source/f_divider.part.txt,ee98f83b8bf1
+finger_motor/f_hub,stage 2 carrier with output shaft,make,1,0,22,18Ni300 maraging steel,machine then heat_treat then grind,wire EDM then heat_treat,11.0 x 11.0 x 7.8,321,4,3,,hand_motors/source/f_hub.part.txt,9f2752cde4ec
+finger_motor/f_magnet,10 pole ring magnet,made to order,1,0,22,NdFeB N50H,the maker,,7.9 x 7.9 x 4.9,128,1,0,,hand_motors/source/f_magnet.part.txt,81bf4171ede1
+finger_motor/f_planet1,stage 1 planet gear 30T,make,3,0,66,18CrNiMo7-6 case-hardened,gear hobbing then heat_treat then grind,wire EDM then heat_treat,6.2 x 6.2 x 1.0,24,1,0,,hand_motors/source/f_planet1.part.txt,28d0ba4e4c85
+finger_motor/f_planet2,stage 2 planet gear 30T,make,3,0,66,18CrNiMo7-6 case-hardened,gear hobbing then heat_treat then grind,wire EDM then heat_treat,6.2 x 6.2 x 3.3,76,1,0,,hand_motors/source/f_planet2.part.txt,0e8c60db6f3a
+finger_motor/f_rear_arm,rear support ring,make,1,0,22,7075-T6,machine,print(process: SLM) then machine,22.8 x 15.9 x 1.1,98,1,0,,hand_motors/source/f_rear_arm.part.txt,e9b6ee766a63
+finger_motor/f_ring_magnet,ring magnet for the joint angle,made to order,1,0,22,NdFeB N42,the maker,,14.7 x 14.7 x 1.0,44,2,0,,hand_motors/source/f_ring_magnet.part.txt,1c2da6e2d334
+finger_motor/f_rotor,rotor shaft with stage 1 sun gear 9T,make,1,0,22,18CrNiMo7-6 case-hardened,gear hobbing then heat_treat then grind,wire EDM then heat_treat,6.9 x 6.9 x 7.3,81,2,0,,hand_motors/source/f_rotor.part.txt,eee070ad9e91
+finger_motor/f_stator,stator core,make,1,0,22,Silicon steel 0.1 mm,wire EDM then laminate stacking,stamp then laminate stacking,15.0 x 15.0 x 4.3,293,1,0,,hand_motors/source/f_stator.part.txt,9846a949e08f
+finger_motor/f_stop_ring,copper coloured clamp ring with stop,make,1,0,22,Ti-6Al-4V,machine then coat,,21.5 x 16.0 x 0.8,123,0,0,,hand_motors/source/f_stop_ring.part.txt,3a402a3dcb25
+hand/bend_crank_l,bend crank,make,2,0,4,17-4PH stainless,machine then heat_treat then coat,"print(process: DMLS), material 17-4PH stainless (density: 0.00775 g/mm3)",2.9 x 16.8 x 10.8,127,0,0,,hand/source/bend_crank_l.part.txt,c8ee68af674f
+hand/bend_crank_r,bend crank,make,2,0,4,17-4PH stainless,machine then heat_treat then coat,"print(process: DMLS), material 17-4PH stainless (density: 0.00775 g/mm3)",2.9 x 16.8 x 10.8,127,0,0,,hand/source/bend_crank_r.part.txt,4c9d9ecc7eb0
+hand/cuff,wrist sleeve,make,1,0,2,Knitted polyester,sew,"mold, material TPU (density: 0.00121 g/mm3)",53.0 x 41.9 x 2.0,820,0,0,,hand/source/cuff.part.txt,84df1b9516b9
+hand/end_hook,end joint loop,make,4,0,8,17-4PH stainless,machine then heat_treat then coat,"print(process: DMLS), material 17-4PH stainless (density: 0.00775 g/mm3)",3.0 x 4.3 x 19.0,55,1,0,,hand/source/end_hook.part.txt,a16722c121e3
+hand/end_link1,end joint link 1,make,4,0,8,17-4PH stainless,machine then heat_treat then coat,"print(process: DMLS), material 17-4PH stainless (density: 0.00775 g/mm3)",1.4 x 9.7 x 12.4,36,1,0,,hand/source/end_link1.part.txt,fd37140fa692
+hand/end_link2_a,end joint link 2,make,2,0,4,17-4PH stainless,machine then heat_treat then coat,"print(process: DMLS), material 17-4PH stainless (density: 0.00775 g/mm3)",1.4 x 6.6 x 10.8,33,2,0,,hand/source/end_link2_a.part.txt,c7c22b5c782c
+hand/end_link2_b,end joint link 2,make,1,0,2,17-4PH stainless,machine then heat_treat then coat,"print(process: DMLS), material 17-4PH stainless (density: 0.00775 g/mm3)",1.4 x 6.6 x 12.8,39,2,0,,hand/source/end_link2_b.part.txt,8dd9c74c2969
+hand/end_link2_c,end joint link 2,make,1,0,2,17-4PH stainless,machine then heat_treat then coat,"print(process: DMLS), material 17-4PH stainless (density: 0.00775 g/mm3)",1.4 x 6.6 x 8.8,27,2,0,,hand/source/end_link2_c.part.txt,1018c14f61dc
+hand/end_rocker,end joint rocker,make,4,0,8,17-4PH stainless,machine then heat_treat then coat,"print(process: DMLS), material 17-4PH stainless (density: 0.00775 g/mm3)",5.8 x 4.4 x 7.8,40,1,0,,hand/source/end_rocker.part.txt,4a4ce9bc0ab3
+hand/finger_motor,joint motor,make,11,0,22,7075-T6,machine then coat,,17.9 x 17.3 x 22.1,4748,0,0,,hand/source/finger_motor.part.txt,6faacd3d1000
+hand/palm_motor,palm motor,make,5,0,10,7075-T6,machine then coat,,27.6 x 21.6 x 26.8,10991,0,0,,hand/source/palm_motor.part.txt,ce1607546a72
+hand/rod,push rod,make,1,0,2,17-4PH stainless,machine then heat_treat then coat,"print(process: DMLS), material 17-4PH stainless (density: 0.00775 g/mm3)",1.4 x 4.6 x 31.8,94,0,0,reach: 27.194,hand/source/rod.part.txt,fe140adcabfc
+hand/rod_2,push rod,make,1,0,2,17-4PH stainless,machine then heat_treat then coat,"print(process: DMLS), material 17-4PH stainless (density: 0.00775 g/mm3)",1.4 x 4.6 x 70.8,209,0,0,reach: 66.179,hand/source/rod.part.txt,fe140adcabfc
+hand/rod_3,push rod,make,1,0,2,17-4PH stainless,machine then heat_treat then coat,"print(process: DMLS), material 17-4PH stainless (density: 0.00775 g/mm3)",1.4 x 4.6 x 71.3,210,0,0,reach: 66.701,hand/source/rod.part.txt,fe140adcabfc
+hand/rod_4,push rod,make,1,0,2,17-4PH stainless,machine then heat_treat then coat,"print(process: DMLS), material 17-4PH stainless (density: 0.00775 g/mm3)",1.4 x 4.6 x 23.9,71,0,0,reach: 19.277,hand/source/rod.part.txt,fe140adcabfc
+hand/rod_5,push rod,make,1,0,2,17-4PH stainless,machine then heat_treat then coat,"print(process: DMLS), material 17-4PH stainless (density: 0.00775 g/mm3)",1.4 x 4.6 x 73.2,216,0,0,reach: 68.601,hand/source/rod.part.txt,fe140adcabfc
+hand/rod_6,push rod,make,1,0,2,17-4PH stainless,machine then heat_treat then coat,"print(process: DMLS), material 17-4PH stainless (density: 0.00775 g/mm3)",1.4 x 4.6 x 36.9,109,0,0,reach: 32.309,hand/source/rod.part.txt,fe140adcabfc
+hand/rod_7,push rod,make,1,0,2,17-4PH stainless,machine then heat_treat then coat,"print(process: DMLS), material 17-4PH stainless (density: 0.00775 g/mm3)",1.4 x 4.6 x 31.9,95,0,0,reach: 27.278,hand/source/rod.part.txt,fe140adcabfc
+hand/rod_8,push rod,make,1,0,2,17-4PH stainless,machine then heat_treat then coat,"print(process: DMLS), material 17-4PH stainless (density: 0.00775 g/mm3)",1.4 x 4.6 x 71.4,211,0,0,reach: 66.776,hand/source/rod.part.txt,fe140adcabfc
+hand/rod_9,push rod,make,1,0,2,17-4PH stainless,machine then heat_treat then coat,"print(process: DMLS), material 17-4PH stainless (density: 0.00775 g/mm3)",1.4 x 4.6 x 46.0,136,0,0,reach: 41.439,hand/source/rod.part.txt,fe140adcabfc
+hand/swing_crank,spread crank,make,4,0,8,17-4PH stainless,machine then heat_treat then coat,"print(process: DMLS), material 17-4PH stainless (density: 0.00775 g/mm3)",2.9 x 14.6 x 9.2,130,0,0,,hand/source/swing_crank.part.txt,4b680d2ed465
+hand/thumb_pin,thumb root pin,make,1,0,2,17-4PH stainless,turn then heat_treat then grind,,22.5 x 5.0 x 5.0,438,0,0,,hand/source/thumb_pin.part.txt,dfa10c540ae0
+hand/thumb_pinion,thumb root small gear,make,1,0,2,17-4PH stainless,machine then heat_treat then grind,,15.0 x 15.0 x 4.5,413,0,0,,hand/source/thumb_pinion.part.txt,50e1e5282477
+hand/turn_crank,turn crank,make,1,0,2,17-4PH stainless,machine then heat_treat then coat,"print(process: DMLS), material 17-4PH stainless (density: 0.00775 g/mm3)",2.9 x 16.6 x 9.2,141,0,0,,hand/source/turn_crank.part.txt,5822d6ba04ef
+motor_F/f_bell,F rotor disc,make,1,0,3,7075-T6,machine,"cast then machine as Die casting, material ADC12 (density: 0.0027 g/mm3), warning cast alloys yield earlier than wrought ones, so the strength must be tested again",108.4 x 108.4 x 6.0,14065,2,0,,joint_motors/source/f_bell.part.txt,b78ce5485e46
+motor_F/f_bumpers,F stop bumper,make,1,0,3,Polyurethane 95A,water jet then glue,injection_mold,72.8 x 10.2 x 2.1,43,0,0,,joint_motors/source/f_bumpers.part.txt,0a16c212247b
+motor_F/f_cable_cover,F wire clamp cover,make,1,0,3,"PA66-GF30, V-0",injection_mold,"machine, material PEI, V-0 (density: 0.00127 g/mm3)",20.3 x 8.9 x 3.5,471,0,0,,joint_motors/source/f_cable_cover.part.txt,c5e1eb140dfb
+motor_F/f_cable_exit,F wire exit block,make,1,0,3,"PA66-GF30, V-0",injection_mold,"machine, material PEI, V-0 (density: 0.00127 g/mm3)",20.3 x 16.1 x 5.6,1055,0,2,,joint_motors/source/f_cable_exit.part.txt,c09f9eeea0eb
+motor_F/f_carrier1,F stage 1 carrier with stage 2 sun gear 33T,make,1,0,3,18CrNiMo7-6 case-hardened,machine then heat_treat then grind,power skiving then heat_treat,52.8 x 52.8 x 29.1,11161,6,0,,joint_motors/source/f_carrier1.part.txt,a3ba75dec151
+motor_F/f_carrier2,F output carrier,make,1,0,3,7075-T6,machine,,70.7 x 72.7 x 26.1,44576,18,15,,joint_motors/source/f_carrier2.part.txt,eb34c3d7eab7
+motor_F/f_clamp,F output clamp plate with stop,make,1,0,3,"42CrMo4 steel, hardened",laser then heat_treat then grind,machine then heat_treat,65.6 x 72.6 x 2.2,5381,0,0,,joint_motors/source/f_clamp.part.txt,db32a1966142
+motor_F/f_coils,F winding,make,1,0,3,"Copper winding, class 200 wire",coil winding,hairpin forming then weld,94.4 x 94.4 x 31.1,25392,0,0,,joint_motors/source/f_coils.part.txt,64b512d62827
+motor_F/f_core_snap,F stator retaining ring,made to order,1,0,3,Spring steel,the maker,,81.6 x 81.5 x 1.1,484,0,0,,joint_motors/source/f_core_snap.part.txt,c15628151420
+motor_F/f_cup,F rear housing,make,1,0,3,7075-T6,machine,"cast then machine as Die casting, material ADC12 (density: 0.0027 g/mm3), warning cast alloys yield earlier than wrought ones, so the strength must be tested again",123.8 x 123.8 x 36.5,45584,1,6,,joint_motors/source/f_cup.part.txt,b0ee185f5e0f
+motor_F/f_front,F front housing,make,1,0,3,7075-T6,machine,"cast then machine as Die casting, material ADC12 (density: 0.0027 g/mm3), warning cast alloys yield earlier than wrought ones, so the strength must be tested again",118.8 x 118.8 x 36.8,42526,11,22,,joint_motors/source/f_front.part.txt,dbf0c1f64067
+motor_F/f_heat_sheet,F insulating heat pad,make,1,0,3,Ceramic filled silicone,die cutting,laser,91.4 x 85.5 x 0.6,127,0,0,,joint_motors/source/f_heat_sheet.part.txt,6b23544cfd3b
+motor_F/f_iron,F iron ring behind the magnets,make,1,0,3,1018 steel,turn then grind,machine then grind,108.4 x 108.4 x 30.1,18104,1,0,,joint_motors/source/f_iron.part.txt,9947dde7e7e8
+motor_F/f_magnets,F 42 magnets,made to order,42,0,126,NdFeB N42SH,the maker,,104.8 x 104.8 x 22.9,17679,1,0,,joint_motors/source/f_magnets.part.txt,df4f70c72d2b
+motor_F/f_motor_scale,F motor angle magnet ring,made to order,1,0,3,NdFeB N42SH,the maker,,108.4 x 108.4 x 1.0,603,0,0,,joint_motors/source/f_motor_scale.part.txt,54fb609aa8ff
+motor_F/f_out_scale,F output angle magnet ring,made to order,1,0,3,NdFeB N42SH,the maker,,65.0 x 65.0 x 1.4,594,1,0,,joint_motors/source/f_out_scale.part.txt,6fa004d602d8
+motor_F/f_pin2,F planet pin,made to order,5,0,15,100Cr6 bearing steel,the maker,,8.0 x 8.0 x 19.9,798,1,0,,joint_motors/source/f_pin2.part.txt,804c2f87bb38
+motor_F/f_planet1,F stage 1 planet gear 33T,make,4,0,12,18CrNiMo7-6 case-hardened,machine then heat_treat then grind,power skiving then heat_treat,28.0 x 28.0 x 5.8,2832,1,0,,joint_motors/source/f_planet1.part.txt,f22cc011a770
+motor_F/f_planet2,F stage 2 planet gear 27T,make,5,0,15,18CrNiMo7-6 case-hardened,machine then heat_treat then grind,power skiving then heat_treat,23.1 x 23.2 x 10.9,2874,1,0,,joint_motors/source/f_planet2.part.txt,3c6734ae3355
+motor_F/f_power_tabs,F power terminal,make,1,0,3,"C110 copper, tinned",stamp,laser,11.2 x 12.6 x 0.8,60,0,0,,joint_motors/source/f_power_tabs.part.txt,f2453e2bdcb7
+motor_F/f_ring,F ring gear 87T,make,1,0,3,18CrNiMo7-6 case-hardened,machine then heat_treat then grind,power skiving then heat_treat,74.8 x 74.8 x 24.4,13841,9,0,,joint_motors/source/f_ring.part.txt,bd896b6cbc73
+motor_F/f_ring_snap,F ring gear retaining ring,made to order,1,0,3,Spring steel,the maker,,75.4 x 75.6 x 1.0,341,0,0,,joint_motors/source/f_ring_snap.part.txt,6112c0ee0fdb
+motor_F/f_rotor,F rotor shaft with stage 1 sun gear 21T,make,1,0,3,18CrNiMo7-6 case-hardened,machine then heat_treat then grind,power skiving then heat_treat,34.4 x 34.4 x 17.9,3991,3,6,,joint_motors/source/f_rotor.part.txt,8f485d46d3c3
+motor_F/f_stator,"F stator core, 36 slots",make,1,0,3,Silicon steel 0.2 mm,stamp then laminate stacking,"laser then glue, material Silicon steel 0.2 mm (density: 0.0076 g/mm3)",98.0 x 98.0 x 21.9,37311,1,0,,joint_motors/source/f_stator.part.txt,f21497874687
+motor_F/f_trim,F front clamp ring with stop,make,1,0,3,"42CrMo4 steel, hardened",laser then heat_treat then grind,machine then heat_treat,86.4 x 86.4 x 2.2,3432,0,0,,joint_motors/source/f_trim.part.txt,aee03d0a78a1
+motor_L/back_iron,iron ring behind the magnets,make,1,0,2,1018 steel,machine then heat_treat then grind,"powder sintering then heat_treat, material Sintered steel (density: 0.007 g/mm3), warning sintered gears may not survive the peak torque",108.4 x 108.4 x 25.0,15027,1,0,,motor_L/source/back_iron.part.txt,9fbbd57c16f4
+motor_L/badge,copper coloured ring of the rear cover,make,1,0,2,6061-T6,machine,"cast then machine as Die casting, material ADC12 (density: 0.0027 g/mm3)",43.9 x 43.9 x 0.8,250,0,0,,motor_L/source/badge.part.txt,5a3503599971
+motor_L/bell,rotor disc,make,1,0,2,7075-T6,machine,"cast then machine as Die casting, material ADC12 (density: 0.0027 g/mm3), warning cast alloys yield earlier than wrought ones, so the strength must be tested again",108.4 x 108.4 x 6.2,11669,2,0,,motor_L/source/bell.part.txt,4d09a4ab5d59
+motor_L/body,motor housing,make,1,0,2,6061-T6,machine,"cast then machine as Die casting, material ADC12 (density: 0.0027 g/mm3), warning cast alloys yield earlier than wrought ones, so the strength must be tested again",121.9 x 124.8 x 40.0,58802,1,24,,motor_L/source/body.part.txt,9a4e610c1ba1
+motor_L/bumpers,L stop bumper,make,1,0,2,Polyurethane 95A,water jet then glue,injection_mold,86.2 x 60.6 x 4.6,137,0,0,,motor_L/source/bumpers.part.txt,df821c57b29b
+motor_L/busbar,copper strip terminal,make,2,0,4,C110 copper,laser,stamp,8.0 x 24.0 x 1.5,267,0,0,,motor_L/source/busbar.part.txt,caa4354cfeac
+motor_L/carrier1,stage 1 carrier with stage 2 sun gear,make,1,0,2,20CrMnTi case-hardened steel,machine then heat_treat then grind,"powder sintering then heat_treat, material Sintered steel (density: 0.007 g/mm3), warning sintered gears may not survive the peak torque",38.2 x 42.1 x 56.0,14416,3,0,,motor_L/source/carrier1.part.txt,5ca4790442e3
+motor_L/carrier2,output carrier,make,1,0,2,7075-T6,machine,"machine then heat_treat, material 42CrMo4 steel (density: 0.00785 g/mm3)",90.1 x 85.1 x 35.1,85786,16,8,,motor_L/source/carrier2.part.txt,55ab937433ca
+motor_L/coils,winding,make,1,0,2,Copper winding,coil winding,hairpin forming then weld,93.8 x 93.8 x 27.0,31560,0,0,,motor_L/source/coils.part.txt,4ed4ebc09a5a
+motor_L/cover,rear cover,make,1,0,2,6061-T6,machine,"cast then machine as Die casting, material ADC12 (density: 0.0027 g/mm3), warning cast alloys yield earlier than wrought ones, so the strength must be tested again",121.1 x 123.9 x 12.0,35285,0,4,,motor_L/source/cover.part.txt,846f2d69a3d0
+motor_L/front,gear housing,make,1,0,2,7075-T6,machine,"cast then machine as Die casting, material ADC12 (density: 0.0027 g/mm3), warning cast alloys yield earlier than wrought ones, so the strength must be tested again",140.0 x 125.0 x 33.0,52748,8,12,,motor_L/source/front.part.txt,d71f5b03ad89
+motor_L/heat_sheet,L insulating heat pad,make,1,0,2,Ceramic filled silicone,die cutting,laser,94.0 x 94.0 x 0.5,1319,0,0,,motor_L/source/heat_sheet.part.txt,626747cf4440
+motor_L/hub_shim,two spacer rings between output bearing and retaining rings,make,1,0,2,Stainless steel 1.4310,laser,,84.0 x 84.0 x 9.5,754,0,0,,motor_L/source/hub_shim.part.txt,8859be899a7b
+motor_L/magnet_holder,motor encoder magnet holder,make,1,0,2,304 stainless,turn,"turn, material 7075-T6",12.0 x 12.0 x 6.6,301,2,0,,motor_L/source/magnet_holder.part.txt,aa120d745965
+motor_L/magnet_plug,motor encoder magnet plug,make,1,0,2,304 stainless,turn,"turn, material 7075-T6",6.0 x 6.0 x 3.0,86,1,0,,motor_L/source/magnet_plug.part.txt,ef4c5428c814
+motor_L/magnets,42 magnets,made to order,42,0,84,NdFeB N42SH,the maker,,104.8 x 104.8 x 21.0,16311,1,0,,motor_L/source/magnets.part.txt,b27da8a68a0d
+motor_L/mid,middle support plate,make,1,0,2,6061-T6,machine,"cast then machine as Die casting, material ADC12 (density: 0.0027 g/mm3), warning cast alloys yield earlier than wrought ones, so the strength must be tested again",120.4 x 123.6 x 30.0,60271,7,4,,motor_L/source/mid.part.txt,24b8a355d153
+motor_L/motor_magnet,motor encoder magnet,made to order,1,0,2,NdFeB N42SH,the maker,,6.0 x 6.0 x 2.5,71,1,0,,motor_L/source/motor_magnet.part.txt,d5fe989636fd
+motor_L/output_magnet,output encoder magnet ring,made to order,1,0,2,NdFeB N42SH,the maker,,60.0 x 60.0 x 1.4,1632,0,0,,motor_L/source/output_magnet.part.txt,915c5037e845
+motor_L/pin2,planet pin,made to order,4,0,8,100Cr6 bearing steel,the maker,,10.0 x 10.0 x 25.0,1473,1,0,,motor_L/source/pin2.part.txt,f00c1d350cfb
+motor_L/planet1,stage 1 planet gear 24T,make,3,0,6,20CrMnTi case-hardened steel,machine then heat_treat then grind,"powder sintering then heat_treat, material Sintered steel (density: 0.007 g/mm3), warning sintered gears may not survive the peak torque",20.7 x 20.7 x 11.0,2242,1,0,,motor_L/source/planet1.part.txt,471d50b02972
+motor_L/planet2,stage 2 planet gear 31T,make,4,0,8,20CrMnTi case-hardened steel,machine then heat_treat then grind,"powder sintering then heat_treat, material Sintered steel (density: 0.007 g/mm3), warning sintered gears may not survive the peak torque",32.9 x 33.0 x 14.0,8227,1,0,,motor_L/source/planet2.part.txt,fce526321686
+motor_L/port_cap,power terminal cover,make,1,0,2,"PA66-GF30, V-0",injection_mold,"machine, material PEI, V-0 (density: 0.00127 g/mm3)",28.0 x 10.0 x 2.4,269,0,0,,motor_L/source/port_cap.part.txt,4537b7380597
+motor_L/ports,M4 screw power terminal block,make,1,0,2,"PA66-GF30, V-0",injection_mold,"machine, material PEI, V-0 (density: 0.00127 g/mm3)",28.0 x 17.7 x 9.8,1954,0,0,,motor_L/source/ports.part.txt,a0c945a0f23e
+motor_L/retainer,clamp washer for stator and stage 1 ring gear,make,1,0,2,7075-T6,laser,machine,74.8 x 74.8 x 1.0,1844,0,0,,motor_L/source/retainer.part.txt,5bb6a072be3c
+motor_L/ring1,stage 1 ring gear 66T,make,1,0,2,20CrMnTi case-hardened steel,machine then heat_treat then grind,"powder sintering then heat_treat, material Sintered steel (density: 0.007 g/mm3), warning sintered gears may not survive the peak torque",62.0 x 62.0 x 13.2,10767,5,0,,motor_L/source/ring1.part.txt,37b529e3d933
+motor_L/ring2,stage 2 ring gear 83T,make,1,0,2,20CrMnTi case-hardened steel,machine then heat_treat then grind,"powder sintering then heat_treat, material Sintered steel (density: 0.007 g/mm3), warning sintered gears may not survive the peak torque",95.0 x 95.0 x 16.0,26269,7,0,,motor_L/source/ring2.part.txt,f313699faf65
+motor_L/rotor,motor shaft with stage 1 sun gear 18T,make,1,0,2,20CrMnTi case-hardened steel,machine then heat_treat then grind,"powder sintering then heat_treat, material Sintered steel (density: 0.007 g/mm3), warning sintered gears may not survive the peak torque",30.0 x 30.0 x 34.4,6120,3,6,,motor_L/source/rotor.part.txt,2a54be4b7b9c
+motor_L/spacer,spacer ring between ring gear and bearing,make,1,0,2,7075-T6,machine then grind,laser then grind,94.9 x 94.9 x 4.0,2620,0,0,,motor_L/source/spacer.part.txt,925568831724
+motor_L/stator,stator core,make,1,0,2,Silicon steel 0.2 mm,stamp then laminate stacking,"laser then glue, material Silicon steel 0.2 mm (density: 0.0076 g/mm3)",98.0 x 98.0 x 20.0,46565,1,0,,motor_L/source/stator.part.txt,920716ae2190
+motor_L/strip,wire channel cover,make,1,0,2,6061-T6,machine,"machine, material PEI, V-0 (density: 0.00127 g/mm3)",14.8 x 2.4 x 40.0,1291,0,0,,motor_L/source/strip.part.txt,bd88825f7dc4
+motor_L/trim,copper coloured clamp ring,make,1,0,2,6061-T6,machine,"print(process: SLM), material AlSi10Mg (density: 0.00267 g/mm3)",105.4 x 105.4 x 3.0,6786,0,0,,motor_L/source/trim.part.txt,c9700750cefd
+motor_L/wire_guide,wire guide channel,make,1,0,2,"PA66-GF30, V-0",injection_mold,"machine, material PEI, V-0 (density: 0.00127 g/mm3)",15.9 x 10.3 x 4.2,165,0,0,,motor_L/source/wire_guide.part.txt,9e00d8c20cc9
+motor_M/m_bell,M rotor disc,make,1,0,11,7075-T6,machine,"cast then machine as Die casting, material ADC12 (density: 0.0027 g/mm3), warning cast alloys yield earlier than wrought ones, so the strength must be tested again",74.2 x 74.2 x 5.4,6746,2,0,,joint_motors/source/m_bell.part.txt,0386ca8c95da
+motor_M/m_bumpers,M stop bumper,make,1,0,11,Polyurethane 95A,water jet then glue,injection_mold,64.1 x 9.0 x 2.1,51,0,0,,joint_motors/source/m_bumpers.part.txt,b2a7ddcb3d88
+motor_M/m_cable_cover,M wire clamp cover,make,1,0,11,"PA66-GF30, V-0",injection_mold,"machine, material PEI, V-0 (density: 0.00127 g/mm3)",19.9 x 8.9 x 3.4,458,0,0,,joint_motors/source/m_cable_cover.part.txt,4279a6c67492
+motor_M/m_cable_exit,M wire exit block,make,1,0,11,"PA66-GF30, V-0",injection_mold,"machine, material PEI, V-0 (density: 0.00127 g/mm3)",19.9 x 15.2 x 5.6,947,0,2,,joint_motors/source/m_cable_exit.part.txt,51390e52f723
+motor_M/m_carrier1,M stage 1 carrier with stage 2 sun gear 25T,make,1,0,11,18CrNiMo7-6 case-hardened,machine then heat_treat then grind,power skiving then heat_treat,33.6 x 33.6 x 43.6,5326,6,0,,joint_motors/source/m_carrier1.part.txt,73ffb5a80610
+motor_M/m_carrier2,M output carrier,make,1,0,11,18Ni300 maraging steel,machine then heat_treat,,52.6 x 52.6 x 41.6,23792,15,12,,joint_motors/source/m_carrier2.part.txt,96e10636f756
+motor_M/m_clamp,M output clamp plate with stop,make,1,0,11,"42CrMo4 steel, hardened",laser then heat_treat then grind,machine then heat_treat,55.6 x 63.8 x 2.2,3524,0,0,,joint_motors/source/m_clamp.part.txt,0cb8b65377c9
+motor_M/m_coils,M winding,make,1,0,11,"Copper winding, class 200 wire",coil winding,hairpin forming then weld,62.8 x 62.8 x 42.7,15395,0,0,,joint_motors/source/m_coils.part.txt,b3a17a1bb260
+motor_M/m_core_snap,M stator retaining ring,made to order,1,0,11,Spring steel,the maker,,52.6 x 52.5 x 1.0,280,0,0,,joint_motors/source/m_core_snap.part.txt,dd6e14a782eb
+motor_M/m_cup,M rear housing,make,1,0,11,7075-T6,machine,"cast then machine as Die casting, material ADC12 (density: 0.0027 g/mm3), warning cast alloys yield earlier than wrought ones, so the strength must be tested again",85.3 x 85.3 x 47.3,27578,1,6,,joint_motors/source/m_cup.part.txt,cf5ccc6db9ea
+motor_M/m_front,M front housing,make,1,0,11,7075-T6,machine,"cast then machine as Die casting, material ADC12 (density: 0.0027 g/mm3), warning cast alloys yield earlier than wrought ones, so the strength must be tested again",82.5 x 82.5 x 54.2,34472,13,16,,joint_motors/source/m_front.part.txt,bbfb763299cd
+motor_M/m_heat_sheet,M insulating heat pad,make,1,0,11,Ceramic filled silicone,die cutting,laser,65.3 x 60.6 x 0.6,127,0,0,,joint_motors/source/m_heat_sheet.part.txt,cbde55bc2195
+motor_M/m_iron,M iron ring behind the magnets,make,1,0,11,1018 steel,turn then grind,machine then grind,74.2 x 74.2 x 41.7,14262,1,0,,joint_motors/source/m_iron.part.txt,386a6a015c14
+motor_M/m_magnets,M 28 magnets,made to order,28,0,308,NdFeB N42SH,the maker,,71.2 x 71.2 x 34.5,12926,1,0,,joint_motors/source/m_magnets.part.txt,50df2331280b
+motor_M/m_motor_scale,M motor angle magnet ring,made to order,1,0,11,NdFeB N42SH,the maker,,74.2 x 74.2 x 1.0,343,0,0,,joint_motors/source/m_motor_scale.part.txt,51513e273302
+motor_M/m_out_scale,M output angle magnet ring,made to order,1,0,11,NdFeB N42SH,the maker,,44.2 x 44.2 x 1.3,292,1,0,,joint_motors/source/m_out_scale.part.txt,bbecd261c2d7
+motor_M/m_pin2,M planet pin,made to order,4,0,44,100Cr6 bearing steel,the maker,,7.0 x 7.0 x 33.4,1025,1,0,,joint_motors/source/m_pin2.part.txt,85b75b965ced
+motor_M/m_planet1,M stage 1 planet gear 33T,make,4,0,44,18CrNiMo7-6 case-hardened,machine then heat_treat then grind,power skiving then heat_treat,17.5 x 17.5 x 8.0,1371,1,0,,joint_motors/source/m_planet1.part.txt,16d3a5cb49b9
+motor_M/m_planet2,M stage 2 planet gear 29T,make,4,0,44,18CrNiMo7-6 case-hardened,machine then heat_treat then grind,power skiving then heat_treat,15.5 x 15.5 x 25.5,2115,1,0,,joint_motors/source/m_planet2.part.txt,b3e4a85354bc
+motor_M/m_power_tabs,M power terminal,make,1,0,11,"C110 copper, tinned",stamp,laser,10.9 x 11.4 x 0.8,54,0,0,,joint_motors/source/m_power_tabs.part.txt,b340f9abbf23
+motor_M/m_ring,M ring gear 83T,make,1,0,11,18CrNiMo7-6 case-hardened,wire EDM then heat_treat then grind,power skiving then heat_treat,46.0 x 46.0 x 40.9,11988,9,0,,joint_motors/source/m_ring.part.txt,edbd715004c3
+motor_M/m_ring_snap,M ring gear retaining ring,made to order,1,0,11,Spring steel,the maker,,46.7 x 46.8 x 1.0,209,0,0,,joint_motors/source/m_ring_snap.part.txt,7759c49d34b0
+motor_M/m_rotor,M rotor shaft with stage 1 sun gear 17T,make,1,0,11,18CrNiMo7-6 case-hardened,machine then heat_treat then grind,power skiving then heat_treat,28.0 x 28.0 x 17.9,1813,3,6,,joint_motors/source/m_rotor.part.txt,12dcf5f4d61e
+motor_M/m_stator,"M stator core, 24 slots",make,1,0,11,Silicon steel 0.2 mm,stamp then laminate stacking,"laser then glue, material Silicon steel 0.2 mm (density: 0.0076 g/mm3)",66.0 x 66.0 x 33.5,33217,1,0,,joint_motors/source/m_stator.part.txt,e146680cd7e3
+motor_M/m_trim,M front clamp ring with stop,make,1,0,11,"42CrMo4 steel, hardened",laser then heat_treat then grind,machine then heat_treat,82.5 x 82.5 x 2.2,3651,0,0,,joint_motors/source/m_trim.part.txt,0856463c5506
+motor_S/s_bell,S rotor disc,make,1,0,7,7075-T6,machine,"cast then machine as Die casting, material ADC12 (density: 0.0027 g/mm3), warning cast alloys yield earlier than wrought ones, so the strength must be tested again",57.8 x 57.8 x 5.2,3974,2,0,,joint_motors/source/s_bell.part.txt,c09003e22f53
+motor_S/s_bumpers,S stop bumper,make,1,0,7,Polyurethane 95A,water jet then glue,injection_mold,49.2 x 6.9 x 1.9,25,0,0,,joint_motors/source/s_bumpers.part.txt,b3683d2d4334
+motor_S/s_cable_cover,S wire clamp cover,make,1,0,7,"PA66-GF30, V-0",injection_mold,"machine, material PEI, V-0 (density: 0.00127 g/mm3)",16.3 x 7.4 x 2.9,270,0,0,,joint_motors/source/s_cable_cover.part.txt,23bb27de7a03
+motor_S/s_cable_exit,S wire exit block,make,1,0,7,"PA66-GF30, V-0",injection_mold,"machine, material PEI, V-0 (density: 0.00127 g/mm3)",16.3 x 12.7 x 5.2,601,0,2,,joint_motors/source/s_cable_exit.part.txt,f674b6b438a8
+motor_S/s_carrier1,S stage 1 carrier with stage 2 sun gear 21T,make,1,0,7,18CrNiMo7-6 case-hardened,machine then heat_treat then grind,power skiving then heat_treat,23.2 x 23.2 x 41.6,3331,6,0,,joint_motors/source/s_carrier1.part.txt,17c7f6771608
+motor_S/s_carrier2,S output carrier,make,1,0,7,18Ni300 maraging steel,machine then heat_treat,,42.0 x 42.0 x 38.5,11674,11,12,,joint_motors/source/s_carrier2.part.txt,901ead7084c8
+motor_S/s_clamp,S output clamp plate with stop,make,1,0,7,"42CrMo4 steel, hardened",laser then heat_treat then grind,machine then heat_treat,43.6 x 48.8 x 2.0,2091,0,0,,joint_motors/source/s_clamp.part.txt,581871870c37
+motor_S/s_coils,S winding,make,1,0,7,"Copper winding, class 200 wire",coil winding,hairpin forming then weld,47.0 x 47.0 x 40.3,9242,0,0,,joint_motors/source/s_coils.part.txt,0bb3d59253c1
+motor_S/s_core_snap,S stator retaining ring,made to order,1,0,7,Spring steel,the maker,,37.6 x 37.5 x 0.9,178,0,0,,joint_motors/source/s_core_snap.part.txt,5dbec6392df2
+motor_S/s_cup,S rear housing,make,1,0,7,7075-T6,machine,"cast then machine as Die casting, material ADC12 (density: 0.0027 g/mm3), warning cast alloys yield earlier than wrought ones, so the strength must be tested again",67.1 x 67.1 x 44.6,17876,1,6,,joint_motors/source/s_cup.part.txt,b0cccb1418dd
+motor_S/s_front,S front housing,make,1,0,7,7075-T6,machine,"cast then machine as Die casting, material ADC12 (density: 0.0027 g/mm3), warning cast alloys yield earlier than wrought ones, so the strength must be tested again",64.9 x 64.9 x 49.6,20952,11,16,,joint_motors/source/s_front.part.txt,1d3772cde5e0
+motor_S/s_heat_sheet,S insulating heat pad,make,1,0,7,Ceramic filled silicone,die cutting,laser,51.0 x 51.9 x 0.6,64,0,0,,joint_motors/source/s_heat_sheet.part.txt,6197a9f0e79d
+motor_S/s_iron,S iron ring behind the magnets,make,1,0,7,1018 steel,turn then grind,machine then grind,57.8 x 57.8 x 39.3,9052,1,0,,joint_motors/source/s_iron.part.txt,269dbdb158b4
+motor_S/s_magnets,S 28 magnets,made to order,28,0,196,NdFeB N42SH,the maker,,55.2 x 55.2 x 33.5,9639,1,0,,joint_motors/source/s_magnets.part.txt,c32896728cb0
+motor_S/s_motor_scale,S motor angle magnet ring,made to order,1,0,7,NdFeB N42SH,the maker,,57.8 x 57.8 x 1.0,231,0,0,,joint_motors/source/s_motor_scale.part.txt,56137765eafe
+motor_S/s_out_scale,S output angle magnet ring,made to order,1,0,7,NdFeB N42SH,the maker,,29.0 x 29.0 x 1.3,156,1,0,,joint_motors/source/s_out_scale.part.txt,f4f487296cc1
+motor_S/s_pin2,S planet pin,made to order,3,0,21,100Cr6 bearing steel,the maker,,4.2 x 4.2 x 33.0,457,1,0,,joint_motors/source/s_pin2.part.txt,b550f9815401
+motor_S/s_planet1,S stage 1 planet gear 17T,make,4,0,28,18CrNiMo7-6 case-hardened,machine then heat_treat then grind,power skiving then heat_treat,9.4 x 9.5 x 7.0,292,1,0,,joint_motors/source/s_planet1.part.txt,d7dc5d3c3874
+motor_S/s_planet2,S stage 2 planet gear 15T,make,3,0,21,18CrNiMo7-6 case-hardened,machine then heat_treat then grind,power skiving then heat_treat,8.4 x 8.5 x 25.5,717,1,0,,joint_motors/source/s_planet2.part.txt,c5fec667b62b
+motor_S/s_power_tabs,S power terminal,make,1,0,7,"C110 copper, tinned",stamp,laser,8.5 x 10.6 x 0.8,34,0,0,,joint_motors/source/s_power_tabs.part.txt,4def42ca4bb3
+motor_S/s_ring,S ring gear 51T,make,1,0,7,18CrNiMo7-6 case-hardened,wire EDM then heat_treat then grind,power skiving then heat_treat,30.8 x 30.8 x 39.4,8788,7,0,,joint_motors/source/s_ring.part.txt,75b6a2e871be
+motor_S/s_ring_snap,S ring gear retaining ring,made to order,1,0,7,Spring steel,the maker,,31.5 x 31.6 x 1.0,139,0,0,,joint_motors/source/s_ring_snap.part.txt,cce8c5def29e
+motor_S/s_rotor,S rotor shaft with stage 1 sun gear 17T,make,1,0,7,18CrNiMo7-6 case-hardened,machine then heat_treat then grind,power skiving then heat_treat,22.8 x 22.8 x 15.1,1208,3,6,,joint_motors/source/s_rotor.part.txt,1b9692bb3e4a
+motor_S/s_stator,"S stator core, 24 slots",make,1,0,7,Silicon steel 0.2 mm,stamp then laminate stacking,"laser then glue, material Silicon steel 0.2 mm (density: 0.0076 g/mm3)",50.0 x 50.0 x 32.5,21771,1,0,,joint_motors/source/s_stator.part.txt,8aac9cfcb0a8
+motor_S/s_trim,S front clamp ring with stop,make,1,0,7,"42CrMo4 steel, hardened",laser then heat_treat then grind,machine then heat_treat,64.9 x 64.9 x 2.0,2222,0,0,,joint_motors/source/s_trim.part.txt,dc4f725e6f09
+motor_W/w_cap,W upper lid,make,1,0,4,7075-T6,turn then machine then coat,,25.0 x 25.0 x 5.5,1099,1,0,,wrist_motor_W/source/w_cap.part.txt,4f7fa988b3ba
+motor_W/w_coils,W winding,make,1,0,4,"Copper winding, class 200 wire",coil winding,hairpin forming then weld,20.4 x 20.4 x 29.2,2152,0,0,,wrist_motor_W/source/w_coils.part.txt,0f4fd7022c7c
+motor_W/w_housing,W housing,make,1,0,4,7075-T6,turn then machine then coat,,25.0 x 25.0 x 46.4,4926,2,0,,wrist_motor_W/source/w_housing.part.txt,5769995ef2c4
+motor_W/w_lid,W cover,make,1,0,4,"PA66-GF30, V-0",injection_mold,"machine, material PEI, V-0 (density: 0.00127 g/mm3)",24.8 x 24.8 x 0.5,265,0,0,,wrist_motor_W/source/w_lid.part.txt,0d9803a90789
+motor_W/w_locknut,W bearing lock nut,make,1,0,4,4340 steel,turn,,15.1 x 15.1 x 1.8,108,1,0,,wrist_motor_W/source/w_locknut.part.txt,6047a5ecb053
+motor_W/w_magnets,10 W magnets,made to order,10,0,40,NdFeB N42SH,the maker,,14.0 x 14.0 x 25.0,1758,1,0,,wrist_motor_W/source/w_magnets.part.txt,b7e1740c8c2d
+motor_W/w_out_nut,W lower stop nut,make,1,0,4,4340 steel,turn then thread,,6.6 x 6.6 x 1.5,31,0,0,,wrist_motor_W/source/w_out_nut.part.txt,b96774dfee74
+motor_W/w_out_sleeve,W lower stop rubber,make,1,0,4,Polyurethane 95A,mold,turn,5.8 x 5.8 x 8.0,106,0,0,,wrist_motor_W/source/w_out_sleeve.part.txt,a62711b9f067
+motor_W/w_out_washer,W lower stop washer,make,1,0,4,100Cr6 bearing steel,turn then heat_treat then grind,,6.7 x 6.7 x 1.8,24,0,0,,wrist_motor_W/source/w_out_washer.part.txt,7e2aba45443a
+motor_W/w_plug,W wire exit,make,1,0,4,"PA66-GF30, V-0",injection_mold,"machine, material PEI, V-0 (density: 0.00127 g/mm3)",6.3 x 4.7 x 1.1,21,0,0,,wrist_motor_W/source/w_plug.part.txt,8d03560319fe
+motor_W/w_return,W ball return pins and plug,make,1,0,4,100Cr6 bearing steel,machine then heat_treat,,1.9 x 1.1 x 7.8,4,2,0,,wrist_motor_W/source/w_return.part.txt,e7e2cc7a896e
+motor_W/w_ring,W bearing clamp ring,make,1,0,4,4340 steel,turn,,21.9 x 21.9 x 1.8,362,0,0,,wrist_motor_W/source/w_ring.part.txt,a8251d5d6d40
+motor_W/w_rotor,W rotor shaft with ball nut,make,1,0,4,100Cr6 bearing steel,turn then heat_treat then grind,,13.5 x 13.5 x 48.4,2560,5,0,,wrist_motor_W/source/w_rotor.part.txt,313fa44ed103
+motor_W/w_screw,wrist screw rod 6x1,make,1,0,4,100Cr6 bearing steel,grind then heat_treat,,6.7 x 6.7 x 55.1,1167,1,0,,wrist_motor_W/source/w_screw.part.txt,886c515122c7
+motor_W/w_stator,"W stator core, 12 slots",make,1,0,4,Silicon steel 0.2 mm,stamp then laminate stacking,"laser then glue, material Silicon steel 0.2 mm (density: 0.0076 g/mm3)",23.0 x 23.0 x 24.0,3245,1,0,,wrist_motor_W/source/w_stator.part.txt,3e537071765e
+motor_W/w_stop,W upper stop plate,make,1,0,4,100Cr6 bearing steel,turn then heat_treat then grind,,16.8 x 16.8 x 1.4,254,0,0,,wrist_motor_W/source/w_stop.part.txt,05bc25b38e87
+motor_W/w_stop_pad,W upper stop rubber,make,1,0,4,polyurethane 90A,mold then glue,,11.8 x 11.8 x 2.5,174,0,0,,wrist_motor_W/source/w_stop_pad.part.txt,3dc2f1b27d9a
+motor_W/w_wiper,W dust wiper,make,1,0,4,PTFE,turn,,7.1 x 7.1 x 1.0,11,0,0,,wrist_motor_W/source/w_wiper.part.txt,f9ca61906a2b
+motor_XS/x_bell,XS rotor disc,make,1,0,3,7075-T6,machine,"cast then machine as Die casting, material ADC12 (density: 0.0027 g/mm3), warning cast alloys yield earlier than wrought ones, so the strength must be tested again",40.2 x 40.2 x 5.0,2225,2,0,,joint_motors/source/x_bell.part.txt,e7fbb1eb08df
+motor_XS/x_bumpers,XS stop bumper,make,1,0,3,Polyurethane 95A,water jet then glue,injection_mold,29.3 x 4.1 x 1.7,19,0,0,,joint_motors/source/x_bumpers.part.txt,637f74c4a829
+motor_XS/x_cable_cover,XS wire clamp cover,make,1,0,3,"PA66-GF30, V-0",injection_mold,"machine, material PEI, V-0 (density: 0.00127 g/mm3)",13.4 x 6.4 x 2.6,170,0,0,,joint_motors/source/x_cable_cover.part.txt,0ffc04b24e7e
+motor_XS/x_cable_exit,XS wire exit block,make,1,0,3,"PA66-GF30, V-0",injection_mold,"machine, material PEI, V-0 (density: 0.00127 g/mm3)",13.4 x 11.8 x 5.2,423,0,2,,joint_motors/source/x_cable_exit.part.txt,f894cb9eed1a
+motor_XS/x_carrier1,XS stage 1 carrier with stage 2 sun gear 21T,make,1,0,3,18CrNiMo7-6 case-hardened,wire EDM then heat_treat then grind,power skiving then heat_treat,12.6 x 12.6 x 34.5,746,6,0,,joint_motors/source/x_carrier1.part.txt,1ff82ebf1f58
+motor_XS/x_carrier2,XS output carrier,make,1,0,3,18Ni300 maraging steel,machine then heat_treat,,21.8 x 21.8 x 37.4,3445,9,9,,joint_motors/source/x_carrier2.part.txt,d606603782f5
+motor_XS/x_clamp,XS output clamp plate with stop,make,1,0,3,"42CrMo4 steel, hardened",laser then heat_treat then grind,machine then heat_treat,23.6 x 28.8 x 1.8,612,0,0,,joint_motors/source/x_clamp.part.txt,aeb1984894a8
+motor_XS/x_coils,XS winding,make,1,0,3,"Copper winding, class 200 wire",coil winding,hairpin forming then weld,29.4 x 29.4 x 36.9,3308,0,0,,joint_motors/source/x_coils.part.txt,79c7696ba56e
+motor_XS/x_core_snap,XS stator retaining ring,made to order,1,0,3,Spring steel,the maker,,23.4 x 23.4 x 0.8,95,0,0,,joint_motors/source/x_core_snap.part.txt,6b93ff05efb0
+motor_XS/x_cup,XS rear housing,make,1,0,3,7075-T6,machine,"cast then machine as Die casting, material ADC12 (density: 0.0027 g/mm3), warning cast alloys yield earlier than wrought ones, so the strength must be tested again",47.6 x 47.6 x 40.9,9538,1,6,,joint_motors/source/x_cup.part.txt,c398167ea7c2
+motor_XS/x_front,XS front housing,make,1,0,3,7075-T6,machine,"cast then machine as Die casting, material ADC12 (density: 0.0027 g/mm3), warning cast alloys yield earlier than wrought ones, so the strength must be tested again",47.3 x 47.3 x 47.1,11176,9,16,,joint_motors/source/x_front.part.txt,8b40fd335f82
+motor_XS/x_heat_sheet,XS insulating heat pad,make,1,0,3,Ceramic filled silicone,die cutting,laser,34.1 x 32.4 x 0.6,33,0,0,,joint_motors/source/x_heat_sheet.part.txt,7f46373796c3
+motor_XS/x_iron,XS iron ring behind the magnets,make,1,0,3,1018 steel,turn then grind,machine then grind,40.2 x 40.2 x 35.9,7366,1,0,,joint_motors/source/x_iron.part.txt,2d74f1fb31a0
+motor_XS/x_magnets,XS 14 magnets,made to order,14,0,42,NdFeB N42SH,the maker,,36.8 x 36.8 x 28.9,4947,1,0,,joint_motors/source/x_magnets.part.txt,9ea03b69ada7
+motor_XS/x_motor_scale,XS motor angle magnet ring,made to order,1,0,3,NdFeB N42SH,the maker,,40.2 x 40.2 x 1.0,206,0,0,,joint_motors/source/x_motor_scale.part.txt,420957b2f20f
+motor_XS/x_out_scale,XS output angle magnet ring,made to order,1,0,3,NdFeB N42SH,the maker,,15.8 x 15.8 x 1.3,70,1,0,,joint_motors/source/x_out_scale.part.txt,44bc903be745
+motor_XS/x_pin2,XS planet pin,made to order,3,0,9,100Cr6 bearing steel,the maker,,2.5 x 2.5 x 27.4,134,1,0,,joint_motors/source/x_pin2.part.txt,8f93fdc1b90a
+motor_XS/x_planet1,XS stage 1 planet gear 21T,make,4,0,12,18CrNiMo7-6 case-hardened,wire EDM then heat_treat then grind,power skiving then heat_treat,5.7 x 5.7 x 6.0,97,1,0,,joint_motors/source/x_planet1.part.txt,f51eb6249598
+motor_XS/x_planet2,XS stage 2 planet gear 18T,make,3,0,9,18CrNiMo7-6 case-hardened,wire EDM then heat_treat then grind,power skiving then heat_treat,5.0 x 4.9 x 19.9,202,1,0,,joint_motors/source/x_planet2.part.txt,c8a6e7ce4c64
+motor_XS/x_power_tabs,XS power terminal,make,1,0,3,"C110 copper, tinned",stamp,laser,6.2 x 10.6 x 0.8,22,0,0,,joint_motors/source/x_power_tabs.part.txt,9d3521cbb8d7
+motor_XS/x_ring,XS ring gear 57T,make,1,0,3,18CrNiMo7-6 case-hardened,wire EDM then heat_treat then grind,power skiving then heat_treat,17.6 x 17.6 x 37.0,2951,5,0,,joint_motors/source/x_ring.part.txt,b4da64ccbad6
+motor_XS/x_ring_snap,XS ring gear retaining ring,made to order,1,0,3,Spring steel,the maker,,18.4 x 18.4 x 1.0,78,0,0,,joint_motors/source/x_ring_snap.part.txt,52a32d2d018c
+motor_XS/x_rotor,XS rotor shaft with stage 1 sun gear 15T,make,1,0,3,18CrNiMo7-6 case-hardened,machine then heat_treat then grind,power skiving then heat_treat,14.6 x 14.6 x 12.6,310,3,6,,joint_motors/source/x_rotor.part.txt,21f27b12d88d
+motor_XS/x_stator,"XS stator core, 12 slots",make,1,0,3,Silicon steel 0.2 mm,stamp then laminate stacking,"laser then glue, material Silicon steel 0.2 mm (density: 0.0076 g/mm3)",32.0 x 32.0 x 27.9,9373,1,0,,joint_motors/source/x_stator.part.txt,0b0dd5f89e41
+motor_XS/x_trim,XS front clamp ring with stop,make,1,0,3,"42CrMo4 steel, hardened",laser then heat_treat then grind,machine then heat_treat,47.3 x 47.3 x 1.8,1535,0,0,,joint_motors/source/x_trim.part.txt,a0f47cacdf10
+palm_motor/p_arm,output crank,make,1,0,10,7075-T6,machine,print(process: SLM) then machine,26.7 x 20.8 x 2.8,606,0,0,,hand_motors/source/p_arm.part.txt,60457428ebac
+palm_motor/p_body,palm motor body with ring gear,make,1,0,10,Ti-6Al-4V,machine then heat_treat then coat,"wire EDM then heat_treat, material 18Ni300 maraging steel (density: 0.008 g/mm3, modulus: 190000 MPa, yield: 1600 MPa)",26.0 x 20.0 x 23.5,2578,2,8,,hand_motors/source/p_body.part.txt,578192441c84
+palm_motor/p_cap,rear cover with fixed axle,make,1,0,10,Ti-6Al-4V,machine,print(process: SLM) then machine,26.8 x 21.6 x 9.4,516,2,0,,hand_motors/source/p_cap.part.txt,977aa9c7e9e9
+palm_motor/p_carrier1,stage 1 carrier with stage 2 sun gear 9T,make,1,0,10,18CrNiMo7-6 case-hardened,gear hobbing then heat_treat then grind,wire EDM then heat_treat,12.1 x 12.1 x 8.0,121,3,0,,hand_motors/source/p_carrier1.part.txt,b3abbf45b4fd
+palm_motor/p_coils,12 windings,make,1,0,10,Copper winding,coil winding,,16.3 x 16.3 x 9.5,580,0,0,,hand_motors/source/p_coils.part.txt,e2d9cb40d3a5
+palm_motor/p_divider,plate between motor and gears,make,1,0,10,PEEK,machine,injection_mold,18.8 x 18.8 x 1.9,176,1,0,,hand_motors/source/p_divider.part.txt,7581b485f240
+palm_motor/p_hub,stage 2 carrier with output shaft,make,1,0,10,18Ni300 maraging steel,machine then heat_treat then grind,wire EDM then heat_treat,13.4 x 13.4 x 12.8,793,4,3,,hand_motors/source/p_hub.part.txt,5487965dce12
+palm_motor/p_magnet,10 pole ring magnet,made to order,1,0,10,NdFeB N50H,the maker,,9.9 x 9.9 x 7.6,317,1,0,,hand_motors/source/p_magnet.part.txt,04f7fc559013
+palm_motor/p_planet1,stage 1 planet gear 30T,make,3,0,30,18CrNiMo7-6 case-hardened,gear hobbing then heat_treat then grind,wire EDM then heat_treat,7.7 x 7.7 x 1.5,56,1,0,,hand_motors/source/p_planet1.part.txt,83e0c7cfe168
+palm_motor/p_planet2,stage 2 planet gear 30T,make,3,0,30,18CrNiMo7-6 case-hardened,gear hobbing then heat_treat then grind,wire EDM then heat_treat,7.7 x 7.7 x 5.4,184,1,0,,hand_motors/source/p_planet2.part.txt,1d5ca1489086
+palm_motor/p_ring_magnet,ring magnet for the output angle,made to order,1,0,10,NdFeB N42,the maker,,14.4 x 14.4 x 1.2,59,1,0,,hand_motors/source/p_ring_magnet.part.txt,5b9f9c6bbb0a
+palm_motor/p_rotor,rotor shaft with stage 1 sun gear 9T,make,1,0,10,18CrNiMo7-6 case-hardened,gear hobbing then heat_treat then grind,wire EDM then heat_treat,8.2 x 8.2 x 11.1,171,2,0,,hand_motors/source/p_rotor.part.txt,20cdd3ec3847
+palm_motor/p_stator,stator core,make,1,0,10,Silicon steel 0.1 mm,wire EDM then laminate stacking,stamp then laminate stacking,18.8 x 18.8 x 7.0,755,1,0,,hand_motors/source/p_stator.part.txt,6b1ebf59a25d
+palm_motor/p_stop_ring,copper coloured clamp ring with stop,make,1,0,10,Ti-6Al-4V,machine then coat,,26.0 x 20.0 x 2.3,497,0,0,,hand_motors/source/p_stop_ring.part.txt,88d130a3d341
+robot/abdomen,waist mount,make,1,0,1,7075-T6,machine then coat,"cast, material 6061-T6",120.4 x 100.2 x 131.6,186717,4,0,,robot/source/abdomen.part.txt,d044fad187da
+robot/air_duct,fan duct,make,1,0,1,"Bayblend FR3010 PC-ABS, UL94 V-0",injection_mold,"print, material PolyMax PC-FR, UL94 V-0 (density: 0.0012 g/mm3, modulus: 2634 MPa, yield: 46 MPa)",100.8 x 29.6 x 99.4,11591,0,0,,robot/source/air_duct.part.txt,8b0cb1aa0782
+robot/ank_bell_p,ankle pitch bell crank,make,2,0,2,4340 steel,machine then heat_treat,,36.0 x 41.6 x 38.4,8881,5,0,,robot/source/ank_bell_p.part.txt,30ba22ae1580
+robot/ank_bell_r,ankle roll bell crank,make,2,0,2,4340 steel,machine then heat_treat,,33.8 x 23.0 x 32.8,4167,5,0,,robot/source/ank_bell_r.part.txt,4d6493f8394b
+robot/ank_cap,ankle roll pin cap,make,2,0,2,4340 steel,machine then heat_treat,,11.0 x 11.0 x 2.3,144,0,0,,robot/source/ank_cap.part.txt,8083ef7f56f0
+robot/ank_crank_p,ankle pitch crank,make,2,0,2,4340 steel,machine then heat_treat,,62.8 x 62.8 x 23.4,20669,6,0,,robot/source/ank_crank_p.part.txt,e129a241ea9a
+robot/ank_crank_r,ankle roll crank,make,2,0,2,4340 steel,machine then heat_treat,,41.0 x 47.5 x 16.6,7073,3,1,,robot/source/ank_crank_r.part.txt,f2418cc3f53a
+robot/ank_link_p,ankle pitch short link,make,2,0,2,4340 steel,machine then heat_treat,,19.8 x 46.8 x 23.7,2520,0,0,,robot/source/ank_link_p.part.txt,a0d520865930
+robot/ank_link_r,ankle roll short link,make,2,0,2,4340 steel,machine then heat_treat,,31.8 x 17.6 x 14.0,848,0,0,,robot/source/ank_link_r.part.txt,b37e478734ab
+robot/ank_rod_p,ankle pitch long rod,make,2,0,2,4340 steel,machine then heat_treat,,67.6 x 28.7 x 322.2,52597,1,0,,robot/source/ank_rod_p.part.txt,35f1664a3711
+robot/ank_rod_r,ankle roll long rod,make,2,0,2,4340 steel,machine then heat_treat,,24.9 x 14.0 x 128.0,4369,0,0,,robot/source/ank_rod_r.part.txt,e5bac6eb4430
+robot/ankle_ball,ankle cross,make,2,0,2,4340 steel,machine then heat_treat,,28.6 x 27.0 x 16.0,6430,4,0,,robot/source/ankle_ball.part.txt,de0a34d9fa37
+robot/ankle_cuff,ankle cloth,make,2,0,2,TPU,"print, material TPU (density: 0.0012 g/mm3)",,130.0 x 76.0 x 33.1,4660,0,0,,robot/source/ankle_cuff.part.txt,22909db42b90
+robot/ankle_ear,ankle ear,make,4,0,4,4340 steel,machine then heat_treat,,13.9 x 34.8 x 34.8,4965,1,0,,robot/source/ankle_ear.part.txt,cbb86e72d5a0
+robot/ankle_patch,ankle outer cloth,make,2,0,2,TPU,"print, material TPU (density: 0.0012 g/mm3)",,6.1 x 32.5 x 31.0,1019,0,0,,robot/source/ankle_patch.part.txt,fa0605d7976e
+robot/ankle_post,ankle post,make,2,0,2,4340 steel,machine then heat_treat,,51.0 x 54.0 x 79.2,50280,5,6,,robot/source/ankle_post.part.txt,9791b7d49b2f
+robot/ankle_post_ear,rear ear of the ankle post,make,2,0,2,4340 steel,machine then heat_treat,,18.4 x 7.6 x 53.2,4455,3,0,,robot/source/ankle_post_ear.part.txt,25143fcb75c6
+robot/arm_plate,shoulder shell front,make,2,0,2,7075-T6,machine then coat,"cast, material 6061-T6",114.8 x 160.0 x 149.4,134163,5,4,,robot/source/arm_plate.part.txt,c7890af41214
+robot/arm_plate_back,shoulder shell rear,make,2,0,2,7075-T6,machine then coat,"cast, material 6061-T6",112.8 x 160.0 x 149.4,114510,2,3,,robot/source/arm_plate_back.part.txt,3a6b0952ece8
+robot/arm_top,upper arm top,make,1,0,1,7075-T6,machine,"cast, material 6061-T6",89.8 x 89.8 x 68.3,139577,2,0,,robot/source/arm_top.part.txt,1774cb2f9687
+robot/arm_top_2,upper arm top,make,1,0,1,7075-T6,machine,"cast, material 6061-T6",89.8 x 89.8 x 68.3,139577,1,0,hand: 1,robot/source/arm_top.part.txt,1774cb2f9687
+robot/battery_bar,crossbar in front of the battery,make,1,0,1,7075-T6,machine,,198.0 x 20.7 x 26.0,38410,0,0,,robot/source/battery_bar.part.txt,0c9b71c31834
+robot/battery_case,battery box,make,1,0,1,"Bayblend FR3010 PC-ABS, UL94 V-0",injection_mold then ultrasonic weld,"print, material PolyMax PC-FR, UL94 V-0 (density: 0.0012 g/mm3, modulus: 2634 MPa, yield: 46 MPa)",162.8 x 153.7 x 114.3,138639,0,0,,robot/source/battery_case.part.txt,0d3504764a68
+robot/battery_holder,four cell holders,make,1,0,1,"Bayblend FR3010 PC-ABS, UL94 V-0",injection_mold,"print, material PolyMax PC-FR, UL94 V-0 (density: 0.0012 g/mm3, modulus: 2634 MPa, yield: 46 MPa)",159.0 x 146.1 x 43.9,73675,0,0,,robot/source/battery_holder.part.txt,44527d2138e9
+robot/battery_insulator,three insulating plates,make,1,0,1,"FR-4 glass epoxy, UL94 V-0",laser,machine,158.8 x 150.5 x 43.7,19783,0,0,,robot/source/battery_insulator.part.txt,4c4c653c3719
+robot/battery_plug,battery bore contacts,make,1,0,1,"PA66 GF25, UL94 V-0",injection_mold,"print(process: SLS), material PA12, warning Use only flame retardant material of class V-0",34.0 x 16.0 x 17.0,6299,0,0,,robot/source/battery_plug.part.txt,82741605154d
+robot/battery_strips,battery nickel strips,make,1,0,1,nickel-clad copper,laser then bend,,150.2 x 146.7 x 39.2,4506,0,0,,robot/source/battery_strips.part.txt,eeae7bb91c8e
+robot/calf_cover,calf rear lid,make,2,0,2,Scalmalloy,print(process: DMLS),,97.6 x 61.8 x 282.8,61079,0,0,,robot/source/calf_cover.part.txt,f082d76b00f5
+robot/chest_back,back plate,make,1,0,1,"Bayblend FR3010 PC-ABS, UL94 V-0",injection_mold then coat,"print, material PolyMax PC-FR, UL94 V-0 (density: 0.0012 g/mm3, modulus: 2634 MPa, yield: 46 MPa)",347.3 x 221.4 x 320.5,79176,0,0,,robot/source/chest_back.part.txt,84164ed57ea5
+robot/chest_back_door,chest back lid,make,1,0,1,6061-T6,print(process: DMLS),machine,279.0 x 52.5 x 167.0,23000,0,0,,robot/source/chest_back_door.part.txt,17b1c80ab021
+robot/chest_door,chest front lid,make,1,0,1,6061-T6,print(process: DMLS),machine,348.0 x 69.8 x 173.3,49590,0,0,,robot/source/chest_door.part.txt,b34cbdc5ad48
+robot/chest_front,chest plate,make,1,0,1,"Bayblend FR3010 PC-ABS, UL94 V-0",injection_mold then coat,"print, material PolyMax PC-FR, UL94 V-0 (density: 0.0012 g/mm3, modulus: 2634 MPa, yield: 46 MPa)",347.3 x 221.4 x 308.1,85161,0,0,,robot/source/chest_front.part.txt,d25088d3ef4a
+robot/chest_wing,shoulder plate,make,2,0,2,"Bayblend FR3010 PC-ABS, UL94 V-0",injection_mold then coat,"print, material PolyMax PC-FR, UL94 V-0 (density: 0.0012 g/mm3, modulus: 2634 MPa, yield: 46 MPa)",173.5 x 224.0 x 155.5,80051,0,0,,robot/source/chest_wing.part.txt,288ae2a0d9c1
+robot/computer_tray,computer tray,make,1,0,1,6061-T6,laser then bend,machine,123.5 x 2.0 x 122.9,19092,0,0,,robot/source/computer_tray.part.txt,291bdc9d8ae7
+robot/elbow_axle,elbow axle,make,2,0,2,4340 steel,turn then heat_treat,machine then heat_treat,40.3 x 10.0 x 10.0,3165,1,0,,robot/source/elbow_axle.part.txt,7abc03914bc3
+robot/elbow_cap,elbow outer cap,make,2,0,2,PA12,injection_mold then coat,"print(process: SLS), material PA12",28.0 x 107.4 x 93.0,15617,0,0,,robot/source/elbow_cap.part.txt,d37415226a13
+robot/elbow_crank,elbow crank,make,2,0,2,18Ni300 maraging steel,machine then heat_treat,forge then machine then heat_treat,17.7 x 52.0 x 52.0,13004,5,2,,robot/source/elbow_crank.part.txt,2002905fd6e1
+robot/elbow_knit,elbow inner cloth,make,2,0,2,TPU,injection_mold,"print, material TPU (density: 0.0012 g/mm3)",78.9 x 57.5 x 135.7,15906,0,0,,robot/source/elbow_knit.part.txt,47b537fe92b3
+robot/elbow_lever,elbow steel fork,make,2,0,2,4340 steel,machine then heat_treat,forge then machine then heat_treat,56.2 x 56.4 x 58.7,45480,4,2,,robot/source/elbow_lever.part.txt,bc847d36590f
+robot/elbow_motor_cover,elbow motor lid,make,2,0,2,PA12,print(process: SLS),,10.5 x 91.4 x 96.6,9398,0,0,,robot/source/elbow_motor_cover.part.txt,08a9b1eddca7
+robot/elbow_plate,upper arm shell,make,2,0,2,"Bayblend FR3010 PC-ABS, UL94 V-0",injection_mold then coat,"print, material PolyMax PC-FR, UL94 V-0 (density: 0.0012 g/mm3, modulus: 2634 MPa, yield: 46 MPa)",80.9 x 98.1 x 207.6,75156,0,0,,robot/source/elbow_plate.part.txt,73c19c699bb6
+robot/elbow_rod,elbow rod,make,4,0,4,4340 steel,machine then heat_treat,forge then machine,16.6 x 26.0 x 126.0,9473,2,0,,robot/source/elbow_rod.part.txt,af4c680ce9ec
+robot/foot,shoe,make,2,0,2,PA12,injection_mold then coat,"print(process: SLS), material PA12",150.0 x 246.0 x 73.1,142876,0,0,,robot/source/foot.part.txt,8f9a3c85a28b
+robot/foot_frame,foot frame,make,2,0,2,7075-T6,machine then coat,,48.0 x 130.0 x 7.6,41643,0,0,,robot/source/foot_frame.part.txt,f902d3be62ff
+robot/forearm,forearm,make,2,0,2,AZ80A-T5 magnesium,machine then coat,,74.6 x 71.5 x 241.8,212272,1,0,,robot/source/forearm.part.txt,42f7c9c6e463
+robot/forearm_plate,forearm shell,make,2,0,2,"Bayblend FR3010 PC-ABS, UL94 V-0",injection_mold then coat,"print, material PolyMax PC-FR, UL94 V-0 (density: 0.0012 g/mm3, modulus: 2634 MPa, yield: 46 MPa)",71.1 x 78.3 x 242.1,65896,0,0,,robot/source/forearm_plate.part.txt,50523a70954a
+robot/hand_back_cover,hand back cover,make,2,0,2,"PA66-GF30, V-0",injection_mold then coat,"print(process: SLS), material PA12, warning Ordinary PA12 keeps burning once lit. Use only flame retardant powder of class V-0",92.0 x 23.7 x 94.0,11066,0,0,,robot/source/hand_back_cover.part.txt,4a64c0cf6dbc
+robot/hand_base_shell_a,first phalanx shell,make,4,0,4,7075-T6,machine then coat,"print(process: DMLS), material AlSi10Mg (density: 0.00268 g/mm3)",19.4 x 22.1 x 56.7,5161,2,0,,robot/source/hand_base_shell_a.part.txt,1d224cc4c95a
+robot/hand_base_shell_b,first phalanx shell,make,2,0,2,7075-T6,machine then coat,"print(process: DMLS), material AlSi10Mg (density: 0.00268 g/mm3)",19.4 x 22.1 x 59.7,5442,2,0,,robot/source/hand_base_shell_b.part.txt,70d963a9fdf3
+robot/hand_base_shell_c,first phalanx shell,make,2,0,2,7075-T6,machine then coat,"print(process: DMLS), material AlSi10Mg (density: 0.00268 g/mm3)",19.4 x 22.1 x 47.7,4317,2,0,,robot/source/hand_base_shell_c.part.txt,c25d52305235
+robot/hand_camera,palm window,make,2,0,2,Polycarbonate,machine,,12.8 x 12.8 x 5.0,542,0,0,,robot/source/hand_camera.part.txt,f14f6cc9f075
+robot/hand_camera_ring,camera copper ring,make,2,0,2,7075-T6,turn then coat,,15.4 x 15.4 x 1.9,68,0,0,,robot/source/hand_camera_ring.part.txt,160c6ca810fa
+robot/hand_chassis,palm frame,make,2,0,2,7075-T6,machine then coat,"print(process: DMLS), material AlSi10Mg (density: 0.00268 g/mm3)",92.0 x 40.0 x 70.8,8695,4,0,,robot/source/hand_chassis.part.txt,243adb2efb8d
+robot/hand_mid_frame_a,middle phalanx skeleton,make,4,0,4,Ti-6Al-4V,machine then coat,"print(process: DMLS), material Ti-6Al-4V (density: 0.00443 g/mm3)",19.3 x 15.8 x 39.3,2137,2,0,,robot/source/hand_mid_frame_a.part.txt,0cf7510d7141
+robot/hand_mid_frame_b,middle phalanx skeleton,make,2,0,2,Ti-6Al-4V,machine then coat,"print(process: DMLS), material Ti-6Al-4V (density: 0.00443 g/mm3)",19.3 x 15.8 x 41.3,2247,4,0,,robot/source/hand_mid_frame_b.part.txt,abb7876de85d
+robot/hand_mid_frame_c,middle phalanx skeleton,make,2,0,2,Ti-6Al-4V,machine then coat,"print(process: DMLS), material Ti-6Al-4V (density: 0.00443 g/mm3)",19.3 x 15.8 x 37.3,2025,4,0,,robot/source/hand_mid_frame_c.part.txt,b6edb04d7f5a
+robot/hand_mid_shell_a_back,middle phalanx shell rear,make,4,0,4,7075-T6,machine then coat,"print(process: DMLS), material AlSi10Mg (density: 0.00268 g/mm3)",19.4 x 8.0 x 13.7,536,0,0,,robot/source/hand_mid_shell_a_back.part.txt,24509647ce8b
+robot/hand_mid_shell_a_front,middle phalanx shell front,make,4,0,4,7075-T6,machine then coat,"print(process: DMLS), material AlSi10Mg (density: 0.00268 g/mm3)",19.4 x 9.7 x 35.8,1276,0,0,,robot/source/hand_mid_shell_a_front.part.txt,08e5ace2d458
+robot/hand_mid_shell_b_back,middle phalanx shell rear,make,2,0,2,7075-T6,machine then coat,"print(process: DMLS), material AlSi10Mg (density: 0.00268 g/mm3)",19.4 x 8.0 x 15.7,679,0,0,,robot/source/hand_mid_shell_b_back.part.txt,f10ef6c16b77
+robot/hand_mid_shell_b_front,middle phalanx shell front,make,2,0,2,7075-T6,machine then coat,"print(process: DMLS), material AlSi10Mg (density: 0.00268 g/mm3)",19.4 x 9.7 x 37.8,1458,0,0,,robot/source/hand_mid_shell_b_front.part.txt,7694f241c363
+robot/hand_mid_shell_c_back,middle phalanx shell rear,make,2,0,2,7075-T6,machine then coat,"print(process: DMLS), material AlSi10Mg (density: 0.00268 g/mm3)",19.4 x 8.0 x 11.7,395,0,0,,robot/source/hand_mid_shell_c_back.part.txt,1a9df0902afc
+robot/hand_mid_shell_c_front,middle phalanx shell front,make,2,0,2,7075-T6,machine then coat,"print(process: DMLS), material AlSi10Mg (density: 0.00268 g/mm3)",19.4 x 9.7 x 33.8,1089,0,0,,robot/source/hand_mid_shell_c_front.part.txt,1da2061ab76f
+robot/hand_palm_pad,palm pad,make,2,0,2,Silicone rubber,mold,"print, material TPU (density: 0.00121 g/mm3)",86.4 x 41.5 x 101.0,6042,0,0,,robot/source/hand_palm_pad.part.txt,91cafc0e93e4
+robot/hand_palm_shell_back,palm shell rear,make,2,0,2,"PA66-GF30, V-0",injection_mold then coat,"print(process: SLS), material PA12, warning Ordinary PA12 keeps burning once lit. Use only flame retardant powder of class V-0",115.3 x 59.8 x 113.7,19298,0,0,,robot/source/hand_palm_shell_back.part.txt,b9913eb5ef4a
+robot/hand_palm_shell_front,palm shell front,make,2,0,2,"PA66-GF30, V-0",injection_mold then coat,"print(process: SLS), material PA12, warning Ordinary PA12 keeps burning once lit. Use only flame retardant powder of class V-0",106.6 x 35.7 x 115.8,13572,0,0,,robot/source/hand_palm_shell_front.part.txt,2a5c48287c88
+robot/hand_root_index,finger root cross,make,2,0,2,17-4PH stainless,machine then heat_treat then coat,"print(process: DMLS), material 17-4PH stainless (density: 0.00775 g/mm3)",15.8 x 20.7 x 19.2,549,4,0,,robot/source/hand_root_index.part.txt,fc4c5cc17d5c
+robot/hand_root_little,finger root cross,make,2,0,2,17-4PH stainless,machine then heat_treat then coat,"print(process: DMLS), material 17-4PH stainless (density: 0.00775 g/mm3)",15.8 x 20.7 x 19.2,549,4,0,,robot/source/hand_root_little.part.txt,f55538b17031
+robot/hand_root_middle,finger root cross,make,2,0,2,17-4PH stainless,machine then heat_treat then coat,"print(process: DMLS), material 17-4PH stainless (density: 0.00775 g/mm3)",14.3 x 20.7 x 19.2,549,4,0,,robot/source/hand_root_middle.part.txt,434fab2ebb5c
+robot/hand_root_ring,finger root cross,make,2,0,2,17-4PH stainless,machine then heat_treat then coat,"print(process: DMLS), material 17-4PH stainless (density: 0.00775 g/mm3)",14.3 x 20.7 x 19.2,549,4,0,,robot/source/hand_root_ring.part.txt,feb3028a5527
+robot/hand_thumb_base,thumb first phalanx,make,2,0,2,7075-T6,machine then coat,"print(process: DMLS), material AlSi10Mg (density: 0.00268 g/mm3)",19.4 x 20.9 x 55.9,6924,1,0,,robot/source/hand_thumb_base.part.txt,bb3500b32dd5
+robot/hand_thumb_gear,thumb root large gear,make,2,0,2,17-4PH stainless,machine then heat_treat then grind,,20.6 x 20.6 x 3.7,636,0,0,,robot/source/hand_thumb_gear.part.txt,d952a495b546
+robot/hand_thumb_mid_frame,thumb middle skeleton,make,2,0,2,Ti-6Al-4V,machine then coat,"print(process: DMLS), material Ti-6Al-4V (density: 0.00443 g/mm3)",19.3 x 15.8 x 25.8,1798,0,0,,robot/source/hand_thumb_mid_frame.part.txt,a5b0cee964ed
+robot/hand_thumb_mid_shell,thumb middle phalanx shell,make,2,0,2,7075-T6,machine then coat,"print(process: DMLS), material AlSi10Mg (density: 0.00268 g/mm3)",19.4 x 19.5 x 45.0,3494,0,0,,robot/source/hand_thumb_mid_shell.part.txt,752628f3faa7
+robot/hand_thumb_muscle,thumb root shell,make,2,0,2,PA12-CF,injection_mold then coat,"machine, material 7075-T6",29.1 x 35.0 x 56.2,7236,0,0,,robot/source/hand_thumb_muscle.part.txt,766e5eb83ec7
+robot/hand_thumb_post,thumb turn post,make,2,0,2,Ti-6Al-4V,machine then coat,"print(process: DMLS), material Ti-6Al-4V (density: 0.00443 g/mm3)",26.4 x 23.5 x 53.7,4078,2,0,,robot/source/hand_thumb_post.part.txt,9e32d2fbf172
+robot/hand_thumb_post_head,thumb post head,make,2,0,2,Ti-6Al-4V,machine then coat,,20.0 x 20.0 x 1.4,414,0,0,,robot/source/hand_thumb_post_head.part.txt,61844d3cc827
+robot/hand_thumb_tip_frame,end phalanx skeleton,make,2,0,2,Ti-6Al-4V,machine then coat,"print(process: DMLS), material Ti-6Al-4V (density: 0.00443 g/mm3)",19.3 x 15.8 x 26.9,1617,0,0,,robot/source/hand_thumb_tip_frame.part.txt,8fd89d6be7db
+robot/hand_thumb_tip_pad,fingertip pad,make,2,0,2,Silicone rubber,mold,"print, material TPU (density: 0.00121 g/mm3)",19.5 x 19.8 x 25.9,604,0,0,,robot/source/hand_thumb_tip_pad.part.txt,d8e1daae94c6
+robot/hand_thumb_tip_shell,thumb end shell,make,2,0,2,PA12-CF,injection_mold then coat,"machine, material 7075-T6",19.6 x 39.1 x 34.4,2014,0,0,,robot/source/hand_thumb_tip_shell.part.txt,88593d404875
+robot/hand_tip_frame,end phalanx skeleton,make,8,0,8,7075-T6,machine then coat,"print(process: DMLS), material AlSi10Mg (density: 0.00268 g/mm3)",17.2 x 12.8 x 19.6,1535,3,0,,robot/source/hand_tip_frame.part.txt,3641e8bb93e8
+robot/hand_tip_pad,fingertip pad,make,8,0,8,Silicone rubber,mold,"print, material TPU (density: 0.00121 g/mm3)",17.3 x 16.6 x 22.9,540,0,0,,robot/source/hand_tip_pad.part.txt,0bf57a2f7b43
+robot/hand_tip_shell,fingertip shell,make,8,0,8,PA12-CF,injection_mold then coat,"machine, material 7075-T6",17.4 x 37.4 x 31.6,1558,0,0,,robot/source/hand_tip_shell.part.txt,9e6f2bb4dc26
+robot/hand_web,membrane between the fingers,make,2,0,2,Silicone rubber,mold,"print, material TPU (density: 0.00121 g/mm3)",106.6 x 40.0 x 37.6,8559,0,0,,robot/source/hand_web.part.txt,74364fa15e19
+robot/hand_wrist_ball,wrist hand side mount,make,2,0,2,4340 steel,machine then coat,,28.9 x 31.9 x 15.9,2659,3,0,,robot/source/hand_wrist_ball.part.txt,cff005de3d00
+robot/hand_wrist_frame,wrist side base,make,2,0,2,Ti-6Al-4V,machine then coat,"print(process: DMLS), material Ti-6Al-4V (density: 0.00443 g/mm3)",68.2 x 55.5 x 38.2,6246,0,0,,robot/source/hand_wrist_frame.part.txt,fdcc083b9418
+robot/head_b,head,make,1,0,1,PA12,injection_mold then coat,"print(process: SLS), material PA12",129.1 x 176.9 x 194.5,863717,0,6,,robot/source/head_b.part.txt,1fc113f35918
+robot/head_b_blade,side microphone band,make,2,0,2,PC-ABS,injection_mold then coat,"print(process: SLS), material PA12",23.4 x 60.8 x 95.0,1251,0,0,,robot/source/head_b_blade.part.txt,006018394660
+robot/head_b_glass,visor,make,1,0,1,Polycarbonate,thermoform then coat,injection_mold,129.1 x 81.7 x 162.2,51217,0,0,,robot/source/head_b_glass.part.txt,67c62e055a62
+robot/hip_band,rear support ring of the hip motor,make,2,0,2,7075-T6,turn then machine,,93.7 x 16.5 x 97.4,11489,0,0,,robot/source/hip_band.part.txt,441c7b4922de
+robot/hip_cup,front hip bracket,make,2,0,2,7075-T6,machine then coat,"cast, material 6061-T6",95.4 x 103.8 x 130.0,376418,6,7,,robot/source/hip_cup.part.txt,f887b8cb5e67
+robot/hip_fill,groin cloth,make,2,0,2,TPU,injection_mold,"print, material TPU (density: 0.0012 g/mm3)",44.6 x 78.1 x 57.8,15830,0,0,,robot/source/hip_fill.part.txt,550c85ebe387
+robot/hip_knit,hip cloth,make,2,0,2,TPU,injection_mold,"print, material TPU (density: 0.0012 g/mm3)",102.2 x 240.0 x 163.0,64601,0,0,,robot/source/hip_knit.part.txt,5ce0ffd7d8c8
+robot/hip_link,rear hip bracket,make,1,0,1,7075-T6,machine then coat,"cast, material 6061-T6",94.4 x 106.0 x 105.5,145896,5,6,,robot/source/hip_link.part.txt,b1bc4f8a7335
+robot/hip_link_2,rear hip bracket,make,1,0,1,7075-T6,machine then coat,"cast, material 6061-T6",94.4 x 106.0 x 105.5,145896,5,6,hand: 1,robot/source/hip_link.part.txt,b1bc4f8a7335
+robot/hip_plugs,plug of the hip wrench hole,make,2,0,2,TPU,"print, material TPU (density: 0.0012 g/mm3)",,50.4 x 21.1 x 94.3,293,0,0,,robot/source/hip_plugs.part.txt,f9a605fbc416
+robot/hip_ring_l,front ring of the hip motor left,make,1,0,1,7075-T6,machine then coat,,134.6 x 137.2 x 10.7,23758,0,0,,robot/source/hip_ring_l.part.txt,66c93ed90b1a
+robot/hip_ring_r,front ring of the hip motor right,make,1,0,1,7075-T6,machine then coat,,134.6 x 137.2 x 10.7,23796,0,0,,robot/source/hip_ring_r.part.txt,5abf1f07aa4e
+robot/hip_roll_pin,far side hip axle,make,2,0,2,4340 steel,machine then heat_treat,"machine, material 17-4PH stainless",15.0 x 15.0 x 36.0,6347,1,0,,robot/source/hip_roll_pin.part.txt,712d18426d9f
+robot/hip_seat,seat cloth,make,2,0,2,TPU,injection_mold,"print, material TPU (density: 0.0012 g/mm3)",141.7 x 94.1 x 132.2,34898,0,0,,robot/source/hip_seat.part.txt,9ad74e078d61
+robot/hip_yaw_tube,leg twist motor tube,make,1,0,1,7075-T6,machine then coat,,77.9 x 84.8 x 57.9,30362,1,0,,robot/source/hip_yaw_tube.part.txt,a12daa056bae
+robot/hip_yaw_tube_2,leg twist motor tube,make,1,0,1,7075-T6,machine then coat,,77.9 x 84.8 x 57.9,30362,1,0,hand: 1,robot/source/hip_yaw_tube.part.txt,a12daa056bae
+robot/knee_axle,knee axle,make,2,0,2,4340 steel,turn then heat_treat,machine then heat_treat,62.4 x 15.0 x 15.0,11027,1,0,,robot/source/knee_axle.part.txt,87fd2f7f0de0
+robot/knee_cap,knee inner cap,make,2,0,2,PA12,injection_mold then coat,"print(process: SLS), material PA12",1.4 x 82.0 x 82.0,7266,0,0,,robot/source/knee_cap.part.txt,24faffb8cdb0
+robot/knee_crank,knee crank,make,2,0,2,4340 steel,machine then heat_treat,forge then machine then heat_treat,20.7 x 73.0 x 73.0,31947,6,2,,robot/source/knee_crank.part.txt,86f096e293c4
+robot/knee_knit,knee rear cloth,make,2,0,2,TPU,injection_mold,"print, material TPU (density: 0.0012 g/mm3)",103.2 x 59.9 x 189.5,26752,0,0,,robot/source/knee_knit.part.txt,e280afb72e08
+robot/knee_lever,shin knee plate,make,2,0,2,4340 steel,machine then heat_treat,forge then machine then heat_treat,18.6 x 66.0 x 116.6,52179,3,2,,robot/source/knee_lever.part.txt,0efaed39b720
+robot/knee_rod,knee rod,make,4,0,4,4340 steel,machine then heat_treat,forge then machine,22.5 x 32.5 x 224.5,21759,2,0,,robot/source/knee_rod.part.txt,a2229af17157
+robot/neck,neck,make,1,0,1,TPU,injection_mold,"print, material TPU (density: 0.0012 g/mm3)",91.8 x 90.1 x 116.0,57175,0,0,,robot/source/neck.part.txt,d64db4a77f79
+robot/neck_can,neck motor tube,make,1,0,1,7075-T6,turn then machine then coat,,77.0 x 77.0 x 19.3,18622,0,0,,robot/source/neck_can.part.txt,ed952d88ff3b
+robot/neck_hub,neck output hub,make,1,0,1,4340 steel,turn then machine,,27.8 x 27.8 x 27.0,4982,0,4,,robot/source/neck_hub.part.txt,41934a8833eb
+robot/neck_line,neck copper line,make,1,0,1,C110 copper,form,"print(process: SLM), material C18150 copper (density: 0.00889 g/mm3)",81.9 x 81.2 x 1.6,603,0,0,,robot/source/neck_line.part.txt,934bea29717a
+robot/neck_post,head post,make,1,0,1,7075-T6,turn then machine then coat,,80.0 x 80.0 x 98.5,52391,0,0,,robot/source/neck_post.part.txt,c020db497ef4
+robot/pelvis,pelvis,make,1,0,1,7075-T6,machine then coat,"cast, material 6061-T6",89.8 x 135.2 x 183.0,186800,1,16,,robot/source/pelvis.part.txt,43119db7043e
+robot/pelvis_knit,pelvis cloth,make,1,0,1,TPU,injection_mold,"print, material TPU (density: 0.0012 g/mm3)",192.9 x 240.0 x 177.5,159918,0,0,,robot/source/pelvis_knit.part.txt,e9b2fc953781
+robot/pin_10,pin 10x20,make,2,0,2,4340 steel,turn then heat_treat,,10.0 x 10.0 x 20.0,1552,1,0,,robot/source/pin_10.part.txt,8d7092b574c3
+robot/pin_12,pin 12x52.2,make,2,0,2,4340 steel,turn then heat_treat,,12.0 x 12.0 x 52.2,5796,1,1,,robot/source/pin_12.part.txt,64fd4ae3bd8f
+robot/pin_6a,pin 6x15.6,make,4,0,4,4340 steel,turn then heat_treat,,6.0 x 6.0 x 15.6,434,1,0,,robot/source/pin_6a.part.txt,cc74f231438c
+robot/pin_8a,pin 8x17.6,make,2,0,2,4340 steel,turn then heat_treat,,8.0 x 8.0 x 17.6,846,1,1,,robot/source/pin_8a.part.txt,89779abe230b
+robot/pin_8b,pin 8x20.8,make,2,0,2,4340 steel,turn then heat_treat,,8.0 x 8.0 x 20.8,1033,1,0,,robot/source/pin_8b.part.txt,a9b517c1fcb7
+robot/pin_8c,pin 8x22.8,make,2,0,2,4340 steel,turn then heat_treat,,8.0 x 8.0 x 22.8,1134,1,0,,robot/source/pin_8c.part.txt,79983d6db0ca
+robot/pin_8d,pin 8x45.5,make,2,0,2,4340 steel,turn then heat_treat,,8.0 x 8.0 x 45.5,2287,1,0,,robot/source/pin_8d.part.txt,a8cb889be16a
+robot/power_box,power box,make,1,0,1,"PA66-GF30, V-0",injection_mold,"print(process: SLS), material PA12, warning Use only flame retardant material of class V-0",86.0 x 85.0 x 70.5,41301,0,0,,robot/source/power_box.part.txt,060c6e2db038
+robot/power_lid,power box lid,make,1,0,1,"PA66-GF30, V-0",injection_mold,,86.0 x 69.0 x 2.1,11316,0,0,,robot/source/power_lid.part.txt,8948110b2817
+robot/power_sleeves,power box board holder,make,1,0,1,"PA66-GF30, V-0",injection_mold,,81.8 x 64.4 x 43.5,1166,0,0,,robot/source/power_sleeves.part.txt,5010329af56e
+robot/ring_50_spacer,ring that supports the shoulder bearing,make,2,0,2,7075-T6,turn,,3.9 x 64.8 x 64.8,1389,0,0,,robot/source/ring_50_spacer.part.txt,97452b5bf1a9
+robot/rod_cap_12,elbow pin cap,make,8,0,8,4340 steel,turn then machine then coat,,16.8 x 16.8 x 2.1,293,0,0,,robot/source/rod_cap_12.part.txt,5feeb4eb889e
+robot/rod_cap_16,knee pin cap,make,10,0,10,4340 steel,turn then machine then coat,,23.0 x 23.0 x 2.5,571,0,0,,robot/source/rod_cap_16.part.txt,9d22d66d68fc
+robot/shin,shin,make,1,0,1,Ti-6Al-4V,print(process: DMLS),,97.1 x 104.1 x 389.5,422484,5,1,,robot/source/shin.part.txt,144ff0e2783d
+robot/shin_2,shin,make,1,0,1,Ti-6Al-4V,print(process: DMLS),,97.1 x 104.1 x 389.5,422453,5,1,hand: 1,robot/source/shin.part.txt,144ff0e2783d
+robot/shin_plate,shin shell,make,2,0,2,"Bayblend FR3010 PC-ABS, UL94 V-0",injection_mold then coat,"print, material PolyMax PC-FR, UL94 V-0 (density: 0.0012 g/mm3, modulus: 2634 MPa, yield: 46 MPa)",105.4 x 115.3 x 410.0,177864,0,0,,robot/source/shin_plate.part.txt,7776b036b5fe
+robot/shoulder_ball,shoulder ball,make,1,0,1,7075-T6,machine then coat,"cast, material 6061-T6",114.2 x 65.7 x 107.6,146951,0,4,,robot/source/shoulder_ball.part.txt,32859a7602ff
+robot/shoulder_ball_2,shoulder ball,make,1,0,1,7075-T6,machine then coat,"cast, material 6061-T6",114.2 x 65.7 x 107.6,146951,0,0,hand: 1,robot/source/shoulder_ball.part.txt,32859a7602ff
+robot/shoulder_cap,shoulder ball rear lid,make,2,0,2,7075-T6,machine then coat,"cast, material 6061-T6",99.8 x 31.3 x 99.8,51316,1,0,,robot/source/shoulder_cap.part.txt,9ab3e0790287
+robot/shoulder_front_cap,shoulder front lid,make,2,0,2,PA12,print(process: SLS),,83.7 x 29.1 x 90.1,8465,0,0,,robot/source/shoulder_front_cap.part.txt,60bb237ebb63
+robot/shoulder_neck,shoulder neck plate,make,2,0,2,4340 steel,turn then machine then heat_treat,,12.2 x 50.0 x 50.0,19272,5,4,,robot/source/shoulder_neck.part.txt,67cee23e8850
+robot/sole,sole,make,2,0,2,TPU,injection_mold,"print, material TPU (density: 0.0012 g/mm3)",150.0 x 250.0 x 57.0,200535,0,0,,robot/source/sole.part.txt,2af19dceb8b9
+robot/sph_10,inner ball of round bearing 10,made to order,4,0,4,440C stainless,the maker,,10.0 x 10.0 x 6.0,245,1,0,,robot/source/sph_10.part.txt,5fef320ee327
+robot/sph_12w,"inner ball of round bearing 12, thick axle",made to order,4,0,4,440C stainless,the maker,,10.7 x 9.4 x 7.4,359,1,0,,robot/source/sph_12w.part.txt,9f6bddd668d7
+robot/sph_13w,"inner ball of round bearing 13, wide",made to order,2,0,2,440C stainless,the maker,,13.0 x 13.0 x 9.4,558,1,0,,robot/source/sph_13w.part.txt,1e18403070c0
+robot/sph_14,inner ball of round bearing 14,made to order,2,0,2,440C stainless,the maker,,12.9 x 11.9 x 7.4,661,1,0,,robot/source/sph_14.part.txt,50520b6f1f71
+robot/stop_bend,rubber stop of waist pitch,make,1,0,1,polyurethane 95A,mold then glue,,5.0 x 63.2 x 107.1,1719,0,0,,robot/source/stop_bend.part.txt,74c6279dac82
+robot/stop_cup,rubber stop of hip roll,make,2,0,2,polyurethane 95A,mold then glue,,31.3 x 26.0 x 94.4,6138,0,0,,robot/source/stop_cup.part.txt,da0faa1fe44b
+robot/stop_elbow,rubber stop of the elbow,make,2,0,2,polyurethane 95A,mold then glue,,11.0 x 12.8 x 14.6,753,0,0,,robot/source/stop_elbow.part.txt,17eb449350e0
+robot/stop_elbow_f,straight stop of the elbow,make,2,0,2,polyurethane 75D,mold then glue,,18.0 x 8.3 x 14.7,2188,0,0,,robot/source/stop_elbow_f.part.txt,cdfc206feaf3
+robot/stop_guard,rim around the emergency stop,make,1,0,1,"Bayblend FR3010 PC-ABS, UL94 V-0",injection_mold,"print, material PolyMax PC-FR, UL94 V-0 (density: 0.0012 g/mm3, modulus: 2634 MPa, yield: 46 MPa)",107.7 x 29.3 x 61.8,18868,0,0,,robot/source/stop_guard.part.txt,4559f69af222
+robot/stop_hip,rear rubber stop of the hip,make,2,0,2,polyurethane 95A,mold then glue,,7.8 x 11.9 x 8.0,356,0,0,,robot/source/stop_hip.part.txt,e8bf5072c011
+robot/stop_knee,rubber stop of the knee,make,2,0,2,polyurethane 95A,mold then glue,,13.0 x 14.1 x 18.6,1710,0,0,,robot/source/stop_knee.part.txt,e45005e6dce8
+robot/stop_knee_f,straight stop of the knee,make,2,0,2,polyurethane 75D,mold then glue,,29.0 x 7.6 x 12.5,2473,0,0,,robot/source/stop_knee_f.part.txt,63bc642c27dc
+robot/stop_waist,rubber stop of waist roll,make,1,0,1,polyurethane 95A,mold then glue,,94.2 x 18.0 x 15.5,1381,0,0,,robot/source/stop_waist.part.txt,8fb828ce36cd
+robot/stop_yaw,rubber stop of waist yaw,make,1,0,1,polyurethane 95A,mold then glue,,41.8 x 11.4 x 7.5,1387,0,0,,robot/source/stop_yaw.part.txt,2373ec9e1343
+robot/thigh,thigh,make,2,0,2,Scalmalloy,print(process: DMLS),,119.3 x 153.4 x 373.0,679230,5,6,,robot/source/thigh.part.txt,415ae0790b9f
+robot/thigh_lid_in,inner cover of the thigh,make,2,0,2,TPU,"print, material TPU (density: 0.0012 g/mm3)",,26.8 x 138.2 x 254.3,20587,0,0,,robot/source/thigh_lid_in.part.txt,bd782b8bdf7a
+robot/thigh_lid_out,outer cover of the thigh,make,2,0,2,TPU,"print, material TPU (density: 0.0012 g/mm3)",,28.0 x 131.5 x 132.8,24507,0,0,,robot/source/thigh_lid_out.part.txt,dd262fc2da48
+robot/thigh_plate,thigh shell,make,2,0,2,"Bayblend FR3010 PC-ABS, UL94 V-0",injection_mold then coat,"print, material PolyMax PC-FR, UL94 V-0 (density: 0.0012 g/mm3, modulus: 2634 MPa, yield: 46 MPa)",128.5 x 165.6 x 515.0,196937,0,0,,robot/source/thigh_plate.part.txt,4f362ff8fee3
+robot/torso,chest,make,1,0,1,Scalmalloy,print(process: DMLS),,366.0 x 215.5 x 411.4,1737719,2,34,,robot/source/torso.part.txt,bd4bf9f42e07
+robot/upper_arm,upper arm bottom,make,1,0,1,7075-T6,machine,"cast, material 6061-T6",89.0 x 97.4 x 186.1,322892,5,2,,robot/source/upper_arm.part.txt,ea6f740df24f
+robot/upper_arm_2,upper arm bottom,make,1,0,1,7075-T6,machine,"cast, material 6061-T6",89.0 x 97.4 x 186.1,322970,0,0,hand: 1,robot/source/upper_arm.part.txt,ea6f740df24f
+robot/w_screw,wrist screw rod 6x1,make,4,0,4,100Cr6 bearing steel,grind then heat_treat,,5.9 x 5.9 x 44.3,1126,1,0,,robot/source/w_screw.part.txt,6ccdc69b169d
+robot/waist_bush_l,waist pin bush left,made to order,1,0,1,304 stainless,the maker,,10.0 x 18.9 x 18.9,525,1,0,,robot/source/waist_bush_l.part.txt,28f33e287cc9
+robot/waist_bush_r,waist pin bush right,made to order,1,0,1,304 stainless,the maker,,7.2 x 18.9 x 18.9,378,1,0,,robot/source/waist_bush_r.part.txt,6dcb0219ebb1
+robot/waist_crank,waist crank,make,1,0,1,4340 steel,machine then heat_treat,,15.5 x 95.7 x 72.0,27174,1,1,,robot/source/waist_crank.part.txt,792804fa6350
+robot/waist_cross,waist cross,make,1,0,1,18Ni300 maraging steel,machine then heat_treat,,115.9 x 107.6 x 79.0,136571,7,1,,robot/source/waist_cross.part.txt,897394e3b106
+robot/waist_door,waist motor door,make,1,0,1,PA12,print(process: SLS),,157.6 x 32.1 x 202.1,108643,0,0,,robot/source/waist_door.part.txt,0068cc0f5ff0
+robot/waist_knit,belly cloth,make,1,0,1,TPU,injection_mold,"print, material TPU (density: 0.0012 g/mm3)",194.6 x 168.3 x 140.8,154951,0,0,,robot/source/waist_knit.part.txt,8d7949f04c46
+robot/waist_pin,waist axle pin,make,2,0,2,18Ni300 maraging steel,turn then heat_treat then grind,,30.0 x 17.0 x 17.0,6707,1,0,,robot/source/waist_pin.part.txt,acac92ab4da5
+robot/waist_rod,waist rod,make,1,0,1,18Ni300 maraging steel,machine then heat_treat,,8.0 x 42.7 x 168.8,20988,2,0,,robot/source/waist_rod.part.txt,22aa0b364131
+robot/wr_axle_x,wrist pitch axle pin,make,2,0,2,4340 steel,grind then heat_treat,,26.4 x 8.0 x 8.0,415,4,0,,robot/source/wr_axle_x.part.txt,b1161ba6d1e7
+robot/wr_axle_y,wrist roll axle pin,make,2,0,2,4340 steel,grind then heat_treat,,5.6 x 21.7 x 5.6,428,1,0,,robot/source/wr_axle_y.part.txt,932c58280f82
+robot/wr_ball10,"inner ball of round bearing 10, bore 5",made to order,4,0,4,440C stainless,the maker,,6.0 x 10.0 x 10.0,297,1,0,,robot/source/wr_ball10.part.txt,efa26fc51186
+robot/wr_ball7,inner ball of round bearing 7,made to order,4,0,4,440C stainless,the maker,,5.0 x 5.9 x 4.9,97,1,0,,robot/source/wr_ball7.part.txt,55978196369c
+robot/wr_carrier,turning wrist frame,make,2,0,2,7075-T6,machine,,50.6 x 50.6 x 65.8,26697,0,7,,robot/source/wr_carrier.part.txt,3dea505d3e30
+robot/wr_guide,wrist piston guide,make,2,0,2,7075-T6,machine then hard anodize,,43.0 x 43.0 x 44.5,27500,1,0,,robot/source/wr_guide.part.txt,354203e4d39e
+robot/wr_horn_pin,wrist rod pin 5,make,2,0,2,4340 steel,grind then heat_treat,,28.8 x 5.0 x 5.0,548,3,0,,robot/source/wr_horn_pin.part.txt,867c6860962b
+robot/wr_key,piston stop pin,make,4,0,4,4340 steel,turn,,2.9 x 12.8 x 2.9,87,0,0,,robot/source/wr_key.part.txt,e34ef14cca0a
+robot/wr_pin4,upper rod pin 4,make,4,0,4,4340 steel,grind,,12.2 x 4.0 x 4.0,150,1,0,,robot/source/wr_pin4.part.txt,c6c56ce4887c
+robot/wr_piston,wrist piston,make,4,0,4,4340 steel,turn then machine then coat,,13.0 x 13.0 x 15.7,1190,4,0,,robot/source/wr_piston.part.txt,2e3697373159
+robot/wr_plugs,forearm screw plugs,make,2,0,2,TPU,injection_mold,"print, material TPU (density: 0.0012 g/mm3)",68.9 x 64.3 x 5.9,240,0,0,,robot/source/wr_plugs.part.txt,90a038e93944
+robot/wr_ring,support ring of the wrist twist motor,make,2,0,2,7075-T6,turn then machine,,51.4 x 51.4 x 5.5,6723,0,6,,robot/source/wr_ring.part.txt,6f8239905eb6
+robot/wr_rod,wrist rod,make,4,0,4,4340 steel,machine then heat_treat,,7.9 x 25.4 x 85.0,1366,0,0,,robot/source/wr_rod.part.txt,c1a970edae19
+robot/wr_stops,rubber stops of the wrist screw motor,make,2,0,2,polyurethane 95A,mold then glue,,37.6 x 11.8 x 43.9,545,0,0,,robot/source/wr_stops.part.txt,e5b164c15700
+robot/wrist_ball,wrist cross,make,2,0,2,4340 steel,machine then heat_treat,,14.8 x 14.8 x 9.4,757,4,0,,robot/source/wrist_ball.part.txt,6bdbc1b645ac
+robot/wrist_knit,wrist bellows,make,2,0,2,TPU,injection_mold,"print, material TPU (density: 0.0012 g/mm3)",480.0 x 46.3 x 34.0,2071,0,0,,robot/source/wrist_knit.part.txt,e95358ed4751
+robot/wrist_sleeve,wrist cuff,make,2,0,2,Ti-6Al-4V,machine then coat,,80.0 x 46.0 x 56.5,23143,2,0,,robot/source/wrist_sleeve.part.txt,822120ab4e57

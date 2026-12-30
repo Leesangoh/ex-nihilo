@@ -22,7 +22,8 @@ part "ankle pitch short link" {
   // flat at the bottom so that it does not go further down to the head of the crank screw
   sketch eye_flat_plan on xy(360.85) { outline = rect(12, 12, center: [111.4, -10]) }
   eye_flat = cut(eye_flat_plan, depth: 2)
-  sketch neck_block_plan on xy(365.0) { outline = polygon([[108.2, 5.2], [109.6, 6.8], [118, 6.8], [118, 5.4], [115.2, 3.2], [114, 1], [114, -6], [108.8, -6], [108.8, 0.5]], corner: [0, 0, 0, 0, 4, 4, 0, 0, 0]) }
+  sketch neck_block_plan on xy(365.0) { outline = polygon([[108.2, 5.2], [109.6, 6.8], [118, 6.8], [118, 5.4], [115.2, 3.2], [114, 1], [114, -8.4], [108.8, -8.4], [108.8, 0.5]], corner: [0, 0, 0, 0, 4, 4, 0, 0, 0]) }
+  // why: runs on to the middle of the eye. A shorter block left a step of 0.2 mm at the bevel in which load gathered
   neck_block = extrude(neck_block_plan, 11.9)
   sketch neck_flare_plan on xy(369.4) { outline = polygon([[108.2, 10], [119.8, 10], [118.4, 5.4], [108.6, 5.4]]) }
   neck_flare = extrude(neck_flare_plan, 6.4)
@@ -36,9 +37,9 @@ part "ankle pitch short link" {
   sketch cup_b_plan on place(origin: [111.4, -10, 370.6], z: [0, 0, 1], x: [1, 0, 0]) { half = path([0, -6.0], arc([0, 6.0], through: [6.0, 0])) }
   cup_b = cut(cup_b_plan, axis: y, at: 0)
   // Slot through which the ball goes in turned by 90 degrees. The loaded faces above and below stay whole
-  sketch a_slot_plan on place(origin: [114, 15, 375.9], z: [0, 0, 1], x: [0, 1, 0]) { outline = rect(7.5, 12.06) }
+  sketch a_slot_plan on place(origin: [114, 15, 375.9], z: [0, 0, 1], x: [0, 1, 0]) { outline = rect(7.5, 12.06, corner: 1.5) }
   a_slot = cut(a_slot_plan, depth: 2.7)
   // Slot through which the ball goes in turned by 90 degrees. The loaded faces above and below stay whole
-  sketch b_slot_plan on place(origin: [108.7, -10, 370.6], z: [-1, 0, 0], x: [0, 1, 0]) { outline = rect(7.5, 12.06) }
+  sketch b_slot_plan on place(origin: [108.7, -10, 370.6], z: [-1, 0, 0], x: [0, 1, 0]) { outline = rect(7.5, 12.06, corner: 1.5) }
   b_slot = cut(b_slot_plan, depth: 2.7)
 }

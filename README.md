@@ -68,9 +68,10 @@ No tendons, and no motors hidden in the forearm. 20 joints, 16 driven, a camera 
 <b>From loose parts to the first step, in one manual.</b> Every part on the parts lists has its place in it.<br><br>
 A program takes the finished model apart again and looks for a way out for 97 pairs of parts that have to pass each other. It finds one for each.<br><br>
 Another one looks at the thread of each of the 635 screws.<br><br>
-Where a drawing cannot give the answer, such as fits, screw torque in printed metal or the battery, the manual says <b>EXPERT</b>. There a person of that trade has to decide.<br><br>
+Each of the 347 parts to be made has a <a href="hardware/parts/README.md">3D file and a draft drawing</a> with fits, threads and tolerances. The 41 special magnets, pins and rings <a href="docs/made_to_order.md">are specified</a>, and so are the <a href="hardware/gears/README.md">gears</a>, the <a href="docs/winding.md">windings</a> and the <a href="hardware/jigs/README.md">tools</a> for putting the motors together.<br><br>
+Where a person of the trade has to decide or to sign, the manual says <b>EXPERT</b>.<br><br>
 <a href="docs/assembly_manual.md"><b>Assembly manual</b></a><br>
-<a href="hardware/shopping_list.csv">Shopping list: 803 lines, from the wires to the last screw</a>, <a href="docs/shopping.md">how to read it</a><br>
+<a href="hardware/shopping_list.csv">Shopping list: 809 lines, from the wires to the last screw</a>, <a href="docs/shopping.md">how to read it</a><br>
 <a href="docs/complete_list.md">Everything you need, on one page</a><br>
 <a href="docs/buildable_plan.md">The way to a first real robot</a>
 </td>
