@@ -28,9 +28,9 @@ Tests before the stator goes into the housing:
 | 13 to 24 | A+ | C+ | C- | B- | B+ | A+ | A- | C- | C+ | B+ | B- | A- |
 | 25 to 36 | A+ | C+ | C- | B- | B+ | A+ | A- | C- | C+ | B+ | B- | A- |
 
-- A: 2 rows side by side: 36- 1+ 12- 13+ 24- 25+; 6+ 7- 18+ 19- 30+ 31-
-- B: 2 rows side by side: 4- 5+ 16- 17+ 28- 29+; 10+ 11- 22+ 23- 34+ 35-
-- C: 2 rows side by side: 2+ 3- 14+ 15- 26+ 27-; 8- 9+ 20- 21+ 32- 33+
+- A: 2 rows side by side: 36- 1+ 12- 13+ 24- 25+, and 6+ 7- 18+ 19- 30+ 31-
+- B: 2 rows side by side: 4- 5+ 16- 17+ 28- 29+, and 10+ 11- 22+ 23- 34+ 35-
+- C: 2 rows side by side: 2+ 3- 14+ 15- 26+ 27-, and 8- 9+ 20- 21+ 32- 33+
 
 ## Motor F
 
@@ -42,9 +42,9 @@ Tests before the stator goes into the housing:
 | 13 to 24 | A+ | C+ | C- | B- | B+ | A+ | A- | C- | C+ | B+ | B- | A- |
 | 25 to 36 | A+ | C+ | C- | B- | B+ | A+ | A- | C- | C+ | B+ | B- | A- |
 
-- A: 2 rows side by side: 36- 1+ 12- 13+ 24- 25+; 6+ 7- 18+ 19- 30+ 31-
-- B: 2 rows side by side: 4- 5+ 16- 17+ 28- 29+; 10+ 11- 22+ 23- 34+ 35-
-- C: 2 rows side by side: 2+ 3- 14+ 15- 26+ 27-; 8- 9+ 20- 21+ 32- 33+
+- A: 2 rows side by side: 36- 1+ 12- 13+ 24- 25+, and 6+ 7- 18+ 19- 30+ 31-
+- B: 2 rows side by side: 4- 5+ 16- 17+ 28- 29+, and 10+ 11- 22+ 23- 34+ 35-
+- C: 2 rows side by side: 2+ 3- 14+ 15- 26+ 27-, and 8- 9+ 20- 21+ 32- 33+
 
 ## Motor M
 
@@ -55,9 +55,9 @@ Tests before the stator goes into the housing:
 | 1 to 12 | A+ | C+ | C- | B- | B+ | A+ | A- | C- | C+ | B+ | B- | A- |
 | 13 to 24 | A+ | C+ | C- | B- | B+ | A+ | A- | C- | C+ | B+ | B- | A- |
 
-- A: 2 rows side by side: 24- 1+ 12- 13+; 6+ 7- 18+ 19-
-- B: 2 rows side by side: 4- 5+ 16- 17+; 10+ 11- 22+ 23-
-- C: 2 rows side by side: 2+ 3- 14+ 15-; 8- 9+ 20- 21+
+- A: 2 rows side by side: 24- 1+ 12- 13+, and 6+ 7- 18+ 19-
+- B: 2 rows side by side: 4- 5+ 16- 17+, and 10+ 11- 22+ 23-
+- C: 2 rows side by side: 2+ 3- 14+ 15-, and 8- 9+ 20- 21+
 
 ## Motor S
 
@@ -68,9 +68,9 @@ Tests before the stator goes into the housing:
 | 1 to 12 | A+ | C+ | C- | B- | B+ | A+ | A- | C- | C+ | B+ | B- | A- |
 | 13 to 24 | A+ | C+ | C- | B- | B+ | A+ | A- | C- | C+ | B+ | B- | A- |
 
-- A: 2 rows side by side: 24- 1+ 12- 13+; 6+ 7- 18+ 19-
-- B: 2 rows side by side: 4- 5+ 16- 17+; 10+ 11- 22+ 23-
-- C: 2 rows side by side: 2+ 3- 14+ 15-; 8- 9+ 20- 21+
+- A: 2 rows side by side: 24- 1+ 12- 13+, and 6+ 7- 18+ 19-
+- B: 2 rows side by side: 4- 5+ 16- 17+, and 10+ 11- 22+ 23-
+- C: 2 rows side by side: 2+ 3- 14+ 15-, and 8- 9+ 20- 21+
 
 ## Motor XS
 

@@ -61,17 +61,27 @@ class Body:
 class Guard:
     """keeps the arms off the body and off each other: a step of an arm goal that would bring a forearm or a hand closer than GAP to the body is not taken. Uses the simple shapes of the physics model"""
     GAP = .004
+    BUTTON, CLEAR = np.array([-.13, 0., .330]), .12                              # the stop button on the back, in the frame of the chest. A person's hand has to get there, so the robot's own hands stay 12 cm away
     def __init__(self, B):
         m = self.m = B.m; self.d = mujoco.MjData(m); self.B = B; g = lambda n: m.geom(n).id; has = {m.geom(i).name for i in range(m.ngeom)}; F = lambda s: [g(n) for n in ([f"{s}_wrist_yaw_0", f"{s}_wrist_side_0", f"{s}_wrist_side_fingers"] + (["palm"] if s == "right" else [])) if n in has]
-        body = [g(n) for n in ("pelvis_0", "waist_pitch_0", "waist_pitch_1", "neck_yaw_0", "left_hip_yaw_0", "right_hip_yaw_0", "left_knee_0", "right_knee_0")]; self.pairs = [[(a, b) for a in F(s) for b in body] for s in ("left", "right")]; self.both = [(a, b) for a in F("left") for b in F("right")]; self.last = None; self.refused = 0; self.near = 9.
+        body = [g(n) for n in ("pelvis_0", "waist_pitch_0", "waist_pitch_1", "neck_yaw_0", "left_hip_yaw_0", "right_hip_yaw_0", "left_knee_0", "right_knee_0")]; self.pairs = [[(a, b) for a in F(s) for b in body] for s in ("left", "right")]; self.both = [(a, b) for a in F("left") for b in F("right")]; self.chest = m.body('waist_pitch').id; self.last = None; self.refused = 0; self.near = 9.
 
     def gap(self, q, pairs): d = self.d; d.qpos[:] = self.B.d.qpos; d.qpos[self.B.q] = q; mujoco.mj_kinematics(self.m, d); return min((mujoco.mj_geomDistance(self.m, d, a, b, .05, None) for a, b in pairs), default=.05)
+    def button(self, k):
+        """distance of arm k from the ball around the stop button, in the pose of the last gap(). Counted from the ball around each shape, so it is never too large"""
+        d = self.d; p = d.xpos[self.chest] + d.xmat[self.chest].reshape(3, 3) @ self.BUTTON; return min((np.linalg.norm(d.geom_xpos[a] - p) - self.m.geom_rbound[a] for a in {a for a, _ in self.pairs[k]}), default=9.) - self.CLEAR
     def __call__(self, q):
         """q: joint goals. Returns them with the last good goal for an arm that would touch"""
         if self.last is None: self.last = q.copy(); return q
         q = q.copy(); old = self.last
         for k in (0, 1):
             pairs = self.pairs[k] + self.both; now = self.gap(q, pairs); self.near = min(self.near, now)
+            if now >= self.GAP:
+                b = self.button(k)
+                if b < 0:
+                    keep = q.copy(); keep[ARM[k]] = old[ARM[k]]; self.gap(keep, [])
+                    if self.button(k) > b: q = keep; self.refused += 1
+                continue
             if now < self.GAP:
                 keep = q.copy(); keep[ARM[k]] = old[ARM[k]]
                 if self.gap(keep, pairs) > now: q = keep; self.refused += 1

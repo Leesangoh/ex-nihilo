@@ -9,7 +9,7 @@ Everything in this repository is drawn, calculated or simulated. This page is th
 - The strength factors leave out sharp inner corners and the rims of bolts. In three tests a few points are still above the yield strength, see [strength.md](strength.md).
 - The drawings, fits and tolerances were made by a program from rules. No engineer checked them, and no shop has seen them. The same is true for the gear data, the winding tables, the sewing patterns and the specifications of the special parts.
 - Every part now has a design, but nobody has built or powered any of it. Expect the first boards to need changes. The way from here: [docs/buildable_plan.md](buildable_plan.md).
-- The battery holds 0.47 kWh and the computer may use 60 W. The robot's own hands can still get close to its stop button. These and other open points of the chest: 19 to 24 in [docs/review_followup.md](review_followup.md).
+- The battery holds 0.47 kWh and the computer may use 60 W. The robot's own hands are kept 12 cm away from its stop button by the program only, not by a mechanical stop. These and other open points of the chest: 19 to 24 in [docs/review_followup.md](review_followup.md).
 - When the power goes, the robot falls. In simulation its chest hits the ground at 3 to 5 m/s, or 2.4 to 3.4 m/s after the sitting motion of the emergency stop. There are no brakes. Every test needs a tether from the ceiling.
 - The programs ran against simulated hardware only, never on a real chip.
 - The moving pictures of the hand show it before its thumb was reshaped and before the board was put on its back.

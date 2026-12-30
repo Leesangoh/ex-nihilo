@@ -56,7 +56,7 @@ check(f'boards ({len(B)}): circuit, layout, order files, part numbers', n, m)
 # 5 wires
 W = rd(E + '/wiring/signals.csv'); c = list(W[0]); check('signal wires: both ends, pins, kind', len(W), [f"{r[c[0]]}: {r[c[1]]}" for r in W if not all(r[k].strip() for k in c[:4]) or not r['kind of wire']]); H = rd(E + '/wiring/harness.csv'); check('power wires: both ends, length, thickness', len(H), [r['to'] for r in H if not all(r[k] for k in ('from', 'to', 'length mm', 'AWG, two wires'))])
 # 6 programs
-F = ['firmware/Makefile', 'firmware/joint_drive', 'firmware/hand', 'firmware/power_box', 'firmware/power_box/battery.c', 'computer/link_socketcan.c', 'computer/brain.py', 'computer/run.py', 'computer/camera.py', 'computer/set_up.py', 'computer/start.sh', 'tools/flash.py', 'tools/lens.py', 'tools/print_markers.py', 'training/robot']
+F = ['firmware/Makefile', 'firmware/joint_drive', 'firmware/hand', 'firmware/power_box', 'firmware/power_box/battery.c', 'computer/link_socketcan.c', 'computer/brain.py', 'computer/run.py', 'computer/camera.py', 'computer/set_up.py', 'computer/test_guard.py', 'computer/start.sh', 'tools/flash.py', 'tools/lens.py', 'tools/print_markers.py', 'training/robot']
 check('programs', len(F), [f for f in F if not os.path.exists(f)])
 # 7 cloth
 Q = rd('hardware/suit/patterns/pieces.csv'); check('suit: flat pieces', len(Q), [r['piece'] for r in Q if not os.path.exists(f"hardware/suit/patterns/{r['piece']}.dxf")] + ([] if len(Q) == 14 else ['not 14 pieces']))
