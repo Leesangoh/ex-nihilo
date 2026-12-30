@@ -1,10 +1,10 @@
 partdown 2
-part "F 출력 고정판과 멈춤 돌기" {
+part "F output clamp plate with stop" {
   material "42CrMo4 steel, hardened" (density: 0.00785 g/mm3, modulus: 207000 MPa, yield: 1000 MPa)
   color "#a7adb5"
   made by laser then heat_treat then grind
   or made by machine then heat_treat
-  // 베어링 안쪽 링을 누르고, 돌기 2개가 멈춤에 닿아 더 돌지 못하게 한다
+  // Presses on the inner ring of the bearing. Its 2 tabs meet the stop and end the travel
   sketch plan on xy(44.8) {
     wedge = polygon([[24, -2.9468], [40, -4.9114], [40, 4.9114], [24, 2.9468]])
     lugs = turn(spin(wedge, count: 2), 90 deg) & circle(r: 36.3)

@@ -1,5 +1,5 @@
 partdown 2
-part "접시머리 M4x16" {
+part "countersunk M4x16" {
   material "alloy steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 940 MPa)
   color "#5C6066"
   mass 1.5 g

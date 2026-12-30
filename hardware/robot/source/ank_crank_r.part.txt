@@ -1,9 +1,9 @@
 partdown 2
-part "발목 좌우 크랭크" {
+part "ankle roll crank" {
   material "4340 steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
   color "#8C9196"
   made by machine then heat_treat
-  // 발목 좌우 모터 출력면에 M3 여섯 개와 핀 두 개로 붙습니다. 핀은 축에서 20 mm
+  // Held by six M3 and two pins on the output of the ankle roll motor. The pin is 20 mm from the axis
   frame crank = place(origin: [92, 9, 235.5], z: [0, 0, 1], x: [1, 0, 0])
   frame pin = place(origin: [92, -11, 224], z: [0, 0, 1], x: [1, 0, 0])
   frame cap = place(origin: [92, -11, 217.6], z: [0, 0, -1], x: [1, 0, 0])
@@ -25,12 +25,12 @@ part "발목 좌우 크랭크" {
   bolts_5 = cut(bolts_5_plan, axis: y, at: 0)
   sketch pins_plan on xy(236) { outline = repeat(circle(r: 1), at: [[103.031, -2.031], [80.969, -2.031], [80.969, 20.031], [103.031, 20.031]]) }
   pins = cut(pins_plan, depth: 2.7)
-  // 팔 끝은 모터 나사 머리 밑으로 지나갑니다
+  // the end of the arm passes below the heads of the motor screws
   sketch tip_low_plan on xy(236) { outline = rect(80, 80, center: [92, 9]) - circle(r: 25, center: [92, 9]) }
   tip_low = cut(tip_low_plan, depth: 3.6)
   sketch keep_plan on xy(228) { outline = circle(r: 1.25, center: [92, -11]) }
   keep = cut(keep_plan, depth: 10)
-  // 뚜껑이 풀리지 않게 하는 평평한 면
+  // flat that keeps the cap from turning loose
   sketch flat_plan on xy(219.9) { outline = rect(4, 10, center: [97, -11]) }
   flat = cut(flat_plan, depth: 1.9)
   frame m_out = place(origin: [92, 9, 235.5], z: [0, 0, -1], x: [1, 0, 0])

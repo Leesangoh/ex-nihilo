@@ -1,20 +1,20 @@
 partdown 2
-part "XS 권선" {
+part "XS winding" {
   material "Copper winding, class 200 wire" (density: 0.00896 g/mm3)
   color "#c0642c"
   made by "coil winding"
   or made by "hairpin forming" then weld
-  // 이마다 감은 코일 12개
+  // 12 coils, one per tooth
   sketch coil_plan on xy(4.6) {
     coil = polygon([[12.5, -3.1225], [14.7, -3.6985], [14.7, 3.6985], [12.5, 3.1225]], corner: 0.5)
     outline = spin(coil, count: 12)
   }
   winding = extrude(coil_plan, 36.9)
-  // 철심 이가 지나가는 자리와 절연 틈
+  // space for the core teeth and the insulation gap
   sketch tooth_plan on xy(37.2) { teeth = spin(rect(7, 4.3, center: [13.6, 0]), count: 12) }
   tooth_room = cut(tooth_plan, depth: 28.3)
-  // 온도 센서 4개가 묻히는 자리. 0, 2, 4번 이는 서로 다른 상이라 어느 상이 뜨거워져도 하나는 바로 느낀다
-  // why: 가만히 버틸 때는 두 상만 뜨거워질 수 있어, 한 상만 재면 과열을 놓친다
+  // places for the 4 temperature sensors. Teeth 0, 2 and 4 belong to different phases, so one sensor feels whichever phase gets hot
+  // why: when holding still only two phases may get hot, and a sensor on one phase would miss it
   sketch sensor_plan on winding.end { beads = turn(rect(2.1, 2.5, center: [13.6, 0], corner: 0.5), 0 deg) + turn(rect(2.1, 2.5, center: [13.6, 0], corner: 0.5), 60 deg) + turn(rect(2.1, 2.5, center: [13.6, 0], corner: 0.5), 120 deg) + turn(rect(2.1, 2.5, center: [13.6, 0], corner: 0.5), 210 deg) }
   sensor_pockets = cut(sensor_plan, depth: 0.72)
   mass 17.5 g

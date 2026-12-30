@@ -1,1 +1,1 @@
-{"views":[{"name":"속 보기","ghost":true},{"name":"펼쳐 보기","explode":0.6},{"name":"손바닥 단면","look":"front","section":{"axis":"y","at":0.72}}]}
+{"views":[{"name":"look inside","ghost":true},{"name":"spread out","explode":0.6},{"name":"section through the palm","look":"front","section":{"axis":"y","at":0.72}}]}

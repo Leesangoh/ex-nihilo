@@ -1,5 +1,5 @@
 {
- "title": "캐리어 300 Nm",
+ "title": "carrier 300 Nm",
  "format": "3.154",
  "target": 2,
  "body": "carrier2",
@@ -22,7 +22,7 @@
  "down": [0,-1,0],
  "clamps": [
   {
-   "name": "출력 볼트와 핀",
+   "name": "output screws and pins",
    "faces": [
     "dowels hole [0,0,-1] from [26.5,-2.5,82.5] to [31.5,2.5,89.5] 0t7z-b7ig-314-dtl4-96il-@fk09",
     "dowels hole [0,0,-1] from [-2.5,26.5,82.5] to [2.5,31.5,89.5] 0t7z-ja68-314-ev3s-byv1-@ebua",
@@ -41,7 +41,7 @@
  ],
  "forces": [
   {
-   "name": "핀 1 뒤",
+   "name": "pin 1 rear",
    "faces": [
     "seats hole [0,0,-1] from [21,-5,56] to [31,5,59.4] 0t7z-b7ig-107-l6bj-gp3i-@tpgp"
    ],
@@ -49,7 +49,7 @@
    "supports": false
   },
   {
-   "name": "핀 1 앞",
+   "name": "pin 1 front",
    "faces": [
     "pin_holes hole [0,0,-1] from [21,-5,75] to [31,5,82] 0t7z-b7ig-220-l6bj-gp3i-@ruf2"
    ],
@@ -57,7 +57,7 @@
    "supports": false
   },
   {
-   "name": "핀 2 뒤",
+   "name": "pin 2 rear",
    "faces": [
     "seats hole [0,0,-1] from [-5,21,56] to [5,31,59.4] 0t7z-ja68-107-npgf-3946-@hseq"
    ],
@@ -65,7 +65,7 @@
    "supports": false
   },
   {
-   "name": "핀 2 앞",
+   "name": "pin 2 front",
    "faces": [
     "pin_holes hole [0,0,-1] from [-5,21,75] to [5,31,82] 0t7z-ja68-220-npgf-3946-@8cgf"
    ],
@@ -73,7 +73,7 @@
    "supports": false
   },
   {
-   "name": "핀 3 뒤",
+   "name": "pin 3 rear",
    "faces": [
     "seats hole [0,0,-1] from [-31,-5,56] to [-21,5,59.4] 0t7z-nbtd-107-gp3i-l6bj-@4ksb"
    ],
@@ -81,7 +81,7 @@
    "supports": false
   },
   {
-   "name": "핀 3 앞",
+   "name": "pin 3 front",
    "faces": [
     "pin_holes hole [0,0,-1] from [-31,-5,75] to [-21,5,82] 0t7z-nbtd-220-l6bj-gp3i-@8qrg"
    ],
@@ -89,7 +89,7 @@
    "supports": false
   },
   {
-   "name": "핀 4 뒤",
+   "name": "pin 4 rear",
    "faces": [
     "seats hole [0,0,-1] from [-5,-31,56] to [5,-21,59.4] 0t7z-r8c9-107-3946-npgf-@h3pw"
    ],
@@ -97,7 +97,7 @@
    "supports": false
   },
   {
-   "name": "핀 4 앞",
+   "name": "pin 4 front",
    "faces": [
     "pin_holes hole [0,0,-1] from [-5,-31,75] to [5,-21,82] 0t7z-r8c9-220-npgf-3946-@952h"
    ],

@@ -79,8 +79,8 @@ unit('s',ko='S',D=66,H=58,fl=1.5,Rb=31,wall=1.4,Rg=25,hm=2.,iron=1.3,hs=4.6,tip=
 unit('x',ko='XS',D=48.6,H=54,fl=1.4,Rb=22,wall=1.2,Rg=16,hm=1.8,iron=1.7,hs=3.0,tip=.9,yoke=1.7,tw=3.8,Ns=12,p=7,turns=24,par=1,Lq=300,tf=1.4,td=1.4,tp_=3.,tt=1.8,
  bore=8.8,m=.25,zr=57,s1=(15,21,4),s2=(21,18,3),b1=6,tk=1.6,tq=3,brh=3,hf=.8,bi=10,bo=15.5,bw=5,ez=3.,ov=-5,need=(8.7,5.8),limb=.02)
 # output bearing: size, static rating C0 in N, source. M0 = C0 x pitch diameter / 2 (IKO formula with no other load)
-BRG={'f':('60 x 76 x 8 CRBS608V, 롤러를 꽉 채운 형',11700,'IKO 카탈로그'),'m':('50 x 66 x 8 CRBS508V, 롤러를 꽉 채운 형',9800,'IKO 카탈로그'),
- 's':('40 x 51 x 5 CRBT405A',2520,'IKO 카탈로그'),'x':('20 x 31 x 5 CRBT205A',1290,'IKO 카탈로그')}
+BRG={'f':('60 x 76 x 8 CRBS608V, full complement of rollers',11700,'IKO catalogue'),'m':('50 x 66 x 8 CRBS508V, full complement of rollers',9800,'IKO catalogue'),
+ 's':('40 x 51 x 5 CRBT405A',2520,'IKO catalogue'),'x':('20 x 31 x 5 CRBT205A',1290,'IKO catalogue')}
 def tilt(k):
     u=U[k];M0=BRG[k][1]*(u['bi']+u['bo'])/2e3;return M0,M0/1.5
 if __name__=='__main__':

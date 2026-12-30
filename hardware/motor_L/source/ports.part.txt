@@ -1,32 +1,32 @@
 partdown 3
-part "M4 볼트 전원 단자대" {
+part "M4 screw power terminal block" {
   material "PA66-GF30, V-0" (density: 0.00137 g/mm3)
   color "#2b2e33"
   made by injection_mold
   or made by machine, material "PEI, V-0" (density: 0.00127 g/mm3)
 
-  // 배터리 선 2가닥을 볼트로 조이는 단자. 가운데 벽이 두 극을 가른다
-  // why: XT30은 15 A급인데 300 Nm에서 약 95 A가 흐른다
+  // Terminal that clamps the 2 battery wires with screws. The wall in the middle separates the poles
+  // why: an XT30 is made for 15 A, and at 300 Nm about 95 A flow
   sketch neck_plan on xy(3.8 mm) { neck = rect(22 mm, 8 mm, center: [0, -57.3 mm]) }
   neck = extrude(neck_plan, 6 mm)
   sketch head_plan on xy(0) { head = rect(28 mm, 10 mm, center: [0, -66 mm], corner: [3 mm, 3 mm, 0, 0]) }
   head = extrude(head_plan, 9.8 mm)
-  // 압착 단자가 들어가는 칸
+  // chamber for the ring terminal
   sketch bay_plan on head.bottom { bays = rect(11.4 mm, 10.5 mm, center: [-6.9 mm, 66.95 mm]) + rect(11.4 mm, 10.5 mm, center: [6.9 mm, 66.95 mm]) }
   bays = cut(bay_plan, depth: 5.6 mm)
-  // 구리 띠와 너트 자리
+  // places for copper strip and nut
   sketch bar_plan on xy(5.6 mm) { bars = rect(8.1 mm, 27 mm, center: [-6.2 mm, -56.6 mm]) + rect(8.1 mm, 27 mm, center: [6.2 mm, -56.6 mm]) }
   bar_slots = cut(bar_plan, depth: 1.6 mm, from: -1.6 mm)
   sketch nut_plan on xy(7 mm) { nuts = ngon(6, across: 7.1 mm, center: [-6.2 mm, -66.6 mm]) + ngon(6, across: 7.1 mm, center: [6.2 mm, -66.6 mm]) }
   nut_seats = cut(nut_plan, depth: 2.2 mm, from: -2.2 mm)
-  // 극마다 다른 자리에 있는 걸림 핀. 홈이 맞는 단자만 바닥에 앉는다
-  // why: 플러스와 마이너스를 바꿔 끼우면 기판이 타고 불이 날 수 있다
+  // key pin in a different place for each pole. Only a terminal with the matching notch sits flat
+  // why: swapping plus and minus burns the board and can start a fire
   sketch key_plan on xy(5.6 mm) { keys = circle(r: 0.85 mm, center: [10.9 mm, -63.4 mm]) + circle(r: 0.85 mm, center: [-10.9 mm, -69.8 mm]) }
   keys = extrude(key_plan, 1.75 mm, down: true)
-  // 덮개를 반대로 돌리면 혀가 걸려 닫히지 않게 하는 턱. 덮개의 극 표시가 뒤바뀌지 않는다
+  // Shoulder that blocks the tongue when the cover is turned around, so that its polarity marks are always right
   sketch rib_plan on head.bottom { cap_key = rect(1.2 mm, 3.9 mm, center: [12.05 mm, 63.55 mm]) }
   cap_key = extrude(rib_plan, 5.6 mm, down: true)
-  // 양옆에 새긴 극 표시. +x 쪽이 플러스
+  // polarity marks on both sides. +x is plus
   sketch plus_plan on head.right { plus = rect(4.6 mm, 1.2 mm, center: [-66 mm, 4.9 mm]) + rect(1.2 mm, 4.6 mm, center: [-66 mm, 4.9 mm]) }
   plus_mark = cut(plus_plan, depth: 0.35 mm)
   sketch minus_plan on head.left { minus = rect(4.6 mm, 1.2 mm, center: [66 mm, 4.9 mm]) }

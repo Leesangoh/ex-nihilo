@@ -1,10 +1,10 @@
 partdown 2
-part "손 구동 기판" {
+part "hand drive board" {
   material "FR4 board" (density: 0.0019 g/mm3)
   color "#2e6b4f"
   bought
-  designation "손 맞춤 FOC 구동 기판 72 x 60 x 1.0, KiCad 파일 hand_drive. 여섯 층, 전원 18 V"
-  // 모터 16개를 돌리는 기판. 구동 칩은 손등 쪽 면에, 제어 칩과 각도 센서 단자는 바깥 면에 있다
+  designation "own FOC drive board of the hand 72 x 60 x 1.0, KiCad file hand_drive. Six layers, 18 V supply"
+  // Board that runs 16 motors. The drive chips are on the side of the hand, the controllers and the angle sensor connectors on the outside
   sketch pcb_plan on xz(-18.9) { outline = rect(72, 60, center: [0, 60], corner: 3) - (circle(r: 1.1, center: [-32.4, 33.6]) + circle(r: 1.1, center: [-32.4, 86.4]) + circle(r: 1.1, center: [32.4, 33.6]) + circle(r: 1.1, center: [32.4, 86.4])) }
   pcb = extrude(pcb_plan, 1, down: true)
   sketch cap_back_55_plan on xz(-18.9) { cap_back_55 = rect(1, 0.5, center: [-0.9, 38.5], turn: -90 deg) + rect(1, 0.5, center: [27.1, 66.9]) + rect(1, 0.5, center: [-4.1, 76.1], turn: -90 deg) + rect(1, 0.5, center: [-18.9, 68.1]) + rect(1, 0.5, center: [17.1, 57.7]) + rect(1, 0.5, center: [22.3, 51.3]) + rect(1, 0.5, center: [4.7, 50.9], turn: -90 deg) + rect(1, 0.5, center: [-13.7, 64.1]) + rect(1, 0.5, center: [17.9, 38.5], turn: -90 deg) + rect(1, 0.5, center: [21.1, 60.5], turn: -90 deg) + rect(1, 0.5, center: [-25.3, 64.5], turn: -90 deg) + rect(1, 0.5, center: [1.9, 82.5], turn: -90 deg) + rect(1, 0.5, center: [-26.5, 60.5], turn: -90 deg) + rect(1, 0.5, center: [-10.9, 81.7], turn: -90 deg) + rect(1, 0.5, center: [-23.7, 54.1]) + rect(1, 0.5, center: [7.5, 42.9]) + rect(1, 0.5, center: [10.7, 35.7], turn: -90 deg) + rect(1, 0.5, center: [10.7, 81.3], turn: -90 deg) + rect(1, 0.5, center: [-4.1, 78.1], turn: -90 deg) + rect(1, 0.5, center: [9.5, 79.3]) + rect(1, 0.5, center: [15.1, 57.7]) + rect(1, 0.5, center: [-13.7, 65.3]) + rect(1, 0.5, center: [-19.7, 61.3], turn: -90 deg) + rect(1, 0.5, center: [-5.3, 76.1], turn: -90 deg) + rect(1, 0.5, center: [30.3, 72.5]) + rect(1, 0.5, center: [4.7, 46.9], turn: -90 deg) + rect(1, 0.5, center: [0.3, 40.9]) + rect(1, 0.5, center: [4.7, 48.9], turn: -90 deg) + rect(1, 0.5, center: [-12.5, 54.5], turn: -90 deg) + rect(1, 0.5, center: [-13.3, 48.9]) }

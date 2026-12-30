@@ -31,19 +31,19 @@ def bodies(k,zt,zb):
     return '\n'.join(s+col)
 def board_ring(k):
     fn=P+k+'_board.part.txt'; t=open(fn).read().replace(' mm','') if 0 else open(fn).read()
-    zb=Z[k]; zt=zb+T; i=t.index('  // 전력 스위치'); j=t.index('  frame seats_a')
+    zb=Z[k]; zt=zb+T; i=t.index('  // power switches'); j=t.index('  frame seats_a')
     head=t[:i]; head=re.sub(r'\(rect\([\d.]+ mm, 9 mm',f'(rect({NW[k]} mm, 9 mm',head)
-    head=head.replace('구동 기판, 규격은 부품표.','구동 기판, KiCad 파일 '+NAME[k]+'. 여덟 층.')
+    head=head.replace('drive board, data in the parts list.','drive board, KiCad file '+NAME[k]+'. Eight layers.')
     nk=len([p for p in D[NAME[k]] if p['k']=='EPC_QFN'])
-    body=f"  // 부품 자리와 높이는 회로 기판 파일에서 그대로 옮겼다. 전력 칩 {nk}개는 앞쪽, 제어 칩과 모터 각도 칩은 뒤쪽에 있다\n"+bodies(k,zt,zb)+'\n'
+    body=f"  // Places and heights of the parts come straight from the board file. The {nk} power chips are at the front, controller and motor angle chip at the rear\n"+bodies(k,zt,zb)+'\n'
     open(fn,'w').write(units(head+body+t[j:]))
 def units(t): return t
 def front(k):
     fn=P+k+'_front.part.txt'; t=open(fn).read(); zt=Z[k]+T; roof=zt+1.5; L=[p for p in D[NAME[k]] if p['side']=='T']
     tall=[p for p in L if p['z']>=1.2]; gan=[p for p in L if p['k']=='EPC_QFN']; th=[p for p in L if p['ref']=='TH1']
     a=t.index('  sketch cap_plan on'); b=t.index('\n',t.index('  cap_seats = cut'))
-    n='  // 높은 부품이 들어가는 홈. 부품과 0.5 mm 넘게 떨어진다\n  sketch cap_plan on xy(%s mm) { caps = %s }\n  cap_seats = cut(cap_plan, depth: 0.8 mm)\n'%(f(roof+.8),' + '.join(mm(rect(p,.5)) for p in tall))
-    n+='  // 전력 칩 바로 위로 내려온 받침. 0.5 mm 방열 시트를 눌러 열을 이 하우징으로 뺀다\n  sketch heat_plan on xy(%s mm) { heat_pads = (%s) - (%s) }\n  heat_pads = extrude(heat_plan, 0.4 mm)\n'%(f(zt+1.15),' + '.join(mm(rect(p,-.1)) for p in gan),' + '.join(mm(rect(p,.45)) for p in tall))
+    n='  // pocket for the tall parts, more than 0.5 mm clear\n  sketch cap_plan on xy(%s mm) { caps = %s }\n  cap_seats = cut(cap_plan, depth: 0.8 mm)\n'%(f(roof+.8),' + '.join(mm(rect(p,.5)) for p in tall))
+    n+='  // Pad that comes down right above the power chips. It squeezes the 0.5 mm heat pad and leads the heat into this housing\n  sketch heat_plan on xy(%s mm) { heat_pads = (%s) - (%s) }\n  heat_pads = extrude(heat_plan, 0.4 mm)\n'%(f(zt+1.15),' + '.join(mm(rect(p,-.1)) for p in gan),' + '.join(mm(rect(p,.45)) for p in tall))
     n+='  sketch sense_plan on xy(%s mm) { sense_pad = %s }\n  sense_pad = extrude(sense_plan, 0.5 mm)'%(f(zt+1.05),mm(rect(th[0],.3)))
     t=t[:a]+n+t[b:]
     if k in 'mf': # the sensor sits where the board has its pads
@@ -54,8 +54,8 @@ def front(k):
 def sheet(k):
     fn=P+k+'_heat_sheet.part.txt'; t=open(fn).read(); zt=Z[k]+T; L=[p for p in D[NAME[k]] if p['side']=='T']
     tall=[p for p in L if p['z']>.65]; gan=[p for p in L if p['k']=='EPC_QFN']; th=[p for p in L if p['ref']=='TH1'][0]
-    i=t.index('  // 전력'); j=t.index('  frame o')
-    t=t[:i]+f'''  // 전력 칩의 열은 앞판으로 보내고 전기는 막는다. 칩마다 한 장씩, 두께 0.5 mm. 한 장은 온도 센서를 하우징에 붙인다
+    i=t.index('  // power'); j=t.index('  frame o')
+    t=t[:i]+f'''  // Leads the heat of the power chips to the front plate and blocks electricity. One piece per chip, 0.5 mm thick. One more joins the temperature sensor to the housing
   sketch plan on xy({f(zt+.65)}) {{ outline = ({' + '.join(rect(p,.2) for p in gan)}) - ({' + '.join(rect(p,.1) for p in tall if p['k']!='EPC_QFN')}) }}
   sheet = extrude(plan, 0.5)
   sketch sense_plan on xy({f(zt+.55)}) {{ sense = {rect(th,.3)} }}
@@ -64,12 +64,12 @@ def sheet(k):
     open(fn,'w').write(t)
 OUT=dict(s=(15.1,48.02,20,90),m=(22.7,50.72,25,-42),x=(8.5,44.32,10,90))
 def sensor(k):
-    fn=P+k+'_out_sensor.part.txt'; t=open(fn).read(); i=t.index('  // 자석'); j=t.index('  frame o')
-    t=t.replace('자기식 각도 센서 칩, 연성 기판','MA600A 각도 센서 3 x 3 x 0.9, 여섯 줄 연성 기판')
-    i=t.index('  // 자석'); j=t.index('  frame o'); rot=(lambda s:f'turn({s}, -132 deg)') if k in 'mf' else (lambda s:s)
+    fn=P+k+'_out_sensor.part.txt'; t=open(fn).read(); i=t.index('  // magnet'); j=t.index('  frame o')
+    t=t.replace('magnetic angle sensor chip, flex board','MA600A angle sensor 3 x 3 x 0.9, six line flex board')
+    i=t.index('  // magnet'); j=t.index('  frame o'); rot=(lambda s:f'turn({s}, -132 deg)') if k in 'mf' else (lambda s:s)
     if k=='f':
         z=34.55; y0,y1=33.3,39.9
-        b=f'''  // 자석 고리 바로 바깥에 눕힌 칩. 고리와 칩 가운데 높이가 같다
+        b=f'''  // Chip lying just outside the magnet ring, at the same middle height
   sketch film_plan on xy({z}) {{ film = {rot(f'rect(3.4, {f(y1-y0)}, center: [0, {f((y0+y1)/2)}])')} }}
   film = extrude(film_plan, 0.3)
   sketch chip_plan on xy({z+.3}) {{ chip = {rot('rect(3, 3, center: [0, 35])')} }}
@@ -82,7 +82,7 @@ def sensor(k):
     else:
         r,z,_,_=OUT[k]; pr=math.hypot(*[(p['x'],p['y']) for p in D[NAME[k]] if p['ref']=='J3'][0])
         zt=Z[k]+T; y0=r-.1; y1=pr+.6
-        b=f'''  // 자석 고리 바로 바깥에 눕힌 칩. 고리와 칩 가운데 높이가 같다. 필름은 기판 단자에 바로 납땜한다
+        b=f'''  // Chip lying just outside the magnet ring, at the same middle height. The flex is soldered straight to the pads of the board
   sketch film_plan on xy({f(zt+.05)}) {{ film = {rot(f'rect(3, {f(y1-y0)}, center: [0, {f((y0+y1)/2)}])')} }}
   film = extrude(film_plan, 0.2)
   sketch chip_plan on xy({f(zt+.25)}) {{ chip = {rot(f'rect(3, 3, center: [0, {f(r+1.5)}])')} }}
@@ -90,18 +90,18 @@ def sensor(k):
 '''
     t=t[:i]+b+'  color chip.end "#1f2226"\n'+t[j:]; open(fn,'w').write(t)
 def scales(k):
-    fn=P+k+'_motor_scale.part.txt'; t=open(fn).read().replace('두 줄 눈금',f'한 줄에 극쌍 {PP[k]}개 (모터 극쌍과 같은 수)'); open(fn,'w').write(t)
-    fn=P+k+'_out_scale.part.txt'; t=open(fn).read().replace('다극 자석 고리','자석 고리').replace('두 줄 눈금','지름 방향으로 한 번 착자'); open(fn,'w').write(t)
+    fn=P+k+'_motor_scale.part.txt'; t=open(fn).read().replace('two track scale',f'{PP[k]} pole pairs in one track (as many as the motor)'); open(fn,'w').write(t)
+    fn=P+k+'_out_scale.part.txt'; t=open(fn).read().replace('multipole magnet ring','magnet ring').replace('two track scale','magnetised once across the diameter'); open(fn,'w').write(t)
 def tabs(k):
     fn=P+k+'_power_tabs.part.txt'; t=open(fn).read(); m=re.search(r'\n    signal = rect\(([\d.]+), ([\d.]+), center: \[0, ([-\d.]+)\][^\n]*',t); L,y=float(m[2]),float(m[3]); z=re.search(r'xy\(([\d.]+)\)',t)[1]
-    t=t.replace(m[0],'').replace('전원 단자와 신호 단자','전원 단자'); open(fn,'w').write(t); N=k.upper() if k!='x' else 'XS'
+    t=t.replace(m[0],'').replace('power and signal terminals','power terminal'); open(fn,'w').write(t); N=k.upper() if k!='x' else 'XS'
     open(P+k+'_signal_tab.part.txt','w').write(f'''partdown 2
-part "{N} 신호 필름" {{
+part "{N} signal flex" {{
   material "Polyimide and FR4" (density: 0.0018 g/mm3)
   color "#a06a2c"
   bought
-  designation "네 줄 연성 기판 0.3 mm에 0.5 mm 보강판. CANH, CANL, STO_A, STO_B 순서. 신호 접지는 전원 마이너스 선을 함께 쓴다"
-  // 통신과 비상 정지 신호가 하우징 밖으로 나가는 길. 바깥 끝에 0.05 mm2 선 네 가닥을 납땜한다
+  designation "four line flex board 0.3 mm with 0.5 mm stiffener. Order CANH, CANL, STO_A, STO_B. The minus power wire is also the signal ground"
+  // Way out of the housing for data and emergency stop signals. Four 0.05 mm2 wires are soldered to its outer end
   sketch plan on xy({z}) {{ film = rect(1.5, {f(L)}, center: [0, {f(y)}]) }}
   film = extrude(plan, 0.8)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])
@@ -114,23 +114,23 @@ part "{N} 신호 필름" {{
     if k=='s': t=t.replace('lip_bar = (rect(13.4 mm','lip_bar = (rect(12.2 mm')
     open(fn,'w').write(t)
 def lboard():
-    fn=P+'l_board.part.txt'; t=open(fn).read(); i=t.index('  // 전력 스위치 12개'); j=t.index('  // 커버의 기둥'); a=t.index('  color phases.end'); b=t.index('  frame seats')
-    t=t[:i]+'  // 부품 자리와 높이는 회로 기판 파일에서 그대로 옮겼다. 전력 칩 12개는 커버 쪽에 있다\n'+re.sub(r'\n  color [^\n]*','',bodies('l',5.4,4))+'\n'+t[j:a]+'\n'.join(x for x in bodies('l',5.4,4).split('\n') if x.startswith('  color'))+'\n'+t[b:]
-    t=t.replace('맞춤 FOC 구동 기판, 규격은 부품표','맞춤 FOC 구동 기판, KiCad 파일 drive_L. 여덟 층'); open(fn,'w').write(t)
+    fn=P+'l_board.part.txt'; t=open(fn).read(); i=t.index('  // 12 power switches'); j=t.index('  // posts of the cover'); a=t.index('  color phases.end'); b=t.index('  frame seats')
+    t=t[:i]+'  // Places and heights of the parts come straight from the board file. The 12 power chips are on the cover side\n'+re.sub(r'\n  color [^\n]*','',bodies('l',5.4,4))+'\n'+t[j:a]+'\n'.join(x for x in bodies('l',5.4,4).split('\n') if x.startswith('  color'))+'\n'+t[b:]
+    t=t.replace('own FOC drive board, data in the parts list','own FOC drive board, KiCad file drive_L. Eight layers'); open(fn,'w').write(t)
     fn=P+'l_cover.part.txt'; t=open(fn).read(); t=t.replace('pad = extrude(pad_plan, 2.5 mm)','pad = extrude(pad_plan, 2.85 mm)'); open(fn,'w').write(t)
     fn=P+'l_heat_sheet.part.txt'; t=open(fn).read(); t=t.replace('xy(2.5 mm)','xy(2.85 mm)'); open(fn,'w').write(t)
-    fn=P+'l_output_magnet.part.txt'; t=open(fn).read(); t=t.replace('다극 자석 링 60 x 46 x 1.4','자석 링 60 x 46 x 1.4, 지름 방향으로 한 번 착자'); open(fn,'w').write(t)
-    fn=P+'l_output_encoder.part.txt'; t=open(fn).read(); t=t.replace('자기식 엔코더 칩, 14비트','MA600A 각도 센서를 얹은 6 x 6 x 0.8 기판, 여섯 가닥 선'); open(fn,'w').write(t)
+    fn=P+'l_output_magnet.part.txt'; t=open(fn).read(); t=t.replace('multipole magnet ring 60 x 46 x 1.4','magnet ring 60 x 46 x 1.4, magnetised once across the diameter'); open(fn,'w').write(t)
+    fn=P+'l_output_encoder.part.txt'; t=open(fn).read(); t=t.replace('magnetic encoder chip, 14 bit','6 x 6 x 0.8 board with an MA600A angle sensor, six strand wire'); open(fn,'w').write(t)
 def screws():
     open(P+'low_screw.part.txt','w').write('''partdown 2
-part "낮은 머리 볼트" {
+part "low head screw" {
   material "Alloy steel" (density: 0.00785 g/mm3)
   color "#53585f"
   bought
-  designation "납작한 낮은 머리 볼트 M{d} x {len}, 머리 높이 0.8 mm. 접시머리는 쓰지 않는다"
-  param d: length = 2.5 in 1.4..4 "나사 지름"
-  param len: length = 5 in 2..20 "길이"
-  // 머리가 기판 겉면에 평평하게 앉는다. 접시머리는 기판 속 48 V 구리층을 파고들어 합선을 일으킨다
+  designation "flat low head screw M{d} x {len}, head 0.8 mm high. No countersunk heads here"
+  param d: length = 2.5 in 1.4..4 "thread diameter"
+  param len: length = 5 in 2..20 "length"
+  // The head sits flat on the board. A countersunk head would cut into the 48 V copper inside the board and cause a short
   sketch half on xz { half = polygon([[0, 0.8], [d * 0.92, 0.8], [d * 0.92, 0], [d / 2, 0], [d / 2, -len], [0, -len]]) }
   body = revolve(half, axis: y)
   socket = hole(body.top, at: [0, 0], d: d * 0.7, depth: 0.45)

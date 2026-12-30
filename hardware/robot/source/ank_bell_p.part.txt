@@ -1,15 +1,15 @@
 partdown 2
-part "발목 앞뒤 벨크랭크" {
+part "ankle pitch bell crank" {
   material "4340 steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
   color "#8C9196"
   made by machine then heat_treat
-  // 가로 축 둘레로 돌며 짧은 링크의 앞뒤 힘을 긴 봉의 위아래 힘으로 바꿉니다. 두 팔은 22 mm와 24 mm
+  // Turns about the cross axis and changes the fore and aft force of the short link into the up and down force of the long rod. Arms of 22 and 24 mm
   frame pivot = place(origin: [92, -10, 392.6], z: [1, 0, 0], x: [0, -1, 0])
   frame link_pin = place(origin: [111.4, -10, 370.6], z: [1, 0, 0], x: [0, -1, 0])
   frame rod_pin = place(origin: [92, -34, 392.6], z: [1, 0, 0], x: [0, -1, 0])
   sketch down_0_plan on yz(102.9) { outline = circle(r: 7.1, center: [-10, 370.6]) + polygon([[-17.1, 370.6], [-2.9, 370.6], [-0.7, 392.6], [-19.3, 392.6]]) }
   down_0 = extrude(down_0_plan, 4.5)
-  // 발끝을 끝까지 올릴 때 링크 목이 닿던 모서리를 둥글게 파냅니다
+  // rounds out the edge that the neck of the link met with the toes fully up
   sketch down_scoop_plan on place(origin: [120.54, 11.6, 380], z: [-0.26659, 0.96381, 0], x: [0, 0, 1]) { outline = circle(r: 18) }
   down_scoop = cut(down_scoop_plan, depth: 40)
   sketch tube_plan on yz(83.9) { outline = circle(r: 9.3, center: [-10, 392.6]) }

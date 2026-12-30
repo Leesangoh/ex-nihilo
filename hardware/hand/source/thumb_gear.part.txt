@@ -1,9 +1,9 @@
 partdown 2
-part "엄지 뿌리 큰 기어" {
+part "thumb root large gear" {
   material "17-4PH stainless" (density: 0.00775 g/mm3)
   color "#A9ADB2"
   made by machine then heat_treat then grind
-  // 첫 마디에 붙는 이 31개 원뿔 기어 조각
+  // bevel gear segment of 31 teeth on the first phalanx
   sketch gear_a_plan on xy(-6.4) { teeth = gear(31, module: 0.8, cone: 62.7 deg, turn: -124.194 deg, backlash: 0.1, shift: -0.25) }
   sketch gear_b_plan on xy(-4.382) { teeth = gear(31, module: 0.5477, cone: 62.7 deg, turn: -124.194 deg, backlash: 0.1, shift: -0.25) }
   gear_body = loft([gear_a_plan, gear_b_plan])

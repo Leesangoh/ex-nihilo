@@ -1,10 +1,10 @@
 partdown 2
-part "손목 소매" {
+part "wrist sleeve" {
   material "Knitted polyester" (density: 0.0006 g/mm3)
   color "#45474A"
   made by sew
   or made by mold, material "TPU" (density: 0.00121 g/mm3)
-  // 공과 손바닥 사이를 감싸는 짧은 천
+  // short cloth between ball and palm
   let out_z = [8.9, 9.6, 10.9]
   let out_w = [22.3, 24.8, 26.4]
   let out_f = [20.8, 18.8, 17.0]

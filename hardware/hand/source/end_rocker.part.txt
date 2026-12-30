@@ -1,5 +1,5 @@
 partdown 2
-part "끝 관절 흔들대" {
+part "end joint rocker" {
   material "17-4PH stainless" (density: 0.00775 g/mm3)
   color "#45474A"
   made by machine then heat_treat then coat

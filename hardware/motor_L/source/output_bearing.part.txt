@@ -1,11 +1,11 @@
 partdown 2
-part "크로스 롤러 베어링" {
+part "crossed roller bearing" {
   material "100Cr6 bearing steel" (density: 0.00781 g/mm3)
   color "#c9ccd1"
   bought
-  designation "크로스 롤러 75 x 95 x 10"
+  designation "crossed roller 75 x 95 x 10"
 
-  // 다리 무게와 휘는 힘을 받는 출력 베어링
+  // output bearing that carries the weight and bending of the leg
   sketch section on xz {
     inner = rect(4.4, 10, center: [39.7, 82], corner: 0.4)
     outer = rect(4.4, 10, center: [45.3, 82], corner: 0.4)

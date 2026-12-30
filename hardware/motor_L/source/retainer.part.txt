@@ -1,11 +1,11 @@
 partdown 2
-part "고정자와 1단 링 기어 고정 와셔" {
+part "clamp washer for stator and stage 1 ring gear" {
   material "7075-T6"
   color "#9aa0a8"
   made by laser
   or made by machine
 
-  // 고정자 철심과 링 기어를 한 장으로 눌러 잡는다
+  // clamps the stator core and the ring gear with one plate
   sketch plan on xy(22.95) { outline = circle(r: 37.4) - circle(r: 28.4) }
   washer = extrude(plan, 1)
   holes = hole(washer.bottom, at: ring(center: [0, 0], d: 66.2, count: 4, start: -52.5 deg), d: 2.3)

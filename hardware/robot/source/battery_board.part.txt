@@ -1,18 +1,18 @@
 partdown 2
-part "배터리 기판" {
+part "battery board" {
   material "FR-4 glass epoxy, UL94 V-0" (density: 0.0019 g/mm3)
   color "#1F6B45"
   mass 60 g
   bought
-  designation "battery_tap board, 74 x 62.5 x 1.6 mm, KiCad 파일 있음, with bolt fuse Littelfuse BF1 100 A 58 V. 배터리 전류는 기판 구리를 지나지 않습니다"
-  // 탑 안에 세운 기판. 셀에서 온 가는 선 열네 개마다 0.5 A 퓨즈가 있습니다
+  designation "battery_tap board, 74 x 62.5 x 1.6 mm, KiCad files included, with bolt fuse Littelfuse BF1 100 A 58 V. The battery current does not pass through copper of the board"
+  // Board standing in the tower. Each of the fourteen thin wires from the cells has a 0.5 A fuse
   sketch board_plan on xy(1244.5) { outline = rect(74.00, 1.60, center: [0.00, -67.80]) }
   board = extrude(board_plan, 62.50)
   sketch fuses_plan on xz(67.0) { outline = repeat(rect(1.6, 3.2), at: [[-29.25, 1293.3], [-24.75, 1293.3], [-20.25, 1293.3], [-15.75, 1293.3], [-11.25, 1293.3], [-6.75, 1293.3], [-2.25, 1293.3], [2.25, 1293.3], [6.75, 1293.3], [11.25, 1293.3], [15.75, 1293.3], [20.25, 1293.3], [24.75, 1293.3], [29.25, 1293.3]]) }
   fuses = extrude(fuses_plan, 0.6, down: true)
   sketch plug_plan on xz(67.0) { outline = rect(18, 6, center: [0, 1272]) }
   plug = extrude(plug_plan, 1.5, down: true)
-  // 볼트 퓨즈, 구멍 간격 30 mm
+  // bolt fuse, holes 30 mm apart
   sketch fuse_plan on xz(67.0) { outline = rect(41.00, 12.00, center: [0.00, 1255.75], corner: 2) }
   fuse = extrude(fuse_plan, 9.00, down: true)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])

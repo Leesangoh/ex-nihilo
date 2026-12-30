@@ -1,9 +1,9 @@
 partdown 2
-part "손목 커프" {
+part "wrist cuff" {
   material "Ti-6Al-4V" (density: 0.00443 g/mm3)
   color "#383B3F"
   made by machine then coat
-  // 손목 커프와 손목 앞뒤 축을 잡는 두 팔을 한 덩어리로
+  // wrist cuff and the two arms that hold the pitch axis, in one piece
   let body_s = [799, 790, 779, 765]
   let body_w = [23.31, 22.57, 21.88, 21.2]
   let body_f = [23.09, 22.22, 21.34, 20.4]
@@ -14,7 +14,7 @@ part "손목 커프" {
   body = sew([body_curves])
   sketch room_plan on xy(799.5) { outline = circle(r: 19.4, center: [0, 0]) }
   room = cut(room_plan, depth: 35.5)
-  // 앞뒤는 높고 옆은 낮은 밑단
+  // hem, high front and rear, low at the sides
   sketch wrist_hem_plan on yz(40) { outline = path([-50, 740], line([-50, 797]), spline([[-23, 790], [-11, 779], [0, 774.4], [11, 779], [23, 790], [50, 797]]), line([50, 740])) }
   wrist_hem = cut(wrist_hem_plan, depth: 80)
   sketch neck_plan on xy(796.5) { outline = circle(r: 19.6, center: [0, 0]) - circle(r: 16.4, center: [0, 0]) }
@@ -45,7 +45,7 @@ part "손목 커프" {
   cable_way = cut(cable_way_plan, depth: 6.15)
   sketch pin_a_plan on xy(821.45) { outline = circle(r: 1.5, center: [0, -14.2]) }
   pin_a = cut(pin_a_plan, depth: 3.95)
-  // 앞뒤 축 핀을 눌러 끼우는 구멍
+  // holes into which the pitch pins are pressed
   sketch axle_a_plan on yz(16.1) { outline = circle(r: 2.5, center: [0, 770]) }
   axle_a = cut(axle_a_plan, depth: 8.4)
   sketch axle_b_plan on yz(-7.7) { outline = circle(r: 2.5, center: [0, 770]) }

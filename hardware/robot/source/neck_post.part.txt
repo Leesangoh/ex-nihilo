@@ -1,9 +1,9 @@
 partdown 2
-part "머리 기둥" {
+part "head post" {
   material "7075-T6"
   color "#383B3F"
   made by turn then machine then coat
-  // 머리 바닥에 M4 여섯 개로 먼저 달고, 머리째 목 출력 꼭지에 씌웁니다
+  // First screwed to the floor of the head with six M4, then put over the neck output together with the head
   frame neck_axis = place(origin: [0, 0, 1380], z: [0, 0, 1], x: [0, -1, 0])
   sketch tube_plan on xy(1373.4) { outline = circle(r: 15, center: [0, 0]) }
   tube = extrude(tube_plan, 96.6)

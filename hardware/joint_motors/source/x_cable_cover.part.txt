@@ -1,21 +1,21 @@
 partdown 3
-part "XS 전선 고정 덮개" {
+part "XS wire clamp cover" {
   material "PA66-GF30, V-0" (density: 0.00137 g/mm3)
   color "#2b2e33"
   made by injection_mold
   or made by machine, material "PEI, V-0" (density: 0.00127 g/mm3)
-  // 나사 2개로 전선을 눌러 잡는다. 당기는 힘이 납땜으로 가지 않는다
+  // Two screws clamp the wires, so that a pull does not reach the solder
   sketch plan on xy(44.8 mm) { cover = rect(13.4 mm, 6.4 mm, center: [0, -27.38 mm], corner: 1 mm) }
   cover = extrude(plan, 2.55 mm)
   soft = fillet(edges(cover.top, cover.sides), 0.6 mm)
   sketch wire_plan on xz(30.58 mm) { wires = circle(d: 1.7 mm, center: [-2.45 mm, 44.7 mm]) + circle(d: 1.7 mm, center: [2.45 mm, 44.7 mm]) + circle(d: 1.4 mm, center: [0, 44.7 mm]) }
   wires = cut(wire_plan, depth: 3.9 mm)
-  // 납땜한 자리가 들어가는 방 3칸
+  // three rooms for the soldered ends
   sketch pocket_plan on xy(45.7 mm) { pockets = rect(2.3 mm, 3.6 mm, center: [2.45 mm, -25.68 mm]) + rect(2.3 mm, 3.6 mm, center: [-2.45 mm, -25.68 mm]) + rect(1.65 mm, 3.6 mm, center: [0, -25.68 mm]) }
   pockets = cut(pocket_plan, depth: 0.9 mm)
   screws = hole(cover.top, at: [[-5.05 mm, -27.93 mm], [5.05 mm, -27.93 mm]], d: 1.8 mm, countersink_d: 3.208 mm)
-  // 극 표시. +x 쪽 선이 플러스
-  // why: 플러스와 마이너스를 바꿔 이으면 기판이 타고 불이 날 수 있다
+  // polarity mark. The wire on the +x side is plus
+  // why: swapping plus and minus burns the board and can start a fire
   sketch plus_plan on cover.top { plus = rect(1.8 mm, 0.5 mm, center: [2.45 mm, -28.3 mm]) + rect(0.5 mm, 1.8 mm, center: [2.45 mm, -28.3 mm]) }
   plus_mark = cut(plus_plan, depth: 0.3 mm)
   sketch minus_plan on cover.top { minus = rect(1.8 mm, 0.5 mm, center: [-2.45 mm, -28.3 mm]) }

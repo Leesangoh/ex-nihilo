@@ -1,9 +1,9 @@
 partdown 2
-part "손목 나사봉 6x1" {
+part "wrist screw rod 6x1" {
   material "100Cr6 bearing steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1700 MPa)
   color "#8C9196"
   made by grind then heat_treat
-  // 볼 나사 6x1. 돌지 않고 위아래로만 움직입니다. 아래 끝은 피스톤에 꽂혀 핀으로 잠깁니다
+  // Ball screw 6x1. It moves up and down only and does not turn. Its lower end sits in the piston and is locked by a pin
   sketch thread_plan on xy(13) { outline = circle(r: 2.95, center: [0, 0]) }
   thread = extrude(thread_plan, 38.2)
   sketch end__plan on xy(6.9) { outline = circle(r: 2.45, center: [0, 0]) }

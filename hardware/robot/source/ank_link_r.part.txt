@@ -1,9 +1,9 @@
 partdown 2
-part "발목 좌우 짧은 링크" {
+part "ankle roll short link" {
   material "4340 steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
   color "#8C9196"
   made by machine then heat_treat
-  // 좌우 크랭크와 벨크랭크를 잇습니다
+  // joins roll crank and bell crank
   frame a = place(origin: [92, -11, 224], z: [0, 0, 1], x: [1, 0, 0])
   frame b = place(origin: [76, -11, 224], z: [0, -1, 0], x: [0, 0, 1])
   sketch eye_a_plan on xy(221.4) { outline = circle(r: 8.8, center: [92, -11]) }
@@ -16,10 +16,10 @@ part "발목 좌우 짧은 링크" {
   cup_a = cut(cup_a_plan, axis: y, at: 0)
   sketch cup_b_plan on place(origin: [76, -11, 224], z: [0, 0, 1], x: [1, 0, 0]) { half = path([0, -5.0], arc([0, 5.0], through: [5.0, 0])) }
   cup_b = cut(cup_b_plan, axis: y, at: 0)
-  // 공을 90도 돌려 넣는 홈. 힘을 받는 위아래 자리는 깎이지 않습니다
+  // Slot through which the ball goes in turned by 90 degrees. The loaded faces above and below stay whole
   sketch a_slot_plan on place(origin: [92, -11, 226.7], z: [0, 0, 1], x: [1, 0, 0]) { outline = rect(7.5, 14.06) }
   a_slot = cut(a_slot_plan, depth: 2.7)
-  // 공을 90도 돌려 넣는 홈. 힘을 받는 위아래 자리는 깎이지 않습니다
+  // Slot through which the ball goes in turned by 90 degrees. The loaded faces above and below stay whole
   sketch b_slot_plan on place(origin: [76, -13.4, 224], z: [0, -1, 0], x: [1, 0, 0]) { outline = rect(6.1, 10.06) }
   b_slot = cut(b_slot_plan, depth: 2.4)
 }

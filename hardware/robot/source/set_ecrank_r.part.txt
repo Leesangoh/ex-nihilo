@@ -1,5 +1,5 @@
 partdown 2
-part "팔꿈치 크랭크 볼트 2개와 핀 3개" {
+part "2 screws and 3 pins of the elbow crank" {
   material "alloy steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
   color "#5C6066"
   mass 6.3 g

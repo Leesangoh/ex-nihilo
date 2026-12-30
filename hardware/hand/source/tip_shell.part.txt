@@ -1,11 +1,11 @@
 partdown 2
-part "손끝 겉면" {
+part "fingertip shell" {
   material "PA12-CF" (density: 0.00115 g/mm3)
   color "#F1ECE4"
   made by injection_mold then coat
   or made by machine, material "7075-T6"
   or made by print(process: "SLS"), material "PA12"
-  // 둥근 손끝
+  // round fingertip
   let skin_z = [2.0, 10.5, 14.198, 17.651, 20.632, 22.942, 24.43, 24.996]
   let skin_w = [8.6, 8.6, 8.317, 7.486, 6.164, 4.442, 2.447, 0.588]
   let skin_f = [6.336, 6.336, 6.127, 5.516, 4.542, 3.272, 1.803, 0.433]
@@ -16,12 +16,12 @@ part "손끝 겉면" {
   let skin_sq = formula(c, m, is: c * (1 - m + m * 1.01 / sqrt(abs(c) + 0.02)))
   let skin_curves = plot(i, from: 0, to: 7, count: 8, at: plot(t, from: 0, to: 360, count: 29, at: [skin_x[i] + skin_w[i] * skin_sq(cos(t * 1 deg), skin_q[i]), skin_y[i] + max(0, skin_sq(sin(t * 1 deg), skin_q[i])) * skin_b[i] + min(0, skin_sq(sin(t * 1 deg), skin_q[i])) * skin_f[i], skin_z[i]]))
   skin_body = sew([skin_curves])
-  // 앞 마디 아래로 들어가는 얇은 비늘
+  // thin scale that slides under the previous phalanx
   sketch lip_plan on yz(-8.0) { outline = circle(r: 7.3, center: [0.0, 0.0]) & polygon([[0.0, 0.0], [3.438, -7.374], [6.561, -4.811], [8.066, -1.062], [7.583, 2.949], [5.23, 6.232]]) }
   lip = extrude(lip_plan, 16.0)
   sketch near_room_plan on yz { outline = circle(r: 6.55) + polygon([[0.0, 0.0], [20.521, -56.382], [-30.0, -60.0], [-30.0, 32.171]]) }
   near_room = cut(near_room_plan)
-  // 곧게 폈을 때 앞 마디 비늘이 덮는 자리
+  // area covered by the scale of the previous phalanx when straight
   sketch hood_room_plan on yz { outline = (circle(r: 11.0, center: [0.0, 0.0]) & polygon([[0.0, 0.0], [11.615, -1.632], [11.569, 1.936], [10.451, 5.325]])) - circle(r: 7.28) }
   hood_room = cut(hood_room_plan)
   sketch link_room_plan on yz(1.4) { outline = rect(6.6, 7.5, center: [1.4, -5.2]) }
@@ -30,10 +30,10 @@ part "손끝 겉면" {
   arm_room = cut(arm_room_plan)
   sketch hook_room_plan on yz(2.9) { outline = rect(8.4, 15, center: [2.3, 4.5]) }
   hook_room = cut(hook_room_plan, depth: 4.0)
-  // 뼈대가 들어가는 홈
+  // groove for the skeleton
   sketch core_plan on xy(13.8) { outline = rect(12.8, 6.2, center: [0, 0.5]) }
   core_room = cut(core_plan, depth: 13.8)
-  // 잡는 쪽 타원 패드 자리
+  // place of the oval pad on the grip side
   sketch pad_plan on xz(30) { outline = ellipse(14.276, 19.0, center: [0, 14.5]) }
   pad_room = cut(pad_plan, depth: 27.3)
   frame base = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])

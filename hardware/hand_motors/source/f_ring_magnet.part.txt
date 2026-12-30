@@ -1,9 +1,9 @@
 partdown 2
-part "관절 각도용 링 자석" {
+part "ring magnet for the joint angle" {
   material "NdFeB N42" (density: 0.0075 g/mm3)
   color "#d5d8dc"
   bought
-  designation "지름 방향 착자 링 14.7 x 12.6 x 1 mm"
+  designation "ring magnetised across its diameter 14.7 x 12.6 x 1 mm"
   sketch plan on xy(0.1) { outline = circle(r: 7.33) - circle(r: 6.3) }
   magnet = extrude(plan, 1)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])

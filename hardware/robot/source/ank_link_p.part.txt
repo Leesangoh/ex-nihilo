@@ -1,14 +1,14 @@
 partdown 2
-part "발목 앞뒤 짧은 링크" {
+part "ankle pitch short link" {
   material "4340 steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
   color "#8C9196"
   made by machine then heat_treat
-  // 크랭크의 도는 힘을 벨크랭크로 넘깁니다. 두 눈에 둥근 베어링을 끼웁니다
+  // Passes the torque of the crank to the bell crank. Round bearings go into both eyes
   frame a = place(origin: [114, 15, 373.2], z: [0, 0, 1], x: [1, 0, 0])
   frame b = place(origin: [111.4, -10, 370.6], z: [1, 0, 0], x: [0, -1, 0])
   sketch eye_a_plan on xy(370.6) { outline = circle(r: 9.9, center: [114, 15]) }
   eye_a = extrude(eye_a_plan, 5.2)
-  // 링크가 기울 때 크랭크와 벨크랭크에 닿지 않게 눈의 가장자리를 비스듬히 깎습니다
+  // the rim of the eye is bevelled so that a tilted link stays clear of crank and bell crank
   sketch rim_a_plan on place(origin: [114, 15, 373.2], z: [0, -1, 0], x: [1, 0, 0]) { half = polygon([[8.0, 2.6], [10.4, 1.68], [10.4, 3], [8.0, 3]]) }
   rim_a = cut(rim_a_plan, axis: y, at: 0)
   sketch rim_a2_plan on place(origin: [114, 15, 373.2], z: [0, -1, 0], x: [1, 0, 0]) { half = polygon([[8.0, -2.6], [10.4, -1.68], [10.4, -3], [8.0, -3]]) }
@@ -19,7 +19,7 @@ part "발목 앞뒤 짧은 링크" {
   rim_b = cut(rim_b_plan, axis: y, at: 0)
   sketch rim_b2_plan on place(origin: [111.4, -10, 370.6], z: [0, 0, 1], x: [0, 1, 0]) { half = polygon([[6.4, 2.6], [10.4, 1.72], [10.4, 3], [6.4, 3]]) }
   rim_b2 = cut(rim_b2_plan, axis: y, at: 0)
-  // 크랭크 나사 머리 쪽으로 더 내려가지 않게 아래를 평평하게 둡니다
+  // flat at the bottom so that it does not go further down to the head of the crank screw
   sketch eye_flat_plan on xy(360.85) { outline = rect(12, 12, center: [111.4, -10]) }
   eye_flat = cut(eye_flat_plan, depth: 2)
   sketch neck_block_plan on xy(365.0) { outline = polygon([[108.2, 5.2], [109.6, 6.8], [118, 6.8], [118, 5.4], [115.2, 3.2], [114, 1], [114, -6], [108.8, -6], [108.8, 0.5]], corner: [0, 0, 0, 0, 4, 4, 0, 0, 0]) }
@@ -28,17 +28,17 @@ part "발목 앞뒤 짧은 링크" {
   neck_flare = extrude(neck_flare_plan, 6.4)
   sketch neck_plan on xy(369.4) { outline = polygon([[110.2, 8], [117, 8], [113.8, 4], [113.8, -3], [110.2, -3]]) }
   neck = extrude(neck_plan, 5.8)
-  // why: 날카로운 안쪽 구석에 힘이 몰려 크게 둥글렸습니다
+  // why: load gathered in the sharp inner corner, so it has a large radius
   eye_foot = fillet(edges(eye_b.sides, neck_block.start, near: [112, -1.72, 365.0]), 4.5)
   eye_top = fillet(edges(eye_b.sides, neck_block.end, near: [112, -2.23, 376.9]), 5.5)
   sketch cup_a_plan on place(origin: [114, 15, 373.2], z: [0, 0, 1], x: [1, 0, 0]) { half = path([0, -6.0], arc([0, 6.0], through: [6.0, 0])) }
   cup_a = cut(cup_a_plan, axis: y, at: 0)
   sketch cup_b_plan on place(origin: [111.4, -10, 370.6], z: [0, 0, 1], x: [1, 0, 0]) { half = path([0, -6.0], arc([0, 6.0], through: [6.0, 0])) }
   cup_b = cut(cup_b_plan, axis: y, at: 0)
-  // 공을 90도 돌려 넣는 홈. 힘을 받는 위아래 자리는 깎이지 않습니다
+  // Slot through which the ball goes in turned by 90 degrees. The loaded faces above and below stay whole
   sketch a_slot_plan on place(origin: [114, 15, 375.9], z: [0, 0, 1], x: [0, 1, 0]) { outline = rect(7.5, 12.06) }
   a_slot = cut(a_slot_plan, depth: 2.7)
-  // 공을 90도 돌려 넣는 홈. 힘을 받는 위아래 자리는 깎이지 않습니다
+  // Slot through which the ball goes in turned by 90 degrees. The loaded faces above and below stay whole
   sketch b_slot_plan on place(origin: [108.7, -10, 370.6], z: [-1, 0, 0], x: [0, 1, 0]) { outline = rect(7.5, 12.06) }
   b_slot = cut(b_slot_plan, depth: 2.7)
 }

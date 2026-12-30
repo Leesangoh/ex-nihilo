@@ -1,8 +1,8 @@
 partdown 2
-part "배터리 셀 26개" {
+part "26 battery cells" {
   material "Li-ion cell" (density: 0.0028 g/mm3)
   color "#3F78C9"
-  // why: 직렬 13개는 완전 충전 54.6 V라 모터 기판 한계 58 V 아래입니다. 병렬은 2개입니다
+  // why: 13 in series give 54.6 V when full, below the 58 V limit of the motor boards. 2 in parallel
   mass 1820 g
   bought
   designation "Molicel INR-21700-P50B, 21.55 x 70.15 mm max, 70 g, 5.0 Ah, 3.6 V, 60 A, 26 pcs, 13s2p, 468 Wh"

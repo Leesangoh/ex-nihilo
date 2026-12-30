@@ -1,70 +1,70 @@
-﻿id,이름,수량,재료,구분,규격 또는 공정,개당 g,합계 g,STEP 파일
-body,모터 하우징,1,6061-T6,제작,machine,159.5,159.5,step_parts/body.step
-cover,뒤 커버,1,6061-T6,제작,machine,93.7,93.7,step_parts/cover.step
-board,구동 회로 기판,1,FR4 board,구매,"drive_L (hardware/electronics). 여덟 층, EPC23102 12개, STM32G431, 입력 40~58 V, 부품 100 V급, CAN-FD",75.0,75.0,
-ports,M4 볼트 전원 단자대,1,PA66-GF30 V-0,제작,injection_mold,2.6,2.6,step_parts/ports.step
-busbar_a,구리 띠 단자,1,C110 copper,제작,laser,2.4,2.4,step_parts/busbar.step
-busbar_b,구리 띠 단자,1,C110 copper,제작,laser,2.4,2.4,step_parts/busbar.step
-nut_a,M4 얇은 너트,1,Alloy steel,구매,"ISO 4035 M4, 높이 2.2",0.45,0.5,
-nut_b,M4 얇은 너트,1,Alloy steel,구매,"ISO 4035 M4, 높이 2.2",0.45,0.5,
-terminal_a,M4 압착 단자,1,C110 copper,구매,"R10-4 압착 단자, 10 mm2",0.73,0.7,
-terminal_b,M4 압착 단자,1,C110 copper,구매,"R10-4 압착 단자, 10 mm2",0.73,0.7,
-port_screw_a,육각 렌치 볼트,1,Alloy steel,구매,ISO 4762 M4 x 5,1.6,1.6,
-port_screw_b,육각 렌치 볼트,1,Alloy steel,구매,ISO 4762 M4 x 5,1.6,1.6,
-port_cap,전원 단자 덮개,1,PA66-GF30 V-0,제작,injection_mold,0.38,0.4,step_parts/port_cap.step
-can_port,CAN 단자,1,PA66 and brass,구매,GH1.25 4핀 CAN 단자,0.42,0.4,
-strip,배선 통로 덮개,1,6061-T6,제작,machine,3.5,3.5,step_parts/strip.step
-wire_guide,배선 안내 홈통,1,PA66-GF30,제작,injection_mold,0.23,0.2,step_parts/wire_guide.step
-temp_sensor,권선 온도 센서,4,Glass and epoxy,구매,"PTC 130 °C (DIN 44081) 3개를 상마다 하나씩 직렬로, PT1000 1개",0.04,0.2,step_parts/temp_sensor.step
-badge,뒤 커버 구리색 링,1,6061-T6,제작,machine,0.68,0.7,step_parts/badge.step
-mid,중간 지지판,1,6061-T6,제작,machine,163.5,163.5,step_parts/mid.step
-front,기어 하우징,1,7075-T6,제작,machine,147.0,147.0,step_parts/front.step
-stator,고정자 철심,1,Silicon steel 0.2 mm,제작,"stamp then ""laminate stacking""",353.9,353.9,step_parts/stator.step
-coils,권선,1,Copper winding,제작,"""coil winding""",157.0,157.0,
-rotor,모터 축과 1단 태양 기어 18T,1,20CrMnTi case-hardened steel,제작,machine then heat_treat then grind,48.0,48.0,step_parts/rotor.step
-bell,회전자 원판,1,7075-T6,제작,machine,32.6,32.6,step_parts/bell.step
-back_iron,자석 뒤쪽 철 링,1,1018 steel,제작,machine then heat_treat then grind,118.1,118.1,step_parts/back_iron.step
-magnets,자석 42개,1,NdFeB N42SH,구매,"NdFeB N42SH 21 x 6.6 x 2.8 mm, 곡면",122.3,122.3,
-motor_magnet,모터 엔코더 자석,1,NdFeB N42SH,구매,"지름 6 x 2.5, 지름 방향 착자",0.53,0.5,step_parts/motor_magnet.step
-ring1,1단 링 기어 66T,1,20CrMnTi case-hardened steel,제작,machine then heat_treat then grind,84.5,84.5,step_parts/ring1.step
-ring1_pins,고정 핀,4,100Cr6 bearing steel,구매,ISO 8734 2.5 x 12,0.46,1.8,
-retainer,고정자와 1단 링 기어 고정 와셔,1,7075-T6,제작,laser,5.2,5.2,step_parts/retainer.step
-retainer_screws,육각 렌치 볼트,4,Alloy steel,구매,ISO 4762 M2 x 5,0.26,1.0,
-planet1,1단 유성 기어 24T,3,20CrMnTi case-hardened steel,제작,machine then heat_treat then grind,17.6,52.8,step_parts/planet1.step
-needle1,니들 베어링 K7x10x10,3,100Cr6 bearing steel,구매,K7x10x10,2.0,6.0,
-carrier1,1단 캐리어와 2단 태양 기어,1,20CrMnTi case-hardened steel,제작,machine then heat_treat then grind,113.2,113.2,step_parts/carrier1.step
-ring2,2단 링 기어 83T,1,20CrMnTi case-hardened steel,제작,machine then heat_treat then grind,206.2,206.2,step_parts/ring2.step
-ring2_pins,고정 핀,6,100Cr6 bearing steel,구매,ISO 8734 3 x 20,1.1,6.6,
-spacer,링 기어와 베어링 사이 간격 링,1,7075-T6,제작,machine then grind,6.5,6.5,step_parts/spacer.step
-planet2,2단 유성 기어 31T,4,20CrMnTi case-hardened steel,제작,machine then heat_treat then grind,64.6,258.4,step_parts/planet2.step
-needle2,니들 베어링 K10x14x13,4,100Cr6 bearing steel,구매,K10x14x13,4.9,19.6,
-pin2,유성 핀,4,100Cr6 bearing steel,구매,"ISO 8734 10 x 25, 가운데 구멍",11.5,46.0,
-carrier2,출력 캐리어,1,7075-T6,제작,machine,219.6,219.6,step_parts/carrier2.step
-output_bearing,크로스 롤러 베어링,1,100Cr6 bearing steel,구매,크로스 롤러 75 x 95 x 10,164.9,164.9,
-trim,구리색 고정 링,1,6061-T6,제작,machine,27.3,27.3,step_parts/trim.step
-bearing_rear,볼 베어링 61803,1,100Cr6 bearing steel,구매,61803 (17 x 26 x 5),8.1,8.1,
-bearing_mid,볼 베어링 61805,1,100Cr6 bearing steel,구매,61805 (25 x 37 x 7),20.7,20.7,
-bearing_nose1,볼 베어링 688,1,100Cr6 bearing steel,구매,688 (8 x 16 x 4),3.3,3.3,
-bearing_nose2,볼 베어링 61800,1,100Cr6 bearing steel,구매,61800 (10 x 19 x 5),5.4,5.4,
-output_magnet,출력 엔코더 자석 링,1,NdFeB N42SH,구매,자석 링 60 x 46 x 1.4, 지름 방향으로 한 번 착자,12.2,12.2,
-output_encoder,출력 엔코더 칩,1,Electronics,구매,"MA600A 각도 센서를 얹은 6 x 6 x 0.8 기판, 여섯 가닥 선",0.13,0.1,
-case_screws,육각 렌치 볼트,12,Alloy steel,구매,ISO 4762 M3 x 14,1.2,14.4,
-cover_screws,육각 렌치 볼트,12,Alloy steel,구매,ISO 4762 M3 x 14,1.2,14.4,
-bell_screws,접시머리 볼트,6,Alloy steel,구매,ISO 10642 M2.5 x 5,0.23,1.4,
-trim_screws,접시머리 볼트,12,Alloy steel,구매,ISO 10642 M2.5 x 9,0.38,4.6,
-drive_bench,시험대용 기성 구동 기판(대안),1,,구매,"ODrive Pro. 최대 58 V, 최대 120 A라 약 258 Nm까지. 51 x 64 mm. 안에 들어가는지 확인 안 됨, 시험대에서는 밖에 둠",,,
-fuse,배터리 쪽 퓨즈와 홀더,1,,구매,"60 A MIDI급, 직류 58 V 이상. 95 A 6초에 끊기지 않고 단락에는 끊기는지 제조사 곡선으로 확인할 것",,,
-bus_clamp,과전압 흡수 회로,1,,구매,"48 V 전원선용. 58 V에서 저항으로 전력을 버리는 회로, 순간 1 kW급. 로봇 전원선에 하나",,,
-tvs,서지 흡수 다이오드,2,,구매,"대기 전압 58 V급 TVS, 기판 전원 입력. 회생 전력이 아닌 짧은 서지용",,,
-battery_cable,배터리 선,1,,구매,"10 mm2 실리콘 선 빨강과 검정, 길이는 로봇에 맞춤",,,
-phase_leads,권선 인출선 3가닥,3,,구매,"2.5 mm2 실리콘 선, 바깥지름 3.4 mm 이하, 200 °C급",,,
-adhesive_rotor,회전자 접착제,1,,구매,"철 링과 원판, 자석용 고온 구조용 에폭시(120 °C 이상). 경화 조건은 제품 자료를 따를 것",,,
-retaining,끼움 고정제,1,,구매,"고정자와 중간 지지판, 링 기어 2개와 핀에 바르는 고온용 끼움 고정제",,,
-threadlock,나사 풀림 방지제,1,,구매,"중강도, 모든 나사",,,
-grease,기어 그리스,1,,구매,고하중 합성 그리스. 무게에 포함 안 됨,,,
-total,합계 (그려진 부품만),,,,,,2793.6,
-heat_sheet,절연 방열 시트,1,Ceramic filled silicone,제작,"die cutting, 두께 0.5 mm",,,step_parts/heat_sheet.step
-board_screws,기판 고정 나사,4,Steel,구매,"납작머리 M2.5 x 5",,,
-magnet_holder,모터 엔코더 자석 집,1,304 stainless,제작,"turn, 축에 압입 후 접착",,,step_parts/magnet_holder.step
-magnet_plug,모터 엔코더 자석 마개,1,304 stainless,제작,turn,,,step_parts/magnet_plug.step
-bumpers,멈춤 완충 조각,1,Polyurethane 95A,제작,"water jet, 접착",,,step_parts/bumpers.step
+id,name,count,material,kind,size or process,g each,total g,STEP file
+body,motor housing,1,6061-T6,make,machine,159.5,159.5,step_parts/body.step
+cover,rear cover,1,6061-T6,make,machine,93.7,93.7,step_parts/cover.step
+board,drive board,1,FR4 board,buy,"drive_L (hardware/electronics). Eight layers, 12 EPC23102, STM32G431, input 40 to 58 V, parts of the 100 V class, CAN-FD",75.0,75.0,
+ports,M4 screw power terminal block,1,PA66-GF30 V-0,make,injection_mold,2.6,2.6,step_parts/ports.step
+busbar_a,copper strip terminal,1,C110 copper,make,laser,2.4,2.4,step_parts/busbar.step
+busbar_b,copper strip terminal,1,C110 copper,make,laser,2.4,2.4,step_parts/busbar.step
+nut_a,thin M4 nut,1,Alloy steel,buy,"ISO 4035 M4, height 2.2",0.45,0.5,
+nut_b,thin M4 nut,1,Alloy steel,buy,"ISO 4035 M4, height 2.2",0.45,0.5,
+terminal_a,M4 ring terminal,1,C110 copper,buy,"R10-4 ring terminal, 10 mm2",0.73,0.7,
+terminal_b,M4 ring terminal,1,C110 copper,buy,"R10-4 ring terminal, 10 mm2",0.73,0.7,
+port_screw_a,socket head screw,1,Alloy steel,buy,ISO 4762 M4 x 5,1.6,1.6,
+port_screw_b,socket head screw,1,Alloy steel,buy,ISO 4762 M4 x 5,1.6,1.6,
+port_cap,power terminal cover,1,PA66-GF30 V-0,make,injection_mold,0.38,0.4,step_parts/port_cap.step
+can_port,CAN connector,1,PA66 and brass,buy,GH1.25 4 pin CAN connector,0.42,0.4,
+strip,wire channel cover,1,6061-T6,make,machine,3.5,3.5,step_parts/strip.step
+wire_guide,wire guide channel,1,PA66-GF30,make,injection_mold,0.23,0.2,step_parts/wire_guide.step
+temp_sensor,winding temperature sensor,4,Glass and epoxy,buy,"3 PTC 130 °C (DIN 44081) in series, one per phase, and 1 PT1000",0.04,0.2,step_parts/temp_sensor.step
+badge,copper coloured ring of the rear cover,1,6061-T6,make,machine,0.68,0.7,step_parts/badge.step
+mid,middle support plate,1,6061-T6,make,machine,163.5,163.5,step_parts/mid.step
+front,gear housing,1,7075-T6,make,machine,147.0,147.0,step_parts/front.step
+stator,stator core,1,Silicon steel 0.2 mm,make,"stamp then ""laminate stacking""",353.9,353.9,step_parts/stator.step
+coils,winding,1,Copper winding,make,"""coil winding""",157.0,157.0,
+rotor,motor shaft with stage 1 sun gear 18T,1,20CrMnTi case-hardened steel,make,"machine then heat_treat then grind. Sun gear: lead relief 2.6 um at the driven end on both flanks, parabola to 0, lead error 4 um or less",48.0,48.0,step_parts/rotor.step
+bell,rotor disc,1,7075-T6,make,machine,32.6,32.6,step_parts/bell.step
+back_iron,iron ring behind the magnets,1,1018 steel,make,machine then heat_treat then grind,118.1,118.1,step_parts/back_iron.step
+magnets,42 magnets,1,NdFeB N42SH,buy,"NdFeB N42SH 21 x 6.6 x 2.8 mm, curved",122.3,122.3,
+motor_magnet,motor encoder magnet,1,NdFeB N42SH,buy,"6 x 2.5 diameter, magnetised across the diameter",0.53,0.5,step_parts/motor_magnet.step
+ring1,stage 1 ring gear 66T,1,20CrMnTi case-hardened steel,make,machine then heat_treat then grind,84.5,84.5,step_parts/ring1.step
+ring1_pins,dowel pin,4,100Cr6 bearing steel,buy,ISO 8734 2.5 x 12,0.46,1.8,
+retainer,clamp washer for stator and stage 1 ring gear,1,7075-T6,make,laser,5.2,5.2,step_parts/retainer.step
+retainer_screws,socket head screw,4,Alloy steel,buy,ISO 4762 M2 x 5,0.26,1.0,
+planet1,stage 1 planet gear 24T,3,20CrMnTi case-hardened steel,make,machine then heat_treat then grind,17.6,52.8,step_parts/planet1.step
+needle1,needle bearing K7x10x10,3,100Cr6 bearing steel,buy,K7x10x10,2.0,6.0,
+carrier1,stage 1 carrier with stage 2 sun gear,1,20CrMnTi case-hardened steel,make,"machine then heat_treat then grind. Sun gear: lead relief 4.8 um at the driven end on both flanks, parabola to 0, lead error 4 um or less",113.2,113.2,step_parts/carrier1.step
+ring2,stage 2 ring gear 83T,1,20CrMnTi case-hardened steel,make,machine then heat_treat then grind,206.2,206.2,step_parts/ring2.step
+ring2_pins,dowel pin,6,100Cr6 bearing steel,buy,ISO 8734 3 x 20,1.1,6.6,
+spacer,spacer ring between ring gear and bearing,1,7075-T6,make,machine then grind,6.5,6.5,step_parts/spacer.step
+planet2,stage 2 planet gear 31T,4,20CrMnTi case-hardened steel,make,machine then heat_treat then grind,64.6,258.4,step_parts/planet2.step
+needle2,needle bearing K10x14x13,4,100Cr6 bearing steel,buy,K10x14x13,4.9,19.6,
+pin2,planet pin,4,100Cr6 bearing steel,buy,"ISO 8734 10 x 25, bored through",11.5,46.0,
+carrier2,output carrier,1,7075-T6,make,machine,219.6,219.6,step_parts/carrier2.step
+output_bearing,crossed roller bearing,1,100Cr6 bearing steel,buy,crossed roller 75 x 95 x 10,164.9,164.9,
+trim,copper coloured clamp ring,1,6061-T6,make,machine,27.3,27.3,step_parts/trim.step
+bearing_rear,ball bearing 61803,1,100Cr6 bearing steel,buy,61803 (17 x 26 x 5),8.1,8.1,
+bearing_mid,ball bearing 61805,1,100Cr6 bearing steel,buy,61805 (25 x 37 x 7),20.7,20.7,
+bearing_nose1,ball bearing 688,1,100Cr6 bearing steel,buy,688 (8 x 16 x 4),3.3,3.3,
+bearing_nose2,ball bearing 61800,1,100Cr6 bearing steel,buy,61800 (10 x 19 x 5),5.4,5.4,
+output_magnet,output encoder magnet ring,1,NdFeB N42SH,buy,"magnet ring 60 x 46 x 1.4, magnetised once across the diameter",12.2,12.2,
+output_encoder,output encoder chip,1,Electronics,buy,"6 x 6 x 0.8 board with an MA600A angle sensor, six strand wire",0.13,0.1,
+case_screws,socket head screw,12,Alloy steel,buy,ISO 4762 M3 x 14,1.2,14.4,
+cover_screws,socket head screw,12,Alloy steel,buy,ISO 4762 M3 x 14,1.2,14.4,
+bell_screws,countersunk screw,6,Alloy steel,buy,ISO 10642 M2.5 x 5,0.23,1.4,
+trim_screws,countersunk screw,12,Alloy steel,buy,ISO 10642 M2.5 x 9,0.38,4.6,
+drive_bench,ready-made drive for the test bench (alternative),1,,buy,"ODrive Pro. Up to 58 V and 120 A, so about 258 Nm at most. 51 x 64 mm. Not checked whether it fits inside, keep it outside on the bench",,,
+fuse,battery side fuse and holder,1,,buy,"60 A MIDI class, 58 V DC or more. Check with the curve of the maker that it carries 95 A for 6 s and opens on a short",,,
+bus_clamp,overvoltage absorber,1,,buy,"For the 48 V supply. Burns power in a resistor above 58 V, about 1 kW for a moment. One per robot supply",,,
+tvs,surge absorbing diode,2,,buy,"TVS of 58 V stand-off class at the board input. For short surges, not for regenerated power",,,
+battery_cable,battery wire,1,,buy,"10 mm2 silicone wire, red and black, length to suit the robot",,,
+phase_leads,3 winding leads,3,,buy,"2.5 mm2 silicone wire, outer diameter 3.4 mm or less, class 200 °C",,,
+adhesive_rotor,rotor glue,1,,buy,"high temperature structural epoxy (120 °C or better) for iron ring, disc and magnets. Cure as the data sheet says",,,
+retaining,retaining compound,1,,buy,"high temperature retaining compound for stator, middle plate, both ring gears and the pins",,,
+threadlock,thread lock,1,,buy,"medium strength, all screws",,,
+grease,gear grease,1,,buy,synthetic high load grease. Not in the weight,,,
+total,total (drawn parts only),,,,,,2793.6,
+heat_sheet,insulating heat pad,1,Ceramic filled silicone,make,"die cutting, 0.5 mm thick",,,step_parts/heat_sheet.step
+board_screws,board screw,4,Steel,buy,flat head M2.5 x 5,,,
+magnet_holder,motor encoder magnet holder,1,304 stainless,make,"turn, pressed into the shaft and glued",,,step_parts/magnet_holder.step
+magnet_plug,motor encoder magnet plug,1,304 stainless,make,turn,,,step_parts/magnet_plug.step
+bumpers,stop bumper,1,Polyurethane 95A,make,"water jet, glued",,,step_parts/bumpers.step

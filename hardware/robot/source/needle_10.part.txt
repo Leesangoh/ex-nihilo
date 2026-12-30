@@ -1,12 +1,12 @@
 partdown 2
-part "바늘 베어링 10" {
+part "needle bearing 10" {
   material "4340 steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
   color "#8C9196"
   mass 6 g
   bought
   designation "HK1012, 10 x 14 x 12"
-  // rough: 구름알은 한 덩어리 고리로 그렸습니다
-  // 바깥 고리와 안쪽 고리
+  // rough: the rollers are drawn as one ring
+  // outer and inner ring
   sketch outer_plan on xy(-6) { outer = circle(d: 14) - circle(d: 12.36) }
   outer = extrude(outer_plan, 12)
   sketch inner_plan on xy(-6) { inner = circle(d: 11.64) - circle(d: 10) }

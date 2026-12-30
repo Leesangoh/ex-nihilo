@@ -1,42 +1,42 @@
 partdown 3
-part "모터 하우징" {
+part "motor housing" {
   material "6061-T6"
   color "#3b3f45"
   made by machine
-  or made by cast then machine as "Die casting", material "ADC12" (density: 0.0027 g/mm3), warning "주조 합금은 항복 강도가 가공재보다 낮아 강도를 다시 시험해야 합니다"
+  or made by cast then machine as "Die casting", material "ADC12" (density: 0.0027 g/mm3), warning "cast alloys yield earlier than wrought ones, so the strength must be tested again"
 
-  param od: length = 117 mm in 114..124 mm "바깥지름"
-  param wall: length = 2 mm in 2..4 mm "벽 두께"
-  param fins: count = 48 in 0..60 "냉각핀 수"
-  // 회전자를 감싸는 통과 냉각핀
+  param od: length = 117 mm in 114..124 mm "outer diameter"
+  param wall: length = 2 mm in 2..4 mm "wall thickness"
+  param fins: count = 48 in 0..60 "number of fins"
+  // can around the rotor with fins
   sketch shell_plan on xy(10 mm) {
     fin = rect(3.4 mm, 1.4 mm, center: [od / 2 + 1.2 mm, 0])
     ear = turn(circle(d: 8 mm, center: [58.2 mm, 0]), 15 deg)
     outline = round(circle(d: od) + spin(ear, count: 12) + rect(20 mm, 8.4 mm, center: [0, 59.2 mm]), 1.5 mm) + spin(fin, count: fins) - spin(circle(d: 9 mm, center: [63.1 mm, 0]), count: 6)
   }
   shell_body = extrude(shell_plan, 40 mm)
-  // 앞에서 회전자가 들어가는 공간
+  // space into which the rotor goes from the front
   sketch room_plan on shell_body.top { room = circle(d: od - 2 * wall) }
   room = cut(room_plan, depth: 37.5 mm)
-  // 뒤쪽 베어링 자리
+  // seat of the rear bearing
   sketch seat_plan on xy(10 mm) { seat = circle(d: 33 mm) }
   seat = extrude(seat_plan, 6 mm)
   sketch bearing_plan on xy(16 mm) { bore = circle(d: 26 mm) }
   bearing_seat = cut(bearing_plan, depth: 5 mm)
   sketch neck_plan on xy(16 mm) { neck = circle(d: 21 mm) }
   neck = cut(neck_plan, depth: 8 mm)
-  // 뒤판을 가볍게 하는 창
+  // windows that lighten the rear plate
   sketch window_plan on xy(16 mm) { windows = spin(slot(from: [25 mm, 0], to: [40 mm, 0], width: 14 mm, end_width: 25 mm), count: 7) }
   windows = cut(window_plan, depth: 8 mm)
-  // 권선에서 나온 굵은 선 3가닥이 회전자 밖으로 돌아가는 홈
-  // why: 회전자와 하우징 틈이 2.24 mm라 선이 안쪽으로 지나가면 갈린다
+  // groove in which the 3 thick winding leads pass outside the rotor
+  // why: rotor and housing are 2.24 mm apart, a wire inside would be ground through
   sketch channel_plan on xy(50 mm) { channel = rect(13 mm, 8 mm, center: [0, 62 mm]) }
   channel = cut(channel_plan, depth: 40 mm)
   sketch rail_plan on xy(50 mm) { rail = rect(15 mm, 1.2 mm, center: [0, 61.6 mm]) }
   rail = cut(rail_plan, depth: 40 mm)
   sketch exit_plan on xy(50 mm) { wire_exit = rect(13 mm, 4 mm, center: [0, 57 mm]) }
   wire_exit = cut(exit_plan, depth: 2.4 mm)
-  // 앞쪽 볼트 구멍
+  // front screw holes
   bolts = hole(shell_body.top, at: ring(center: [0, 0], d: 117.4 mm, count: 12, start: 15 deg), thread: "M3", depth: 9 mm)
   rear_bolts = hole(shell_body.bottom, at: ring(center: [0, 0], d: 117.4 mm, count: 12, start: 15 deg), thread: "M3", depth: 7 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])

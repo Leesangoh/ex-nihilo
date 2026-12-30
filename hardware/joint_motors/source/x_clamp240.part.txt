@@ -1,10 +1,10 @@
 partdown 2
-part "XS 240도용 출력 고정판" {
+part "XS output clamp plate for 240 degrees" {
   material "42CrMo4 steel, hardened" (density: 0.00785 g/mm3, modulus: 207000 MPa, yield: 1000 MPa)
   color "#a7adb5"
   made by laser then heat_treat then grind
   or made by machine then heat_treat
-  // 베어링 안쪽 링을 누르고, 돌기 1개가 멈춤에 닿아 더 돌지 못하게 한다
+  // Presses on the inner ring of the bearing. Its single tab meets the stop and ends the travel
   sketch plan on xy(52.2) {
     wedge = polygon([[8, -0.9823], [17.5, -2.1487], [17.5, 2.1487], [8, 0.9823]])
     lugs = turn(wedge, 90 deg) & circle(r: 14.4)

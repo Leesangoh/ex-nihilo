@@ -1,11 +1,10 @@
 partdown 2
-part "아래팔" {
-  material "7075-T6"
+part "forearm" {
+  // why: loads are small here, so it is light magnesium now. Needs a surface treatment against corrosion
+  material "AZ80A-T5 magnesium" (density: 0.0018 g/mm3, modulus: 45000 MPa, yield: 230 MPa)
   color "#383B3F"
-  mass 170 g
   made by machine then coat
-  or made by cast then coat, material "6061-T6"
-  // 아래팔 뼈대. 겉에는 얇은 니트 천을 씌웁니다
+  // forearm bone. Covered with a thin knit cloth
   let core_s = [1062, 1042, 1020, 998, 975, 950, 922, 894, 866, 838, 815, 800]
   let core_w = [30.74, 29.3, 30.23, 33.96, 37.49, 38.27, 35.92, 32.21, 29.07, 27.18, 25.04, 23.4]
   let core_f = [30.1, 28.44, 29.22, 33.09, 35.6, 35.6, 35.6, 32.57, 29.31, 27.32, 25.02, 23.2]
@@ -15,31 +14,31 @@ part "아래팔" {
   let core_x = [199.76, 199.67, 199.83, 200.28, 200.77, 201, 200.73, 200.33, 200.15, 200.02, 199.99, 200]
   let core_curves = plot(i, from: 0, to: 11, count: 12, at: plot(j, from: 0, to: 32, count: 33, at: [core_x[i] + (core_w[i] - 1.6) * cos(core_t[j] * 1 deg) * (1 + core_q[i] * sin(core_t[j] * 1 deg) * sin(core_t[j] * 1 deg)), (max(0, sin(core_t[j] * 1 deg)) * (core_b[i] - 1.6) + min(0, sin(core_t[j] * 1 deg)) * (core_f[i] - 1.6)) * (1 + core_q[i] * cos(core_t[j] * 1 deg) * cos(core_t[j] * 1 deg)), core_s[i]]))
   core = sew([core_curves])
-  // 팔꿈치 천과 만나는 윗단
+  // top edge that meets the elbow cloth
   sketch hem_plan on yz(280) { outline = polygon([[0, 1017.2], [-7, 988], [-26.6, 987.4], [-38, 969], [-110, 860], [-110, 1110], [110, 1110], [110, 945.77]]) }
   hem = cut(hem_plan, depth: 160)
   sketch drum_room_plan on yz(280) { outline = circle(r: 31.4, center: [0, 1020]) }
   drum_room = cut(drum_room_plan, depth: 69.8)
-  // 위팔 끝이 도는 자리
+  // space in which the end of the upper arm turns
   sketch knit_room_plan on yz(210.4) { outline = circle(r: 28.8, center: [0, 1020]) }
   knit_room = cut(knit_room_plan, depth: 90.4)
-  // 강철 갈래의 바깥 판 자리
+  // space for the outer plate of the steel fork
   sketch fork_disc_plan on yz(219) { outline = circle(r: 24.2, center: [0, 1020]) }
   fork_disc = cut(fork_disc_plan, depth: 10)
   sketch fork_out_plan on yz(218.3) { outline = polygon([[-22.77, 1010.4], [22.77, 1010.4], [27.32, 993.4], [27.32, 986.4], [-25.7, 986.4], [-25.7, 993.4]]) }
   fork_out = cut(fork_out_plan, depth: 7.9)
   sketch fork_in_plan on yz(184) { outline = polygon([[-22.77, 1010.4], [22.77, 1010.4], [27.32, 993.4], [27.32, 986.4], [-25.7, 986.4], [-25.7, 993.4]]) }
   fork_in = cut(fork_in_plan, depth: 6.7)
-  // 강철 갈래의 바닥판이 얹히는 자리
+  // seat of the floor plate of the steel fork
   sketch fork_seat_plan on xy(1003) { outline = polygon([[171.7, -19.2], [177.3, -25.7], [222.7, -25.7], [228.5, -19.2], [228.5, 19.2], [219.2, 28.8], [212.1, 31.3], [183.9, 31.3], [176.8, 28.8], [171.7, 19.2]]) }
   fork_seat = cut(fork_seat_plan, depth: 16.6)
-  // 연결봉 머리가 도는 자리
+  // space in which the heads of the rods turn
   sketch rod_room_plan on yz(280) { outline = circle(r: 29.9, center: [0, 1020]) }
   rod_room = cut(rod_room_plan, depth: 62)
-  // 연결봉이 드나드는 열린 쪽
+  // open side for the rods
   sketch rod_open_plan on yz(280) { outline = polygon([[0.0, 1020.0], [30.9, 1071.43], [6.2, 1079.68], [-19.68, 1076.68], [-41.84, 1063.0], [-56.12, 1041.22], [-59.83, 1015.44], [-52.26, 990.52], [-58.05, 970.83], [-5.8, 1000.31]]) }
   rod_open = cut(rod_open_plan, depth: 62)
-  // 강철 갈래를 잡는 나사 자리
+  // screw places of the steel fork
   sketch tap_1_plan on xy(988) { outline = circle(r: 1.7, center: [224, 16]) }
   tap_1 = cut(tap_1_plan, depth: 16)
   sketch tap_2_plan on xy(988) { outline = circle(r: 1.7, center: [224, -16]) }
@@ -52,7 +51,7 @@ part "아래팔" {
   tap_5 = cut(tap_5_plan, depth: 16)
   sketch tap_6_plan on xy(988) { outline = circle(r: 1.7, center: [203.5, 27.8]) }
   tap_6 = cut(tap_6_plan, depth: 16)
-  // 손목 구동부가 위에서 들어가는 자리. 위쪽은 도는 틀, 아래쪽은 피스톤 통
+  // Space into which the wrist drive goes from above. Turning frame at the top, piston guides at the bottom
   sketch drive_room_plan on xy(987) { outline = circle(r: 25.8, center: [200, 0]) }
   drive_room = cut(drive_room_plan, depth: 121.6)
   sketch guide_room_plan on xy(865.5) { outline = circle(r: 22.1, center: [200, 0]) }
@@ -61,12 +60,12 @@ part "아래팔" {
   bearing_room = cut(bearing_room_plan, depth: 5.7)
   sketch lip_plan on xy(821.5) { outline = circle(r: 20.4, center: [200, 0]) }
   lip = cut(lip_plan, depth: 24.5)
-  // 회전 모터의 전선 턱과 손목으로 가는 전선 길
+  // wire lip of the twist motor and wire path to the wrist
   sketch cable_top_plan on xy(987) { outline = rect(15.2, 27.4, center: [200, 13.7]) }
   cable_top = cut(cable_top_plan, depth: 51)
   sketch cable_run_plan on xy(936.1) { outline = rect(12, 30, center: [200, 15]) }
   cable_run = cut(cable_run_plan, depth: 39.1)
-  // 손목이 돌 때 전선 고리가 구르는 방
+  // room in which the wire loop rolls when the wrist turns
   sketch loop_room_plan on xy(917) { outline = circle(r: 28.4, center: [200, 0]) }
   loop_room = cut(loop_room_plan, depth: 19)
   sketch wall_0_plan on place(origin: [224, 0, 929.05], z: [-1, -0, 0], x: [0, 0, 1]) { outline = circle(r: 1.6, center: [0, 0]) }

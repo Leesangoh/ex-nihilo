@@ -1,10 +1,10 @@
 partdown 3
-part "모터 엔코더 자석 마개" {
+part "motor encoder magnet plug" {
   material "304 stainless"
   color "#9aa0a8"
   made by turn
   or made by turn, material "7075-T6"
-  // 자석을 위에서 눌러 축 방향으로도 움직이지 못하게 하고 접착한다
+  // holds the magnet down from above, so that it cannot move along the axis either, and is glued
   sketch plan on xy(10.3 mm) { plug = circle(d: 6.05 mm) }
   plug = extrude(plan, 3 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])

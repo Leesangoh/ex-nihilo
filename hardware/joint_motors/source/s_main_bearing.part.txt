@@ -1,10 +1,10 @@
 partdown 2
-part "S 크로스 롤러 베어링" {
+part "S crossed roller bearing" {
   material "100Cr6 bearing steel" (density: 0.00781 g/mm3)
   color "#c9ccd1"
   bought
-  designation "크로스 롤러 40 x 51 x 5 (IKO CRBT405A)"
-  // 팔다리의 무게와 휘는 힘을 받는 출력 베어링
+  designation "crossed roller 40 x 51 x 5 (IKO CRBT405A)"
+  // output bearing that carries the weight and bending of the limb
   sketch section on xz {
     inner = rect(2.31, 5, center: [21.155, 53.5], corner: 0.3)
     outer = rect(2.31, 5, center: [24.345, 53.5], corner: 0.3)

@@ -1,11 +1,11 @@
 partdown 2
-part "등 아래 조작부" {
+part "lower back control panel" {
   material "nickel-plated brass" (density: 0.0085 g/mm3)
   color "#B9BEC4"
   mass 62 g
   bought
   designation "12 mm key switch 1 NO 60 V 1 A (key removable when off), 12 mm push button 1 NO flush, GX12 2-pin socket with female contacts and cap (charging, 54.6 V, 5 A), 8 mm red/green lamp 5 V"
-  // 위 왼쪽 열쇠, 위 오른쪽 시작 버튼, 아래 왼쪽 충전 구멍, 아래 오른쪽 표시등
+  // key top left, start button top right, charging socket bottom left, lamp bottom right
   sketch necks_plan on xz(-79.5) { outline = circle(r: 5.9, center: [-38.5, 1098]) + circle(r: 5.9, center: [-19.5, 1098]) + circle(r: 5.9, center: [-38.5, 1080]) + circle(r: 3.9, center: [-19.5, 1080]) }
   necks = extrude(necks_plan, 22)
   sketch nuts_plan on xz(-75) { outline = circle(r: 7.2, center: [-38.5, 1098]) + circle(r: 7.2, center: [-19.5, 1098]) + circle(r: 7.2, center: [-38.5, 1080]) + circle(r: 5.4, center: [-19.5, 1080]) }

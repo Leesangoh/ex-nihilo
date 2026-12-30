@@ -1,5 +1,5 @@
 partdown 2
-part "출력 베어링" {
+part "output bearing" {
   material "100Cr6 bearing steel" (density: 0.00781 g/mm3)
   color "#c9ccd1"
   bought

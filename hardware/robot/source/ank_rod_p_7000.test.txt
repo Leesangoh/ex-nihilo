@@ -1,5 +1,5 @@
 {
- "title": "발목 앞뒤 긴 봉 아래 눈 7 kN",
+ "title": "long rod of ankle pitch, lower eye 7 kN",
  "format": "5.161",
  "target": 1.5,
  "body": "main.asm#ank_rod_p_l",
@@ -19,7 +19,7 @@
  "down": [0,0,0],
  "clamps": [
   {
-   "name": "봉 옆면",
+   "name": "side of the rod",
    "faces": [
     "pin_room flat [-1,0,0] from [82,-35.77,109] to [82,-21.07,236] 0t7z-lpm3-50-@ziol",
     "bar_wide flat [1,0,0] from [102,-31.32,109] to [102,-21.07,169.54] 0t7z-lpm3-68-@fys7"
@@ -28,7 +28,7 @@
  ],
  "forces": [
   {
-   "name": "아래쪽 공자리",
+   "name": "lower ball seat",
    "faces": [
     "cup curved [0.09,0,0] from [89.2,-30.5,83.52] to [94.8,-17.5,96.48] 0t7z-lpm3-98-@ci2i"
    ],

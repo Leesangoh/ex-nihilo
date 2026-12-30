@@ -133,7 +133,7 @@
  },
  "scenes": [
   {
-   "title": "고관절 들기",
+   "title": "hip lift",
    "seconds": 8,
    "expect": [],
    "inputs": [
@@ -310,7 +310,7 @@
    },
    "sliders": [
     {
-     "name": "매단 무게",
+     "name": "hanging load",
      "id": "load",
      "range": [
       "10 kg",
@@ -349,7 +349,7 @@
       "level": "min(0.3, nm / 648)"
      },
      {
-      "mark": "관절 토크",
+      "mark": "joint torque",
       "at": [
        "f.carrier2",
        0,
@@ -366,7 +366,7 @@
       "color": "#b5622f"
      },
      {
-      "mark": "권선 온도",
+      "mark": "winding temperature",
       "at": [
        "f.cup",
        0,
@@ -383,26 +383,26 @@
      "for": 0.1,
      "set": "up",
      "to": 1,
-     "button": "들기"
+     "button": "lift"
     },
     {
      "t": 4.4,
      "for": 0.1,
      "set": "up",
      "to": 0,
-     "button": "천천히 내리기"
+     "button": "lower slowly"
     },
     {
      "t": 6.8,
      "for": 0.1,
      "set": "up",
      "to": 1,
-     "button": "다시 들기"
+     "button": "lift again"
     }
    ]
   },
   {
-   "title": "발목으로 버티기",
+   "title": "hold with the ankle",
    "seconds": 8,
    "expect": [],
    "inputs": [
@@ -579,7 +579,7 @@
    },
    "sliders": [
     {
-     "name": "매단 무게",
+     "name": "hanging load",
      "id": "load",
      "range": [
       "10 kg",
@@ -618,7 +618,7 @@
       "level": "min(0.3, nm / 477)"
      },
      {
-      "mark": "관절 토크",
+      "mark": "joint torque",
       "at": [
        "m.carrier2",
        0,
@@ -635,7 +635,7 @@
       "color": "#b5622f"
      },
      {
-      "mark": "권선 온도",
+      "mark": "winding temperature",
       "at": [
        "m.cup",
        0,
@@ -652,26 +652,26 @@
      "for": 0.1,
      "set": "up",
      "to": 1,
-     "button": "들기"
+     "button": "lift"
     },
     {
      "t": 4.4,
      "for": 0.1,
      "set": "up",
      "to": 0,
-     "button": "천천히 내리기"
+     "button": "lower slowly"
     },
     {
      "t": 6.8,
      "for": 0.1,
      "set": "up",
      "to": 1,
-     "button": "다시 들기"
+     "button": "lift again"
     }
    ]
   },
   {
-   "title": "팔꿈치 굽히기",
+   "title": "bend the elbow",
    "seconds": 8,
    "expect": [],
    "inputs": [
@@ -848,7 +848,7 @@
    },
    "sliders": [
     {
-     "name": "매단 무게",
+     "name": "hanging load",
      "id": "load",
      "range": [
       "4 kg",
@@ -887,7 +887,7 @@
       "level": "min(0.3, nm / 144.9)"
      },
      {
-      "mark": "관절 토크",
+      "mark": "joint torque",
       "at": [
        "s.carrier2",
        0,
@@ -904,7 +904,7 @@
       "color": "#b5622f"
      },
      {
-      "mark": "권선 온도",
+      "mark": "winding temperature",
       "at": [
        "s.cup",
        0,
@@ -921,26 +921,26 @@
      "for": 0.1,
      "set": "up",
      "to": 1,
-     "button": "들기"
+     "button": "lift"
     },
     {
      "t": 4.4,
      "for": 0.1,
      "set": "up",
      "to": 0,
-     "button": "천천히 내리기"
+     "button": "lower slowly"
     },
     {
      "t": 6.8,
      "for": 0.1,
      "set": "up",
      "to": 1,
-     "button": "다시 들기"
+     "button": "lift again"
     }
    ]
   },
   {
-   "title": "손목 들기",
+   "title": "lift the wrist",
    "seconds": 8,
    "expect": [],
    "inputs": [
@@ -1117,7 +1117,7 @@
    },
    "sliders": [
     {
-     "name": "매단 무게",
+     "name": "hanging load",
      "id": "load",
      "range": [
       "1 kg",
@@ -1156,7 +1156,7 @@
       "level": "min(0.3, nm / 36.3)"
      },
      {
-      "mark": "관절 토크",
+      "mark": "joint torque",
       "at": [
        "x.carrier2",
        0,
@@ -1173,7 +1173,7 @@
       "color": "#b5622f"
      },
      {
-      "mark": "권선 온도",
+      "mark": "winding temperature",
       "at": [
        "x.cup",
        0,
@@ -1190,26 +1190,26 @@
      "for": 0.1,
      "set": "up",
      "to": 1,
-     "button": "들기"
+     "button": "lift"
     },
     {
      "t": 4.4,
      "for": 0.1,
      "set": "up",
      "to": 0,
-     "button": "천천히 내리기"
+     "button": "lower slowly"
     },
     {
      "t": 6.8,
      "for": 0.1,
      "set": "up",
      "to": 1,
-     "button": "다시 들기"
+     "button": "lift again"
     }
    ]
   },
   {
-   "title": "속 들여다보기",
+   "title": "look inside",
    "seconds": 10,
    "expect": [],
    "inputs": [
@@ -1233,7 +1233,7 @@
      "for": 1,
      "change": "f.board",
      "opacity": 0.08,
-     "button": "속 보기"
+     "button": "look inside"
     },
     {
      "t": 0.5,
@@ -1740,7 +1740,7 @@
      "to": 60,
      "hand": false,
      "most": "20 N·m",
-     "button": "기어 돌리기"
+     "button": "turn the gears"
     },
     {
      "t": 2.05,

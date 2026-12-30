@@ -1,10 +1,10 @@
 partdown 2
-part "W 각도 센서 기판" {
+part "W angle sensor board" {
   material "FR4 board" (density: 0.0019 g/mm3)
   color "#2e6b4f"
   bought
-  designation "W 맞춤 각도 센서 기판, 자석 옆에서 읽는 14비트 칩"
-  // 회전 각도를 읽는 고리 모양 기판
+  designation "W own angle sensor board, 14 bit chip that reads from the side of the magnet"
+  // ring shaped board that reads the rotation
   sketch pcb_plan on xy(48.8) { outline = circle(r: 11.4, center: [0, 0]) - circle(r: 6.95, center: [0, 0]) }
   pcb = extrude(pcb_plan, 0.8)
   sketch chip_plan on xy(49.55) { outline = rect(3, 3, center: [8.9, 0]) }

@@ -1,5 +1,5 @@
 partdown 2
-part "발목 앞뒤 크랭크 볼트" {
+part "ankle pitch crank screws" {
   material "alloy steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
   color "#5C6066"
   mass 13.6 g

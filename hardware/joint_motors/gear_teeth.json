@@ -1,0 +1,182 @@
+{
+ "L stage 1": {
+  "peak_Nm": 300,
+  "even_MPa": 1338,
+  "as_drawn": {
+   "load_factor": 1.96,
+   "contact_MPa": 1873,
+   "bending_MPa": 548,
+   "peaks_it_stands": "3,000,000"
+  },
+  "ground": {
+   "um_off_at_the_driven_end": 2.6,
+   "load_factor": 1.51,
+   "contact_MPa": 1642,
+   "bending_MPa": 421,
+   "highest_contact_at_any_torque_MPa": 1642,
+   "peaks_it_stands": "20,000,000"
+  }
+ },
+ "L stage 2": {
+  "peak_Nm": 300,
+  "even_MPa": 1467,
+  "as_drawn": {
+   "load_factor": 1.71,
+   "contact_MPa": 1922,
+   "bending_MPa": 655,
+   "peaks_it_stands": "2,000,000"
+  },
+  "ground": {
+   "um_off_at_the_driven_end": 4.8,
+   "load_factor": 1.27,
+   "contact_MPa": 1655,
+   "bending_MPa": 486,
+   "highest_contact_at_any_torque_MPa": 1655,
+   "peaks_it_stands": "10,000,000"
+  }
+ },
+ "F stage 1": {
+  "peak_Nm": 210,
+  "even_MPa": 1230,
+  "as_drawn": {
+   "load_factor": 1.66,
+   "contact_MPa": 1585,
+   "bending_MPa": 457,
+   "peaks_it_stands": "20,000,000"
+  },
+  "ground": {
+   "um_off_at_the_driven_end": 0.7,
+   "load_factor": 1.53,
+   "contact_MPa": 1523,
+   "bending_MPa": 422,
+   "highest_contact_at_any_torque_MPa": 1523,
+   "peaks_it_stands": "40,000,000"
+  }
+ },
+ "F stage 2": {
+  "peak_Nm": 210,
+  "even_MPa": 1407,
+  "as_drawn": {
+   "load_factor": 1.53,
+   "contact_MPa": 1741,
+   "bending_MPa": 558,
+   "peaks_it_stands": "7,000,000"
+  },
+  "ground": {
+   "um_off_at_the_driven_end": 1.8,
+   "load_factor": 1.33,
+   "contact_MPa": 1622,
+   "bending_MPa": 485,
+   "highest_contact_at_any_torque_MPa": 1622,
+   "peaks_it_stands": "20,000,000"
+  }
+ },
+ "M stage 1": {
+  "peak_Nm": 158,
+  "even_MPa": 1483,
+  "as_drawn": {
+   "load_factor": 2.41,
+   "contact_MPa": 2303,
+   "bending_MPa": 930,
+   "peaks_it_stands": "200,000"
+  },
+  "ground": {
+   "um_off_at_the_driven_end": 4.5,
+   "load_factor": 1.55,
+   "contact_MPa": 1844,
+   "bending_MPa": 596,
+   "highest_contact_at_any_torque_MPa": 1844,
+   "peaks_it_stands": "3,000,000"
+  }
+ },
+ "M stage 2": {
+  "peak_Nm": 158,
+  "even_MPa": 1495,
+  "as_drawn": {
+   "load_factor": 3.72,
+   "contact_MPa": 2883,
+   "bending_MPa": 1488,
+   "peaks_it_stands": "none"
+  },
+  "ground": {
+   "um_off_at_the_driven_end": 23.9,
+   "load_factor": 1.27,
+   "contact_MPa": 1682,
+   "bending_MPa": 507,
+   "highest_contact_at_any_torque_MPa": 1682,
+   "peaks_it_stands": "10,000,000"
+  }
+ },
+ "S stage 1": {
+  "peak_Nm": 48,
+  "even_MPa": 1366,
+  "as_drawn": {
+   "load_factor": 2.54,
+   "contact_MPa": 2178,
+   "bending_MPa": 630,
+   "peaks_it_stands": "400,000"
+  },
+  "ground": {
+   "um_off_at_the_driven_end": 2.2,
+   "load_factor": 1.87,
+   "contact_MPa": 1867,
+   "bending_MPa": 463,
+   "highest_contact_at_any_torque_MPa": 1867,
+   "peaks_it_stands": "3,000,000"
+  }
+ },
+ "S stage 2": {
+  "peak_Nm": 48,
+  "even_MPa": 1444,
+  "as_drawn": {
+   "load_factor": 3.83,
+   "contact_MPa": 2824,
+   "bending_MPa": 990,
+   "peaks_it_stands": "none"
+  },
+  "ground": {
+   "um_off_at_the_driven_end": 16.2,
+   "load_factor": 1.39,
+   "contact_MPa": 1700,
+   "bending_MPa": 358,
+   "highest_contact_at_any_torque_MPa": 1700,
+   "peaks_it_stands": "10,000,000"
+  }
+ },
+ "XS stage 1": {
+  "peak_Nm": 11,
+  "even_MPa": 1300,
+  "as_drawn": {
+   "load_factor": 4.32,
+   "contact_MPa": 2702,
+   "bending_MPa": 1075,
+   "peaks_it_stands": "none"
+  },
+  "ground": {
+   "um_off_at_the_driven_end": 4.1,
+   "load_factor": 2.3,
+   "contact_MPa": 1973,
+   "bending_MPa": 573,
+   "highest_contact_at_any_torque_MPa": 1973,
+   "peaks_it_stands": "1,000,000"
+  }
+ },
+ "XS stage 2": {
+  "peak_Nm": 11,
+  "even_MPa": 1429,
+  "as_drawn": {
+   "load_factor": 5.88,
+   "contact_MPa": 3463,
+   "bending_MPa": 1648,
+   "peaks_it_stands": "none"
+  },
+  "ground": {
+   "um_off_at_the_driven_end": 21.4,
+   "load_factor": 1.49,
+   "contact_MPa": 1745,
+   "bending_MPa": 418,
+   "highest_contact_at_any_torque_MPa": 1745,
+   "peaks_it_stands": "7,000,000"
+  }
+ }
+}

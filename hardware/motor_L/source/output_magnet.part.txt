@@ -1,9 +1,9 @@
 partdown 2
-part "출력 엔코더 자석 링" {
+part "output encoder magnet ring" {
   material "NdFeB N42SH" (density: 0.0075 g/mm3)
   color "#5a5f66"
   bought
-  designation "자석 링 60 x 46 x 1.4, 지름 방향으로 한 번 착자"
+  designation "magnet ring 60 x 46 x 1.4, magnetised once across the diameter"
 
   sketch plan on xy(54.6) { ring_shape = circle(r: 30) - circle(r: 23) }
   magnet_ring = extrude(plan, 1.4)

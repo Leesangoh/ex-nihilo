@@ -1,10 +1,10 @@
 partdown 2
-part "엄지 가운데 뼈대" {
+part "thumb middle skeleton" {
   material "Ti-6Al-4V" (density: 0.00443 g/mm3)
   color "#45474A"
   made by machine then coat
   or made by print(process: "DMLS"), material "Ti-6Al-4V" (density: 0.00443 g/mm3)
-  // 모터 양 끝을 잡는 얇은 출력 판
+  // thin output plates that hold both ends of the motor
   sketch disc_l_plan on yz(-9.65) { outline = circle(r: 7.9) }
   disc_l = extrude(disc_l_plan, 0.6)
   sketch disc_r_plan on yz(9.05) { outline = circle(r: 7.9) }

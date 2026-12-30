@@ -1,192 +1,193 @@
-# 휴머노이드와 손목 모터 W 안전, 제작성 검토
+# Safety and manufacturing review of the humanoid and wrist motor W
 
-- 날짜 2026-12-26. 대상은 로봇 저장본 1798292595-1f2e, 모터 W 1cd454dc, 모터 F, M, S, XS, L입니다.
-- 설계자와 별도로 도면 글 파일의 치수에서 다시 계산했습니다. 설계 파일은 바꾸지 않았습니다.
-- 실제로 만들거나 잰 것은 없습니다. 아래 숫자도 전부 계산값입니다.
-- 비율은 허용값 나누기 걸리는 값입니다. 1보다 작으면 버티지 못한다는 뜻입니다.
-- 각 항목에 [확인]은 치수로 계산해 확인한 것, [의심]은 가정이 들어가 더 봐야 하는 것입니다.
+> This is the first review, of 26 December 2026. It describes the design **before** the repairs. What was done about each point is in [review_followup.md](review_followup.md). The present weights and strengths are in [strength.md](strength.md).
 
-## 결론
+- Date 2026-12-26. Subject: robot version 1798292595-1f2e, motor W 1cd454dc, motors F, M, S, XS and L.
+- Calculated again from the dimensions in the drawing files, separately from the designer. The design files were not changed.
+- Nothing was built or measured. All figures below are calculated too.
+- Ratio means allowed value divided by load. Below 1 the part does not hold.
+- [confirmed] means calculated from dimensions. [suspected] means an assumption is involved and more work is needed.
 
-지금 파일은 "그대로 만들어도 되는 설계"로 공개하면 안 됩니다. "제작 전 개념 설계, 만들지 마십시오"라고 앞에 적으면 공개할 수 있습니다. 만들 수 있는 설계로 공개하려면 아래 1번부터 12번까지 먼저 고쳐야 합니다.
+## Verdict
 
-## 반드시 고칠 것
+These files must not be released as a design that can be built as it is. They can be released if they say at the top that this is a concept before manufacture and must not be built. To release them as a design that can be built, points 1 to 12 below have to be fixed first.
 
-### 1. 배터리, 퓨즈, 비상 정지, 배선이 설계에 없습니다 [확인]
-- 부품 파일을 모두 찾아봤습니다. 배터리는 가슴 질량에 4.5 kg으로 더해져 있을 뿐이고 모양, 자리, 고정, 보호 회로가 없습니다.
-- 퓨즈, 주 차단기, 비상 정지 단추, 회생 저항, 전선 묶음도 부품이 없습니다. actuators_family.json과 actuator_L.json에 글로만 있습니다.
-- 모터 구동 기판은 외형만 있습니다. 손목 기판과 센서 기판은 "to be designed"라고 적혀 있습니다. 회로도와 제어 프로그램도 없습니다.
-- 무릎 모터 두 개만 최대로 써도 48 V에서 190 A, 약 9 kW입니다. 퓨즈 값은 무릎 모터 하나의 60 A만 적혀 있는데, 그 모터의 최대 전류는 95 A입니다.
-- 고칠 방법: 배터리 상자와 보호 회로, 주 퓨즈, 모터별 퓨즈, 손에 닿는 비상 정지, 회생 저항을 부품과 회로도로 넣습니다.
+## Must be fixed
 
-### 2. 전원이 끊기면 모든 관절이 풀리고 로봇이 쓰러집니다 [확인]
-- 브레이크가 하나도 없습니다. 모든 모터 자료에 holds_when_power_is_off가 false입니다.
-- 전원이 살아 있고 신호만 끊기면 기판이 권선을 묶어 천천히 내려가게 한다고 적혀 있습니다. 배터리까지 끊기면 이 기능도 없습니다.
-- 서 있다가 넘어지면 약 565 J이고, 키 1.65 m 막대로 보면 머리가 바닥에 약 7 m/s로 닿습니다.
-- 앞으로 뻗은 팔은 약 0.4초 만에 떨어지고 손 속도는 약 3.8 m/s입니다. 5 kg을 들고 있어도 비슷합니다.
-- 고칠 방법: 천장 줄(안전 줄) 없이는 켜지 못하게 문서 맨 앞에 적습니다. 비상 정지 때 전원이 없어도 권선이 묶이는 회로(평소 닫힘 접점)를 넣고, 적어도 엉덩이와 무릎에는 브레이크를 검토합니다.
+### 1. Battery, fuses, emergency stop and wiring are not in the design [confirmed]
+- All part files were searched. The battery is only 4.5 kg added to the mass of the chest. It has no shape, place, mounting or protection circuit.
+- Fuses, main breaker, emergency stop button, braking resistor and wire harness have no parts either. They are only mentioned in actuators_family.json and actuator_L.json.
+- The motor drive boards are outlines only. The wrist and sensor boards say "to be designed". There is no circuit diagram and no control program.
+- The two knee motors alone draw 190 A at 48 V at full power, about 9 kW. The only fuse value is 60 A for one knee motor, whose peak current is 95 A.
+- Fix: add battery box and protection circuit, main fuse, a fuse per motor, an emergency stop in reach and a braking resistor, as parts and as circuits.
 
-### 3. 관절 끝 멈춤이 충격을 받지 못합니다 [확인, 기어 비틀림 0.5도는 원래 파일의 가정]
+### 2. When the power goes, all joints go loose and the robot falls [confirmed]
+- There is no brake. holds_when_power_is_off is false in the data of every motor.
+- With power but no signal, the board is said to short the windings so that the robot sinks slowly. With the battery gone this does not work either.
+- A fall from standing releases about 565 J. As a rod of 1.65 m the head meets the floor at about 7 m/s.
+- An arm held out falls in about 0.4 s and the hand reaches about 3.8 m/s. With 5 kg in the hand it is about the same.
+- Fix: say at the very top that the robot must not be switched on without a tether from the ceiling. Add a circuit with normally closed contacts that shorts the windings without power, and consider brakes at least at hips and knees.
 
-최고 속도로 멈춤에 닿을 때입니다. 설계 파일의 식으로 다시 계산해 F, M, S, XS는 파일 값과 맞았습니다. L은 파일에 값이 없습니다.
+### 3. The end stops of the joints cannot take the impact [confirmed, the gear twist of 0.5 degrees is an assumption of the original file]
+Case: the joint meets its stop at top speed. Calculated again with the formula of the design file. F, M, S and XS agree with the file. The file has no value for L.
 
-| 모터 | 충격 토크 Nm | 3초 최대 토크의 배수 | 부품이 휘기 시작하는 토크 Nm |
+| Motor | Impact torque Nm | Times the 3 s peak torque | Torque at which a part starts to bend, Nm |
 |---|---|---|---|
-| L 무릎 | 1,794 | 6.0 | 405 (knee_crank) |
-| F 고관절 앞뒤 | 1,495 | 7.1 | 307 (hip_link) |
-| M 팔꿈치 | 1,153 | 7.3 | 207 (elbow_lever) |
-| S | 355 | 7.4 | 계산 안 함 |
-| XS | 68 | 6.2 | 계산 안 함 |
+| L knee | 1,794 | 6.0 | 405 (knee_crank) |
+| F hip pitch | 1,495 | 7.1 | 307 (hip_link) |
+| M elbow | 1,153 | 7.3 | 207 (elbow_lever) |
+| S | 355 | 7.4 | not calculated |
+| XS | 68 | 6.2 | not calculated |
 
-- 설계 파일은 팔다리 쪽 고무 멈춤이 필요하다고 적었습니다(F 45.7 J, M 36.4 J). 로봇 부품 목록에는 그 고무 멈춤이 없습니다.
-- 모터 속 멈춤은 150도 폭입니다. 고관절 좌우(38도), 고관절 돌림(55도), 발목 좌우(40도), 허리 좌우(40도)는 허용 각도가 훨씬 좁습니다. 제어가 풀리면 모터 멈춤보다 먼저 뼈대, 봉, 크랭크끼리 부딪칩니다.
-- 고칠 방법: 관절마다 허용 각도 바로 밖에 고무 멈춤을 그려 넣고, 그 충격 하중으로 강도 시험을 합니다.
+- The design file says that rubber stops are needed on the limbs (F 45.7 J, M 36.4 J). The parts list of the robot has none.
+- The stops inside the motors are 150 degrees apart. Hip roll (38), hip twist (55), ankle roll (40) and waist roll (40) allow much less. When control is lost, frames, rods and cranks hit each other before the motor stop is reached.
+- Fix: draw rubber stops just outside the allowed angle of every joint and test the strength with that impact.
 
-### 4. 모터 W의 나사봉에 끝 멈춤이 없습니다 [확인, 충격 힘은 강성 가정 때문에 의심]
-- 아래쪽: 범위 끝에서 피스톤 밑면과 안내 통 바닥 사이가 0.45 mm입니다. 바로 금속끼리 부딪칩니다.
-- 위쪽: 범위 끝에서 1.7 mm 더 가면 먼지막이에, 2.6 mm 더 가면 돌고 있는 잠금 너트와 회전자에 피스톤이 닿습니다. 나사가 쐐기처럼 물려 잠길 수 있습니다.
-- 회전자 관성은 나사봉에서 보면 모터 하나에 46.6 kg입니다. 최고 속도 160 mm/s로 부딪치면 약 4.9 kN입니다(강성 20 kN/mm 가정).
-- 볼 나사 허용 1,437 N의 3.4배이고, 베어링 71801 한 개의 축 방향 허용 약 2.9 kN도 넘습니다. 볼 자국이 남거나 나사가 걸립니다.
-- 허용값 안에 들려면 닿는 속도가 약 46 mm/s 이하여야 합니다.
-- 고칠 방법: 양쪽 끝에 우레탄 멈춤을 넣고, 위쪽에서는 고정된 하우징에 먼저 닿게 합니다.
+### 4. The screw rod of motor W has no end stop [confirmed, the impact force is suspected because the stiffness is assumed]
+- Lower end: at the end of the range the bottom of the piston is 0.45 mm above the floor of the guide. Metal meets metal.
+- Upper end: 1.7 mm further the piston touches the wiper, 2.6 mm further the turning lock nut and rotor. The screw can wedge and jam.
+- Seen from the rod, the rotor of one motor weighs 46.6 kg. At the full speed of 160 mm/s the impact is about 4.9 kN (stiffness assumed 20 kN/mm).
+- That is 3.4 times the 1,437 N allowed for the ball screw, and above the axial limit of one 71801 bearing, about 2.9 kN. The balls leave dents or the screw jams.
+- To stay within the limits, contact speed must be about 46 mm/s or less.
+- Fix: urethane stops at both ends, and at the top the fixed housing must be touched first.
 
-### 5. 발 받침(foot_frame)이 발목 모터의 최대 힘을 못 버팁니다 [확인]
-- 두께 6 mm 판에 20 x 44 mm 구멍이 있어 y -46에서 남는 폭이 28 mm입니다. 강도 시험이 없는 부품입니다.
-- 앞쪽 끝(발목에서 105 mm)으로 디딜 때 굽힘 응력과 7075 항복 503 MPa의 비율입니다.
+### 5. The foot frame does not hold the peak force of the ankle motor [confirmed]
+- The 6 mm plate has a 20 x 44 mm hole. At y -46 only 28 mm of width remain. There is no strength test for it.
+- Bending stress when standing on the front end (105 mm from the ankle), against the yield of 7075 at 503 MPa:
 
-| 발목 토크 Nm | 응력 MPa | 비율 |
+| Ankle torque Nm | Stress MPa | Ratio |
 |---|---|---|
-| 83 (걷기 자세 정적 최대) | 278 | 1.81 |
-| 125 (설계 목표) | 418 | 1.20 |
-| 158 (모터 최대) | 528 | 0.95 |
+| 83 (static peak in walking pose) | 278 | 1.81 |
+| 125 (design target) | 418 | 1.20 |
+| 158 (motor peak) | 528 | 0.95 |
 
-- 신발 앞쪽 150 mm 지점으로 디디면 125 Nm에서 0.98, 158 Nm에서 0.77입니다. 구멍 모서리의 응력 집중은 빼고 계산했습니다.
-- 파일이 허용한 주조 6061 재료를 쓰면 더 약합니다.
-- 고칠 방법: 구멍을 없애고 두께를 8 mm로 하면 158 Nm에서도 2.3에서 2.9가 됩니다.
+- Standing on the shoe 150 mm in front gives 0.98 at 125 Nm and 0.77 at 158 Nm. Stress concentration at the corners of the hole is left out.
+- The cast 6061 that the file allows is weaker still.
+- Fix: without the hole and with 8 mm thickness the ratio is 2.3 to 2.9 at 158 Nm.
 
-### 6. 한 덩어리 봉에 공을 끼울 수 없습니다 [확인]
-- 공을 감싸는 오목한 자리가 강철 봉에 바로 파여 있습니다. 입구가 공보다 작아 눌러 넣을 수 없습니다.
+### 6. The balls cannot be fitted into the one piece rods [confirmed]
+- The hollow seat around the ball is cut straight into the steel rod. The opening is smaller than the ball, so it cannot be pressed in.
 
-| 부품 | 공 mm | 입구 mm | 모자란 양 mm |
+| Part | Ball mm | Opening mm | Missing mm |
 |---|---|---|---|
-| wr_rod 위 / 아래 | 7 / 10 | 6.32 / 9.54 | 0.68 / 0.46 |
-| ank_link_p 양쪽 | 12 | 10.81 | 1.19 |
+| wr_rod upper / lower | 7 / 10 | 6.32 / 9.54 | 0.68 / 0.46 |
+| ank_link_p both ends | 12 | 10.81 | 1.19 |
 | ank_link_r | 14 / 10 | 13.00 / 8.88 | 1.00 / 1.12 |
-| ank_rod_p 아래 | 13 | 11.73 | 1.27 |
-| ank_rod_r 위 | 10 | 9.17 | 0.83 |
+| ank_rod_p lower | 13 | 11.73 | 1.27 |
+| ank_rod_r upper | 10 | 9.17 | 0.83 |
 
-- 억지로 누르면 봉 눈이 깨지거나, 헐거워져 봉이 빠집니다. 발목 봉이 빠지면 바로 넘어집니다.
-- "PTFE lined"라고 적혀 있지만 라이너와 바깥 고리가 없고, 살 수 있는 규격 번호도 없습니다.
-- 고칠 방법: 바깥 고리가 있는 시판 구면 베어링을 눌러 넣는 구조로 바꾸고 봉 눈을 키웁니다. 눈 두께가 줄어드니 강도 시험을 다시 합니다(지금 비율 1.51에서 1.96, wr_rod 1.69).
+- Forced in, the eye breaks or becomes loose and the rod comes off. If an ankle rod comes off the robot falls at once.
+- The file says "PTFE lined", but there is no liner, no outer ring and no part number of a bearing that can be bought.
+- Fix: press in bought spherical bearings with an outer ring and make the eyes larger. Their walls get thinner, so test again (now 1.51 to 1.96, wr_rod 1.69).
 
-### 7. 손목 볼트가 모터 W의 베어링을 누릅니다 [확인]
-- set_wr_w의 M2.5x6 여덟 개는 모터 안으로 3.6 mm 들어갑니다. 모터 바닥 두께는 3.5 mm이고 바로 위가 71801 베어링 바깥 고리입니다. W.json의 허용은 3.4 mm입니다.
-- 볼트를 다 조이기 전에 끝이 베어링에 닿습니다. 모터가 헐겁게 고정되고 베어링이 상합니다.
-- 고칠 방법: M2.5x5로 바꿉니다. 물리는 길이는 2.6 mm이고 하중에는 충분합니다.
+### 7. The wrist screws press on a bearing of motor W [confirmed]
+- The eight M2.5x6 of set_wr_w go 3.6 mm into the motor. Its floor is 3.5 mm thick with the outer ring of the 71801 right behind it. W.json allows 3.4 mm.
+- The ends meet the bearing before the screws are tight. The motor stays loose and the bearing is damaged.
+- Fix: M2.5x5. 2.6 mm of thread are enough for the load.
 
-### 8. 모터 W의 볼 너트는 그림대로 만들면 돌지 않습니다 [확인]
-- 볼이 되돌아가는 구멍이 두 개(z 5와 8.9) 있지만 둘을 잇는 길이 없습니다. 나사 홈도 나선이 없는 고리 홈입니다(파일에 rough라고 적혀 있습니다).
-- 베어링 71801은 "짝"이라고만 적혀 있습니다. 밀고 당기는 870 N을 양쪽으로 받으려면 등맞춤(DB)이나 맞댐(DF)이어야 합니다. 같은 방향(DT)으로 끼우면 한쪽 힘을 받지 못합니다.
-- 고칠 방법: 나선 홈, 볼 되돌림 길, 볼 넣는 순서를 그리고 베어링 배열과 예압을 적습니다. 6x1 볼 나사는 시판 너트를 쓰는 편이 안전합니다.
+### 8. The ball nut of motor W does not turn if made as drawn [confirmed]
+- There are two return holes (z 5 and 8.9) but nothing joins them. The thread is drawn as rings without a helix (marked rough in the file).
+- The 71801 bearings are only called a "pair". To take 870 N in both directions they must be back to back (DB) or face to face (DF). In tandem (DT) one direction is not held.
+- Fix: draw the helix, the ball return and the order of filling, and state the bearing arrangement and preload. For a 6x1 ball screw a bought nut is the safer choice.
 
-### 9. M, S, XS의 2단 기어 이가 최대 토크에서 허용을 넘을 가능성이 큽니다 [의심]
-- 파일의 이 접촉 응력은 제 계산과 맞습니다. M은 1,495 대 파일 1,500, XS는 1,429 대 1,500(11 Nm 기준), F는 1,407 대 1,427, L은 1,467 MPa입니다. 허용은 1,500 MPa입니다.
-- 즉 M과 XS는 파일 숫자로도 비율이 1.00입니다. 이 계산은 힘이 이 너비 전체에 고르게 걸린다고 봅니다.
-- 실제로는 가는 태양 기어가 비틀려 한쪽 끝에 힘이 몰립니다. 비틀림만 넣어 본 값입니다.
+### 9. The stage 2 teeth of M, S and XS probably exceed their limit at peak torque [suspected]
+- The contact stress in the files agrees with this calculation: M 1,495 against 1,500 in the file, XS 1,429 against 1,500 (at 11 Nm), F 1,407 against 1,427, L 1,467 MPa. The limit is 1,500 MPa.
+- So M and XS have a ratio of 1.00 even by the file. It assumes that the load is spread evenly over the tooth width.
+- In reality the thin sun gear twists and the load gathers at one end. With twist alone:
 
-| 기어 | 너비 나누기 지름 | 쏠림 배수 | 접촉 응력 MPa | 1,500 MPa가 되는 토크 Nm |
+| Gear | Width by diameter | Load factor | Contact stress MPa | Torque for 1,500 MPa, Nm |
 |---|---|---|---|---|
-| M 2단 | 2.0 | 2.1 | 2,159 | 76 (최대 158) |
-| S 2단 | 2.4 | 2.2 | 2,131 | 24 (최대 48) |
-| XS 2단 | 3.8 | 3.3 | 2,599 | 3.7 (최대 11) |
-| F 2단 | 0.41 | 1.06 | 1,452 | 문제 없음 |
-| L 2단 | 0.67 | 1.15 | 1,571 | 274 (최대 300) |
+| M stage 2 | 2.0 | 2.1 | 2,159 | 76 (peak 158) |
+| S stage 2 | 2.4 | 2.2 | 2,131 | 24 (peak 48) |
+| XS stage 2 | 3.8 | 3.3 | 2,599 | 3.7 (peak 11) |
+| F stage 2 | 0.41 | 1.06 | 1,452 | no problem |
+| L stage 2 | 0.67 | 1.15 | 1,571 | 274 (peak 300) |
 
-- 드물게 걸리는 힘은 허용을 약 2,400 MPa까지 볼 수 있어 M과 S는 바로 깨지지 않을 수 있습니다. XS는 그 값도 넘습니다.
-- XS의 모듈 0.25 기어를 열처리 뒤에 연삭하라고 적혀 있습니다. 이 크기의 안쪽 기어 연삭은 맡을 곳을 찾기 어렵습니다.
-- 고칠 방법: 이 끝 수정(크라우닝)을 도면에 넣고 정식 기어 계산(ISO 6336)을 합니다. 그 전에는 M 76, S 24, XS 3.7 Nm를 최대로 적습니다.
+- For rare loads the limit can be taken as about 2,400 MPa, so M and S may not break at once. XS exceeds that too.
+- The file wants the module 0.25 gears of XS ground after heat treatment. It is hard to find a shop that grinds internal gears of this size.
+- Fix: add crowning to the drawing and calculate the gears properly (ISO 6336). Until then state M 76, S 24 and XS 3.7 Nm as the maximum.
 
-### 10. 허리 굽힘은 프로그램 제한이 없으면 부서집니다 [확인]
-- 허리 뒤로 20도에서 비율이 2.458입니다. F 모터가 210 Nm를 내면 관절에는 516 Nm가 걸립니다. 60도에서는 465 Nm입니다.
-- 봉과 십자축은 300 Nm로만 시험했습니다. 뒤로 20도에서 봉 힘은 12.9 kN 이상이고 허리 십자축 비율은 1.54에서 약 0.9로 내려갑니다.
-- 고칠 방법: 전 각도에서 모터 최대 힘을 버티게 하거나, 구동 기판에 바꿀 수 없는 전류 상한을 둡니다.
+### 10. Waist pitch breaks without a software limit [confirmed]
+- With the waist 20 degrees back the lever ratio is 2.458. With 210 Nm from motor F the joint sees 516 Nm. At 60 degrees it is 465 Nm.
+- Rod and cross were tested at 300 Nm only. At 20 degrees back the rod carries 12.9 kN or more, and the ratio of the waist cross falls from 1.54 to about 0.9.
+- Fix: make it hold the motor peak at every angle, or put a current limit into the drive board that cannot be changed.
 
-### 11. 큰 뼈대가 속이 찬 덩어리로 그려져 있습니다 [확인]
-- 바깥 윤곽만으로 계산한 7075 무게(모터 자리를 빼기 전)와 파일에 적힌 무게입니다.
+### 11. The large frames are drawn as solid blocks [confirmed]
+- Weight in 7075 from the outline (before motor spaces are cut) against the weight in the file:
 
-| 부품 | 윤곽 무게 kg | 파일 무게 kg |
+| Part | Outline kg | File kg |
 |---|---|---|
-| torso | 40.7 | 7.8 (배터리, 컴퓨터 6.5 포함) |
+| torso | 40.7 | 7.8 (with 6.5 for battery and computer) |
 | thigh | 12.6 | 0.65 |
 | shin | 6.6 | 0.9 |
 | upper_arm | 3.6 | 0.26 |
-| forearm | 0.62 (구동부 구멍을 뺀 z 987 아래만) | 0.17 |
+| forearm | 0.62 (only below z 987, without the drive space) | 0.17 |
 
-- 이대로 깎으면 전체 69.4 kg보다 훨씬 무거워집니다. 필요 토크도 맞지 않게 됩니다. 아래팔 시험 비율 17도 속이 찬 모양으로 얻은 값입니다.
-- 가슴은 7075-T6를 깎고 용접하라고 적혀 있습니다. 7075는 용접하면 갈라지고 약해져 구조물 용접에 맞지 않습니다.
-- 정강이는 z 236에서 358 사이에 좌우 기둥 두 개만 남고, 모터 옆 벽이 0에서 0.9 mm까지 얇아집니다. 깎을 수 없는 두께입니다.
-- 고칠 방법: 실제 벽 두께로 속을 파고 다시 무게와 강도를 계산합니다.
+- Machined like this the robot is much heavier than 69.4 kg, and the torques no longer fit. The forearm ratio of 17 also comes from the solid shape.
+- The chest is to be machined from 7075-T6 and welded. 7075 cracks and weakens when welded and does not suit welded structures.
+- Between z 236 and 358 only two posts of the shin remain, and the wall beside the motor gets as thin as 0 to 0.9 mm. That cannot be machined.
+- Fix: hollow them with true wall thickness and calculate weight and strength again.
 
-### 12. 고관절 앞뒤 출력 볼트에 맞춤 핀이 없습니다 [확인]
-- set_f_hip은 M5 여섯 개이고 마찰만으로 토크를 넘깁니다. 마찰계수 0.15면 223 Nm로 210 Nm의 1.06배, 0.12면 179 Nm로 0.85배입니다.
-- 볼트가 바로 끊어지지는 않습니다(미끄러질 때 전단 103 MPa). 걸을 때마다 미끄러지면 풀립니다. 다리 전체가 이 볼트로 붙어 있습니다.
-- 고칠 방법: 다른 모터처럼 3 mm 핀 네 개를 넣거나 볼트를 열 개 모두 씁니다. 조임 토크도 적습니다.
+### 12. The output screws of hip pitch have no dowels [confirmed]
+- set_f_hip is six M5 that pass the torque by friction alone. At a friction of 0.15 that is 223 Nm, 1.06 times the 210 Nm. At 0.12 it is 179 Nm, 0.85 times.
+- The screws do not shear at once (103 MPa when slipping). But slipping at every step loosens them, and the whole leg hangs on them.
+- Fix: four 3 mm dowels as on the other motors, or all ten screws. State the tightening torque.
 
-## 공개 전에 밝힐 것
+## To state before release
 
-1. **뜨거운 겉면** [확인]: 연속 토크는 겉 60도를 기준으로 했습니다. 맨 금속은 1분 닿으면 51도, 10분이면 48도부터 화상을 입을 수 있습니다(CENELEC Guide 29, https://boss.cenelec.eu/media/Guides/CLC/29_cenelecguide29.pdf). 무릎 L의 90 Nm는 허벅지가 열을 받아 줄 때 겉 약 64도, 모터만 있으면 약 162도입니다. cad_links.json에는 이 값이 continuous_60C_case 칸에 들어 있습니다. 60도를 지키면 약 83 Nm입니다.
-2. **정강이 흰 판 재료** [확인]: shin_plate가 PLA입니다. PLA는 60도 근처에서 물러집니다. 바로 안쪽에 겉 60도 모터가 있습니다. 흰 판과 천에 난연 등급도 적혀 있지 않습니다.
-3. **손목 모터 W의 열** [의심]: 3.5 W씩 아래팔 겉으로 빠진다고 가정했습니다. 모터는 도는 틀에 있고 아래팔과 0.5에서 0.6 mm 공기 틈이 있습니다. 어림하면 겉보다 13에서 27도 더 뜨겁습니다. 60도를 지키는 연속 힘은 204 N보다 작은 157에서 186 N입니다.
-4. **손가락이 끼는 곳** [확인]: 손목 앞뒤에서 커프 밑단과 손 받침 사이가 27 mm이고 60도 굽히면 약 8 mm로 줄어듭니다. 손목 최대 22.9 Nm이면 누르는 힘은 약 1,040 N입니다. 무릎(봉 힘 14.7 kN), 팔꿈치(11.2 kN), 발목(7 kN)의 봉과 크랭크도 얇은 TPU 천으로만 가려져 있습니다. 천은 손가락을 막지 못합니다. 덮개를 단단하게 하고 경고를 붙여야 합니다.
-5. **손목 힘은 11 Nm에서 멈추지 않습니다** [확인]: 두 모터가 870 N씩 내면 0도에서 22.9 Nm입니다. cad_links.json의 11 Nm는 프로그램으로 줄인 값입니다.
-6. **센서 고장과 과열** [확인]: 관절마다 모터 쪽과 출력 쪽 센서가 있어 둘이 어긋나는 것을 찾을 수 있습니다. 하지만 어긋날 때 어떻게 멈추는지 적은 곳이 없습니다. 130도 PTC가 구동을 끊는다고 적혀 있는데, 그때 관절이 천천히 내려가는지 풀리는지도 정해야 합니다.
-7. **옛 자료가 섞여 있습니다** [확인]: actuators_family.json은 팔꿈치를 S, 손목 굽힘을 XS로 적고 있습니다. 지금 설계는 M과 W입니다. 손목 회전자 관성도 두 w.json의 값이 다릅니다(8.78e-7과 1.18e-6).
-8. **물** [확인]: 주방용인데 방수 부품이 하나도 없습니다. 48 V 기판이 손목에 있습니다.
-9. **부시 압력** [확인]: 최대 힘에서 팔꿈치 133, 무릎 122, 발목 링크 115 MPa입니다. PTFE 부시가 아주 천천히 움직일 때의 흔한 한계(약 140 MPa, 제조사 자료로 확인하지 않았습니다)에 가깝습니다. 수명 계산이 없습니다.
-10. **크랭크와 M 출력은 핀이 힘을 받습니다** [확인]: 무릎 크랭크의 M6 두 개는 마찰로 127 Nm만 버팁니다(300 Nm의 0.42배). M 모터 출력 볼트 네 개나 여섯 개도 0.49에서 0.73배입니다. 핀을 빼고 조립하면 안 된다고 적어야 합니다.
+1. **Hot surfaces** [confirmed]: the continuous torques assume a case at 60 °C. Bare metal can burn skin from 51 °C at 1 minute and 48 °C at 10 minutes of contact (CENELEC Guide 29, https://boss.cenelec.eu/media/Guides/CLC/29_cenelecguide29.pdf). At 90 Nm the knee motor L reaches about 64 °C with the thigh as heat sink and about 162 °C alone. cad_links.json has this value under continuous_60C_case. About 83 Nm keep it at 60 °C.
+2. **Material of the white shin plate** [confirmed]: shin_plate is PLA, which softens near 60 °C, with a 60 °C motor right behind it. White plates and cloth have no flame class.
+3. **Heat of wrist motor W** [suspected]: 3.5 W each are assumed to leave through the forearm. The motors sit in a turning frame with 0.5 to 0.6 mm of air around it. By estimate they are 13 to 27 °C hotter than the outside. The continuous force at 60 °C is then 157 to 186 N, not 204 N.
+4. **Places that catch fingers** [confirmed]: cuff and hand mount are 27 mm apart and come to about 8 mm at 60 degrees. At the wrist peak of 22.9 Nm they squeeze with about 1,040 N. The rods and cranks of knee (14.7 kN), elbow (11.2 kN) and ankle (7 kN) are covered by thin TPU cloth only, which does not keep fingers out. They need hard covers and warnings.
+5. **The wrist does not stop at 11 Nm** [confirmed]: both motors at 870 N give 22.9 Nm at 0 degrees. The 11 Nm in cad_links.json are a software limit.
+6. **Sensor faults and overheating** [confirmed]: every joint has a sensor at the motor and one at the output, so a mismatch can be found. Nothing says how the robot then stops. The 130 °C PTC cuts the drive, and it must be decided whether the joint then sinks or goes loose.
+7. **Old data is mixed in** [confirmed]: actuators_family.json lists S for the elbow and XS for wrist pitch. The design has M and W. The rotor inertia of the wrist differs between the two w.json files (8.78e-7 and 1.18e-6).
+8. **Water** [confirmed]: it is meant for a kitchen but has no waterproof part. There are 48 V boards in the wrist.
+9. **Pressure in the bushes** [confirmed]: at peak force elbow 133, knee 122 and ankle link 115 MPa. That is close to the usual limit of PTFE bushes at very slow motion (about 140 MPa, not checked against data of a maker). There is no life calculation.
+10. **Pins carry the load at the cranks and M outputs** [confirmed]: the two M6 of the knee crank hold 127 Nm by friction (0.42 of 300 Nm). The four or six output screws of motor M hold 0.49 to 0.73. It must say that these joints may never be assembled without their pins.
 
-### 강도 시험에 대한 판단
-- 저장된 시험 결과를 열어 비율을 다시 읽었습니다. 로봇 폴더의 30개는 모두 각자의 목표를 넘습니다. 가장 낮은 값은 elbow_lever 1.31, knee_crank 1.35, elbow_rod 1.39, knee_rod 1.41, hip_link 1.46입니다.
-- 목표가 1.3인 시험이 많습니다. 사람 옆에서 움직이는 기계로는 낮습니다. 충격, 넘어짐, 반복 하중(피로)은 하나도 넣지 않았습니다. 다리 시험의 몸무게 하중은 900 N으로 몸무게의 1.3배입니다.
-- 시험이 없는 중요한 부품: foot_frame, shin, thigh, pelvis, torso, upper_arm, shoulder_neck, 무릎과 팔꿈치 축, 모든 핀과 볼트, W 회전자입니다.
-- 무릎 봉과 발목 긴 봉은 당기는 힘으로만 시험했습니다. 실제로는 눌리는 때가 있고 발목 봉은 앞발로 디딜 때 가장 크게 눌립니다. 제가 계산한 좌굴 비율은 무릎 봉 1.69, 발목 봉 1.9에서 2.7입니다. 발목 봉은 휘어 있어 가운데 응력이 약 510에서 560 MPa(비율 약 2)입니다.
-- 손목 틀(wr_carrier) 시험은 긴 볼트 세 개가 580 N씩 나눠 받는다고 봤습니다. 볼트 위치로 계산하면 앞쪽 하나가 약 1,210 N, 나머지가 266 N씩입니다. 비율 1.60은 다시 구해야 합니다.
-- 손목의 커프, 봉, 십자, 손 받침 시험은 작업 폴더(cad-wr)에만 있고 로봇 폴더에는 없습니다. 손 받침 +60도 시험은 예전 재료(티타늄)로 돌린 값입니다. 봉을 미는 시험과 아래팔 시험은 결과 파일이 없습니다.
-- W 하우징 시험은 위로 미는 870 N만 봤습니다. 충격 하중과 반대 방향이 없습니다.
+### On the strength tests
+- The stored results were opened and the ratios read again. All 30 in the robot folder exceed their own targets. The lowest are elbow_lever 1.31, knee_crank 1.35, elbow_rod 1.39, knee_rod 1.41, hip_link 1.46.
+- Many targets are 1.3. That is low for a machine that moves beside people. Impact, falls and fatigue are not included. The leg tests use 900 N, 1.3 times the body weight.
+- Important parts without a test: foot_frame, shin, thigh, pelvis, torso, upper_arm, shoulder_neck, knee and elbow axles, all pins and screws, rotor W.
+- Knee rod and long ankle rod were tested in tension only. They are pushed as well, the ankle rod most when standing on the toes. Calculated buckling ratios: knee rod 1.69, ankle rod 1.9 to 2.7. The ankle rod is bent, with about 510 to 560 MPa in the middle (ratio about 2).
+- The test of the wrist frame (wr_carrier) shares the load evenly, 580 N on each of three long screws. From their positions the front one carries about 1,210 N and the others 266 N each. The 1.60 has to be found again.
+- The tests of cuff, rod, cross and hand mount of the wrist are only in the working folder (cad-wr). The +60 degree test of the hand mount was run with the earlier material (titanium). The tests for pushing the rod and for the forearm have no result file.
+- The housing test of W covers only 870 N upwards. Impact and the opposite direction are missing.
 
-## 확인해서 괜찮은 것
+## Checked and found good
 
-| 항목 | 제가 계산한 값 | 파일 값 | 한계 | 비율 |
+| Item | This calculation | File | Limit | Ratio |
 |---|---|---|---|---|
-| W 볼 접촉 압력, 870 N | 3,384 MPa | 3,384 | 4,000 | 힘으로 1.65 |
-| W 볼 절반만 받을 때 | 4,263 MPa | 없음 | 4,000 | 0.94, 가공 정밀도가 중요 |
-| W 나사봉 골 응력 | 39 MPa | 41 | 1,700 | 40 이상 |
-| W 나사봉 끝 핀 구멍 | 평균 169, 시험 440 MPa | 비율 3.86 | 1,700 | 3.86 |
-| 손목 연결봉 좌굴 | 6.6 kN | 7.6 | 0.87 kN 걸림 | 7.6 |
-| 손목 연결봉 핀 5 mm | 384 MPa | 2.9 | 1,080 | 2.8 |
-| 손목 위쪽 핀 4 mm / 축 핀 5 mm | 228 / 231 MPa | 없음 | 1,080 | 4.7 / 4.7 |
-| W 베어링 71801 정하중 | 870 N | 없음 | 약 2.9 kN | 3.4 |
-| W 베어링 누름 고리 나사산 | 10 MPa | 없음 | 약 300 | 30 이상 |
-| W 자석 접착, 9,587 rpm | 0.09 MPa | 없음 | 약 10 | 100 이상 |
-| W 권선 온도 오름, 3초 / 10초 | 25에서 40 / 70도 | 40 / 70 | 70 | 1.0 이상 |
-| 허리 봉 좌굴 | 71.7 kN | 없음 | 9.8 kN 걸림 | 7.3 |
-| 팔꿈치 봉 좌굴 | 44.9 kN | 없음 | 11.2 kN 걸림 | 4.0 |
-| 모터 고정 나사 마찰 F / M / L | 442 / 218 / 586 Nm | 없음 | 210 / 158 / 300 | 2.1 / 1.4 / 2.0 |
-| F, L 기어 굽힘 | 365 / 382 MPa | 375 / 없음 | 500 | 1.4 / 1.3 |
+| W ball contact pressure, 870 N | 3,384 MPa | 3,384 | 4,000 | 1.65 by force |
+| W with half of the balls loaded | 4,263 MPa | none | 4,000 | 0.94, precision matters |
+| W stress at the screw root | 39 MPa | 41 | 1,700 | over 40 |
+| W pin hole at the end of the rod | mean 169, test 440 MPa | ratio 3.86 | 1,700 | 3.86 |
+| Buckling of the wrist rod | 6.6 kN | 7.6 | 0.87 kN load | 7.6 |
+| Wrist rod pin 5 mm | 384 MPa | 2.9 | 1,080 | 2.8 |
+| Upper wrist pin 4 mm / axle pin 5 mm | 228 / 231 MPa | none | 1,080 | 4.7 / 4.7 |
+| W bearing 71801, static load | 870 N | none | about 2.9 kN | 3.4 |
+| W thread of the bearing clamp ring | 10 MPa | none | about 300 | over 30 |
+| W magnet glue, 9,587 rpm | 0.09 MPa | none | about 10 | over 100 |
+| W winding temperature rise, 3 s / 10 s | 25 to 40 / 70 °C | 40 / 70 | 70 | 1.0 or more |
+| Buckling of the waist rod | 71.7 kN | none | 9.8 kN load | 7.3 |
+| Buckling of the elbow rod | 44.9 kN | none | 11.2 kN load | 4.0 |
+| Friction of motor mounting screws F / M / L | 442 / 218 / 586 Nm | none | 210 / 158 / 300 | 2.1 / 1.4 / 2.0 |
+| Bending of gears F, L | 365 / 382 MPa | 375 / none | 500 | 1.4 / 1.3 |
 
-- 71801 정격 C0 1,120 N은 제조사 자료에서 확인했습니다(https://www.kugellager-express.de/Informationen/Datenblaetter/B71801-E-T-P4S-UL-EN.pdf). 축 방향 환산 계수 0.38은 제 지식입니다.
-- W의 최대 손실은 파일의 저항과 전류로 계산하면 40 W이고 파일은 65 W입니다. 파일이 더 안전한 쪽입니다. 두 식이 서로 맞지 않는 점은 정리해야 합니다.
-- W의 조립 순서는 이어집니다. 베어링과 회전자, 누름 고리, 고정자, 뚜껑 순서로 들어가고 자석이 고리 구멍(7.25 mm)을 지나갑니다.
-- 다른 모터 출력 볼트 가운데 살펴본 F, M, S 고관절 볼트와 XS 볼트는 모터가 허용한 길이 안입니다. M은 여유가 0.2 mm뿐입니다.
-- 재료 이름이 없는 부품은 없었습니다.
-- 권선을 묶었을 때 L의 최대 제동은 약 309 Nm라서 쪼그려 앉은 무릎(약 79 Nm)은 천천히 내려갑니다.
+- The rating C0 of 1,120 N for the 71801 comes from data of the maker (https://www.kugellager-express.de/Informationen/Datenblaetter/B71801-E-T-P4S-UL-EN.pdf). The axial factor of 0.38 is general knowledge.
+- The peak loss of W is 40 W from resistance and current in the file, which states 65 W. The file is on the safe side. The two formulas should be brought together.
+- The assembly order of W works: bearings and rotor, clamp ring, stator, lid. The magnets pass the hole of the ring (7.25 mm).
+- The other output screws that were checked (F, M and S at the hip, XS) stay within the length allowed by the motor. M has only 0.2 mm to spare.
+- No part is without a material.
+- With shorted windings motor L brakes with up to about 309 Nm, so a squatting knee (about 79 Nm) sinks slowly.
 
-## 확인하지 못한 것
+## Could not be checked
 
-1. 로봇 전체 입체 파일을 풀지 못했습니다. 틈과 벽 두께는 글 파일의 치수로만 봤고 화면으로 간섭을 확인하지 못했습니다.
-2. 공구가 닿는지는 손목과 다리 일부만 봤습니다. 볼트마다 확인하지 않았습니다.
-3. 크로스 롤러 베어링의 정격과 충격 능력은 파일 값을 그대로 믿었습니다. 고관절 좌우 M 베어링은 173 대 189 Nm로 여유가 1.09배입니다.
-4. 기어 쏠림은 태양 기어 비틀림만 넣은 어림값입니다. 유성 기어 기울기와 가공 오차는 넣지 않았습니다.
-5. 피로 수명, 진동, 걸을 때 착지 충격, 손 부품의 강도는 계산하지 않았습니다. 손가락 모터는 설계 파일에서 최대 토크 때 이 접촉 응력이 1,990 MPa로 1,500을 넘고 "드물게만"이라고 적혀 있습니다.
-6. 가슴 안에 4.5 kg 배터리와 컴퓨터가 실제로 들어가는지 알 수 없습니다. 자리가 그려져 있지 않습니다.
-7. 관절별로 허용 각도를 넘었을 때 어느 부품이 먼저 닿는지 찾지 못했습니다.
+1. The complete solid model of the robot could not be opened. Gaps and wall thickness were read from the dimensions in the text files, and collisions were not checked on screen.
+2. Access for tools was looked at for the wrist and part of the leg only, not screw by screw.
+3. Load ratings and impact capacity of the crossed roller bearings are taken from the files. The M bearing of hip roll has 189 against 173 Nm, a margin of 1.09.
+4. The load factor of the gears is an estimate with the twist of the sun gear only. Tilt of the planets and machining errors are left out.
+5. Fatigue life, vibration, landing impact when walking and strength of the hand parts were not calculated. By the design file the tooth contact stress of the finger motor is 1,990 MPa at peak torque, above 1,500, marked "rarely only".
+6. Whether a 4.5 kg battery and the computer fit into the chest is unknown. Their places are not drawn.
+7. It was not found which part touches first when each joint passes its allowed angle.

@@ -1,0 +1,1 @@
+{"waist_pin_19700": {"title": "waist axle pin 19.7 kN", "format": "5.0", "target": 1.3, "inputs": ["waist_pin.zsize"], "down": [0, 0, 0], "clamps": [{"name": "inside the cross", "faces": [["46 mm", 0, "1000.5 mm"]]}], "forces": [{"name": "chest ear", "faces": [["66 mm", "8.5 mm", "992 mm"]], "force": [0, "-3957.87 N", "-19738.59 N"], "supports": false}]}}

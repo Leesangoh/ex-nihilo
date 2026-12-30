@@ -1,9 +1,9 @@
 partdown 2
-part "고관절 모터 뒤 지지 고리" {
+part "rear support ring of the hip motor" {
   material "7075-T6"
   color "#383B3F"
   made by turn then machine
-  // 모터를 넣은 뒤 몸통과 통 사이에 끼웁니다. 앞뒤 두 곳에서 모터를 잡아 기우는 힘을 받습니다
+  // Goes between body and tube after the motor. Holds the motor at both ends against tilting
   frame roll = place(origin: [92, 0, 830], z: [0, -1, 0], x: [0, 0, 1])
   sketch sleeve_plan on xz(-60.2) { outline = circle(r: 42.25, center: [92, 830]) }
   sleeve = extrude(sleeve_plan, 14.2)

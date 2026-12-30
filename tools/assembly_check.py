@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
-"""Can the parts be put together? For each pair of parts this looks for a way to take the first out of the second with up to four straight moves, corners included.
-No way out means no way in. Turning a part while it goes in is not tried, so a "NO WAY" has to be looked at by a person.
+"""Can the parts be put together? For each pair of parts this looks for a way to take the first out of the second with up to four straight moves, corners included,
+and if that fails with a random search that also turns the part. No way out means no way in.
 
     pip install trimesh python-fcl;  python tools/assembly_check.py built.json      # the .json that `model.export` of 3D Builds writes
 """
-import base64, collections, json, sys
+import base64, collections, json, sys, time
 import fcl, numpy as np, trimesh
+from scipy.spatial.transform import Rotation as Rot
 SLACK = .9                         # mm that every surface is pulled in: press fits, threads and coarse meshes do not count
 
 
@@ -65,16 +66,48 @@ def leave(a,rest,depth=3,step=2.5,goal=260.,group=None):
     return None,[k for k,_ in stop.most_common(4)]
 
 
-PAIRS=[('m_fw','torso'),('waist_crank','torso'),('m_m[4]','torso'),('ring_50[0]','torso'),('m_m[0]','torso abdomen'),('waist_cross','torso abdomen'),('m_s[0]','pelvis'),('m_f[0]','pelvis'),('hip_link_l','m_f[0] pelvis'),('hip_cup_l','hip_link_l'),('m_m[1]','hip_link_l hip_cup_l'),('hip_yaw_tube_l','hip_cup_l'),('m_s[1]','hip_yaw_tube_l'),('m_s[1]','thigh_l'),
+def coll(a,rest,c,t,q):
+    o,lo,hi,_=obj(a); R=Rot.from_quat(q).as_matrix(); T=c+t-R@c;  o.setTransform(fcl.Transform(R,T)); hit=None
+    for k in rest:
+        r=fcl.CollisionResult()
+        if fcl.collide(o,obj(k)[0],RQ,r)>0: hit=k; break
+    o.setTransform(fcl.Transform()); return hit
+def escape(a,rest,n=25000,sec=45,seed=0,goal=170.):
+    """tree of small moves and turns (3 mm, 4 degrees) from the built place outwards"""
+    r=np.random.default_rng(seed); c=B[a].bounds.mean(0); size=np.linalg.norm(np.ptp(B[a].bounds,axis=0)); w=min(size/2,60.); X=[np.zeros(6)]; Pn=[-1]; t0=time.time(); A=np.zeros((n+2,6)); m=1; best=0
+    while m<n and time.time()-t0<sec:
+        g=np.zeros(6)
+        if r.random()<.5: d=r.normal(size=3); g[:3]=d/np.linalg.norm(d)*r.uniform(5,goal*1.3); g[3:]=r.normal(size=3)*.35*w
+        else: d=r.normal(size=3); g[:3]=A[r.integers(m),:3]*1.0+d*12; g[3:]=r.normal(size=3)*.8*w
+        i=int(((A[:m]-g)**2).sum(1).argmin())
+        for _ in range(12):                                                       # goes on in the same direction as long as it is free
+            v=g-A[i]; L=np.linalg.norm(v)
+            if L<1.5: break
+            s=A[i]+v/L*min(3.,L); q=Rot.from_rotvec(s[3:]/w).as_quat()
+            if coll(a,rest,c,s[:3],q): break
+            A[m]=s; Pn.append(i); i=m; m+=1; best=max(best,np.linalg.norm(s[:3]))
+            if np.linalg.norm(s[:3])>goal:
+                p=[]; j=i
+                while j>0: p.append(A[j].copy()); j=Pn[j]
+                p=np.array(p[::-1]); return p,w,m
+            if m>=n: break
+    return None,best,m
+
+PAIRS=[('m_fw','torso'),('waist_crank','torso'),('m_m[4]','torso'),('ring_50[0]','torso'),('m_m[0]','abdomen'),('waist_cross','abdomen m_m[0]'),('torso','waist_cross abdomen m_m[0]'),('m_s[0]','pelvis'),('m_f[0]','pelvis'),('hip_link_l','m_f[0] pelvis'),('hip_cup_l','hip_link_l'),('m_m[1]','hip_link_l hip_cup_l'),('hip_yaw_tube_l','hip_cup_l'),('m_s[1]','hip_yaw_tube_l'),('m_s[1]','thigh_l'),
  ('l_front_l','thigh_l'),('knee_crank_l','thigh_l'),('knee_rod_l[0]','thigh_l'),('needle_15[2]','thigh_l'),('needle_15[3]','thigh_l'),('knee_axle_l','thigh_l'),('knee_axle_l','knee_lever_l'),('knee_lever_l','shin_l'),('knee_lever_l','thigh_l'),('m_m[2]','shin_l'),('m_s[2]','shin_l'),('ankle_ball_l','shin_l'),('ankle_post_l','ankle_ball_l'),('foot_l','ankle_post_l foot_frame_l'),('ankle_post_l','foot_l'),('ank_bell_p_l','shin_l'),('ank_bell_r_l','shin_l'),('ank_crank_p_l','shin_l'),('ank_crank_r_l','shin_l'),('ank_rod_p_l','shin_l'),('ank_rod_r_l','shin_l'),('ank_link_p_l','shin_l'),('ank_link_r_l','shin_l'),('pin_8d[0]','shin_l'),('pin_12[0]','shin_l'),('pin_10[0]','shin_l'),
- ('shoulder_ball_l','shoulder_neck_l'),('m_m[3]','shoulder_ball_l'),('shoulder_cap_l','shoulder_ball_l'),('arm_plate_l','torso shoulder_ball_l'),('arm_back_l','torso shoulder_ball_l'),('arm_top_l','shoulder_ball_l'),('m_s[3]','arm_top_l'),('ring_70[4]','arm_top_l'),('ring_70[4]','upper_arm_l'),('m_s[3]','upper_arm_l'),('m_ml','upper_arm_l'),('elbow_crank_l','upper_arm_l'),('elbow_rod_l[0]','upper_arm_l'),('elbow_rod_l[1]','upper_arm_l'),('elbow_lever_l','upper_arm_l'),('elbow_axle_l','upper_arm_l'),('elbow_axle_l','elbow_lever_l'),('needle_10[0]','upper_arm_l'),('needle_10[1]','upper_arm_l'),('elbow_lever_l','forearm_l'),
+ ('shoulder_ball_l','shoulder_neck_l'),('m_m[3]','shoulder_ball_l'),('shoulder_cap_l','shoulder_ball_l'),('arm_plate_l','shoulder_ball_l shoulder_neck_l m_m[3]'),('arm_back_l','shoulder_ball_l arm_plate_l'),('arm_top_l','shoulder_ball_l'),('m_s[3]','arm_top_l'),('ring_70[4]','arm_top_l'),('ring_70[4]','upper_arm_l'),('m_s[3]','upper_arm_l'),('m_ml','upper_arm_l'),('elbow_crank_l','upper_arm_l'),('elbow_rod_l[0]','upper_arm_l'),('elbow_rod_l[1]','upper_arm_l'),('elbow_lever_l','upper_arm_l'),('elbow_axle_l','upper_arm_l'),('elbow_axle_l','elbow_lever_l'),('needle_10[0]','upper_arm_l'),('needle_10[1]','upper_arm_l'),('elbow_lever_l','forearm_l'),
  ('m_xs_l','forearm_l'),('wr_guide[0]','forearm_l'),('wr_carrier[0]','forearm_l'),('wr_guide[0]','wrist_sleeve_l'),('ball_35[0]','forearm_l'),('ball_35[0]','wr_guide[0]'),('motor_w_p[0]','wr_carrier[0]'),('wr_piston[0]','wr_guide[0]'),('wr_rod_p[0]','wr_guide[0]'),('wr_rod_p[0]','wrist_sleeve_l'),('wrist_ball_l','wrist_sleeve_l'),('hand_ball_l','wrist_ball_l'),('wrist_sleeve_l','forearm_l'),('wr_axle_x[0]','wrist_sleeve_l'),('wr_axle_y[0]','hand_ball_l'),
- ('neck_can','torso'),('m_xs','neck_can'),('neck_post','neck_hub'),('head','neck_post'),('power_box','torso'),('battery_case','torso'),('computer_tray','torso'),('computer','torso'),('air_fans','torso'),('neck','torso')]
+ ('neck_can','torso'),('m_xs','neck_can'),('neck_post','neck_hub'),('head','neck_post'),('power_box','torso'),('battery_case','torso'),('computer_tray','torso'),('computer','torso'),('air_fans','torso'),('neck','torso'),
+ ('ankle_ball_l','ankle_ear[0]'),('ankle_ball_l','ankle_ear[1]'),('ankle_ear[0]','shin_l'),('ankle_ear[1]','shin_l'),('ankle_ball_l','ankle_post_l'),('ankle_post_ear[0]','ankle_post_l'),('ankle_post_l','foot_l'),('calf_cover_l','shin_l'),('waist_pin[0]','torso waist_cross'),('waist_pin[1]','torso waist_cross'),
+ ('ank_bell_p_l','shin_l'),('ank_bell_r_l','shin_l'),('ank_crank_p_l','shin_l'),('ank_crank_r_l','shin_l'),('ank_link_p_l','shin_l'),('ank_link_r_l','shin_l'),('ank_rod_p_l','shin_l'),('ank_rod_r_l','shin_l'),('m_s[2]','shin_l'),('l_body[0]','thigh_l'),('l_front_l','thigh_l'),('needle_10[0]','upper_arm_l'),('needle_10[1]','upper_arm_l'),('m_ml','upper_arm_l'),('ring_50_spacer[0]','torso')]
 
 
 if __name__ == "__main__":
     B = load(sys.argv[1]); bad = 0
-    for a, r in PAIRS:
-        if a not in B: continue
-        p, b = leave(a, r.split(), step=2.); bad += not p; print(f"{a:15s} out of {r:28s}", "  ".join(f"{m} {s:.0f} mm" for m, s in p) if p else "NO WAY", flush=True)
+    for a, r in dict.fromkeys(PAIRS):
+        if a not in B or any(k not in B for k in r.split()): print(a, r, "not in this model"); continue
+        p, b = leave(a, r.split(), step=2.)
+        if p: print(f"{a:18s} out of {r:28s}", "  ".join(f"{m} {s:.0f} mm" for m, s in p), flush=True); continue
+        p, w, _ = escape(a, r.split(), sec=40)
+        bad += p is None; print(f"{a:18s} out of {r:28s}", "NO WAY" if p is None else f"with turning, up to {np.degrees(np.linalg.norm(p[:, 3:], axis=1).max() / w):.0f} degrees", flush=True)
     print(bad, "pairs without a way")

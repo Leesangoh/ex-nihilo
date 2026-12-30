@@ -1,6 +1,6 @@
 # Electronics
 
-Nine circuit boards, drawn in KiCad, with every part chosen, placed and routed. The program for the joint drives and the one for the power box are written and tested against simulated hardware.
+Nineteen circuit boards, drawn in KiCad, with every part chosen, placed and routed: nine for power and control, ten small ones for sensors and the battery. All programs are written and tested against simulated hardware.
 
 **Nothing here was ordered, soldered or powered.** The rule check of KiCad finds no error and no open connection on any board, and each board matches its schematic. That shows the drawing is consistent. It does not show that the circuit works. A second look by another AI agent found eight faults that this check had missed, two of them a direct short in the knee and hip motors. They were changed on 29 December 2026, see the end of this page. An electronics engineer has to review all of it before the first board is ordered.
 
@@ -26,7 +26,9 @@ Nine circuit boards, drawn in KiCad, with every part chosen, placed and routed. 
 | `power_switch` | 1 | 82 x 65 mm | 6 | battery protection, main switch, fuses, brake resistor |
 | `power_supply` | 1 | 82 x 65 mm | 6 | emergency stop timers, 24 V, 18 V, 12 V and 5 V, watch controller |
 
-5,517 parts of 191 kinds in the whole robot: [hardware/electronics/fab/parts_whole_robot.csv](../hardware/electronics/fab/parts_whole_robot.csv). Order files (Gerber, drill, positions, parts) for each board are next to it.
+The ten small boards (`sense_out_F`, `sense_out_M`, `sense_out_S`, `sense_finger`, `sense_palm`, `sense_palm_angle`, `sense_wrist_motor`, `sense_wrist_rods`, `battery_tap`, `battery_contacts`) carry the angle chips, the finger sensors with their temperature switch, and the fuses of the 14 cell wires.
+
+5,962 parts of 203 kinds in the whole robot: [hardware/electronics/fab/parts_whole_robot.csv](../hardware/electronics/fab/parts_whole_robot.csv). Order files (Gerber, drill, positions, parts) for each board are next to it.
 
 Where they sit in the 3D models: the drive boards are inside [the motors](https://claude.ai/artifact/FPbzr3dxVoXQi6XWB83Pso), each part at its place on the board, with pockets above the tall parts and a heat pad on every power chip. The least gap between a part and grounded metal is 0.4 mm. The hand board is in [the hand](https://claude.ai/artifact/EGcGBLandR4vnDNpkDtN1R), wrist boards, the power box with its two boards and the two brake resistors are in [the robot](https://claude.ai/artifact/C1p5j26NSbXdNQKrnUitdd). Wires are not drawn. Their weight is in the physics model.
 
@@ -68,7 +70,9 @@ The reason is that the robot falls when its motors go limp. In simulation the to
 | Folder | What it does | How it was tested |
 |---|---|---|
 | [firmware/joint_drive](../firmware/joint_drive) | current control, position control, limits, faults, sit-down motion | 14 kB for the real chip, but run only against a simulated motor: current step in 320 µs, end stops, broken sensors, silent bus, lost battery while braking |
-| [firmware/power_box](../firmware/power_box) | start-up order, pre-charge, stop, faults | against a simulated power box |
+| [firmware/power_box](../firmware/power_box) | start-up order, pre-charge, stop, faults, battery chip | against a simulated power box |
+| [firmware/hand](../firmware/hand) | 16 finger motors, sensors, force, faults | against simulated fingers |
+| [computer](../computer) | fast program, walking, dishes, cameras, first set-up | whole robot simulated with these same programs, see `simulation` |
 
 Run the tests with a C compiler: see the first lines of `test_drive.c` and `test_watch.c`.
 
@@ -78,12 +82,12 @@ Run the tests with a C compiler: see the first lines of `test_drive.c` and `test
 2. The large copper of the switch board was not checked for heat at 100 A. It needs 2 oz copper.
 3. Motor W: its winding data are assumed, so its drive is a copy of the XS circuit.
 4. The hand board did not fit into the palm. It sits under a cover on the back of the hand, 6 mm above the skin. Its two low parts differ from the first order list: the coil must be 1.8 mm high or less, and the bus wires are soldered, without a plug.
-5. Not written: the program of the hand board, the settings of the battery chip, calibration of motors and sensors, the CAN driver on the computer.
+5. The programs of the hand board, the battery chip settings, the first set-up of motors and sensors and the CAN program of the computer are written now, and pass against simulated hardware. None of them ever ran on a real chip.
 6. The time that the control loop needs on the real chip was never measured.
 7. The two boards of the power box are joined by a straight 20 wire ribbon cable. Conductor 4 must stay unused. The wire to the key switch comes straight from the battery lug through its own 2 A fuse, because it stays live when everything else is off.
-8. The hand board cannot read the temperature sensors of the hand motors. This was forgotten and is not fixed. One way without a new board: a small transistor on the sensor film of each motor that takes the supply from the Hall sensors when the winding gets hot, so that the controller sees an impossible pattern and stops.
+8. Changed: each finger motor has a sensor board with a small transistor that takes the supply from its Hall sensors when the winding gets hot. The controller sees an impossible pattern and stops.
 9. **The boards must be coated.** The spacing between 48 V and other copper on the outer faces is 0.13 mm or more, a value for coated boards, except at about 40 places where it is 0.09 to 0.13 mm. `source/clearance_48v.py` lists them. Inside the board it is 0.1 mm.
-10. If all joints of a limb pull their continuous current at once, a leg takes 38 A and an arm 33 A, too much for a 40 A fuse in the long run. The program that keeps the average of a limb below 30 A, and below 15 A behind the 20 A fuse, is not written.
+10. If all joints of a limb pull their continuous current at once, a leg takes 38 A and an arm 33 A, too much for a 40 A fuse in the long run. The program keeps the average of a limb below 30 A, and below 15 A behind the 20 A fuse. In the simulated walk and dish jobs the highest average was 1 A.
 11. The last 10 cm of wire into the M, S and XS motors is thinner than its fuse protects, because the holes in the housings are small.
 12. No emission or insulation test, no functional safety assessment. The stop is built with two channels but was never judged against a standard.
 
@@ -107,5 +111,5 @@ A lithium battery of this size can burn and start fires, and 100 A at 50 V melts
 | Heat cut-off without a program not certain near 130 °C | Changed: 300 Ω instead of 1 kΩ at the stop input, now certain by 145 °C with standard sensors |
 | 48 V copper 0.09 mm from other copper on the outer faces | Changed to 0.13 mm except at about 40 places. Coating required |
 | Battery voltage always live in the ribbon and in the key wires | Changed: own wire with a 2 A fuse, ribbon free of it |
-| Limb fuses run hot if every joint works hard at once | **Open**, see point 10 |
+| Limb fuses run hot if every joint works hard at once | Changed: limit in the program, see point 10 |
 | Hand cover and palm shell of a plastic that burns | Changed: V-0 grade, cover 1.6 mm |

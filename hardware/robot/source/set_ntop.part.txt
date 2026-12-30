@@ -1,5 +1,5 @@
 partdown 2
-part "머리 기둥 볼트 6개" {
+part "6 head post screws" {
   material "alloy steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
   color "#5C6066"
   mass 14.4 g

@@ -1,5 +1,5 @@
 partdown 2
-part "둥근 베어링 속 공 10, 구멍 5" {
+part "inner ball of round bearing 10, bore 5" {
   material "440C stainless" (density: 0.00775 g/mm3, modulus: 200000 MPa, yield: 1900 MPa)
   color "#B9BEC4"
   mass 1.9 g

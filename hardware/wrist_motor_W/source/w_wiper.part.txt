@@ -1,5 +1,5 @@
 partdown 2
-part "W 먼지막이" {
+part "W dust wiper" {
   material "PTFE" (density: 0.0022 g/mm3)
   color "#E8E8E4"
   made by turn

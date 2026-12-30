@@ -1,5 +1,5 @@
 partdown 2
-part "XS 2단 유성 기어 18T" {
+part "XS stage 2 planet gear 18T" {
   material "18CrNiMo7-6 case-hardened" (density: 0.00785 g/mm3, modulus: 207000 MPa, yield: 1000 MPa)
   color "#b9bec5"
   made by "wire EDM" then heat_treat then grind

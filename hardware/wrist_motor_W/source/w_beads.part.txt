@@ -1,9 +1,9 @@
 partdown 2
-part "W 권선 온도 센서" {
+part "W winding temperature sensors" {
   material "Glass and epoxy" (density: 0.0022 g/mm3)
   color "#d8b04a"
   bought
-  designation "PTC 130 C 3개 직렬, PT1000 1개"
+  designation "3 PTC 130 C in series, 1 PT1000"
   sketch bead_plan on xy(44.55) { outline = turn(rect(0.9, 1.6, center: [9.3, 0]), 0 deg) + turn(rect(0.9, 1.6, center: [9.3, 0]), 60 deg) + turn(rect(0.9, 1.6, center: [9.3, 0]), 120 deg) + turn(rect(0.9, 1.6, center: [9.3, 0]), 210 deg) }
   bead = extrude(bead_plan, 0.5)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

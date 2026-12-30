@@ -1,0 +1,11 @@
+partdown 2
+part "ring that supports the shoulder bearing" {
+  material "7075-T6"
+  color "#AEB4BB"
+  made by turn
+  // why: The shoulder bearing goes in from inside the chest. The motor presses on its outer ring through this ring
+  sketch ring_plan on yz(111.05) { outline = circle(r: 32.4, center: [0, 1290]) - circle(r: 30.6, center: [0, 1290]) }
+  ring = extrude(ring_plan, 3.9)
+  frame seat = place(origin: [119, 0, 1290], z: [1, 0, 0], x: [0, -1, 0])
+  frame seat_r = place(origin: [119, 0, 1290], z: [-1, 0, 0], x: [0, -1, 0])
+}

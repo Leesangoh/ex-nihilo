@@ -1,9 +1,9 @@
 partdown 2
-part "W 회전자 축과 볼 너트" {
+part "W rotor shaft with ball nut" {
   material "100Cr6 bearing steel" (density: 0.00781 g/mm3, modulus: 205000 MPa, yield: 1700 MPa)
   color "#9aa0a8"
   made by turn then heat_treat then grind
-  // 볼 너트와 회전자 축이 강철 한 덩어리. 가운데가 뚫려 나사봉이 지나갑니다
+  // ball nut and rotor shaft in one piece of steel. The screw rod passes through the middle
   sketch seat_plan on xy(1.6) { outline = circle(r: 6, center: [0, 0]) }
   seat = extrude(seat_plan, 11.9)
   sketch shoulder_plan on xy(13.5) { outline = circle(r: 6.75, center: [0, 0]) }
@@ -16,14 +16,14 @@ part "W 회전자 축과 볼 너트" {
   nut_bore = cut(nut_bore_plan, depth: 9.1)
   sketch free_bore_plan on xy(50) { outline = circle(r: 3.45, center: [0, 0]) }
   free_bore = cut(free_bore_plan, depth: 37.5)
-  // rough: 나선 홈은 고리 홈 네 줄로 그렸습니다. 실제 홈은 피치 1 mm, 오른나사, 고딕 아치, 볼 지름 0.8 mm
+  // rough: the helical groove is drawn as four ring grooves. The real one: lead 1 mm, right hand, gothic arch, 0.8 mm balls
   sketch groove_plan on xz { outline = circle(r: 0.43, center: [3.1, 5.5]) + circle(r: 0.43, center: [3.1, 6.5]) + circle(r: 0.43, center: [3.1, 7.5]) + circle(r: 0.43, center: [3.1, 8.5]) }
   grooves = cut(groove_plan, axis: y)
   sketch return_a_plan on place(origin: [-7, 0, 5], z: [-1, 0, 0], x: [0, 1, 0]) { outline = circle(r: 0.55, center: [0, 0]) }
   return_a = cut(return_a_plan, depth: 4.4)
   sketch return_b_plan on place(origin: [-7, 0, 8.9], z: [-1, 0, 0], x: [0, 1, 0]) { outline = circle(r: 0.55, center: [0, 0]) }
   return_b = cut(return_b_plan, depth: 4.4)
-  // why: 볼이 돌아가는 길. 가로 구멍 두 개를 축과 나란한 구멍이 이어 줍니다. 가로 구멍 바깥쪽은 돌림 핀이, 세로 구멍 입구는 마개가 막습니다
+  // why: Return path of the balls. A hole along the shaft joins two cross holes. The return pins close the outer ends of the cross holes, the plug closes the mouth of the long hole
   sketch return_way_plan on place(origin: [-4.55, 0, 9.35], z: [0, 0, 1], x: [1, 0, 0]) { outline = circle(r: 0.5, center: [0, 0]) }
   return_way = cut(return_way_plan, depth: 7.75)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

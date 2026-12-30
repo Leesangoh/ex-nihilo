@@ -1,12 +1,12 @@
 partdown 2
-part "육각 렌치 볼트" {
+part "socket head screw" {
   material "Alloy steel" (density: 0.00785 g/mm3)
   color "#53585f"
   bought
   designation "ISO 4762 M{d} x {len}"
 
-  param d: length = 3 in 2..6 "나사 지름"
-  param len: length = 12 in 4..60 "길이"
+  param d: length = 3 in 2..6 "thread diameter"
+  param len: length = 12 in 4..60 "length"
   sketch head_plan on xy { head = circle(d: d * 1.8) }
   head = extrude(head_plan, d)
   socket = hole(head.top, at: [0, 0], d: d * 0.9, depth: d * 0.55)

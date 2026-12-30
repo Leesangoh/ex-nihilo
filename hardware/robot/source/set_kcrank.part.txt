@@ -1,5 +1,5 @@
 partdown 2
-part "무릎 크랭크 볼트 2개와 핀 4개" {
+part "2 screws and 4 pins of the knee crank" {
   material "alloy steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
   color "#5C6066"
   mass 18.7 g

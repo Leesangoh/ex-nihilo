@@ -1,11 +1,11 @@
 partdown 2
-part "얇은 볼 베어링 35" {
+part "thin ball bearing 35" {
   material "4340 steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
   color "#B9BEC4"
   mass 17 g
   bought
   designation "6707, 35 x 44 x 5"
-  // rough: 구름알은 한 덩어리 고리로 그렸습니다
+  // rough: the rollers are drawn as one ring
   sketch outer_plan on xy(821.5) { outline = circle(r: 22, center: [0, 0]) - circle(r: 20.55, center: [0, 0]) }
   outer = extrude(outer_plan, 5)
   sketch inner_plan on xy(821.5) { outline = circle(r: 18.95, center: [0, 0]) - circle(r: 17.5, center: [0, 0]) }

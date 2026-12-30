@@ -424,7 +424,7 @@
  },
  "sliders": [
   {
-   "name": "모터 토크",
+   "name": "motor torque",
    "id": "tq",
    "range": [
     "0.1 N·m",
@@ -438,7 +438,7 @@
  ],
  "scenes": [
   {
-   "title": "저울 누르기",
+   "title": "press the scale",
    "seconds": 12.5,
    "expect": [
     "joint of finger.finger_joint over -10 deg",
@@ -456,7 +456,7 @@
      "hand": false,
      "most": "tq",
      "hold": 999,
-     "button": "저울 누르기"
+     "button": "press the scale"
     },
     {
      "t": 4.0,
@@ -472,7 +472,7 @@
      "for": 0.8,
      "change": "finger.body",
      "opacity": 0.12,
-     "button": "속 보기"
+     "button": "look inside"
     },
     {
      "t": 5.4,
@@ -579,7 +579,7 @@
      "for": 0.6,
      "change": "finger.body",
      "opacity": 1,
-     "button": "겉 덮기"
+     "button": "cover the outside"
     },
     {
      "t": 11.4,

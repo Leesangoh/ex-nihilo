@@ -1,9 +1,9 @@
 partdown 2
-part "XS 링 기어 멈춤 링" {
+part "XS ring gear retaining ring" {
   material "Spring steel" (density: 0.00785 g/mm3)
   color "#3b3f45"
   bought
-  designation "DIN 472형 멈춤 링, 구멍 17.6 x 1"
+  designation "DIN 472 type retaining ring, bore 17.6 x 1"
   sketch plan on xy(43.12) {
     gap = rect(8.8, 1.936, center: [-8.8, 0])
     outline = circle(r: 9.22) - circle(r: 7.7) - gap

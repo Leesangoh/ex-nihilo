@@ -1,5 +1,5 @@
 {
- "title": "발목 앞뒤 벨크랭크 158 N·m",
+ "title": "ankle pitch bell crank 158 Nm",
  "format": "5.161",
  "target": 1.5,
  "body": "main.asm#ank_bell_p_l",
@@ -19,7 +19,7 @@
  "down": [0,0,0],
  "clamps": [
   {
-   "name": "부시 구멍",
+   "name": "bush hole",
    "faces": [
     "bore hole [-1,0,0] from [83.9,-17,385.6] to [119.9,-3,399.6] 0t7z-lpm3-314-@vs4e"
    ]
@@ -27,7 +27,7 @@
  ],
  "forces": [
   {
-   "name": "링크 핀 0",
+   "name": "link pin 0",
    "faces": [
     "bore_l hole [-1,0,0] from [102.9,-14,366.6] to [107.4,-6,374.6] 0t7z-m3x4-176-re70-@553l"
    ],
@@ -35,7 +35,7 @@
    "supports": false
   },
   {
-   "name": "링크 핀 1",
+   "name": "link pin 1",
    "faces": [
     "bore_l hole [-1,0,0] from [115.4,-14,366.6] to [119.9,-6,374.6] 0t7z-s0yb-176-re70-@553l"
    ],
@@ -43,7 +43,7 @@
    "supports": false
   },
   {
-   "name": "봉 핀 0",
+   "name": "rod pin 0",
    "faces": [
     "bore_r hole [-1,0,0] from [83.9,-39,387.6] to [87.7,-29,397.6] 0t7z-m3x4-119-coq8-@3963"
    ],
@@ -51,7 +51,7 @@
    "supports": false
   },
   {
-   "name": "봉 핀 1",
+   "name": "rod pin 1",
    "faces": [
     "bore_r hole [-1,0,0] from [96.3,-39,387.6] to [100.1,-29,397.6] 0t7z-s0yb-119-coq8-@3963"
    ],

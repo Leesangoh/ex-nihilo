@@ -1,0 +1,12 @@
+partdown 2
+part "waist axle pin" {
+  material "18Ni300 maraging steel" (density: 0.008 g/mm3, modulus: 190000 MPa, yield: 1600 MPa)
+  color "#383B3F"
+  made by turn then heat_treat then grind
+  // why: Pressed into the arm of the cross (17 H7/p6). The M4 thread is for pulling it out
+  sketch pin_plan on yz(41.2) { outline = circle(r: 8.5, center: [0, 992]) }
+  pin = extrude(pin_plan, 30)
+  sketch pull_plan on yz(71.2) { outline = circle(r: 1.65, center: [0, 992]) }
+  pull = cut(pull_plan, depth: 12)
+  frame pitch = place(origin: [0, 0, 992], z: [1, 0, 0], x: [0, -1, 0])
+}

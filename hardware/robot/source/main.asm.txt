@@ -1,5 +1,5 @@
 partdown 2
-assembly "1.6 m 휴머노이드" {
+assembly "1.6 m humanoid" {
   use pelvis = part("pelvis.part")
   use pelvis_knit = part("pelvis_knit.part")
   use abdomen = part("abdomen.part")
@@ -10,7 +10,7 @@ assembly "1.6 m 휴머노이드" {
   use chest_back = part("chest_back.part")
   use neck = part("neck.part")
   use neck_line = part("neck_line.part")
-  // 머리: 목 관절 하나로만 붙어 있어 통째로 바꿀 수 있습니다
+  // Head: held by the neck joint alone, so it can be changed as a whole
   use head = part("head_b.part")
   use head_glass = part("head_b_glass.part")
   use head_camera = part("head_b_camera.part", copies: 2)
@@ -91,7 +91,7 @@ assembly "1.6 m 휴머노이드" {
   use m_m = part("motor_m.part", copies: 9)
   use m_s = part("motor_s.part", copies: 7)
   use m_xs = part("motor_xs.part")
-  // why: 출력면 볼트 구멍이 지금 돌아가 있는 손목 각도와 맞게 그립니다
+  // why: the output screw holes are drawn at the present angle of the wrist
   use m_xs_l = part("motor_xs.part", turn: -74 deg)
   use m_xs_r = part("motor_xs.part", turn: 74 deg)
   use ring_70 = part("ring_70.part", copies: 6)
@@ -106,7 +106,7 @@ assembly "1.6 m 휴머노이드" {
   use l_body = part("l_body.part", copies: 2)
   use l_cover = part("l_cover.part", copies: 2)
   use l_mid = part("l_mid.part", copies: 2)
-  // why: 앞통과 출력 캐리어에 회전 멈춤이 있어서 오른쪽은 거울상이어야 무릎이 0~120도로 굽습니다
+  // why: front housing and output carrier have the stops, so the right one must be a mirror image for a knee travel of 0 to 120 degrees
   use l_front_l = part("l_front.part")
   use l_front_r = part("l_front.part", mirror: yz)
   use l_carrier_l = part("l_carrier2.part")
@@ -208,12 +208,12 @@ assembly "1.6 m 휴머노이드" {
   use little_tip_r = part("hand_tip_frame.part", mirror: yz)
   use little_tip_shell_r = part("hand_tip_shell.part", mirror: yz)
   use little_tip_pad_r = part("hand_tip_pad.part", mirror: yz)
-  // 연결봉이 핀에서 빠지지 않게 막는 뚜껑과 나사
+  // caps and screws that keep the rods on their pins
   use rod_cap_k = part("rod_cap_16.part", copies: 10)
   use rod_cap_e = part("rod_cap_12.part", copies: 8)
   use rod_screw_k = part("csk_m4x12.part", copies: 10)
   use rod_screw_e = part("csk_m3x8.part", copies: 8)
-  // 모터를 잡는 나사 묶음
+  // screws that hold the motors
   use set_waist_out = part("set_m_waist.part")
   use set_yaw_out = part("set_s_yaw.part")
   use hip_ring_l = part("hip_ring_l.part")
@@ -271,14 +271,12 @@ assembly "1.6 m 휴머노이드" {
   use set_nout = part("set_nout.part")
   use set_ntop = part("set_ntop.part")
   use set_ncross = part("set_ncross.part")
-  use thigh_plugs_l = part("thigh_plugs.part")
-  use thigh_plugs_r = part("thigh_plugs.part", mirror: yz)
   use hip_plugs_l = part("hip_plugs.part")
   use hip_plugs_r = part("hip_plugs.part", mirror: yz)
   use waist_door = part("waist_door.part")
   use waist_panel = part("waist_panel.part")
   use set_door = part("set_door.part")
-  // 가슴 속: 배터리, 전원, 컴퓨터, 비상 정지, 뚜껑
+  // Inside the chest: battery, power, computer, emergency stop, lids
   use chest_door = part("chest_door.part")
   use chest_back_door = part("chest_back_door.part")
   use battery_case = part("battery_case.part")
@@ -363,7 +361,7 @@ assembly "1.6 m 휴머노이드" {
   use set_mf = part("set_m_fix.part", copies: 7)
   use set_sf = part("set_s_fix.part", copies: 7)
   use set_xf = part("set_x_fix.part")
-  // 손목 구동: 회전은 XS, 앞뒤와 좌우는 속 빈 나사 모터 W 두 개가 연결봉으로 밀고 당깁니다
+  // Wrist drive: XS turns it, two hollow screw motors W push and pull rods for pitch and roll
   use ball_35 = part("ball_35.part", copies: 2)
   use stop_waist = part("stop_waist.part")
   use stop_yaw = part("stop_yaw.part")
@@ -407,8 +405,24 @@ assembly "1.6 m 휴머노이드" {
   use wr_rod_m = part("wr_rod.part", copies: 2, mirror: yz)
   use motor_w_p = part("motor_w.part", copies: 2)
   use motor_w_m = part("motor_w.part", copies: 2, mirror: yz)
-  // 무릎을 조금 굽힌 만큼 골반을 내려 발바닥을 바닥에 맞춥니다
+  // The pelvis is lowered as much as the knees bend, so that the soles meet the floor
   frame floor = place(origin: [0, 0, -0.7], z: [0, 0, 1], x: [0, -1, 0])
+  // parts split off so that the robot can be put together
+  use ankle_ear = part("ankle_ear.part", copies: 4)
+  use set_ear = part("set_ear.part", copies: 4)
+  use ankle_post_ear = part("ankle_post_ear.part", copies: 2)
+  use set_post_ear = part("set_post_ear.part", copies: 2)
+  use waist_pin = part("waist_pin.part", copies: 2)
+  use waist_bush_l = part("waist_bush_l.part")
+  use waist_bush_r = part("waist_bush_r.part")
+  use waist_snap = part("waist_snap.part", copies: 2)
+  use ring_50_spacer = part("ring_50_spacer.part", copies: 2)
+  use set_calf_l = part("set_calf.part")
+  use set_calf_r = part("set_calf.part", mirror: yz)
+  use thigh_lid_in_l = part("thigh_lid_in.part")
+  use thigh_lid_in_r = part("thigh_lid_in.part", mirror: yz)
+  use thigh_lid_out_l = part("thigh_lid_out.part")
+  use thigh_lid_out_r = part("thigh_lid_out.part", mirror: yz)
   joint stand = fixed(floor, pelvis.base, same_way: true)
   joint waist_yaw = revolute(pelvis.waist, abdomen.waist, same_way: true, limit: -75..75 deg, at: 0 deg)
   joint waist_roll = revolute(abdomen.roll, waist_cross.roll, same_way: true, limit: -20..20 deg, at: 0 deg)
@@ -462,7 +476,7 @@ assembly "1.6 m 휴머노이드" {
   joint left_elbow_plate_fit = fixed(upper_arm_l.yaw, elbow_plate_l.yaw, same_way: true)
   joint left_elbow_knit_fit = fixed(upper_arm_l.yaw, elbow_knit_l.yaw, same_way: true)
   joint left_knee_knit_fit = fixed(thigh_l.yaw, knee_knit_l.yaw, same_way: true)
-  // 왼쪽 팔꿈치: 위팔에 가로로 누운 액추에이터의 크랭크가 곧은 연결봉 두 개로 아래쪽 판을 1:1로 돌립니다. 한 봉이 밀 때 다른 봉이 당깁니다
+  // Left elbow: the crank of the actuator lying across the upper arm turns the lower plate 1:1 through two straight rods. One pushes while the other pulls
   joint left_elbow_crank_turn = revolute(upper_arm_l.crank, elbow_crank_l.crank, same_way: true, follows: left_elbow, ratio: 1, at: -13 deg)
   joint left_elbow_lever_fit = fixed(forearm_l.elbow_axis, elbow_lever_l.elbow_axis, same_way: true)
   joint left_elbow_axle_fit = fixed(forearm_l.elbow_axis, elbow_axle_l.elbow_axis, same_way: true)
@@ -475,7 +489,7 @@ assembly "1.6 m 휴머노이드" {
   joint left_elbow_low_joint_b = fixed(elbow_rod_l[1].pin_low, joint_e[3].seat, same_way: true)
   joint left_elbow_bearing_in = fixed(upper_arm_l.bearing_in, needle_10[0].seat, same_way: true)
   joint left_elbow_bearing_out = fixed(upper_arm_l.bearing_out, needle_10[1].seat, same_way: true)
-  // 왼쪽 무릎: 허벅지 액추에이터의 크랭크가 곧은 연결봉 두 개로 아래쪽 판을 1:1로 돌립니다. 한 봉이 밀 때 다른 봉이 당깁니다
+  // Left knee: the crank of the thigh actuator turns the lower plate 1:1 through two straight rods. One pushes while the other pulls
   joint left_knee_crank_turn = revolute(thigh_l.crank, knee_crank_l.crank, same_way: true, follows: left_knee, ratio: 1, at: 5.0 deg)
   joint left_knee_lever_fit = fixed(shin_l.knee_axis, knee_lever_l.knee_axis, same_way: true)
   joint left_knee_axle_fit = fixed(shin_l.knee_axis, knee_axle_l.knee_axis, same_way: true)
@@ -504,7 +518,7 @@ assembly "1.6 m 휴머노이드" {
   joint left_hip_yaw_motor = fixed(hip_cup_l.yaw_motor, m_s[1].seat, same_way: true)
   joint left_ankle_roll_motor = fixed(shin_l.roll_motor, m_s[2].seat, same_way: true)
   joint left_shoulder_yaw_motor = fixed(arm_top_l.motor, m_s[3].seat, same_way: true)
-  // 왼손: 네 손가락은 쥐기 하나를 따라 굽고, 엄지는 따로 돌립니다
+  // Left hand: the four fingers follow one grip value, the thumb turns by itself
   joint left_hand_ball_seat = fixed(chassis_l.base, hand_ball_l.base, same_way: true)
   joint left_wrist_frame_seat = fixed(chassis_l.base, wrist_frame_l.base, same_way: true)
   joint left_palm_shell_seat = fixed(chassis_l.base, palm_shell_l.base, same_way: true)
@@ -583,7 +597,7 @@ assembly "1.6 m 휴머노이드" {
   joint right_elbow_plate_fit = fixed(upper_arm_r.yaw, elbow_plate_r.yaw, same_way: true)
   joint right_elbow_knit_fit = fixed(upper_arm_r.yaw, elbow_knit_r.yaw, same_way: true)
   joint right_knee_knit_fit = fixed(thigh_r.yaw, knee_knit_r.yaw, same_way: true)
-  // 오른쪽 팔꿈치: 위팔에 가로로 누운 액추에이터의 크랭크가 곧은 연결봉 두 개로 아래쪽 판을 1:1로 돌립니다. 한 봉이 밀 때 다른 봉이 당깁니다
+  // Right elbow: the crank of the actuator lying across the upper arm turns the lower plate 1:1 through two straight rods. One pushes while the other pulls
   joint right_elbow_crank_turn = revolute(upper_arm_r.crank_r, elbow_crank_r.crank_r, same_way: true, follows: right_elbow, ratio: 1, at: -13 deg)
   joint right_elbow_lever_fit = fixed(forearm_r.elbow_axis_r, elbow_lever_r.elbow_axis_r, same_way: true)
   joint right_elbow_axle_fit = fixed(forearm_r.elbow_axis_r, elbow_axle_r.elbow_axis_r, same_way: true)
@@ -596,7 +610,7 @@ assembly "1.6 m 휴머노이드" {
   joint right_elbow_low_joint_b = fixed(elbow_rod_r[1].pin_low_r, joint_e[7].seat, same_way: true)
   joint right_elbow_bearing_in = fixed(upper_arm_r.bearing_in_r, needle_10[2].seat, same_way: true)
   joint right_elbow_bearing_out = fixed(upper_arm_r.bearing_out_r, needle_10[3].seat, same_way: true)
-  // 오른쪽 무릎: 허벅지 액추에이터의 크랭크가 곧은 연결봉 두 개로 아래쪽 판을 1:1로 돌립니다. 한 봉이 밀 때 다른 봉이 당깁니다
+  // Right knee: the crank of the thigh actuator turns the lower plate 1:1 through two straight rods. One pushes while the other pulls
   joint right_knee_crank_turn = revolute(thigh_r.crank_r, knee_crank_r.crank_r, same_way: true, follows: right_knee, ratio: 1, at: 5.0 deg)
   joint right_knee_lever_fit = fixed(shin_r.knee_axis_r, knee_lever_r.knee_axis_r, same_way: true)
   joint right_knee_axle_fit = fixed(shin_r.knee_axis_r, knee_axle_r.knee_axis_r, same_way: true)
@@ -625,7 +639,7 @@ assembly "1.6 m 휴머노이드" {
   joint right_hip_yaw_motor = fixed(hip_cup_r.yaw_motor_r, m_s[4].seat, same_way: true)
   joint right_ankle_roll_motor = fixed(shin_r.roll_motor_r, m_s[5].seat, same_way: true)
   joint right_shoulder_yaw_motor = fixed(arm_top_r.motor_r, m_s[6].seat, same_way: true)
-  // 오른손: 네 손가락은 쥐기 하나를 따라 굽고, 엄지는 따로 돌립니다
+  // Right hand: the four fingers follow one grip value, the thumb turns by itself
   joint right_hand_ball_seat = fixed(chassis_r.base, hand_ball_r.base, same_way: true)
   joint right_wrist_frame_seat = fixed(chassis_r.base, wrist_frame_r.base, same_way: true)
   joint right_palm_shell_seat = fixed(chassis_r.base, palm_shell_r.base, same_way: true)
@@ -673,7 +687,7 @@ assembly "1.6 m 휴머노이드" {
   joint right_thumb_mid_seat = fixed(thumb_mid_frame_r.base, thumb_mid_shell_r.base, same_way: true)
   joint right_thumb_tip_shell_seat = fixed(thumb_tip_frame_r.base, thumb_tip_shell_r.base, same_way: true)
   joint right_thumb_tip_pad_seat = fixed(thumb_tip_frame_r.base, thumb_tip_pad_r.base, same_way: true)
-  // 연결봉 뚜껑과 나사: 봉과 부시를 핀에 끼운 다음 막습니다
+  // Rod caps and screws: go on after rods and bushes are on their pins
   joint left_knee_cap_0 = fixed(knee_crank_l.pin_top, rod_cap_k[0].seat, same_way: true, offset_a: place(origin: [0, 0, -4.2], z: [0, 0, -1], x: [-1, 0, 0]))
   joint left_knee_cap_screw_0 = fixed(knee_crank_l.pin_top, rod_screw_k[0].seat, same_way: true, offset_a: place(origin: [0, 0, -5.5], z: [0, 0, -1], x: [-1, 0, 0]))
   joint left_elbow_cap_0 = fixed(elbow_crank_l.pin_top, rod_cap_e[0].seat, same_way: true, offset_a: place(origin: [0, 0, 3.7], z: [0, 0, 1], x: [-1, 0, 0]))
@@ -706,7 +720,7 @@ assembly "1.6 m 휴머노이드" {
   joint right_knee_cap_screw_3 = fixed(knee_lever_r.pin_low_b, rod_screw_k[7].seat, same_way: true, offset_a: place(origin: [0, 0, -5.5], z: [0, 0, -1], x: [-1, 0, 0]))
   joint right_elbow_cap_3 = fixed(elbow_lever_r.pin_low_b, rod_cap_e[7].seat, same_way: true, offset_a: place(origin: [0, 0, 3.7], z: [0, 0, 1], x: [-1, 0, 0]))
   joint right_elbow_cap_screw_3 = fixed(elbow_lever_r.pin_low_b, rod_screw_e[7].seat, same_way: true, offset_a: place(origin: [0, 0, 5], z: [0, 0, 1], x: [-1, 0, 0]))
-  // 모터 고정 나사와 출력 볼트
+  // motor mounting screws and output screws
   joint waist_roll_out_bolts = fixed(waist_cross.m_out, set_waist_out.seat, same_way: true)
   joint waist_yaw_out_bolts = fixed(abdomen.waist_out, set_yaw_out.seat, same_way: true)
   joint left_hip_ring_fit = fixed(m_f[0].seat, hip_ring_l.seat, same_way: true, offset_a: place(origin: [0, 0, 21.3], z: [0, 0, 1], x: [1, 0, 0]))
@@ -770,14 +784,12 @@ assembly "1.6 m 휴머노이드" {
   joint neck_cross_bolts = fixed(head.neck_axis, set_ncross.neck_axis, same_way: true)
   joint neck_out_bolts = fixed(head.neck_axis, set_nout.seat, same_way: true, offset_a: place(origin: [0, 0, -8.6], z: [0, 0, 1], x: [1, 0, 0]))
   joint neck_top_bolts = fixed(head.neck_axis, set_ntop.seat, same_way: true, offset_a: place(origin: [0, 0, 87], z: [0, 0, 1], x: [1, 0, 0]))
-  joint left_thigh_plugs_fit = fixed(thigh_l.yaw, thigh_plugs_l.yaw, same_way: true)
-  joint right_thigh_plugs_fit = fixed(thigh_r.yaw, thigh_plugs_r.yaw, same_way: true)
   joint left_hip_plugs_fit = fixed(hip_cup_l.roll, hip_plugs_l.roll, same_way: true)
   joint right_hip_plugs_fit = fixed(hip_cup_r.roll, hip_plugs_r.roll, same_way: true)
   joint waist_door_fit = fixed(torso.waist_door, waist_door.seat, same_way: true)
   joint waist_panel_fit = fixed(torso.waist_door, waist_panel.seat, same_way: true)
   joint waist_door_screws = fixed(torso.waist_door, set_door.seat, same_way: true, offset_a: place(origin: [0, 0, 3.8], z: [0, 0, 1], x: [1, 0, 0]))
-  // 허리 굽힘: 모터 크랭크가 연결봉 하나로 허리 십자축의 팔을 밉니다. 실제 비율은 1.40에서 2.46 사이로 변하고, 그림은 곧게 선 자세의 1.53으로 따라 돕니다
+  // Waist pitch: the motor crank pushes the arm of the waist cross through one rod. The true ratio runs from 1.40 to 2.46, the drawing follows with the 1.53 of standing upright
   joint waist_crank_turn = revolute(torso.w_crank, waist_crank.crank, same_way: true, follows: waist_pitch, ratio: -1.53, at: 0 deg)
   joint waist_rod_turn = revolute(waist_crank.pin, waist_rod.top, same_way: true, follows: waist_pitch, ratio: 1.57, at: 0 deg)
   joint waist_pitch_fix_bolts = fixed(m_fw.seat, set_fw.seat, same_way: true, offset_a: place(origin: [0, 0, 24.5], z: [0, 0, 1], x: [1, 0, 0]))
@@ -790,7 +802,7 @@ assembly "1.6 m 휴머노이드" {
   joint waist_rod_cap_screw_1 = fixed(waist_cross.rod_pin, rod_screw_k[9].seat, same_way: true, offset_a: place(origin: [0, 0, 5.4], z: [0, 0, 1], x: [-1, 0, 0]))
   joint left_calf_cover_fit = fixed(shin_l.knee_axis, calf_cover_l.knee_axis, same_way: true)
   joint right_calf_cover_fit = fixed(shin_r.knee_axis, calf_cover_r.knee_axis, same_way: true)
-  // 왼쪽 발목: 모터 크랭크, 짧은 링크, 벨크랭크, 긴 봉이 차례로 움직입니다. 앞뒤는 0.91~1.25, 좌우는 0.96~1.05로 거의 1:1입니다. 짧은 링크의 먼 끝은 그림에서 끝 각도에 최대 3 mm쯤 어긋나 보입니다
+  // Left ankle: motor crank, short link, bell crank and long rod move one after the other. Close to 1:1, 0.91 to 1.25 in pitch and 0.96 to 1.05 in roll. In the drawing the far end of the short link can look up to 3 mm off at the end angles
   joint left_ank_crank_p_turn = revolute(shin_l.crank_p, ank_crank_p_l.crank, same_way: true, follows: left_ankle_pitch, ratio: 1, at: -2.5 deg)
   joint left_ank_link_p_turn = revolute(ank_crank_p_l.pin, ank_link_p_l.a, same_way: true, follows: left_ankle_pitch, ratio: -1, at: 2.5 deg)
   joint left_ank_bell_p_turn = revolute(shin_l.bell_p, ank_bell_p_l.pivot, same_way: true, follows: left_ankle_pitch, ratio: 1, at: -2.5 deg)
@@ -833,7 +845,7 @@ assembly "1.6 m 휴머노이드" {
   joint left_ank_bush_post_1 = fixed(ankle_post_l.eye_1, bush_12b[1].seat, same_way: true)
   joint left_ank_bush_bell_1 = fixed(ank_bell_p_l.bush_1, bush_12t[1].seat, same_way: true)
   joint left_ank_bush_bellr_1 = fixed(ank_bell_r_l.bush_1, bush_8t[1].seat, same_way: true)
-  // 오른쪽 발목: 모터 크랭크, 짧은 링크, 벨크랭크, 긴 봉이 차례로 움직입니다. 앞뒤는 0.91~1.25, 좌우는 0.96~1.05로 거의 1:1입니다. 짧은 링크의 먼 끝은 그림에서 끝 각도에 최대 3 mm쯤 어긋나 보입니다
+  // Right ankle: motor crank, short link, bell crank and long rod move one after the other. Close to 1:1, 0.91 to 1.25 in pitch and 0.96 to 1.05 in roll. In the drawing the far end of the short link can look up to 3 mm off at the end angles
   joint right_ank_crank_p_turn = revolute(shin_r.crank_p, ank_crank_p_r.crank, same_way: true, follows: right_ankle_pitch, ratio: -1, at: 2.5 deg)
   joint right_ank_link_p_turn = revolute(ank_crank_p_r.pin, ank_link_p_r.a, same_way: true, follows: right_ankle_pitch, ratio: 1, at: -2.5 deg)
   joint right_ank_bell_p_turn = revolute(shin_r.bell_p, ank_bell_p_r.pivot, same_way: true, follows: right_ankle_pitch, ratio: -1, at: 2.5 deg)
@@ -893,7 +905,7 @@ assembly "1.6 m 휴머노이드" {
   joint left_ankle_roll_fix_bolts = fixed(m_s[2].seat, set_sf[5].seat, same_way: true, offset_a: place(origin: [0, 0, 31.8], z: [0, 0, 1], x: [1, 0, 0]))
   joint right_ankle_roll_fix_bolts = fixed(m_s[5].seat, set_sf[6].seat, same_way: true, offset_a: place(origin: [0, 0, 31.8], z: [0, 0, 1], x: [1, 0, 0]))
   joint neck_yaw_fix_bolts = fixed(m_xs.seat, set_xf.seat, same_way: true, offset_a: place(origin: [0, 0, 29.3], z: [0, 0, 1], x: [1, 0, 0]))
-  // 나사산이 물린 곳
+  // engaged threads
   fit thread_0 = threaded(rod_screw_k, knee_crank_l)
   fit thread_1 = threaded(rod_screw_k, knee_crank_r)
   fit thread_2 = threaded(rod_screw_k, knee_lever_l)
@@ -960,9 +972,9 @@ assembly "1.6 m 휴머노이드" {
   fit thread_63 = threaded(set_ank_p, m_m)
   fit thread_64 = threaded(set_ank_pr, m_m)
   fit thread_65 = threaded(set_ank_r, m_s)
-  // 손목 구동. 피스톤이 오르내리면 연결봉이 손을 밀고 당깁니다
+  // Wrist drive. The pistons go up and down and the rods push and pull the hand
   joint left_wrist_yaw_bearing = fixed(forearm_l.wrist_drive, ball_35[0].o, same_way: true)
-  // 관절 끝의 고무 멈춤
+  // rubber stops at the joint ends
   joint stop_waist_fit = fixed(abdomen.stop_fit, stop_waist.o, same_way: true)
   joint stop_yaw_fit = fixed(pelvis.stop_fit, stop_yaw.o, same_way: true)
   joint stop_bend_fit = fixed(torso.stop_fit, stop_bend.o, same_way: true)
@@ -1079,4 +1091,36 @@ assembly "1.6 m 휴머노이드" {
   joint chest_screws_fit = fixed(torso.stop_fit, chest_screws.o, same_way: true)
   joint pelvis_sensor_fit = fixed(pelvis.base, pelvis_sensor.o, same_way: true)
   fit thread_chest = threaded(chest_screws, torso)
+  joint left_ankle_ear_0 = fixed(shin_l.ear_seat_a, ankle_ear[0].seat, same_way: true)
+  joint left_ankle_ear_bolts_0 = fixed(shin_l.ear_seat_a, set_ear[0].seat, same_way: true)
+  joint left_ankle_ear_1 = fixed(shin_l.ear_seat_b, ankle_ear[1].seat, same_way: true)
+  joint left_ankle_ear_bolts_1 = fixed(shin_l.ear_seat_b, set_ear[1].seat, same_way: true)
+  joint left_post_ear_fit = fixed(ankle_post_l.ankle_roll, ankle_post_ear[0].ankle_roll, same_way: true)
+  joint left_post_ear_bolts = fixed(ankle_post_l.ankle_roll, set_post_ear[0].ankle_roll, same_way: true)
+  joint left_calf_bolts = fixed(shin_l.knee_axis, set_calf_l.knee_axis, same_way: true)
+  joint left_thigh_lid_in_fit = fixed(thigh_l.yaw, thigh_lid_in_l.yaw, same_way: true)
+  joint left_thigh_lid_out_fit = fixed(thigh_l.yaw, thigh_lid_out_l.yaw, same_way: true)
+  joint left_shoulder_spacer = fixed(torso.left_ring_seat, ring_50_spacer[0].seat, same_way: true)
+  joint left_waist_pin = fixed(waist_cross.pitch, waist_pin[0].pitch, same_way: true)
+  joint right_ankle_ear_0 = fixed(shin_r.ear_seat_a, ankle_ear[2].seat, same_way: true)
+  joint right_ankle_ear_bolts_0 = fixed(shin_r.ear_seat_a, set_ear[2].seat, same_way: true)
+  joint right_ankle_ear_1 = fixed(shin_r.ear_seat_b, ankle_ear[3].seat, same_way: true)
+  joint right_ankle_ear_bolts_1 = fixed(shin_r.ear_seat_b, set_ear[3].seat, same_way: true)
+  joint right_post_ear_fit = fixed(ankle_post_r.ankle_roll, ankle_post_ear[1].ankle_roll, same_way: true)
+  joint right_post_ear_bolts = fixed(ankle_post_r.ankle_roll, set_post_ear[1].ankle_roll, same_way: true)
+  joint right_calf_bolts = fixed(shin_r.knee_axis, set_calf_r.knee_axis, same_way: true)
+  joint right_thigh_lid_in_fit = fixed(thigh_r.yaw, thigh_lid_in_r.yaw, same_way: true)
+  joint right_thigh_lid_out_fit = fixed(thigh_r.yaw, thigh_lid_out_r.yaw, same_way: true)
+  joint right_shoulder_spacer = fixed(torso.right_ring_seat, ring_50_spacer[1].seat_r, same_way: true)
+  joint right_waist_pin = fixed(waist_cross.pitch, waist_pin[1].pitch, same_way: false)
+  joint waist_bush_l_fit = fixed(torso.pitch, waist_bush_l.pitch, same_way: true)
+  joint waist_bush_r_fit = fixed(torso.pitch, waist_bush_r.pitch, same_way: true)
+  joint waist_snap_l_fit = fixed(torso.pitch, waist_snap[0].pitch, same_way: true)
+  joint waist_snap_r_fit = fixed(torso.pitch, waist_snap[1].pitch_r, same_way: true, offset_a: place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0]))
+  fit thread_90 = threaded(set_ear, shin_l)
+  fit thread_91 = threaded(set_ear, shin_r)
+  fit thread_92 = threaded(set_post_ear, ankle_post_l)
+  fit thread_93 = threaded(set_post_ear, ankle_post_r)
+  fit thread_94 = threaded(set_calf_l, shin_l)
+  fit thread_95 = threaded(set_calf_r, shin_r)
 }

@@ -1,10 +1,10 @@
 partdown 2
-part "XS 절연 방열 시트" {
+part "XS insulating heat pad" {
   material "Ceramic filled silicone" (density: 0.0024 g/mm3)
   color "#8fa3ad"
   made by "die cutting"
   or made by laser
-  // 전력 칩의 열은 앞판으로 보내고 전기는 막는다. 칩마다 한 장씩, 두께 0.5 mm. 한 장은 온도 센서를 하우징에 붙인다
+  // Leads the heat of the power chips to the front plate and blocks electricity. One piece per chip, 0.5 mm thick. One more joins the temperature sensor to the housing
   sketch plan on xy(44.95) { outline = (rect(5.4, 3.9, center: [-16.708, 3.399], turn: 78.5 deg) + rect(5.4, 3.9, center: [-5.551, 16.121], turn: 19 deg) + rect(5.4, 3.9, center: [11.628, 12.47], turn: -43 deg)) - (rect(3.2, 3.2, center: [16.285, -4.516], turn: 74.5 deg) + rect(1.45, 2.2, center: [0.302, -15.197], turn: 1.138 deg) + rect(3.4, 1.8, center: [3.469, 16.377], turn: -11.96 deg) + rect(3.2, 3.2, center: [10.912, -11.702], turn: -47 deg) + rect(3.4, 1.8, center: [6.759, -15.074], turn: -65.851 deg) + rect(2.2, 2.2, center: [16.589, 3.528], turn: -77.994 deg) + rect(4.2, 4.2, center: [17.62, 0], turn: -90 deg) + rect(3.4, 1.8, center: [8.558, -13.614], turn: -57.846 deg) + rect(3.4, 1.8, center: [-12.115, -10.573], turn: 41.112 deg) + rect(1.8, 3.1, center: [-9.337, 12.821], turn: -53.936 deg) + rect(1.8, 3.1, center: [-15.77, -1.684], turn: 6.095 deg) + rect(1.8, 3.1, center: [6.944, 14.259], turn: 64.033 deg) + rect(3.4, 1.8, center: [-6.508, -14.704], turn: 66.125 deg) + rect(2.2, 1.45, center: [14.321, 3.573], turn: -75.993 deg) + rect(1.45, 2.2, center: [-3.385, -14.818], turn: -12.869 deg) + rect(3.4, 1.8, center: [-1.589, 17.99], turn: -84.952 deg)) }
   sheet = extrude(plan, 0.5)
   sketch sense_plan on xy(44.85) { sense = rect(1.65, 1.14, center: [-7.795, -12.534], turn: 58.121 deg) }

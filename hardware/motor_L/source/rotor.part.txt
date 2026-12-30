@@ -1,17 +1,18 @@
 partdown 2
-part "모터 축과 1단 태양 기어 18T" {
+part "motor shaft with stage 1 sun gear 18T" {
   material "20CrMnTi case-hardened steel" (density: 0.00785 g/mm3, modulus: 207000 MPa, yield: 850 MPa)
   color "#9aa0a8"
   made by machine then heat_treat then grind
-  or made by "powder sintering" then heat_treat, material "Sintered steel" (density: 0.007 g/mm3), warning "소결 기어는 최대 토크를 견디지 못할 수 있습니다"
+  or made by "powder sintering" then heat_treat, material "Sintered steel" (density: 0.007 g/mm3), warning "sintered gears may not survive the peak torque"
 
-  // 회전자 원판을 잡는 축. 강철 한 덩어리
+  // shaft that carries the rotor disc, one piece of steel
   sketch flange_plan on xy(16.2) { flange = circle(r: 15) }
   flange = extrude(flange_plan, 3, from: 3)
-  // 회전자 원판을 조이는 나사 구멍
+  // screw holes for the rotor disc
   bell_taps = hole(flange.bottom, at: ring(center: [0, 0], d: 23.5, count: 6), thread: "M2.5", depth: 3)
   sketch shaft_plan on xy(8.6) { shaft = circle(r: 8.5) }
   shaft = extrude(shaft_plan, 12)
+  // why: the sun twists under load. Grind both flanks with a lead relief of 2.6 um at the driven end, falling as a parabola to 0 at the far end, so that the whole tooth carries (hardware/joint_motors/gear_teeth.py)
   sketch sun_plan on xy(20) { sun = gear(18, module: 0.8, arcs: true) }
   sun = extrude(sun_plan, 18)
   sketch nose_plan on xy(37) { nose = circle(d: 8) }

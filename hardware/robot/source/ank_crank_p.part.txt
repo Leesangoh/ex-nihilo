@@ -1,9 +1,9 @@
 partdown 2
-part "발목 앞뒤 크랭크" {
+part "ankle pitch crank" {
   material "4340 steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
   color "#8C9196"
   made by machine then heat_treat
-  // 발목 앞뒤 모터 출력면에 M4 여섯 개와 핀 네 개로 붙습니다. 핀은 축에서 22 mm, 위아래 두 팔이 잡습니다
+  // Held by six M4 and four pins on the output of the ankle pitch motor. The pin is 22 mm from the axis and is held by an upper and a lower arm
   frame crank = place(origin: [92, 15, 358], z: [0, 0, 1], x: [1, 0, 0])
   frame pin = place(origin: [114, 15, 373.2], z: [0, 0, 1], x: [1, 0, 0])
   frame pin_seat = place(origin: [114, 15, 372], z: [0, 0, 1], x: [1, 0, 0])
@@ -12,7 +12,7 @@ part "발목 앞뒤 크랭크" {
   plate = extrude(plate_plan, 5)
   sketch link_way_plan on xy(364) { outline = rect(26, 28, center: [116, -10]) }
   link_way = cut(link_way_plan, depth: 4.6)
-  // 발끝을 내릴 때 링크의 눈이 지나가는 자리. 판은 3 mm가 남습니다
+  // space for the eye of the link when the toes go down. 3 mm of the plate remain
   sketch link_sweep_plan on xy(364) { outline = polygon([[96.5, -18], [104, -18], [104, 0.5], [96.5, -0.5]]) }
   link_sweep = cut(link_sweep_plan, depth: 3.0)
   link_sweep_foot = fillet(edges(near: [98, -0.3, 361]), 1.2)
@@ -20,15 +20,15 @@ part "발목 앞뒤 크랭크" {
   arm_low = extrude(arm_low_plan, 7.2)
   sketch arm_top_plan on xy(377.6) { outline = (circle(r: 29, center: [92, 15]) & (rect(36, 15, center: [112, 18.5]) + polygon([[94, 6], [106.5, 6], [112, 9.5], [112, 12], [94, 12]]))) + circle(r: 7, center: [114, 15]) }
   arm_top = extrude(arm_top_plan, 3.8)
-  // 발끝을 끝까지 올릴 때 링크 목이 닿던 구석
+  // corner that the neck of the link met with the toes fully up
   sketch arm_corner_plan on xy(382) { outline = polygon([[116.2, 10], [123, 10], [123, 15.5]]) }
   arm_corner = cut(arm_corner_plan, depth: 4.6)
-  // 발끝을 끝까지 내릴 때 링크 목이 닿던 구석
+  // corner that the neck of the link met with the toes fully down
   sketch arm_inner_plan on xy(382) { outline = circle(r: 6.2, center: [107, 5]) }
   arm_inner = cut(arm_inner_plan, depth: 4.6)
   sketch arm_back_plan on xy(363) { outline = (circle(r: 29, center: [92, 15]) & rect(13, 20, center: [96.5, 16.0])) }
   arm_back = extrude(arm_back_plan, 18.4)
-  // why: 날카로운 안쪽 구석에 힘이 몰려 둥글렸습니다
+  // why: load gathered in the sharp inner corner, so it is rounded
   back_top = fillet(edges(near: [103, 18, 377.6]), 1.2)
   back_foot = fillet(edges(near: [90, 16, 363]) + edges(near: [96.5, 6, 363]) + edges(near: [96.5, 26, 363]), 1.6)
   sketch bolts_0_plan on place(origin: [73.522, 7.346, 363], z: [0, -1, 0], x: [1, 0, 0]) { half = polygon([[0, 0.2], [4.2, 0.2], [4.1, 0], [2.15, -1.95], [2.15, -6], [0, -6]]) }

@@ -1,5 +1,5 @@
 partdown 2
-part "볼 베어링 61805" {
+part "ball bearing 61805" {
   material "100Cr6 bearing steel" (density: 0.00781 g/mm3)
   color "#c9ccd1"
   bought

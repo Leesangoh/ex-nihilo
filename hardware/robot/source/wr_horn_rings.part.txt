@@ -1,5 +1,5 @@
 partdown 2
-part "연결봉 핀 고리" {
+part "rod pin rings" {
   material "4340 steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
   color "#5C6066"
   mass 0.8 g

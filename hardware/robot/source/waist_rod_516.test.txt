@@ -1,5 +1,5 @@
 {
- "title": "허리 연결봉 516 N·m",
+ "title": "waist rod 516 Nm",
  "format": "5.161",
  "target": 1.5,
  "body": "main.asm#waist_rod",
@@ -19,7 +19,7 @@
  "down": [0,0,0],
  "clamps": [
   {
-   "name": "위쪽 눈",
+   "name": "upper eye",
    "faces": [
     "eyes hole [-1,0,0] from [53.4,14.93,1136.48] to [61.4,32.93,1154.48] 0t7z-bt4j-139-wjn9-@b4eu"
    ]
@@ -27,7 +27,7 @@
  ],
  "forces": [
   {
-   "name": "아래쪽 눈",
+   "name": "lower eye",
    "faces": [
     "eyes hole [-1,0,0] from [53.4,28.59,996.68] to [61.4,46.59,1014.68] 0t7z-o4ff-139-7xo9-@esfb"
    ],

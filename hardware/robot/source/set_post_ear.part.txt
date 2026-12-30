@@ -1,0 +1,14 @@
+partdown 2
+part "three screws and two pins of the ankle post ear" {
+  material "alloy steel" (density: 0.00785 g/mm3, yield: 1100 MPa)
+  color "#25272A"
+  bought
+  designation "ISO 4762 M4x10 12.9 low head, 3 pcs, with 2 dowel pins ISO 8734 3x12, thread lock"
+  sketch shank_plan on xz(-15.1) { outline = circle(r: 1.6, center: [87, 52]) + circle(r: 1.6, center: [97, 52]) + circle(r: 1.6, center: [92, 67]) }
+  shank = extrude(shank_plan, 10)
+  sketch head_plan on xz(-17.8) { outline = circle(r: 3.5, center: [87, 52]) + circle(r: 3.5, center: [97, 52]) + circle(r: 3.5, center: [92, 67]) }
+  head = extrude(head_plan, 2.8)
+  sketch pin_plan on xz(-14.9) { outline = circle(r: 1.49, center: [87, 60]) + circle(r: 1.49, center: [97, 60]) }
+  pin = extrude(pin_plan, 12)
+  frame ankle_roll = place(origin: [92, 0, 90], z: [0, -1, 0], x: [0, 0, 1])
+}

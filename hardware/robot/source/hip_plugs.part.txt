@@ -1,10 +1,10 @@
 partdown 2
-part "고관절 렌치 구멍 마개" {
+part "plug of the hip wrench hole" {
   material "TPU" (density: 0.0012 g/mm3)
   color "#383B3F"
   mass 2 g
   made by print, material "TPU" (density: 0.0012 g/mm3)
-  // 허벅지 맨 위 겉면
+  // outside at the very top of the thigh
   let body_s = [893, 882, 868, 850, 830, 810, 790, 764]
   let body_w = [23.06, 28.11, 33.31, 38.5, 43.22, 46.76, 49.24, 52.48]
   let body_f = [32.28, 39.66, 47.07, 54.5, 59.66, 62.61, 64.49, 66.14]
@@ -14,30 +14,30 @@ part "고관절 렌치 구멍 마개" {
   let body_x = [106.3, 104.99, 102.59, 99.5, 96.88, 95.14, 94.06, 93.15]
   let body_curves = plot(i, from: 0, to: 7, count: 8, at: plot(j, from: 0, to: 32, count: 33, at: [body_x[i] + (body_w[i] - 4.8) * cos(body_t[j] * 1 deg) * (1 + body_q[i] * sin(body_t[j] * 1 deg) * sin(body_t[j] * 1 deg)), (max(0, sin(body_t[j] * 1 deg)) * (body_b[i] - 4.8) + min(0, sin(body_t[j] * 1 deg)) * (body_f[i] - 4.8)) * (1 + body_q[i] * cos(body_t[j] * 1 deg) * cos(body_t[j] * 1 deg)), body_s[i]]))
   body = sew([body_curves])
-  // 엉덩이 받침이 도는 자리
+  // space in which the rear hip bracket turns
   sketch rear_plan on xz(-12.6) { outline = polygon([[0, 760], [220, 760], [220, 960], [0, 960]]) }
   rear = cut(rear_plan, depth: 117.4)
-  // 골반 액추에이터를 비켜 갑니다
+  // clear of the pelvis actuator
   sketch mouth_plan on xz(90) { outline = polygon([[86, 960], [86, 893], [75, 872], [61, 848], [58, 826], [65, 786], [52, 764], [10, 764], [10, 960]]) }
   mouth = cut(mouth_plan, depth: 180)
-  // 좌우 액추에이터 출력에 붙는 축
+  // axle on the output of the roll actuator
   sketch hub_plan on xz(-13.1) { outline = circle(r: 20, center: [92, 830]) }
   hub = extrude(hub_plan, 5.1)
-  // 다리 회전 액추에이터 자리
+  // place of the leg twist actuator
   sketch yaw_pocket_plan on xy(786.6) { outline = circle(r: 33.4, center: [92, 0]) }
   yaw_pocket = cut(yaw_pocket_plan, depth: 22.6)
-  // 전선 턱이 지나가는 홈
+  // groove for the wire lip
   sketch cable_2_plan on xy(781) { outline = polygon([[84.4, 0], [99.6, 0], [99.6, 36.6], [84.4, 36.6]]) }
   cable_2 = cut(cable_2_plan, depth: 17)
-  // 반대편을 잡는 팔이 도는 틈
+  // gap in which the far side arm turns
   sketch finger_way_plan on xz(47.4) { outline = polygon([[101.6, 847], [45.6, 879], [38, 872], [36, 800], [94.7, 811]]) }
   finger_way = cut(finger_way_plan, depth: 15.8)
   sketch finger_eye_plan on xz(47.4) { outline = circle(r: 19.4, center: [92, 830]) }
   finger_eye = cut(finger_eye_plan, depth: 15.8)
-  // 반대편 축 구멍
+  // far side axle hole
   sketch pin_hole_plan on xz(70) { outline = circle(r: 7.5, center: [92, 830]) }
   pin_hole = cut(pin_hole_plan, depth: 50)
-  // 다리 회전 베어링 안쪽 고리가 앉는 목
+  // neck for the inner ring of the leg twist bearing
   sketch yaw_sleeve_plan on xy(744) { outline = circle(r: 35, center: [92, 0]) }
   yaw_sleeve = extrude(yaw_sleeve_plan, 42.6)
   sketch sleeve_in_plan on xy(786.6) { outline = circle(r: 33.4, center: [92, 0]) }
@@ -46,12 +46,12 @@ part "고관절 렌치 구멍 마개" {
   plate_way_back = cut(plate_way_back_plan, depth: 25)
   frame roll_pin = place(origin: [92, -40, 830], z: [0, -1, 0], x: [0, 0, 1])
   frame yaw_bearing = place(origin: [92, 0, 750], z: [0, 0, 1], x: [0, -1, 0])
-  // 다리를 돌릴 때 갑옷판이 지나가는 자리
+  // space for the shell when the leg turns
   sketch plate_way_plan on xy(822) { outline = polygon([[88, -90], [182, -90], [182, 16], [88, 16]]) - circle(r: 50, center: [92, 0]) }
   plate_way = cut(plate_way_plan, depth: 62)
   sketch plate_way_up_plan on xy(856) { outline = polygon([[105, -90], [182, -90], [182, 16], [105, 16]]) - circle(r: 48, center: [92, 0]) }
   plate_way_up = cut(plate_way_up_plan, depth: 35)
-  // 골반 통을 비켜 갑니다
+  // clear of the pelvis tube
   sketch pelvis_room_plan on yz(56.6) { outline = circle(r: 70.5, center: [0, 830]) }
   pelvis_room = cut(pelvis_room_plan, depth: 16.6)
   frame roll = place(origin: [92, 0, 830], z: [0, -1, 0], x: [0, 0, 1])
@@ -60,7 +60,7 @@ part "고관절 렌치 구멍 마개" {
   frame yaw_motor_r = place(origin: [92, 0, 757.3], z: [0, 0, -1], x: [1, 0, 0])
   sketch keep_b_plan on xz(50) { outline = rect(1200, 1200, center: [92, 700]) }
   keep_b = cut(keep_b_plan, depth: 200)
-  // 렌치 구멍을 막는 부드러운 마개
+  // soft plug of the wrench hole
   sketch keep_round_plan on xz(151) { outline = rect(1200, 1200, center: [92, 700]) - repeat(circle(r: 3.7), at: [[84.346, 811.522], [99.654, 811.522], [110.478, 822.346], [110.478, 837.654], [99.654, 848.478], [84.346, 848.478]]) }
   keep_round = cut(keep_round_plan, depth: 102)
 }

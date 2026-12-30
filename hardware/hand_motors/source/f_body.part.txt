@@ -1,35 +1,35 @@
 partdown 2
-part "손가락 모터 몸통과 링 기어" {
+part "finger motor body with ring gear" {
   material "Ti-6Al-4V" (density: 0.00443 g/mm3, modulus: 114000 MPa, yield: 880 MPa)
   color "#ece7dd"
   made by machine then heat_treat then coat
   or made by "wire EDM" then heat_treat, material "18Ni300 maraging steel" (density: 0.008 g/mm3, modulus: 190000 MPa, yield: 1600 MPa)
-  param od: length = 16 in 16..17 "바깥지름"
-  // 몸통과 너클에 붙는 목이 한 덩어리
+  param od: length = 16 in 16..17 "outer diameter"
+  // body in one piece with the neck that joins the knuckle
   sketch body_plan on xy(1.65) {
     neck = polygon([[-3, -6.2], [-9, -5.5], [-13.5, -5.5], [-13.5, 5.5], [-9, 5.5], [-3, 6.2]], corner: [0, 1, 0.8, 0.8, 1, 0])
     outline = circle(d: od) + neck
   }
   body = extrude(body_plan, 15.549999999999999)
-  // 고정자가 뒤에서 들어가는 자리
+  // stator goes in here from the rear
   sketch motor_plan on xy(8.5) { room = circle(r: 7.5) }
   motor_room = cut(motor_plan, depth: 6.85)
-  // why: 두 단이 함께 쓰는 링 기어를 몸통에 바로 깎아서 헛돌 부품이 없다. 질화와 DLC 코팅
+  // why: the ring gear of both stages is cut into the body, so nothing can slip. Nitrided, DLC coated
   sketch ring_plan on xy(14.2) { teeth = gear(69, module: 0.2, inside: true, shift: -0.42, turn: 180 deg / 69, arcs: true) }
   ring_teeth = cut(ring_plan, depth: 5.699999999999999)
-  // 출력 베어링 자리. 기어 이가 턱이 된다
+  // seat of the output bearing. The gear teeth are its shoulder
   sketch seat_plan on body.top { seat = circle(r: 7.5) }
   bearing_seat = cut(seat_plan, depth: 3.0)
-  // 전선 길. 회전자와 만나지 않게 고정자 바깥에서 목으로 나간다
+  // wire path. Leaves outside the stator through the neck, away from the rotor
   sketch wire_plan on xy(3.5) { wire = rect(8.5, 3.6, center: [-9.26, 0]) }
   wire_channel = cut(wire_plan, depth: 1.85)
-  // 뒤 덮개와 앞 고정 링 나사
+  // screws of rear cover and front clamp ring
   cover_taps = hole(body.bottom, at: [[-10.7, -3.6], [-10.7, 3.6]], thread: "M1.6", depth: 3)
   ring_taps = hole(body.top, at: [[-10.7, -3.6], [-10.7, 3.6]], thread: "M1.6", depth: 3)
-  // 손가락 구조물에 붙는 나사와 위치 핀
+  // screws and dowels to the finger structure
   frame mount = place(origin: [-13.5, 0, 0], z: [-1, 0, 0], x: [0, -1, 0])
   mount_taps = hole(mount, at: [[-3.5, 6.0], [3.5, 6.0], [-3.5, 13.3], [3.5, 13.3]], thread: "M2", depth: 3.4)
-  // 손 쪽 돌기가 들어가 위치를 잡는 자리. 무게도 줄인다
+  // pockets for the bumps of the hand, for position. They also save weight
   sketch key_plan on yz(-13.5) { key = rect(4.2, 11.4, center: [0, 9.65], corner: 0.8) }
   key_seat = cut(key_plan, depth: 4.6, from: -4.6)
   sketch window_plan on xz { window = rect(2.8, 4.6, center: [-10.4, 9.65], corner: 0.8) }

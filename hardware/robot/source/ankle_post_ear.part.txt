@@ -1,0 +1,15 @@
+partdown 2
+part "rear ear of the ankle post" {
+  material "4340 steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
+  color "#383B3F"
+  made by machine then heat_treat
+  sketch ear_plan on xz(-13.9) { outline = circle(r: 9.2, center: [92, 90]) + rect(14, 24, center: [92, 78]) }
+  ear = extrude(ear_plan, 6.5)
+  sketch plate_plan on xz(-15) { outline = rect(17, 44, center: [92, 68], corner: 2) }
+  plate = extrude(plate_plan, 5.95)
+  sketch bore_plan on xz(0) { outline = circle(r: 7, center: [92, 90]) }
+  bore = cut(bore_plan, depth: 30)
+  sketch holes_plan on xz(-9) { outline = circle(r: 2.15, center: [87, 52]) + circle(r: 2.15, center: [97, 52]) + circle(r: 2.15, center: [92, 67]) + circle(r: 1.5, center: [87, 60]) + circle(r: 1.5, center: [97, 60]) }
+  holes = cut(holes_plan, depth: 10)
+  frame ankle_roll = place(origin: [92, 0, 90], z: [0, -1, 0], x: [0, 0, 1])
+}

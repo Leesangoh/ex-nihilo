@@ -1,0 +1,10 @@
+partdown 2
+part "finger spread axle pin" {
+  material "100Cr6 bearing steel" (density: 0.00785 g/mm3, yield: 1700 MPa)
+  color "#8C9196"
+  bought
+  designation "ISO 8734 3 x 10"
+  sketch pin_plan on xz(-5) { outline = circle(d: 2.94) }
+  pin = extrude(pin_plan, 10)
+  frame swing = place(origin: [0, 0, 0], z: [0, -1, 0], x: [0, 0, 1])
+}

@@ -1,10 +1,10 @@
 partdown 2
-part "출력 크랭크" {
+part "output crank" {
   material "7075-T6"
   color "#4a4e53"
   made by machine
   or made by print(process: "SLM") then machine
-  // 손가락 뿌리를 미는 막대가 걸리는 크랭크
+  // crank for the rod that pushes the finger root
   sketch plate_plan on xy(27.75) {
     outline = circle(r: 9.6) + slot(from: [0, 0], to: [12.5, 0], width: 14, end_width: 7)
   }

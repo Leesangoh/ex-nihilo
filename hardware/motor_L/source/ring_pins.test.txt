@@ -1,5 +1,5 @@
 {
- "title": "링 기어 핀 300 Nm",
+ "title": "ring gear pins 300 Nm",
  "format": "3.154",
  "target": 2,
  "body": "front",
@@ -23,37 +23,37 @@
  "down": [0,-1,0],
  "clamps": [
   {
-   "name": "M5 볼트 1",
+   "name": "M5 screw 1",
    "faces": [
     "mounts hole [0,0,-1] from [60.35,-2.65,54] to [65.65,2.65,59] 0t7z-98ux-296-grnq-449n-@46nj"
    ]
   },
   {
-   "name": "M5 볼트 2",
+   "name": "M5 screw 2",
    "faces": [
     "mounts hole [0,0,-1] from [28.85,51.91,54] to [34.15,57.21,59] 0t7z-kach-296-55ki-ihp0-@75yw"
    ]
   },
   {
-   "name": "M5 볼트 3",
+   "name": "M5 screw 3",
    "faces": [
     "mounts hole [0,0,-1] from [-34.15,51.91,54] to [-28.85,57.21,59] 0t7z-nkr7-296-449n-p25z-@7ost"
    ]
   },
   {
-   "name": "M5 볼트 4",
+   "name": "M5 screw 4",
    "faces": [
     "mounts hole [0,0,-1] from [-65.65,-2.65,54] to [-60.35,2.65,59] 0t7z-96x6-296-m5a5-55ki-@42xi"
    ]
   },
   {
-   "name": "M5 볼트 5",
+   "name": "M5 screw 5",
    "faces": [
     "mounts hole [0,0,-1] from [-34.15,-57.21,54] to [-28.85,-51.91,59] 0t7z-qfq7-296-grnq-p25z-@238z"
    ]
   },
   {
-   "name": "M5 볼트 6",
+   "name": "M5 screw 6",
    "faces": [
     "mounts hole [0,0,-1] from [28.85,-57.21,54] to [34.15,-51.91,59] 0t7z-vbsd-296-m5a5-ihp0-@vorw"
    ]
@@ -61,7 +61,7 @@
  ],
  "forces": [
   {
-   "name": "핀 1",
+   "name": "pin 1",
    "faces": [
     "pin_seats hole [0,0,-1] from [46,-1.5,54] to [49,1.5,75] 0t7z-98ux-195-twui-vxp3-@a844"
    ],
@@ -69,7 +69,7 @@
    "supports": false
   },
   {
-   "name": "핀 2",
+   "name": "pin 2",
    "faces": [
     "pin_seats hole [0,0,-1] from [22.25,39.64,54] to [25.25,42.64,75] 0t7z-kach-195-5837-v1gx-@2jxh"
    ],
@@ -77,7 +77,7 @@
    "supports": false
   },
   {
-   "name": "핀 3",
+   "name": "pin 3",
    "faces": [
     "pin_seats hole [0,0,-1] from [-25.25,39.64,54] to [-22.25,42.64,75] 0t7z-nkr7-195-8b76-twui-@2y8i"
    ],
@@ -85,7 +85,7 @@
    "supports": false
   },
   {
-   "name": "핀 4",
+   "name": "pin 4",
    "faces": [
     "pin_seats hole [0,0,-1] from [-49,-1.5,54] to [-46,1.5,75] 0t7z-96x6-195-w5me-v1gx-@4xrn"
    ],
@@ -93,7 +93,7 @@
    "supports": false
   },
   {
-   "name": "핀 5",
+   "name": "pin 5",
    "faces": [
     "pin_seats hole [0,0,-1] from [-25.25,-42.64,54] to [-22.25,-39.64,75] 0t7z-qfq7-195-8b76-vxp3-@5c2o"
    ],
@@ -101,7 +101,7 @@
    "supports": false
   },
   {
-   "name": "핀 6",
+   "name": "pin 6",
    "faces": [
     "pin_seats hole [0,0,-1] from [22.25,-42.64,54] to [25.25,-39.64,75] 0t7z-vbsd-195-5837-w5me-@455l"
    ],

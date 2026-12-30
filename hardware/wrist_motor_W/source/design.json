@@ -1,4 +1,4 @@
-{"v":1,"createdOnFiles":{"v":1,"at":"2026-12-26T13:30:00Z"},"title":"손목 모터 W (가운데 뚫린 형)","units":"engineering","couldInjure":true,"risks":["injury"],"suggest":[
- {"title":"Try it","about":"나사봉이 870 N으로 밀고 당기기"},
- {"title":"Estimate heat","about":"Estimate 힘별로 버티는 시간"},
- {"title":"Build it","about":"속 부품을 끼우는 순서"}]}
+{"v":1,"createdOnFiles":{"v":1,"at":"2026-12-26T13:30:00Z"},"title":"wrist motor W (hollow)","units":"engineering","couldInjure":true,"risks":["injury"],"suggest":[
+ {"title":"Try it","about":"the screw rod pushes and pulls with 870 N"},
+ {"title":"Estimate heat","about":"Estimate holding time by force"},
+ {"title":"Build it","about":"order in which the inside goes together"}]}

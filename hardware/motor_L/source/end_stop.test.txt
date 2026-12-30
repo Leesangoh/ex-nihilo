@@ -1,5 +1,5 @@
 {
- "title": "끝 멈춤 300 Nm",
+ "title": "end stop 300 Nm",
  "format": "3.154",
  "target": 1.5,
  "body": "front",
@@ -22,37 +22,37 @@
  "down": [0,-1,0],
  "clamps": [
   {
-   "name": "M5 볼트 1",
+   "name": "M5 screw 1",
    "faces": [
     "mounts hole [0,0,-1] from [60.35,-2.65,54] to [65.65,2.65,59] 0t7z-98ux-296-grnq-449n-@46nj"
    ]
   },
   {
-   "name": "M5 볼트 2",
+   "name": "M5 screw 2",
    "faces": [
     "mounts hole [0,0,-1] from [28.85,51.91,54] to [34.15,57.21,59] 0t7z-kach-296-55ki-ihp0-@75yw"
    ]
   },
   {
-   "name": "M5 볼트 3",
+   "name": "M5 screw 3",
    "faces": [
     "mounts hole [0,0,-1] from [-34.15,51.91,54] to [-28.85,57.21,59] 0t7z-nkr7-296-449n-p25z-@7ost"
    ]
   },
   {
-   "name": "M5 볼트 4",
+   "name": "M5 screw 4",
    "faces": [
     "mounts hole [0,0,-1] from [-65.65,-2.65,54] to [-60.35,2.65,59] 0t7z-96x6-296-m5a5-55ki-@42xi"
    ]
   },
   {
-   "name": "M5 볼트 5",
+   "name": "M5 screw 5",
    "faces": [
     "mounts hole [0,0,-1] from [-34.15,-57.21,54] to [-28.85,-51.91,59] 0t7z-qfq7-296-grnq-p25z-@238z"
    ]
   },
   {
-   "name": "M5 볼트 6",
+   "name": "M5 screw 6",
    "faces": [
     "mounts hole [0,0,-1] from [28.85,-57.21,54] to [34.15,-51.91,59] 0t7z-vbsd-296-m5a5-ihp0-@vorw"
    ]
@@ -60,7 +60,7 @@
  ],
  "forces": [
   {
-   "name": "멈춤 1",
+   "name": "stop 1",
    "faces": [
     "travel flat [0.34,-0.94,0] from [37.68,13.71,54] to [42.37,15.42,59] 0t7z-m3x4-106-06ht-@5e4x"
    ],
@@ -68,7 +68,7 @@
    "supports": false
   },
   {
-   "name": "멈춤 2",
+   "name": "stop 2",
    "faces": [
     "travel flat [-0.34,0.94,0] from [-42.37,-15.42,54] to [-37.68,-13.71,59] 0t7z-ahhc-106-v4g3-@oxak"
    ],

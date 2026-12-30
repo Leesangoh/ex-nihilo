@@ -1,5 +1,5 @@
 {
- "title": "나사봉 870 N",
+ "title": "screw rod 870 N",
  "format": "5.159",
  "target": 1.5,
  "body": "main.asm#w_screw",
@@ -19,7 +19,7 @@
  "down": [0,0,0],
  "clamps": [
   {
-   "name": "너트 볼 자리",
+   "name": "ball seat of the nut",
    "faces": [
     "grooves curved [0,0,0] from [-2.95,-2.95,31.34] to [2.95,2.95,32.12] 0t7z-u0mj-51-7ts5-a4e9-@a0k7",
     "grooves curved [0,0,0] from [-2.95,-2.95,32.34] to [2.95,2.95,33.12] 0t7z-42us-51-9czv-b4cv-@aev8",
@@ -30,7 +30,7 @@
  ],
  "forces": [
   {
-   "name": "멈춤 핀",
+   "name": "stop pin",
    "faces": [
     "key_hole hole [0,1,0] from [-1.5,-2.45,8.3] to [1.5,2.45,11.3] 0t7z-lpm3-283-@ikw2"
    ],

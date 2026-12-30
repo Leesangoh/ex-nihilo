@@ -1,9 +1,9 @@
 partdown 2
-part "카메라 구리 링" {
+part "camera copper ring" {
   material "7075-T6"
   color "#B5672F"
   made by turn then coat
-  // 카메라 둘레의 얇은 테
+  // thin rim around the camera
   sketch ring_plan on xy { outline = circle(d: 15.4) - circle(d: 13.8) }
   ring = extrude(ring_plan, 1.9)
   soft = chamfer(edges(ring.end, ring.sides), 0.2)

@@ -1,9 +1,9 @@
 partdown 2
-part "발목 좌우 벨크랭크" {
+part "ankle roll bell crank" {
   material "4340 steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
   color "#8C9196"
   made by machine then heat_treat
-  // 앞뒤 축 둘레로 돌며 짧은 링크의 옆 힘을 봉의 위아래 힘으로 바꿉니다. 두 팔은 20 mm와 21 mm
+  // Turns about the fore and aft axis and changes the side force of the short link into the up and down force of the rod. Arms of 20 and 21 mm
   frame pivot = place(origin: [76, 0, 204], z: [0, -1, 0], x: [0, 0, 1])
   frame link_pin = place(origin: [76, -11, 224], z: [0, -1, 0], x: [0, 0, 1])
   frame rod_pin = place(origin: [97, 0, 204], z: [0, -1, 0], x: [0, 0, 1])

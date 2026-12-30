@@ -1,5 +1,5 @@
 partdown 2
-part "팔꿈치 모터 고정 나사" {
+part "elbow motor mounting screws" {
   material "alloy steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
   color "#5C6066"
   mass 6.1 g

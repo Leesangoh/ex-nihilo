@@ -1,10 +1,10 @@
 partdown 2
-part "발 받침" {
+part "foot frame" {
   material "7075-T6"
   color "#383B3F"
   mass 120 g
   made by machine then coat
-  // 발바닥 힘을 발목 축으로 보내는 금속 받침
+  // metal foot that carries the load of the sole to the ankle axis
   sketch plate_plan on xy(12.4) { plate = round(polygon([[68, 25], [116, 25], [116, -42], [107.5, -105], [76.5, -105], [68, -42]]), 7) }
   plate = extrude(plate_plan, 7.6)
   frame ankle_roll = place(origin: [92, 0, 90], z: [0, -1, 0], x: [0, 0, 1])

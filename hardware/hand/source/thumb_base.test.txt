@@ -1,5 +1,5 @@
 {
- "title": "엄지 밑 버팀 (edited)",
+ "title": "support under the thumb (edited)",
  "format": "5.161",
  "target": 2,
  "body": "wrist_frame",
@@ -23,7 +23,7 @@
  "down": [0,0,-1],
  "clamps": [
   {
-   "name": "손목 나사",
+   "name": "wrist screws",
    "faces": [
     "holes hole [0,0,-1] from [9.84,9.84,10.8] to [12.64,12.64,13.3] 0t7z-m3ic-280-7q0u-rzqe-@inck",
     "holes hole [0,0,-1] from [-12.64,9.84,10.8] to [-9.84,12.64,13.3] 0t7z-nkr7-280-7q0u-pvbr-@rb0r",
@@ -32,7 +32,7 @@
    ]
   },
   {
-   "name": "손목 공 위",
+   "name": "top of the wrist ball",
    "faces": [
     "floor flat [0,0,-1] from [-43.6,-39.6,10.8] to [24.59,15.53,10.8] 0t7z-lpm3-46-@yngr"
    ],
@@ -41,7 +41,7 @@
  ],
  "forces": [
   {
-   "name": "엄지",
+   "name": "thumb",
    "faces": [
     "holes hole [0,0,-1] from [-36.55,-32.55,10.8] to [-27.45,-23.45,15] 0t7z-kdlf-145-pvbr-75li-@l9q3"
    ],

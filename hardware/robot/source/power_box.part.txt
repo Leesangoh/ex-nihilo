@@ -1,23 +1,23 @@
 partdown 2
-part "전원함" {
+part "power box" {
   material "PA66-GF30, V-0" (density: 0.00137 g/mm3)
   color "#D9601F"
-  // rough: 안쪽 회로는 아직 없습니다. 자리와 무게만 잡았습니다
+  // rough: only place and weight are drawn here. The circuits are in hardware/electronics
   made by injection_mold
-  or made by print(process: "SLS"), material "PA12", warning "V-0 등급의 난연 재료가 아니면 쓰지 마세요"
-  // 차단기, 돌입 전류 막는 회로, 팔다리별 퓨즈, 24 V 전원이 들어가는 상자
+  or made by print(process: "SLS"), material "PA12", warning "Use only flame retardant material of class V-0"
+  // box for breaker, inrush limiter, fuses for each limb and the 24 V supply
   sketch box_plan on xy(1260.5) { outline = rect(86.00, 69.00, center: [0.00, 8.50], corner: 3) }
   box = extrude(box_plan, 50.4)
-  // 기판 두 장이 들어가는 방
+  // room for the two boards
   sketch room_plan on xy(1310.9) { outline = rect(82.4, 65.4, center: [0.00, 8.50], corner: 3) }
   room = cut(room_plan, depth: 48.4)
-  // 네 모서리에서 기판을 받치는 턱. 아래 기판과 위 기판 자리
+  // ledges that carry the boards at four corners, lower and upper board
   sketch low_step_plan on xy(1261.5) { low_steps = (rect(4, 4, center: [-39.4, -22.4]) + rect(4, 4, center: [-39.4, 39.4]) + rect(4, 4, center: [39.4, -22.4]) + rect(4, 4, center: [39.4, 39.4])) }
   low_steps = extrude(low_step_plan, 4.3)
-  // 배터리 전류가 나가는 굵은 선 여덟 쌍의 구멍
+  // holes for the eight pairs of thick wires that carry the battery current
   sketch wire_plan on xz(-40) { wires = circle(r: 4.4, center: [-35.6, 1298]) + circle(r: 4.4, center: [-25.4, 1298]) + circle(r: 4.4, center: [-15.3, 1298]) + circle(r: 4.4, center: [-5.1, 1298]) + circle(r: 4.4, center: [5.1, 1298]) + circle(r: 4.4, center: [15.2, 1298]) + circle(r: 4.4, center: [25.4, 1298]) + circle(r: 4.4, center: [35.6, 1298]) }
   wire_ways = cut(wire_plan, depth: 5)
-  // 신호선과 24 V, 18 V 선이 나가는 창
+  // window for the signal wires and the 24 V and 18 V wires
   sketch signal_plan on xz(-40) { signals = rect(38, 8, center: [19, 1272.5], corner: 1) }
   signal_way = cut(signal_plan, depth: 5)
   sketch supply_plan on xz(27) { outlets = rect(34, 8, center: [-22, 1271], corner: 1) }
@@ -26,10 +26,10 @@ part "전원함" {
   socket = extrude(socket_plan, 9)
   sketch mouth_plan on xz(36) { outline = rect(34.6, 17.6, center: [0, 1300], corner: 3) }
   mouth = cut(mouth_plan, depth: 9)
-  // 전원 상자 쪽이 핀입니다
+  // the power box side has the pins
   sketch pins_plan on xz(25) { outline = circle(r: 3, center: [-8, 1300]) + circle(r: 3, center: [8, 1300]) }
   pins = extrude(pins_plan, 17)
-  // 배터리 쪽 금판을 누르는 용수철 핀 열여섯 개 (spring contacts, 2 A)
+  // sixteen spring pins that press on the gold pads of the battery (spring contacts, 2 A)
   sketch springs_plan on xz(25) { springs = repeat(circle(r: 0.6), at: [[14.4, 1293.7], [14.4, 1295.5], [14.4, 1297.3], [14.4, 1299.1], [14.4, 1300.9], [14.4, 1302.7], [14.4, 1304.5], [14.4, 1306.3]]) + repeat(circle(r: 0.6), at: [[-14.4, 1293.7], [-14.4, 1295.5], [-14.4, 1297.3], [-14.4, 1299.1], [-14.4, 1300.9], [-14.4, 1302.7], [-14.4, 1304.5], [-14.4, 1306.3]]) }
   springs = extrude(springs_plan, 15)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])

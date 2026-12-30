@@ -1,10 +1,10 @@
 partdown 2
-part "F 신호 필름" {
+part "F signal flex" {
   material "Polyimide and FR4" (density: 0.0018 g/mm3)
   color "#a06a2c"
   bought
-  designation "네 줄 연성 기판 0.3 mm에 0.5 mm 보강판. CANH, CANL, STO_A, STO_B 순서. 신호 접지는 전원 마이너스 선을 함께 쓴다"
-  // 통신과 비상 정지 신호가 하우징 밖으로 나가는 길. 바깥 끝에 0.05 mm2 선 네 가닥을 납땜한다
+  designation "four line flex board 0.3 mm with 0.5 mm stiffener. Order CANH, CANL, STO_A, STO_B. The minus power wire is also the signal ground"
+  // Way out of the housing for data and emergency stop signals. Four 0.05 mm2 wires are soldered to its outer end
   sketch plan on xy(39.9) { film = rect(1.5, 12.55, center: [0, -57.675]) }
   film = extrude(plan, 0.8)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])

@@ -1,11 +1,11 @@
 partdown 2
-part "XS 고정자 철심 12슬롯" {
+part "XS stator core, 12 slots" {
   material "Silicon steel 0.2 mm" (density: 0.0076 g/mm3)
   color "#7f858d"
   made by stamp then "laminate stacking"
   or made by laser then glue, material "Silicon steel 0.2 mm" (density: 0.0076 g/mm3)
-  param stack: length = 27.9 in 5..60 "적층 두께"
-  // 0.2 mm 규소강판을 쌓은 철심
+  param stack: length = 27.9 in 5..60 "stack height"
+  // core of 0.2 mm silicon steel sheets
   sketch lam_plan on xy(9.1) {
     key = turn(circle(r: 0.55, center: [10.4, 0]), 30 deg)
     yoke = circle(r: 12.1) - circle(r: 10.4)

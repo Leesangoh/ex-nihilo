@@ -1,24 +1,24 @@
 partdown 2
-part "가운데 마디 겉면" {
+part "middle phalanx shell rear" {
   material "7075-T6"
   color "#F1ECE4"
   made by machine then coat
   or made by print(process: "DMLS"), material "AlSi10Mg" (density: 0.00268 g/mm3)
-  param half_w: length = 9.7 "반폭"
-  // 옆에서 본 매끈한 마디
+  param half_w: length = 9.7 "half width"
+  // smooth phalanx seen from the side
   sketch side_plan on yz { outline = path([-8.2, 0], line([-7.5, 23]), arc([8.5, 23], through: [0.5, 31.0]), arc([8.95, 0], through: [8.9, 11.5]), arc([-8.2, 0], through: [0.375, -8.575])) }
   body = extrude(side_plan, 2 * half_w, both: true)
   soft = fillet(edges(body.start) + edges(body.end), 4)
-  // 속을 비워 뼈대와 전선이 지나는 길
+  // hollow, for skeleton and wires
   sketch channel_plan on xy(43.0) { outline = rect(14.2, 8.6, center: [0.0, 0.0], corner: 0.3) }
   channel = cut(channel_plan, depth: 43.0)
-  // 다음 마디 비늘이 미끄러져 들어가는 자리
+  // where the scale of the next phalanx slides in
   sketch far_room_plan on yz { outline = circle(r: 7.45, center: [0, 23]) + polygon([[0.0, 23.0], [54.378, 48.357], [30.0, 83.0], [-30.0, 83.0], [-30.0, -9.171]]) }
   far_room = cut(far_room_plan)
-  // 앞 관절을 덮는 얇은 비늘
+  // thin scale over the joint in front
   sketch near_room_plan on yz { outline = circle(r: 8.15) + polygon([[0.0, 0.0], [41.68, -43.16], [-30.0, -60.0], [-30.0, 32.171]]) }
   near_room = cut(near_room_plan)
-  // 곧게 폈을 때 앞 마디 비늘이 덮는 자리
+  // area covered by the scale of the previous phalanx when straight
   sketch hood_room_plan on yz { outline = (circle(r: 11.5, center: [0.0, 0.0]) & polygon([[0.0, 0.0], [12.116, -1.703], [12.068, 2.019], [10.902, 5.555]])) - circle(r: 8.93) }
   hood_room = cut(hood_room_plan)
   sketch fork_room_plan on yz { outline = rect(10, 14.9, center: [0, 7.45]) }
@@ -31,9 +31,11 @@ part "가운데 마디 겉면" {
   link_dent = cut(link_dent_plan, depth: 1.8)
   sketch link_mouth_plan on yz(2.9) { outline = rect(10, 14, center: [-5.2, 7]) }
   link_mouth = cut(link_mouth_plan, depth: 4.0)
-  // 흔들대가 도는 자리
+  // where the rocker turns
   sketch rocker_room_plan on yz(2.7) { outline = rect(9.7, 14, center: [3.35, 17.6]) }
   rocker_room = cut(rocker_room_plan, depth: 1.9)
   frame base = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
   frame tip = place(origin: [0, 0, 23], z: [1, 0, 0], x: [0, 0, 1])
+  // why: it wraps around the skeleton, so it is made in two halves, front and rear, and glued
+  split = cut(below: xz(0))
 }

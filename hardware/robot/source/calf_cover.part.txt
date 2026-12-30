@@ -1,58 +1,80 @@
 partdown 2
-part "종아리 뒤 뚜껑" {
-  material "PA12"
+part "calf rear lid" {
+  // why: only with this lid closed is the shin a tube that carries its load
+  material "Scalmalloy" (density: 0.00267 g/mm3, modulus: 70000 MPa, yield: 450 MPa)
   color "#383B3F"
-  mass 87 g
-  made by print(process: "SLS")
-  // 정강이와 종아리 천 겉면
+  made by print(process: "DMLS")
+  // outside of shin and calf cloth
   let core_s = [500, 478, 455, 430, 400, 370, 340, 308, 275, 242, 232, 208, 172, 136, 104, 72]
-  let core_w = [45.01, 43.46, 42.58, 42.57, 43.57, 45.19, 46.27, 45.24, 41.47, 36.73, 35.456, 32.4, 29.09, 27.18, 27.28, 28.7]
-  let core_f = [48.38, 45.66, 43.65, 42.48, 41.79, 41.5, 41.38, 41.05, 40.23, 39.06, 38.666, 37.72, 36.29, 34.87, 34.49, 34.96]
+  let core_w = [45.01, 43.46, 42.58, 42.72, 45.97, 48.89, 49.97, 48.94, 45.17, 39.794, 38.02, 33.655, 29.09, 27.18, 27.28, 28.7]
+  let core_f = [48.38, 45.66, 43.65, 43.858, 44.79, 44.5, 44.38, 43.097, 41.112, 39.06, 38.666, 37.72, 36.29, 34.87, 34.49, 34.96]
   let core_b = [46.91, 44.05, 42.22, 42.42, 48.01, 58.7, 62.0, 61.0, 54.8, 47.6, 46.0, 36.3, 30.65, 28.63, 29.15, 30.88]
   let core_q = [0.2, 0.15, 0.11, 0.1, 0.1, 0.12, 0.13, 0.13, 0.12, 0.1, 0.094, 0.08, 0.07, 0.06, 0.05, 0.05]
   let core_t = [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200, 210, 220, 230, 240, 250, 260, 270, 280, 290, 300, 310, 320, 330, 340, 350, 360]
   let core_x = [87.13, 87.01, 87.15, 87.7, 89.72, 91.6, 92.28, 92.59, 92.51, 92.2, 92.135, 91.98, 91.99, 92, 92, 92]
   let core_curves = plot(i, from: 0, to: 15, count: 16, at: plot(j, from: 0, to: 36, count: 37, at: [core_x[i] + (core_w[i] - 1.6) * cos(core_t[j] * 1 deg) * (1 + core_q[i] * sin(core_t[j] * 1 deg) * sin(core_t[j] * 1 deg)), (max(0, sin(core_t[j] * 1 deg)) * (core_b[i] - 1.6) + min(0, sin(core_t[j] * 1 deg)) * (core_f[i] - 1.6)) * (1 + core_q[i] * cos(core_t[j] * 1 deg) * cos(core_t[j] * 1 deg)), core_s[i]]))
   core = sew([core_curves])
-  // 무릎 천과 만나는 윗단
+  // hollow
+  // why: Only 2.2 mm under the outside is left, the rest is hollow. Motor and axle seats are filled again
+  let in_s = [440.000, 430.000, 400.000, 370.000, 340.000, 308.000, 275.000, 242.000, 232.000, 208.000, 172.000, 136.000, 120.000]
+  let in_w = [42.664, 42.720, 45.970, 48.890, 49.970, 48.940, 45.170, 39.794, 38.020, 33.655, 29.090, 27.180, 27.230]
+  let in_f = [43.775, 43.858, 44.790, 44.500, 44.380, 43.097, 41.112, 39.060, 38.666, 37.720, 36.290, 34.870, 34.680]
+  let in_b = [42.340, 42.420, 48.010, 58.700, 62.000, 61.000, 54.800, 47.600, 46.000, 36.300, 30.650, 28.630, 28.890]
+  let in_q = [0.104, 0.100, 0.100, 0.120, 0.130, 0.130, 0.120, 0.100, 0.094, 0.080, 0.070, 0.060, 0.055]
+  let in_x = [87.480, 87.700, 89.720, 91.600, 92.280, 92.590, 92.510, 92.200, 92.135, 91.980, 91.990, 92.000, 92.000]
+  let in_curves = plot(i, from: 0, to: 12, count: 13, at: plot(j, from: 0, to: 36, count: 37, at: [in_x[i] + (in_w[i] - 3.80) * cos(core_t[j] * 1 deg) * (1 + in_q[i] * sin(core_t[j] * 1 deg) * sin(core_t[j] * 1 deg)), (max(0, sin(core_t[j] * 1 deg)) * (in_b[i] - 3.80) + min(0, sin(core_t[j] * 1 deg)) * (in_f[i] - 3.80)) * (1 + in_q[i] * cos(core_t[j] * 1 deg) * cos(core_t[j] * 1 deg)), in_s[i]]))
+  inside = cut(sew: [in_curves])
+  sketch rails_plan on xy(200) { outline = rect(16, 21, center: [50, 26]) + rect(16, 21, center: [134, 26]) }
+  rails = extrude(rails_plan, 215)
+  sketch hoops_plan on xy(236) { outline = rect(140, 140, center: [92, 0]) }
+  hoops = extrude(hoops_plan, 3)
+  sketch hoop_mid_plan on xy(292) { outline = rect(140, 140, center: [92, 0]) }
+  hoop_mid = extrude(hoop_mid_plan, 4)
+  sketch hoop_top_plan on xy(362) { outline = rect(140, 140, center: [92, 0]) }
+  hoop_top = extrude(hoop_top_plan, 3)
+  sketch tongue_fill_plan on xy(214) { outline = rect(30, 60, center: [92, 40]) }
+  tongue_fill = extrude(tongue_fill_plan, 24)
+  trim = cut(sew: [core_curves], outside: true)
+  // end of hollow
+  // top edge that meets the knee cloth
   sketch hem_plan on yz(180) { outline = polygon([[0, 456.8], [-140, 406.4], [-140, 560], [140, 560], [140, 256.86]]) }
   hem = cut(hem_plan, depth: 160)
-  // 안쪽 무릎 통, 연결봉 머리를 감쌉니다
+  // inner knee tube, around the heads of the rods
   sketch drum_plan on yz(45.6) { outline = circle(r: 41.0, center: [0, 460]) }
   drum = extrude(drum_plan, 23.5)
-  // 둥근 뚜껑 자리
+  // place of the round cap
   sketch cap_seat_plan on yz(45.6) { outline = circle(r: 41.3, center: [0, 460]) }
   cap_seat = cut(cap_seat_plan, depth: 25.6)
-  // 연결봉 머리가 도는 자리
+  // space in which the heads of the rods turn
   sketch rod_room_plan on yz(60) { outline = circle(r: 39.7, center: [0, 460]) }
   rod_room = cut(rod_room_plan, depth: 28)
-  // 연결봉이 드나드는 열린 쪽
+  // open side for the rods
   sketch rod_open_plan on yz(60) { outline = polygon([[0.0, 460.0], [-37.56, 530.64], [-4.45, 539.88], [29.49, 534.37], [57.97, 515.13], [75.76, 485.71], [79.55, 451.54], [68.66, 418.94], [76.83, 391.27], [8.18, 432.33]]) }
   rod_open = cut(rod_open_plan, depth: 40)
-  // 강철 판 자리
+  // place of the steel plate
   sketch lever_disc_plan on yz(69.2) { outline = circle(r: 33.2, center: [0, 460]) }
   lever_disc = cut(lever_disc_plan, depth: 9.4)
   sketch foot_room_plan on yz(61.1) { outline = circle(r: 35.8, center: [0, 460]) }
   foot_room = cut(foot_room_plan, depth: 1.3)
   sketch lever_web_plan on yz(69) { outline = polygon([[-22.2, 452], [22.2, 452], [23.2, 377.8], [-23.2, 377.8]]) }
   lever_web = cut(lever_web_plan, depth: 9.2)
-  // 허벅지 끝이 도는 자리
+  // space in which the end of the thigh turns
   sketch knit_room_plan on yz(114) { outline = circle(r: 36.5, center: [0, 460]) }
   knit_room = cut(knit_room_plan, depth: 44.9)
   sketch knob_out_plan on yz(180) { outline = circle(r: 33.7, center: [0, 460]) }
   knob_out = cut(knob_out_plan, depth: 68)
-  // 무릎 축에 걸리는 바깥 판
+  // outer plate on the knee axle
   sketch lug_l_plan on yz(104) { outline = circle(r: 33.5, center: [0, 460]) }
   lug_l = extrude(lug_l_plan, 7.5)
   sketch web_plan on yz(104) { web = polygon([[-20, 440], [20, 440], [26, 400], [-26, 400]]) }
   web = extrude(web_plan, 7.5)
-  // 무릎 축 구멍
+  // knee axle hole
   sketch axle_hole_plan on yz(113) { outline = circle(r: 7.5, center: [0, 460]) }
   axle_hole = cut(axle_hole_plan, depth: 10)
-  // 강철 판을 잡는 나사 자리
+  // screw places of the steel plate
   sketch tap_1_plan on yz(82) { outline = circle(r: 2.6, center: [-17, 418]) }
   tap_1 = cut(tap_1_plan, depth: 14)
-  // 나사를 넣는 구멍, 흰 판과 천 아래에 숨습니다
+  // screw access holes, hidden below white plate and cloth
   sketch reach_1_plan on yz(59.9) { outline = circle(r: 5.4, center: [-17, 418]) }
   reach_1 = cut(reach_1_plan, depth: 39.9)
   sketch tap_2_plan on yz(82) { outline = circle(r: 2.6, center: [5, 418]) }
@@ -75,15 +97,15 @@ part "종아리 뒤 뚜껑" {
   tap_6 = cut(tap_6_plan, depth: 14)
   sketch reach_6_plan on yz(59.9) { outline = circle(r: 5.4, center: [7, 385]) }
   reach_6 = cut(reach_6_plan, depth: 39.9)
-  // 발목 공 자리
-  // 앞뒤는 높고 옆은 낮은 밑단
+  // space for the ankle ball
+  // hem, high front and rear, low at the sides
   sketch ankle_hem_plan on yz(170) { outline = path([-70, 50], line([-70, 104]), spline([[-34, 99], [-16, 86], [0, 80], [16, 86], [34, 99], [70, 104]]), line([70, 50])) }
   ankle_hem = cut(ankle_hem_plan, depth: 150)
-  // 발목 앞뒤 액추에이터 자리
-  // 발목 좌우 액추에이터 자리
-  // 전선 턱이 지나가는 홈
-  // 전선 턱이 지나가는 홈
-  // 발목으로 내려가는 봉 자리
+  // place of the ankle pitch actuator
+  // place of the ankle roll actuator
+  // groove for the wire lip
+  // groove for the wire lip
+  // space for the rods down to the ankle
   frame knee_axis = place(origin: [92, 0, 460], z: [1, 0, 0], x: [0, -1, 0])
   sketch front_off_plan on xz(80) { outline = rect(300, 600, center: [92, 300]) }
   front_off = cut(front_off_plan, depth: 96.1)
@@ -94,14 +116,14 @@ part "종아리 뒤 뚜껑" {
   sketch low_off_b_plan on xy(220.1) { outline = rect(300, 300, center: [92, 0]) }
   low_off_b = cut(low_off_b_plan, depth: 220.1)
   sketch top_off_plan on xy(560) { outline = rect(300, 300, center: [92, 0]) }
-  top_off = cut(top_off_plan, depth: 178)
+  top_off = cut(top_off_plan, depth: 152)
   sketch ridge_low_plan on xy(232.8) { outline = rect(300, 100, center: [92, 83]) - rect(22, 100, center: [92, 83]) }
   ridge_low = cut(ridge_low_plan, depth: 17.8)
   sketch tongue_in_plan on xz(80) { outline = rect(300, 33, center: [92, 216.3]) }
   tongue_in = cut(tongue_in_plan, depth: 112.9)
   sketch pitch_pocket_plan on xy(349) { outline = circle(r: 40.8, center: [92, 15]) }
   pitch_pocket = cut(pitch_pocket_plan, depth: 57)
-  sketch pitch_rim_plan on xy(357.8) { outline = circle(r: 42.5, center: [92, 15]) }
+  sketch pitch_rim_plan on xy(357.8) { outline = circle(r: 42.05, center: [92, 15]) }
   pitch_rim = cut(pitch_rim_plan, depth: 9.4)
   sketch pitch_cable_plan on xy(358) { outline = rect(15, 30, center: [92, 43.9]) }
   pitch_cable = cut(pitch_cable_plan, depth: 19)
@@ -117,4 +139,15 @@ part "종아리 뒤 뚜껑" {
   hole_0 = cut(hole_0_plan, axis: y, at: 0)
   sketch head_plan on xz(-35.6) { outline = circle(r: 3.3, center: [92, 225]) }
   head = cut(head_plan, depth: 34.4)
+  sketch calf_holes_plan on xz(-10) { outline = circle(r: 1.65, center: [55.5, 258]) + circle(r: 1.65, center: [128.7, 258]) + circle(r: 1.65, center: [54.4, 270]) + circle(r: 1.65, center: [129.8, 270]) + circle(r: 1.65, center: [53.4, 285]) + circle(r: 1.65, center: [130.8, 285]) + circle(r: 1.65, center: [49.0, 305]) + circle(r: 1.65, center: [135.3, 305]) + circle(r: 1.65, center: [48.3, 322]) + circle(r: 1.65, center: [136.0, 322]) + circle(r: 1.65, center: [48.2, 338]) + circle(r: 1.65, center: [136.1, 338]) + circle(r: 1.65, center: [51, 374]) + circle(r: 1.65, center: [133.3, 374]) + circle(r: 1.65, center: [52.5, 394]) + circle(r: 1.65, center: [131.8, 394]) }
+  calf_holes = cut(calf_holes_plan, depth: 60)
+  sketch calf_heads_plan on xz(-21.5) { outline = circle(r: 2.9, center: [55.5, 258]) + circle(r: 2.9, center: [128.7, 258]) + circle(r: 2.9, center: [54.4, 270]) + circle(r: 2.9, center: [129.8, 270]) + circle(r: 2.9, center: [53.4, 285]) + circle(r: 2.9, center: [130.8, 285]) + circle(r: 2.9, center: [49.0, 305]) + circle(r: 2.9, center: [135.3, 305]) + circle(r: 2.9, center: [48.3, 322]) + circle(r: 2.9, center: [136.0, 322]) + circle(r: 2.9, center: [48.2, 338]) + circle(r: 2.9, center: [136.1, 338]) }
+  calf_heads = cut(calf_heads_plan, depth: 40)
+  sketch calf_heads_b_plan on xz(-29.5) { outline = circle(r: 2.9, center: [51, 374]) + circle(r: 2.9, center: [133.3, 374]) + circle(r: 2.9, center: [52.5, 394]) + circle(r: 2.9, center: [131.8, 394]) }
+  calf_heads_b = cut(calf_heads_b_plan, depth: 40)
+  // why: the top edge of the lid ended as thin as a knife, so it is cut flat
+  sketch rim_flat_plan on xz(-23.5) { outline = round(polygon([[75, 380.5], [109, 380.5], [120, 400], [120, 440], [64, 440], [64, 400]]), 5) }
+  rim_flat = cut(rim_flat_plan, depth: 40)
+  sketch rim_foot_plan on xy(240) { outline = rect(30, 12, center: [92, 49]) }
+  rim_foot = cut(rim_foot_plan, depth: 7.9)
 }

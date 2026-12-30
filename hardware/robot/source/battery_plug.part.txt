@@ -1,12 +1,12 @@
 partdown 2
-part "배터리 구멍 단자" {
+part "battery bore contacts" {
   material "PA66 GF25, UL94 V-0" (density: 0.00134 g/mm3)
   color "#C9A227"
   mass 24 g
   made by injection_mold
-  or made by print(process: "SLS"), material "PA12", warning "V-0 등급의 난연 재료가 아니면 쓰지 마세요"
-  // 굵은 구멍 둘에 AS150 6 mm 암 단자, 양옆 창에 battery_contacts 기판을 끼웁니다. 셀 전압 14줄과 온도 2줄이 지나갑니다
-  // 배터리 쪽은 구멍 단자입니다. 금속은 5 mm 안쪽에 있어 손가락이 닿지 않습니다
+  or made by print(process: "SLS"), material "PA12", warning "Use only flame retardant material of class V-0"
+  // AS150 6 mm sockets go into the two large holes, battery_contacts boards into the windows at the sides. 14 cell voltages and 2 temperature lines pass here
+  // The battery side has sockets. The metal is 5 mm deep, out of reach of fingers
   sketch shell_plan on xz(52) { outline = rect(34, 17, center: [0, 1300], corner: 3) }
   shell = extrude(shell_plan, 16, down: true)
   sketch bores_plan on xz(48) { outline = circle(r: 4.2, center: [-8, 1300]) + circle(r: 4.2, center: [8, 1300]) }

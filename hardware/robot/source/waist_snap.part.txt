@@ -1,0 +1,11 @@
+partdown 2
+part "retaining ring of the waist pin" {
+  material "spring steel" (density: 0.00785 g/mm3, yield: 1200 MPa)
+  color "#8C9196"
+  bought
+  designation "retaining ring for bores 19 x 1, DIN 472"
+  sketch ring_plan on yz(71.75) { outline = circle(r: 10.1, center: [0, 992]) - circle(r: 7.6, center: [0, 992]) }
+  ring = extrude(ring_plan, 1.0)
+  frame pitch_r = place(origin: [0, 0, 992], z: [-1, 0, 0], x: [0, -1, 0])
+  frame pitch = place(origin: [0, 0, 992], z: [1, 0, 0], x: [0, -1, 0])
+}

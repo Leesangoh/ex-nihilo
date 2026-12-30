@@ -1,9 +1,9 @@
 partdown 2
-part "유성 핀" {
+part "planet pin" {
   material "100Cr6 bearing steel" (density: 0.00781 g/mm3)
   color "#c9ccd1"
   bought
-  designation "ISO 8734 10 x 25, 가운데 구멍"
+  designation "ISO 8734 10 x 25, bored through"
 
   sketch pin_plan on xy(56.2) { pin = circle(d: 10) - circle(d: 5) }
   pin = extrude(pin_plan, 25)

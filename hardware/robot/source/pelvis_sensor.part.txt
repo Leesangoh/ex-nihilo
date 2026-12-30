@@ -1,12 +1,12 @@
 partdown 2
-part "기울기 센서" {
+part "tilt sensor" {
   material "FR4 board" (density: 0.0019 g/mm3)
   color "#7A3BB0"
-  // why: 다리를 움직이는 제어기가 골반의 기울기와 회전 속도를 읽습니다
+  // why: the leg controller reads tilt and turning speed of the pelvis
   mass 9 g
   bought
   designation "Xsens MTi-630, 31.5 x 28 x 13 mm, 8.9 g, RS232"
-  // 골반 앞쪽 기둥에 나사 두 개로 붙습니다
+  // held by two screws on the front post of the pelvis
   sketch case_plan on xy(886) { outline = rect(31.50, 13.00, center: [0.00, -45.50], corner: 2) }
   case = extrude(case_plan, 28.00)
   sketch screws_plan on xz(50) { outline = repeat(circle(r: 1.4), at: [[11.5, 900], [-11.5, 900]]) }

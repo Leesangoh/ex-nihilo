@@ -1,15 +1,15 @@
 partdown 2
-part "구리색 고정 링과 멈춤 턱" {
+part "copper coloured clamp ring with stop" {
   material "Ti-6Al-4V" (density: 0.00443 g/mm3, modulus: 114000 MPa, yield: 880 MPa)
   color "#b8693a"
   made by machine then coat
-  // 출력 베어링을 눌러 잡고, 양끝에서 링크를 멈춘다
+  // holds the output bearing and stops the link at both ends
   sketch ring_plan on xy(17.2) {
     neck = polygon([[-3, -6.2], [-9, -5.5], [-13.5, -5.5], [-13.5, 5.5], [-9, 5.5], [-3, 6.2]], corner: [0, 1, 0.8, 0.8, 1, 0])
     outline = circle(r: 8) + neck - circle(r: 5.25)
   }
   ring_body = extrude(ring_plan, 0.8)
-  // 링크의 턱이 움직이는 홈. 양끝이 멈춤 턱이다
+  // groove in which the tab of the link moves. Both ends are stops
   sketch slot_plan on ring_body.top { groove = path([2.5296, -5.5508], arc([2.5296, 5.5508], through: [6.1, 0]), line([3.0273, 6.6427]), arc([3.0273, -6.6427], through: [7.3, 0])) }
   groove = cut(slot_plan, depth: 0.8)
   soft = chamfer(edges(ring_body.top, ring_body.sides), 0.2)

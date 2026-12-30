@@ -1,11 +1,10 @@
 partdown 2
-part "허벅지" {
-  material "7075-T6"
+part "thigh" {
+  material "Scalmalloy" (density: 0.00267 g/mm3, modulus: 70000 MPa, yield: 450 MPa)
   color "#383B3F"
-  mass 650 g
-  made by machine then "knit cover"
-  or made by cast then "knit cover", material "6061-T6"
-  // 허벅지 천 겉면
+  // why: a hollow shape cannot be milled. It is built up from molten metal powder, and only the faces for bearings and motors are machined afterwards
+  made by print(process: "DMLS")
+  // outside of the thigh cloth
   let core_s = [764, 740, 710, 680, 650, 620, 585, 550, 515, 485, 455, 425, 395, 365]
   let core_w = [52.48, 55.83, 58.58, 59.85, 60.2, 58.85, 55.1, 50.39, 46.38, 43.88, 42.58, 42.67, 43.82, 45.46]
   let core_f = [66.14, 67.35, 68.64, 69.52, 69.2, 66.7, 61.85, 56.14, 50.54, 46.45, 43.65, 42.33, 41.72, 41.47]
@@ -15,49 +14,83 @@ part "허벅지" {
   let core_x = [93.15, 92.38, 91.12, 90.43, 90.6, 90.22, 89.5, 88.58, 87.42, 87.01, 87.15, 87.92, 90.12, 91.77]
   let core_curves = plot(i, from: 0, to: 13, count: 14, at: plot(j, from: 0, to: 36, count: 37, at: [core_x[i] + (core_w[i] - 0.6) * cos(core_t[j] * 1 deg) * (1 + core_q[i] * sin(core_t[j] * 1 deg) * sin(core_t[j] * 1 deg)), (max(0, sin(core_t[j] * 1 deg)) * (core_b[i] - 0.6) + min(0, sin(core_t[j] * 1 deg)) * (core_f[i] - 0.6)) * (1 + core_q[i] * cos(core_t[j] * 1 deg) * cos(core_t[j] * 1 deg)), core_s[i]]))
   core = sew([core_curves])
-  // 둥근 무릎 끝
+  // hollow
+  // why: Only 2.1 mm under the outside is left, the rest is hollow. Motor and axle seats are filled again
+  let in_s = [760.000, 740.000, 710.000, 680.000, 650.000, 620.000, 585.000, 550.000, 515.000, 485.000, 455.000, 425.000, 395.000, 372.000]
+  let in_w = [53.038, 55.830, 58.580, 59.850, 60.200, 58.850, 55.100, 50.390, 46.380, 43.880, 42.580, 42.670, 43.820, 45.077]
+  let in_f = [66.342, 67.350, 68.640, 69.520, 69.200, 66.700, 61.850, 56.140, 50.540, 46.450, 43.650, 42.330, 41.720, 41.528]
+  let in_b = [84.582, 82.690, 81.380, 81.670, 80.500, 74.160, 64.630, 56.250, 49.350, 44.860, 42.220, 42.920, 49.340, 54.860]
+  let in_q = [0.217, 0.250, 0.330, 0.420, 0.450, 0.400, 0.330, 0.290, 0.230, 0.170, 0.110, 0.100, 0.110, 0.118]
+  let in_x = [93.022, 92.380, 91.120, 90.430, 90.600, 90.220, 89.500, 88.580, 87.420, 87.010, 87.150, 87.920, 90.120, 91.385]
+  let in_curves = plot(i, from: 0, to: 13, count: 14, at: plot(j, from: 0, to: 36, count: 37, at: [in_x[i] + (in_w[i] - 2.70) * cos(core_t[j] * 1 deg) * (1 + in_q[i] * sin(core_t[j] * 1 deg) * sin(core_t[j] * 1 deg)), (max(0, sin(core_t[j] * 1 deg)) * (in_b[i] - 2.70) + min(0, sin(core_t[j] * 1 deg)) * (in_f[i] - 2.70)) * (1 + in_q[i] * cos(core_t[j] * 1 deg) * cos(core_t[j] * 1 deg)), in_s[i]]))
+  inside = cut(sew: [in_curves])
+  sketch ring_plan on yz(66) { outline = circle(r: 74, center: [3, 655]) - circle(r: 52, center: [3, 655]) }
+  ring = extrude(ring_plan, 18)
+  sketch deck_plan on xy(715) { outline = circle(r: 49, center: [92, 0]) }
+  deck = extrude(deck_plan, 13.3)
+  sketch collar_plan on xy(715) { outline = circle(r: 49, center: [92, 0]) - circle(r: 35, center: [92, 0]) }
+  collar = extrude(collar_plan, 49)
+  sketch deck_ribs_plan on xy(735) { outline = rect(4, 200, center: [70, 0]) + rect(4, 200, center: [114, 0]) + rect(200, 4, center: [92, 0]) - circle(r: 36, center: [92, 0]) }
+  deck_ribs = extrude(deck_ribs_plan, 27)
+  sketch hub_plan on yz(66) { outline = circle(r: 23, center: [0, 460]) }
+  hub = extrude(hub_plan, 56)
+  sketch spine_plan on yz(83) { outline = rect(100, 175, center: [-20, 520]) }
+  spine = extrude(spine_plan, 6)
+  sketch webs_plan on yz(66) { outline = rect(3, 165, center: [-17, 520]) + rect(3, 165, center: [12, 520]) }
+  webs = extrude(webs_plan, 84)
+  sketch sleeve_plan on yz(80) { outline = circle(r: 67.5, center: [3, 655]) - circle(r: 60, center: [3, 655]) }
+  sleeve = extrude(sleeve_plan, 22)
+  sketch neck_plan on yz(66) { outline = rect(36, 70, center: [-4, 485]) }
+  neck = extrude(neck_plan, 38)
+  sketch stop_pad_a_plan on yz(72) { outline = rect(22, 34, center: [-40, 448]) }
+  stop_pad_a = extrude(stop_pad_a_plan, 34)
+  sketch stop_pad_b_plan on yz(82) { outline = circle(r: 14, center: [27.7, 522]) }
+  stop_pad_b = extrude(stop_pad_b_plan, 18)
+  trim = cut(sew: [core_curves], outside: true)
+  // end of hollow
+  // round end of the knee
   sketch hem_plan on yz(180) { outline = polygon([[-140, 407.6], [-30.1, 446.6], [-28.6, 443.5], [-26.7, 440.6], [-24.5, 437.9], [-22.1, 435.5], [-19.4, 433.3], [-16.5, 431.4], [-13.4, 429.9], [-10.2, 428.6], [-6.9, 427.7], [-3.4, 427.2], [0.0, 427.0], [3.4, 427.2], [6.9, 427.7], [10.2, 428.6], [13.4, 429.9], [16.5, 431.4], [140, 258.06], [140, 250], [-140, 250]]) }
   hem = cut(hem_plan, depth: 160)
-  // 무릎 뒤는 접히는 천으로 남깁니다
+  // the back of the knee stays folding cloth
   sketch knee_back_plan on yz(180) { outline = polygon([[13.5, 429.7], [16.6, 431.2], [19.5, 433.1], [22.2, 435.3], [24.7, 437.8], [26.9, 440.5], [28.8, 443.4], [30.3, 446.5], [31.6, 449.7], [32.5, 453.1], [33.0, 456.5], [33.2, 460.0], [33.0, 463.5], [32.5, 466.9], [31.6, 470.3], [30.3, 473.5], [28.8, 476.6], [26.9, 479.5], [24.7, 482.2], [22.2, 484.7], [19.5, 486.9], [16.6, 488.8], [13.2, 492.6], [22.5, 514], [39, 547], [61, 576], [110, 602], [110, 330], [30, 400]]) }
   knee_back = cut(knee_back_plan, depth: 160)
-  // 정강이 바깥쪽을 비켜 가는 옆면
+  // side that stays clear of the outside of the shin
   sketch cheek_out_plan on xz(90) { outline = polygon([[125.4, 380], [180, 380], [180, 487], [124.6, 487], [124.6, 454], [125.4, 452]]) }
   cheek_out = cut(cheek_out_plan, depth: 180)
-  // 정강이 안쪽 무릎 통이 도는 자리
+  // space in which the inner knee tube of the shin turns
   sketch drum_room_plan on yz(69.4) { outline = circle(r: 42.2, center: [0, 460]) }
   drum_room = cut(drum_room_plan, depth: 49.4)
-  // 무릎 액추에이터 자리
-  sketch motor_pocket_plan on yz(143.0) { outline = circle(r: 61.8, center: [3, 655]) }
-  motor_pocket = cut(motor_pocket_plan, depth: 61.6)
+  // place of the knee actuator
+  sketch motor_pocket_plan on yz(200) { outline = circle(r: 62.9, center: [3, 655]) }
+  motor_pocket = cut(motor_pocket_plan, depth: 113.1)
   sketch motor_nose_plan on yz(81.5) { outline = circle(r: 57.8, center: [3, 655]) }
   motor_nose = cut(motor_nose_plan, depth: 23.5)
   sketch motor_front_plan on yz(58.5) { outline = circle(r: 53.2, center: [3, 655]) }
   motor_front = cut(motor_front_plan, depth: 9.1)
-  // 다리 회전 액추에이터 자리
+  // place of the leg twist actuator
   sketch yaw_pocket_plan on xy(765) { outline = circle(r: 35.6, center: [92, 0]) }
   yaw_pocket = cut(yaw_pocket_plan, depth: 39.5)
-  // 다리 회전 베어링 바깥 고리 자리
+  // seat of the outer ring of the leg twist bearing
   sketch yaw_seat_plan on xy(766) { outline = circle(r: 43, center: [92, 0]) }
   yaw_seat = cut(yaw_seat_plan, depth: 20)
-  // 곧은 연결봉 두 개가 오르내리는 길
+  // path of the two straight rods
   sketch rod_way_plan on xz(33) { outline = polygon([[32.48, 662], [45.68, 662], [59.96, 470], [47.36, 470]]) }
   rod_way = cut(rod_way_plan, depth: 67)
-  // 정강이 바깥 판이 도는 자리
+  // space in which the outer plate of the shin turns
   sketch lug_room_plan on yz(112.5) { outline = circle(r: 34.6, center: [0, 460]) }
   lug_room = cut(lug_room_plan, depth: 9.1)
-  // 크랭크와 연결봉 머리가 도는 자리
+  // space for crank and rod heads
   sketch crank_room_plan on yz(50.4) { outline = circle(r: 40.2, center: [3, 655]) }
   crank_room = cut(crank_room_plan, depth: 16.6)
-  // 무릎 축 구멍
+  // knee axle hole
   sketch axle_hole_plan on yz(122.6) { outline = circle(r: 7.6, center: [0, 460]) }
   axle_hole = cut(axle_hole_plan, depth: 60.6)
-  // 바늘 베어링 자리
+  // needle bearing seat
   sketch needle_in_plan on yz(82.6) { outline = circle(r: 14, center: [0, 460]) }
   needle_in = cut(needle_in_plan, depth: 13.6)
   sketch needle_out_plan on yz(104) { outline = circle(r: 14, center: [0, 460]) }
   needle_out = cut(needle_out_plan, depth: 14)
-  // 골반 통을 비켜 갑니다
+  // clear of the pelvis tube
   sketch pelvis_room_plan on yz(56.6) { outline = circle(r: 73, center: [0, 830]) }
   pelvis_room = cut(pelvis_room_plan, depth: 26.6)
   frame yaw = place(origin: [92, 0, 740], z: [0, 0, 1], x: [0, -1, 0])
@@ -70,7 +103,7 @@ part "허벅지" {
   frame bearing_in_r = place(origin: [75.9, 0, 460], z: [-1, 0, 0], x: [0, -1, 0])
   frame bearing_out = place(origin: [96.7, 0, 460], z: [1, 0, 0], x: [0, -1, 0])
   frame bearing_out_r = place(origin: [96.7, 0, 460], z: [-1, 0, 0], x: [0, -1, 0])
-  // 다리를 안으로 모으고 돌릴 때 골반 통을 비켜 갑니다
+  // clear of the pelvis tube when the leg closes and turns
   sketch tube_way_0_plan on place(origin: [54.86604, -21.43930, 823.97380], z: [0.85760, 0.49513, 0.13917], x: [0.50000, -0.86603, 0.00000]) { outline = circle(r: 71.2) }
   tube_way_0 = cut(tube_way_0_plan, depth: 60)
   sketch tube_way_1_plan on place(origin: [50.58245, -11.09780, 823.97380], z: [0.95653, 0.25630, 0.13917], x: [0.25882, -0.96593, 0.00000]) { outline = circle(r: 71.2) }
@@ -81,10 +114,10 @@ part "허벅지" {
   tube_way_3 = cut(tube_way_3_plan, depth: 60)
   sketch tube_way_4_plan on place(origin: [53.13878, 18.12128, 823.97380], z: [0.89749, -0.41851, 0.13917], x: [-0.42262, -0.90631, 0.00000]) { outline = circle(r: 71.2) }
   tube_way_4 = cut(tube_way_4_plan, depth: 60)
-  // 다리 회전 모터 출력면에 닿는 턱
+  // collar on the output of the leg twist motor
   sketch yaw_boss_plan on xy(720) { outline = circle(r: 24.2, center: [92, 0]) }
   yaw_boss = extrude(yaw_boss_plan, 8.3)
-  // 출력 볼트 여덟 개. 무릎 모터를 넣기 전에 아래에서 조입니다
+  // Eight output screws. Tightened from below before the knee motor goes in
   sketch yaw_heads_plan on xy(725.3) { outline = repeat(circle(r: 2.95), at: [[77.587, 5.97], [86.03, 14.413], [97.97, 14.413], [106.413, 5.97], [106.413, -5.97], [97.97, -14.413], [86.03, -14.413], [77.587, -5.97]]) }
   yaw_heads = cut(yaw_heads_plan, depth: 35.3)
   sketch yaw_bolts_plan on xy(729) { outline = repeat(circle(r: 1.65), at: [[77.587, 5.97], [86.03, 14.413], [97.97, 14.413], [106.413, 5.97], [106.413, -5.97], [97.97, -14.413], [86.03, -14.413], [77.587, -5.97]]) }
@@ -93,26 +126,38 @@ part "허벅지" {
   yaw_pins = cut(yaw_pins_plan, depth: 3)
   frame m_out = place(origin: [92, 0, 728.3], z: [0, 0, -1], x: [-1, 0, 0])
   frame m_out_r = place(origin: [92, 0, 728.3], z: [0, 0, -1], x: [1, 0, 0])
-  // 무릎 모터 앞통의 고정 귀 여섯 개가 앉는 자리
-  sketch motor_ears_plan on yz(86.9) { outline = slot(from: [53, 655], to: [66, 655], width: 22.8, end_width: 14.8) + slot(from: [28, 698.301], to: [34.5, 709.56], width: 22.8, end_width: 14.8) + slot(from: [-22, 698.301], to: [-28.5, 709.56], width: 22.8, end_width: 14.8) + slot(from: [-47, 655], to: [-60, 655], width: 22.8, end_width: 14.8) + slot(from: [-22, 611.699], to: [-28.5, 600.44], width: 22.8, end_width: 14.8) + slot(from: [28, 611.699], to: [34.5, 600.44], width: 22.8, end_width: 14.8) + circle(r: 62.9, center: [3, 655]) + rect(20.8, 9.4, center: [3, 714.2]) + rect(20.8, 9.4, center: [3, 595.8]) }
-  motor_ears = cut(motor_ears_plan, depth: 5.5)
-  // 볼트 머리와 렌치가 들어가는 길
+  // places for the six ears of the front housing of the knee motor
+  // why: the ear pocket is open to the outside so that the motor slides in as a whole. A cover closes it
+  sketch motor_ears_plan on yz(200) { outline = slot(from: [53, 655], to: [66, 655], width: 22.8, end_width: 14.8) + slot(from: [28, 698.301], to: [34.5, 709.56], width: 22.8, end_width: 14.8) + slot(from: [-22, 698.301], to: [-28.5, 709.56], width: 22.8, end_width: 14.8) + slot(from: [-47, 655], to: [-60, 655], width: 22.8, end_width: 14.8) + slot(from: [-22, 611.699], to: [-28.5, 600.44], width: 22.8, end_width: 14.8) + slot(from: [28, 611.699], to: [34.5, 600.44], width: 22.8, end_width: 14.8) + circle(r: 62.9, center: [3, 655]) + rect(20.8, 9.4, center: [3, 714.2]) + rect(20.8, 9.4, center: [3, 595.8]) }
+  motor_ears = cut(motor_ears_plan, depth: 118.6)
+  // why: cut round where the pocket meets the outside, so that no thin sliver is left
+  sketch ear_relief_plan on yz(200) { outline = circle(r: 15, center: [-68, 655]) + circle(r: 15, center: [75, 655]) }
+  ear_relief = cut(ear_relief_plan, depth: 104)
+  // path for screw heads and wrench
   sketch ear_keys_plan on yz(230) { outline = repeat(circle(r: 5.4), at: [[-60, 655], [-28.5, 709.56], [34.5, 709.56], [66, 655], [34.5, 600.44], [-28.5, 600.44]]) }
   ear_keys = cut(ear_keys_plan, depth: 144)
-  // M5 나사 구멍
+  // M5 holes
   sketch ear_taps_plan on yz(81.6) { outline = repeat(circle(r: 2.1), at: [[-60, 655], [-28.5, 709.56], [34.5, 709.56], [66, 655], [34.5, 600.44], [-28.5, 600.44]]) }
   ear_taps = cut(ear_taps_plan, depth: 14.6)
+  // crank and rods go in through the inner window. All pins and screws look this way
+  sketch crank_window_plan on yz(50.4) { outline = circle(r: 40.2, center: [3, 655]) }
+  crank_window = cut(crank_window_plan, depth: 40)
+  sketch rod_window_plan on xz(33) { outline = polygon([[15, 662], [45.68, 662], [59.96, 470], [15, 470]]) }
+  rod_window = cut(rod_window_plan, depth: 67)
+  // hole for the outer needle bearing and the knee axle
+  sketch needle_way_plan on yz(200) { outline = circle(r: 14.05, center: [0, 460]) }
+  needle_way = cut(needle_way_plan, depth: 90)
   frame knee_bolts = place(origin: [86.4, 3.0, 655.0], z: [1, 0, 0], x: [0, -1, 0])
-  // 고무 멈춤 자리
+  // place of the rubber stops
   sketch knee_0_seat_plan on yz(103.30) { outline = polygon([[-41.20, 441.00], [-33.50, 441.00], [-33.50, 455.00], [-41.20, 455.00]]) }
   knee_0_seat = cut(knee_0_seat_plan, depth: 29.60)
-  // 고무 멈춤 자리
+  // place of the rubber stops
   sketch knee_120_seat_plan on yz(97.30) { outline = polygon([[30.16, 509.52], [37.16, 524.92], [25.33, 530.30], [18.33, 514.90]]) }
   knee_120_seat = cut(knee_120_seat_plan, depth: 13.60)
-  // 무릎이 끝을 3도 넘어도 정강이가 닿지 않게
+  // keeps the shin clear even 3 degrees past the end of the knee
   sketch stop_room_a_plan on yz(127.00) { outline = polygon([[12.00, 493.50], [16.00, 490.00], [45.50, 556.00], [38.50, 552.00]]) }
   stop_room_a = cut(stop_room_a_plan, depth: 72.00)
-  // 무릎이 끝을 3도 넘어도 정강이가 닿지 않게
+  // keeps the shin clear even 3 degrees past the end of the knee
   sketch stop_room_b_plan on yz(127.00) { outline = polygon([[-47.00, 440.00], [-28.00, 440.00], [-28.00, 448.00], [-47.00, 444.50]]) }
   stop_room_b = cut(stop_room_b_plan, depth: 70.00)
   sketch stop_room_c_plan on yz(127.00) { outline = polygon([[36.40, 541.50], [40.60, 541.50], [54.00, 562.50], [50.80, 565.00]]) }

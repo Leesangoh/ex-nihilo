@@ -1,5 +1,5 @@
 partdown 2
-part "바람개비 두 개" {
+part "two fan wheels" {
   material "PBT, UL94 V-0" (density: 0.0014 g/mm3)
   color "#23262A"
   mass 60 g

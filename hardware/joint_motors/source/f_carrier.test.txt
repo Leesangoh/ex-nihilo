@@ -1,5 +1,5 @@
 {
- "title": "F 캐리어 210 Nm",
+ "title": "F carrier 210 Nm",
  "format": "3.154",
  "target": 2,
  "body": "f.carrier2",
@@ -21,61 +21,61 @@
  "down": [0,-1,0],
  "clamps": [
   {
-   "name": "볼트 1",
+   "name": "screw 1",
    "faces": [
     "taps_0 hole [0,0,-1] from [20.73,5.32,34.8] to [24.93,9.52,44.8] 0t7z-z0d3-314-3w2x-8yqc-@t8rw"
    ]
   },
   {
-   "name": "볼트 2",
+   "name": "screw 2",
    "faces": [
     "taps_0 hole [0,0,-1] from [12.01,17.32,34.8] to [16.21,21.52,44.8] 0t7z-22xf-314-yzah-0tgw-@zn8z"
    ]
   },
   {
-   "name": "볼트 3",
+   "name": "screw 3",
    "faces": [
     "taps_0 hole [0,0,-1] from [-2.1,21.9,34.8] to [2.1,26.1,44.8] 0t7z-68zb-314-hj1v-8yqc-@nje2"
    ]
   },
   {
-   "name": "볼트 4",
+   "name": "screw 4",
    "faces": [
     "taps_0 hole [0,0,-1] from [-16.21,17.32,34.8] to [-12.01,21.52,44.8] 0t7z-oxcv-314-as63-yzah-@sqip"
    ]
   },
   {
-   "name": "볼트 5",
+   "name": "screw 5",
    "faces": [
     "taps_0 hole [0,0,-1] from [-24.93,5.32,34.8] to [-20.73,9.52,44.8] 0t7z-lw2n-314-hj1v-52ic-@8ry0"
    ]
   },
   {
-   "name": "볼트 6",
+   "name": "screw 6",
    "faces": [
     "taps_0 hole [0,0,-1] from [-24.93,-9.52,34.8] to [-20.73,-5.32,44.8] 0t7z-weqh-314-uqhw-as63-@1qnj"
    ]
   },
   {
-   "name": "볼트 7",
+   "name": "screw 7",
    "faces": [
     "taps_0 hole [0,0,-1] from [-16.21,-21.52,34.8] to [-12.01,-17.32,44.8] 0t7z-zg0p-314-52ic-0qm4-@1mxi"
    ]
   },
   {
-   "name": "볼트 8",
+   "name": "screw 8",
    "faces": [
     "taps_0 hole [0,0,-1] from [-2.1,-26.1,34.8] to [2.1,-21.9,44.8] 0t7z-8pak-314-uqhw-56n5-@58st"
    ]
   },
   {
-   "name": "볼트 9",
+   "name": "screw 9",
    "faces": [
     "taps_0 hole [0,0,-1] from [12.01,-21.52,34.8] to [16.21,-17.32,44.8] 0t7z-ju79-314-0qm4-3w2x-@weys"
    ]
   },
   {
-   "name": "볼트 10",
+   "name": "screw 10",
    "faces": [
     "taps_0 hole [0,0,-1] from [20.73,-9.52,34.8] to [24.93,-5.32,44.8] 0t7z-906p-314-0tgw-56n5-@y08b"
    ]
@@ -83,7 +83,7 @@
  ],
  "forces": [
   {
-   "name": "핀 1 뒤",
+   "name": "pin 1 rear",
    "faces": [
     "pin_holes hole [0,0,1] from [20,-4,18.7] to [28,4,21.7] 0t7z-mppg-118-8jep-sqi2-@p97o"
    ],
@@ -91,7 +91,7 @@
    "supports": false
   },
   {
-   "name": "핀 1 앞",
+   "name": "pin 1 front",
    "faces": [
     "pin_holes hole [0,0,1] from [20,-4,33.3] to [28,4,38.8] 0t7z-r2sj-216-8jep-sqi2-@p97o"
    ],
@@ -99,7 +99,7 @@
    "supports": false
   },
   {
-   "name": "핀 2 뒤",
+   "name": "pin 2 rear",
    "faces": [
     "pin_holes hole [0,0,1] from [3.42,18.83,18.7] to [11.42,26.83,21.7] 0t7z-3sw4-118-sqi2-8jep-@dl80"
    ],
@@ -107,7 +107,7 @@
    "supports": false
   },
   {
-   "name": "핀 2 앞",
+   "name": "pin 2 front",
    "faces": [
     "pin_holes hole [0,0,1] from [3.42,18.83,33.3] to [11.42,26.83,38.8] 0t7z-n16r-216-sqi2-8jep-@dl80"
    ],
@@ -115,7 +115,7 @@
    "supports": false
   },
   {
-   "name": "핀 3 뒤",
+   "name": "pin 3 rear",
    "faces": [
     "pin_holes hole [0,0,1] from [-23.42,10.11,18.7] to [-15.42,18.11,21.7] 0t7z-09ci-118-ajz5-med8-@odix"
    ],
@@ -123,7 +123,7 @@
    "supports": false
   },
   {
-   "name": "핀 3 앞",
+   "name": "pin 3 front",
    "faces": [
     "pin_holes hole [0,0,1] from [-23.42,10.11,33.3] to [-15.42,18.11,38.8] 0t7z-w215-216-ajz5-med8-@odix"
    ],
@@ -131,7 +131,7 @@
    "supports": false
   },
   {
-   "name": "핀 4 뒤",
+   "name": "pin 4 rear",
    "faces": [
     "pin_holes hole [0,0,1] from [-23.42,-18.11,18.7] to [-15.42,-10.11,21.7] 0t7z-dyli-118-med8-6t5t-@grhe"
    ],
@@ -139,7 +139,7 @@
    "supports": false
   },
   {
-   "name": "핀 4 앞",
+   "name": "pin 4 front",
    "faces": [
     "pin_holes hole [0,0,1] from [-23.42,-18.11,33.3] to [-15.42,-10.11,38.8] 0t7z-va5x-216-med8-ajz5-@grhe"
    ],
@@ -147,7 +147,7 @@
    "supports": false
   },
   {
-   "name": "핀 5 뒤",
+   "name": "pin 5 rear",
    "faces": [
     "pin_holes hole [0,0,1] from [3.42,-26.83,18.7] to [11.42,-18.83,21.7] 0t7z-8pak-118-6t5t-med8-@gm6j"
    ],
@@ -155,7 +155,7 @@
    "supports": false
   },
   {
-   "name": "핀 5 앞",
+   "name": "pin 5 front",
    "faces": [
     "pin_holes hole [0,0,1] from [3.42,-26.83,33.3] to [11.42,-18.83,38.8] 0t7z-ib6z-216-6t5t-8jep-@gm6j"
    ],

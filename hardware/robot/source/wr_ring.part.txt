@@ -1,9 +1,9 @@
 partdown 2
-part "손목 회전 모터 받침 고리" {
+part "support ring of the wrist twist motor" {
   material "7075-T6"
   color "#8E9399"
   made by turn then machine
-  // XS를 아래에서 볼트로 잡고, 아래팔 벽에서 들어오는 나사 6개로 고정되는 고리
+  // ring that holds the XS with screws from below and is itself held by 6 screws through the forearm wall
   sketch ring_plan on xy(926.3) { outline = circle(r: 25.7, center: [0, 0]) - circle(r: 15.4, center: [0, 0]) }
   ring = extrude(ring_plan, 5.5)
   sketch xs_holes_plan on xy(931.8) { outline = circle(r: 1.35, center: [14.779, 14.779]) + circle(r: 1.35, center: [-5.409, 20.188]) + circle(r: 1.35, center: [-20.188, 5.409]) + circle(r: 1.35, center: [-14.779, -14.779]) + circle(r: 1.35, center: [5.409, -20.188]) + circle(r: 1.35, center: [20.188, -5.409]) }

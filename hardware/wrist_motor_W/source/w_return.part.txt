@@ -1,10 +1,10 @@
 partdown 2
-part "W 볼 돌림 핀과 마개" {
+part "W ball return pins and plug" {
   material "100Cr6 bearing steel" (density: 0.00781 g/mm3, modulus: 205000 MPa, yield: 1700 MPa)
   color "#6E7A86"
   made by machine then heat_treat
-  // 가로 구멍의 바깥쪽을 막고 볼을 세로 구멍으로 돌려보내는 핀 두 개, 세로 구멍 입구의 마개 하나
-  // rough: 핀 안쪽 끝의 둥근 홈(반지름 0.45 mm)과 홈에서 볼을 들어 올리는 혀는 그리지 않았습니다
+  // Two pins that close the outer ends of the cross holes and turn the balls into the long hole, and one plug at the mouth of the long hole
+  // rough: the round groove at the inner end of the pin (radius 0.45 mm) and the tongue that lifts the balls out of the groove are not drawn
   sketch pin_a_plan on place(origin: [-5.95, 0, 5], z: [1, 0, 0], x: [0, 1, 0]) { outline = circle(r: 0.54, center: [0, 0]) }
   pin_a = extrude(pin_a_plan, 0.85)
   sketch pin_b_plan on place(origin: [-5.95, 0, 8.9], z: [1, 0, 0], x: [0, 1, 0]) { outline = circle(r: 0.54, center: [0, 0]) }

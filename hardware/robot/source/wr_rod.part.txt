@@ -1,9 +1,9 @@
 partdown 2
-part "손목 연결봉" {
+part "wrist rod" {
   material "4340 steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
   color "#8C9196"
   made by machine then heat_treat
-  // 연결봉. 두 눈에 둥근 베어링이 눌려 들어갑니다. 길이 73.9 mm
+  // Connecting rod. Round bearings are pressed into both eyes. 73.9 mm long
   sketch eye_top_plan on place(origin: [-1.5, 0, 0], z: [1, 0, 0], x: [0, 1, 0]) { outline = circle(r: 5.4, center: [0, 0]) }
   eye_top = extrude(eye_top_plan, 3)
   sketch eye_low_plan on place(origin: [-5.9, -12.951, -72.641], z: [1, 0, 0], x: [0, 1, 0]) { outline = circle(r: 7, center: [0, 0]) }
@@ -21,10 +21,10 @@ part "손목 연결봉" {
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
   frame ry = place(origin: [0, 0, 0], z: [0, 1, 0], x: [0, 0, 1])
   frame low = place(origin: [-4.4, -12.951, -72.641], z: [0, 0, 1], x: [0, -1, 0])
-  // 공을 90도 돌려 넣는 홈. 힘을 받는 위아래 자리는 깎이지 않습니다
+  // Slot through which the ball goes in turned by 90 degrees. The loaded faces above and below stay whole
   sketch top_slot_plan on place(origin: [1.6, 0, 0], z: [1, 0, 0], x: [0, 0, 1]) { outline = rect(5.1, 7.06) }
   top_slot = cut(top_slot_plan, depth: 1.6)
-  // 공을 90도 돌려 넣는 홈. 힘을 받는 위아래 자리는 깎이지 않습니다
+  // Slot through which the ball goes in turned by 90 degrees. The loaded faces above and below stay whole
   sketch low_slot_plan on place(origin: [-2.8000000000000003, -12.951, -72.641], z: [1, 0, 0], x: [0, 0, 1]) { outline = rect(6.1, 10.06) }
   low_slot = cut(low_slot_plan, depth: 1.6)
 }

@@ -1,12 +1,12 @@
 partdown 2
-part "링 기어와 베어링 사이 간격 링" {
+part "spacer ring between ring gear and bearing" {
   material "7075-T6"
   color "#9aa0a8"
   made by machine then grind
   or made by laser then grind
 
-  // 앞 고정 링의 조임을 베어링에서 링 기어까지 전한다. 두께를 맞춰 갈아 조립한다
-  param t: length = 2 in 1.9..2.1 "두께"
+  // Passes the clamping of the front ring from the bearing to the ring gear. Ground to the right thickness at assembly
+  param t: length = 2 in 1.9..2.1 "thickness"
   sketch plan on xy(75) { outline = circle(r: 47.45) - circle(r: 43.4) }
   spacer = extrude(plan, t)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])

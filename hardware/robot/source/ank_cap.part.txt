@@ -1,9 +1,9 @@
 partdown 2
-part "발목 좌우 핀 뚜껑" {
+part "ankle roll pin cap" {
   material "4340 steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
   color "#8C9196"
   made by machine then heat_treat
-  // 핀 끝 평평한 면에 끼워 돌지 않습니다
+  // sits on the flat at the end of the pin and does not turn
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   sketch disc_plan on xy(-2.3) { outline = circle(r: 5.5) }
   disc = extrude(disc_plan, 2.3)

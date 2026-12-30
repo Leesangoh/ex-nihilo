@@ -154,20 +154,20 @@
  "sensors_and_heat": "NTC in each winding, stop at 115 C; keep the case under 48 C where a person can touch it",
  "continuous_torque_sensitivity_Nm": {
   "finger": {
-   "몸통 온도 48 -> 60도 허용": 0.24,
-   "손가락 외피 전체로 열을 뺌 (열 길 3배)": 0.28,
-   "구리 채움률 0.38 -> 0.50": 0.21,
-   "감속비 75 -> 100": 0.24,
-   "철심 1 mm 길게": 0.21,
-   "지금": 0.18
+   "body temperature limit 48 -> 60 degrees": 0.24,
+   "heat leaves through the whole finger shell (3 times the path)": 0.28,
+   "copper fill 0.38 -> 0.50": 0.21,
+   "gear ratio 75 -> 100": 0.24,
+   "core 1 mm longer": 0.21,
+   "now": 0.18
   },
   "palm": {
-   "몸통 온도 48 -> 60도 허용": 0.79,
-   "손가락 외피 전체로 열을 뺌 (열 길 3배)": 0.94,
-   "구리 채움률 0.38 -> 0.50": 0.7,
-   "감속비 75 -> 100": 0.81,
-   "철심 1 mm 길게": 0.67,
-   "지금": 0.61
+   "body temperature limit 48 -> 60 degrees": 0.79,
+   "heat leaves through the whole finger shell (3 times the path)": 0.94,
+   "copper fill 0.38 -> 0.50": 0.7,
+   "gear ratio 75 -> 100": 0.81,
+   "core 1 mm longer": 0.67,
+   "now": 0.61
   }
  },
  "count_for_16_joints": "7 palm (4 base bends, 3 thumb), 5 finger with fork, 4 finger without fork",

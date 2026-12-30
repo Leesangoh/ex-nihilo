@@ -1,12 +1,12 @@
 partdown 2
-part "바늘 베어링 15" {
+part "needle bearing 15" {
   material "4340 steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
   color "#8C9196"
   mass 34 g
   bought
   designation "NA4902, 15 x 28 x 13"
-  // rough: 구름알은 한 덩어리 고리로 그렸습니다
-  // 바깥 고리와 안쪽 고리
+  // rough: the rollers are drawn as one ring
+  // outer and inner ring
   sketch outer_plan on xy(-6.5) { outer = circle(d: 28) - circle(d: 22.67) }
   outer = extrude(outer_plan, 13)
   sketch inner_plan on xy(-6.5) { inner = circle(d: 20.33) - circle(d: 15) }

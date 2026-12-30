@@ -1,9 +1,9 @@
 partdown 3
-part "W 아래 멈춤 와셔" {
+part "W lower stop washer" {
   material "100Cr6 bearing steel" (density: 0.00781 g/mm3, modulus: 205000 MPa, yield: 1700 MPa)
   color "#7C828A"
   made by turn then heat_treat then grind
-  // 나사봉이 허용 범위를 0.35 mm 넘어 나가면 회전자 안의 턱에 닿습니다. 아래 치마가 나사 끝을 감쌉니다
+  // Meets the shoulder in the rotor when the rod passes its range by 0.35 mm. The lower skirt goes around the end of the screw
   sketch body_plan on xy(50.58 mm) { outline = circle(r: 3.35 mm) - circle(r: 2.1 mm) }
   body = extrude(body_plan, 1.82 mm)
   sketch skirt_plan on xy(51.6 mm) { outline = circle(r: 3 mm) }

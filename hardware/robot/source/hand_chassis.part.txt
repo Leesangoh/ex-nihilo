@@ -1,24 +1,24 @@
 partdown 2
-part "손바닥 뼈대" {
+part "palm frame" {
   material "7075-T6"
   mass 605 g
   color "#45474A"
   made by machine then coat
   or made by print(process: "DMLS"), material "AlSi10Mg" (density: 0.00268 g/mm3)
-  // 손가락 뿌리를 받치는 판
+  // plate that carries the finger roots
   sketch deck_plan on xz(-20) { outline = path([-46, 88.3], spline([[-31.4, 92.3], [-10.5, 97.3], [10.4, 94.3], [31.3, 88.3], [46, 83.3]]), line([46, 81.8]), spline([[31.3, 86.8], [10.4, 92.8], [-10.5, 95.8], [-31.4, 90.8], [-46, 86.8]])) }
   deck = extrude(deck_plan, 40)
-  // 손바닥 옆을 따라 내려가는 기둥
+  // post down the side of the palm
   sketch strut_l_plan on xz(7) { outline = rect(2.8, 27, center: [-40.8, 76.05]) }
   strut_l = extrude(strut_l_plan, 14, down: true)
   sketch strut_r_plan on xz(7) { outline = rect(2.8, 27, center: [40.8, 71.1]) }
   strut_r = extrude(strut_r_plan, 14, down: true)
-  // 모터 목을 마주 붙이는 가운데 판
+  // middle plate with motor necks on both sides
   sketch plate_l_plan on xy(62.55) { outline = rect(33.2, 15, center: [-25.4, 1.5]) }
   plate_l = extrude(plate_l_plan, 1.5)
   sketch plate_r_plan on xy(57.6) { outline = rect(33.2, 15, center: [25.4, 1.5]) }
   plate_r = extrude(plate_r_plan, 2.4)
-  // 가운데 기둥
+  // middle post
   sketch spine_plan on xz(-6.4) { outline = rect(6.2, 50, center: [0, 70.2]) }
   spine = extrude(spine_plan, 2.6, down: true)
   sketch shelf_plan on xy(46.75) { outline = rect(6.2, 20.4, center: [0, -1.2]) }
@@ -41,13 +41,13 @@ part "손바닥 뼈대" {
   ring_stem = extrude(ring_stem_plan, 4.8, down: true)
   sketch little_stem_plan on xz(2.4) { outline = circle(r: 3, center: [32.0, 104.0]) + rect(4.8, 18, center: [30.747, 95.088], turn: -8 deg) }
   little_stem = extrude(little_stem_plan, 4.8, down: true)
-  // 벌림 축 구멍
+  // spread axle hole
   sketch swing_plan on xz { index_pin = circle(d: 3, center: [-32.2, 108.0])
     middle_pin = circle(d: 3, center: [-10.9, 113.0])
     ring_pin = circle(d: 3, center: [10.7, 110.0])
     little_pin = circle(d: 3, center: [32.0, 104.0]) }
   swing_pins = cut(swing_plan)
-  // 미는 막대가 지나는 창
+  // window for the push rods
   sketch index_rod_plan on xy(105) { outline = rect(6.4, 9, center: [-35.613, 8.6], corner: 1.5) }
   index_rod = cut(index_rod_plan, depth: 21)
   sketch index_foot_plan on xy(105) { outline = polygon([[-35.601, -20.0], [-16.801, -20.0], [-16.801, -2.5], [-35.601, -2.5]]) }
@@ -64,7 +64,7 @@ part "손바닥 뼈대" {
   little_rod = cut(little_rod_plan, depth: 21)
   sketch little_foot_plan on xy(105) { outline = polygon([[16.551, -20.0], [35.351, -20.0], [35.351, -2.5], [16.551, -2.5]]) }
   little_foot = cut(little_foot_plan, depth: 21)
-  // 모터 몸통이 닿지 않게 파낸 자리
+  // hollowed so that the motor body stays clear
   sketch index_motor_plan on yz(-7) { outline = circle(r: 10.25, center: [1.3, 80.1]) }
   index_motor_way = cut(index_motor_plan, depth: 29.4)
   sketch little_motor_plan on yz(36.4) { outline = circle(r: 10.25, center: [1.3, 76.0]) }
@@ -95,7 +95,7 @@ part "손바닥 뼈대" {
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame camera = place(origin: [2, -13.9, 52], z: [0, -1, 0], x: [1, 0, 0])
   frame ring_seat = place(origin: [2, -18.42, 52], z: [0, -1, 0], x: [1, 0, 0])
-  // 손목 옆굽힘 축과 이어지는 기준
+  // reference that meets the roll axis of the wrist
   frame wrist_side = place(origin: [0, 0, 0], z: [0, 1, 0], x: [0, 0, -1])
   frame thumb_post_flip = place(origin: [-32.0, -28.0, 33.0], z: [-0, -0, -1], x: [-1, 0, 0])
   frame base_flip = place(origin: [0, 0, 0], z: [-0, -0, -1], x: [1, 0, 0])

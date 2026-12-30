@@ -93,7 +93,7 @@
     "note": "link bolts pass through the 2.2 mm steel plate into the hub"
    },
    "tilt": {
-    "bearing": "60 x 76 x 8 CRBS608V, 롤러를 꽉 채운 형",
+    "bearing": "60 x 76 x 8 CRBS608V, full complement of rollers",
     "static_limit_Nm": 398,
     "allowed_Nm": 265,
     "basis": "IKO static load rating x pitch diameter / 2, safety 1.5, no side or axial load at the same time"
@@ -227,7 +227,7 @@
     "note": "link bolts pass through the 2.2 mm steel plate into the hub"
    },
    "tilt": {
-    "bearing": "50 x 66 x 8 CRBS508V, 롤러를 꽉 채운 형",
+    "bearing": "50 x 66 x 8 CRBS508V, full complement of rollers",
     "static_limit_Nm": 284,
     "allowed_Nm": 189,
     "basis": "IKO static load rating x pitch diameter / 2, safety 1.5, no side or axial load at the same time"

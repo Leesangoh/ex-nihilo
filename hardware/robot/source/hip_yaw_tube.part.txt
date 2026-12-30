@@ -1,11 +1,11 @@
 partdown 2
-part "다리 회전 모터 통" {
+part "leg twist motor tube" {
   material "7075-T6"
   color "#383B3F"
   made by machine then coat
-  // why: 오른쪽은 같은 모터를 쓰므로 나사 자리만 30도 돌립니다
-  param hand: count = 0 in 0..1 "왼쪽 0, 오른쪽 1"
-  // 다리 회전 모터를 위에서 넣고 아래 턱에 M3 여섯 개로 조인 다음, 통째로 고관절 받침에 M4 일곱 개로 답니다. 베어링 안쪽 고리도 이 통에 끼웁니다
+  // why: the right side uses the same motor, so only its screw places turn by 30 degrees
+  param hand: count = 0 in 0..1 "0 left, 1 right"
+  // The twist motor goes in from the top and is held by six M3 on the lower shoulder. The whole tube is then screwed to the hip yoke with seven M4. The inner ring of the bearing sits on this tube too
   frame yaw = place(origin: [92, 0, 740], z: [0, 0, 1], x: [0, -1, 0])
   sketch tube_plan on xy(726.1) { outline = circle(r: 35, center: [92, 0]) }
   tube = extrude(tube_plan, 57.9)
@@ -17,7 +17,7 @@ part "다리 회전 모터 통" {
   bore = cut(bore_plan, depth: 61.7)
   sketch out_way_plan on xy(729) { outline = circle(r: 25.4, center: [92, 0]) }
   out_way = cut(out_way_plan, depth: 4)
-  // 전선 턱이 지나가는 홈
+  // groove for the wire lip
   sketch cable_plan on xy(790) { outline = rect(15.2, 16.4, center: [92, -28.2]) }
   cable = cut(cable_plan, depth: 57)
   motor_screws = hole(tube.bottom, at: ring(center: [92, 0], d: 59.2, count: 6, start: -165 deg - hand * 30 deg), d: 3.4, countersink_d: 6.4)
@@ -28,10 +28,10 @@ part "다리 회전 모터 통" {
   frame bolts = place(origin: [92, 0, 760.6], z: [0, 0, -1], x: [1, 0, 0])
   sketch tube_way_0_plan on place(origin: [49.12139, 0.00000, 823.97380], z: [0.99027, 0.00000, 0.13917], x: [0.00000, -1.00000, 0.00000]) { outline = circle(r: 71.2) }
   tube_way_0 = cut(tube_way_0_plan, depth: 60)
-  // 다리를 안으로 모을 때 고관절 받침을 비켜 갑니다
+  // clear of the hip yoke with the legs together
   sketch medial_trim_plan on yz(62) { outline = rect(100, 40, center: [0, 788]) }
   medial_trim = cut(medial_trim_plan, depth: 12)
-  // why: 고무 멈춤이 눌리는 1도 동안에도 골반 고리에 닿지 않게 더 깎습니다
+  // why: cut further so that it stays clear of the pelvis ring in the last degree while the rubber is squeezed
   sketch tube_way_1_plan on place(origin: [49.23274, 0.00000, 823.22633], z: [0.98769, 0.00000, 0.15643], x: [0.00000, -1.00000, 0.00000]) { outline = circle(r: 71.2) }
   tube_way_1 = cut(tube_way_1_plan, depth: 60)
 }

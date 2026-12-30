@@ -1,12 +1,11 @@
 partdown 2
-part "신발" {
+part "shoe" {
   material "PA12"
   color "#F0ECE5"
-  mass 280 g
   made by injection_mold then coat
   or made by print(process: "SLS"), material "PA12"
   or made by print, material "ABS"
-  // 신발 덮개, 뒤꿈치에서 발끝으로
+  // shoe upper, from heel to toe
   let upper_s = [66, 62, 54, 42, 26, 8, -12, -32, -54, -78, -102, -124, -143, -156, -164, -167]
   let upper_w = [9.3, 19.53, 26.56, 30.81, 33.25, 35.04, 36.55, 38.39, 40.82, 43.1, 44.33, 43.29, 38.45, 29.76, 17.67, 6.51]
   let upper_f = [55, 55, 55, 54.36, 53.97, 53.96, 53.49, 52.66, 51.1, 48.7, 46.3, 44.17, 42.87, 43, 43.5, 44]
@@ -17,25 +16,44 @@ part "신발" {
   let upper_y = [35, 35, 35, 34.36, 33.97, 33.96, 33.49, 32.66, 31.1, 28.7, 26.3, 24.17, 22.87, 23, 23.5, 24]
   let upper_curves = plot(i, from: 0, to: 15, count: 16, at: plot(j, from: 0, to: 36, count: 37, at: [upper_x[i] + (upper_w[i]) * cos(upper_t[j] * 1 deg) * (1 + upper_q[i] * sin(upper_t[j] * 1 deg) * sin(upper_t[j] * 1 deg)), upper_s[i], upper_y[i] + (max(0, sin(upper_t[j] * 1 deg)) * (upper_b[i]) + min(0, sin(upper_t[j] * 1 deg)) * (upper_f[i])) * (1 + upper_q[i] * cos(upper_t[j] * 1 deg) * cos(upper_t[j] * 1 deg))]))
   upper = sew([upper_curves])
-  // 밑창과 만나는 선
+  // hollow
+  // why: the shoe is a 2.4 mm shell. Only the surround of the metal foot and two ribs remain
+  let upper_in_s = [62, 54, 42, 26, 8, -12, -32, -54, -78, -102, -124, -143, -156, -164]
+  let upper_in_w = [17.13, 24.16, 28.41, 30.85, 32.64, 34.15, 35.99, 38.42, 40.7, 41.93, 40.89, 36.05, 27.36, 15.27]
+  let upper_in_f = [58, 58, 57.36, 56.97, 56.96, 56.49, 55.66, 54.1, 51.7, 49.3, 47.17, 45.87, 46, 46.5]
+  let upper_in_b = [22.44, 33.45, 36.42, 37.96, 39.1, 39.74, 36.18, 31.91, 24.23, 19.68, 16.16, 13.03, 9.6, 6.1]
+  let upper_in_x = [92, 92, 92, 92, 92, 92.04, 91.92, 91.52, 91.12, 90.5, 89.7, 88.81, 88, 87.5]
+  let upper_in_y = [35, 35, 34.36, 33.97, 33.96, 33.49, 32.66, 31.1, 28.7, 26.3, 24.17, 22.87, 23, 23.5]
+  let upper_in_q = [0.12, 0.14, 0.15, 0.15, 0.15, 0.15, 0.16, 0.18, 0.2, 0.2, 0.2, 0.2, 0.18, 0.14]
+  let upper_in_curves = plot(i, from: 0, to: 13, count: 14, at: plot(j, from: 0, to: 36, count: 37, at: [upper_in_x[i] + (upper_in_w[i]) * cos(upper_t[j] * 1 deg) * (1 + upper_in_q[i] * sin(upper_t[j] * 1 deg) * sin(upper_t[j] * 1 deg)), upper_in_s[i], upper_in_y[i] + (max(0, sin(upper_t[j] * 1 deg)) * (upper_in_b[i]) + min(0, sin(upper_t[j] * 1 deg)) * (upper_in_f[i])) * (1 + upper_in_q[i] * cos(upper_t[j] * 1 deg) * cos(upper_t[j] * 1 deg))]))
+  inside = cut(sew: [upper_in_curves])
+  sketch floor_plan on xy(10) { outline = rect(61, 146, center: [92, -38.5]) }
+  floor = extrude(floor_plan, 14)
+  sketch ribs_plan on yz(74) { outline = rect(240, 40, center: [-50, 30]) }
+  rib_a = extrude(ribs_plan, 2)
+  sketch ribs_b_plan on yz(108) { outline = rect(240, 40, center: [-50, 30]) }
+  rib_b = extrude(ribs_b_plan, 2)
+  trim = cut(sew: [upper_curves], outside: true)
+  // end of hollow
+  // line that meets the sole
   sketch below_plan on yz(170) { outline = path([90, 12.5], line([-120, 12.5]), spline([[-140, 14], [-156, 17.5], [-180, 26]], smooth: start), line([-180, -40]), line([90, -40])) }
   below = cut(below_plan, depth: 150)
-  // 발목 공 자리
+  // space for the ankle ball
   sketch ankle_room_plan on xz { half = path([92, 61.5], arc([92, 118.5], through: [120.5, 90])) }
   ankle_room = cut(ankle_room_plan, axis: y, at: 92)
-  // 앞뒤가 높은 신발 목
+  // shoe collar, high front and rear
   sketch collar_plan on yz(170) { outline = path([-60, 110], line([-60, 80]), spline([[-38, 74.4], [-18, 69.2], [0, 67.6], [18, 71], [38, 77], [60, 82]]), line([60, 110])) }
   collar = cut(collar_plan, depth: 150)
-  // 금속 받침 자리
+  // place of the metal foot
   sketch frame_room_plan on xy(20.4) { outline = polygon([[67.5, -105.5], [116.5, -105.5], [116.5, 28.5], [67.5, 28.5]]) }
   frame_room = cut(frame_room_plan, depth: 8.4)
-  // 발목 기둥 자리
+  // place of the ankle post
   color ankle_room "#383B3F"
   frame ankle_roll = place(origin: [92, 0, 90], z: [0, -1, 0], x: [0, 0, 1])
   sketch post_base_room_plan on xy(28) { outline = rect(44, 56, center: [92, -9]) }
   post_base_room = cut(post_base_room_plan, depth: 10)
-  sketch post_body_room_plan on xy(82) { outline = rect(20.6, 53, center: [92, -9.5]) }
-  post_body_room = cut(post_body_room_plan, depth: 56)
+  sketch post_body_room_plan on xy(110) { outline = rect(44, 56, center: [92, -9]) }
+  post_body_room = cut(post_body_room_plan, depth: 83.4)
   sketch side_arm_room_plan on xy(82) { outline = polygon([[92, -8.5], [123, -8.5], [123, 8.5], [92, 8.5]]) }
-  side_arm_room = cut(side_arm_room_plan, depth: 38)
+  side_arm_room = cut(side_arm_room_plan, depth: 55.4)
 }

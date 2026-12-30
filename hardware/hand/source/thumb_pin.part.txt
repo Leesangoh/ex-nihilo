@@ -1,9 +1,9 @@
 partdown 2
-part "엄지 뿌리 핀" {
+part "thumb root pin" {
   material "17-4PH stainless" (density: 0.00775 g/mm3)
   color "#A9ADB2"
   made by turn then heat_treat then grind
-  // 첫 마디가 도는 강철 핀
+  // steel pin on which the first phalanx turns
   sketch pin_plan on yz(-11.25) { outline = circle(d: 4.98) }
   pin = extrude(pin_plan, 22.5)
   frame base = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])

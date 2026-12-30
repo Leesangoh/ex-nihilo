@@ -1,9 +1,9 @@
 partdown 2
-part "출력 엔코더 칩" {
+part "output encoder chip" {
   material "Electronics" (density: 0.002 g/mm3)
   color "#1f2226"
   bought
-  designation "MA600A 각도 센서를 얹은 6 x 6 x 0.8 기판, 여섯 가닥 선"
+  designation "6 x 6 x 0.8 board with an MA600A angle sensor, six strand wire"
 
   sketch plan on xy(51.9) { chip = rect(6, 6, center: [26.5, 0]) }
   chip = extrude(plan, 1.8)

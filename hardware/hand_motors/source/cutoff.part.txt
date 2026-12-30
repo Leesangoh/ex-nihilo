@@ -1,11 +1,11 @@
 partdown 3
-part "권선 과열 차단 센서" {
+part "winding over-temperature cut-off sensor" {
   material "Ceramic" (density: 0.005 g/mm3)
   color "#d8b04a"
   bought
-  designation "PTC 0402 120 °C, 3개 직렬, 제어기와 따로 전류를 끊음"
-  // 상마다 하나씩 붙이는 세 개 중 하나
-  // why: 가만히 버티면 두 상만 뜨거워질 수 있어, 온도를 재는 센서 하나로는 놓친다
+  designation "PTC 0402 120 °C, 3 in series, cuts the current independently of the controller"
+  // one of three, one per phase
+  // why: when the hand holds still only two phases may get hot, and the single temperature sensor would miss that
   sketch plan on xy { bead = rect(1.05 mm, 0.55 mm) }
   bead = extrude(plan, 0.5 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])

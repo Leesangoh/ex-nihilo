@@ -1,5 +1,5 @@
 {
- "title": "발 받침 158 N·m 발끝",
+ "title": "foot frame 158 Nm at the toes",
  "format": "5.161",
  "target": 1.5,
  "body": "main.asm#foot_frame_l",
@@ -20,43 +20,43 @@
  "down": [0,0,0],
  "clamps": [
   {
-   "name": "볼트 1",
+   "name": "screw 1",
    "faces": [
     "post_bolts_0 concave [0,0,-1] from [71.8,-35.2,12.4] to [82.2,-24.8,14.95] 0t7z-lpm3-82-@16ms"
    ]
   },
   {
-   "name": "볼트 2",
+   "name": "screw 2",
    "faces": [
     "post_bolts_1 concave [0,0,-1] from [101.8,-35.2,12.4] to [112.2,-24.8,14.95] 0t7z-lpm3-82-@dau5"
    ]
   },
   {
-   "name": "볼트 3",
+   "name": "screw 3",
    "faces": [
     "post_bolts_2 concave [0,0,-1] from [71.8,-14.2,12.4] to [82.2,-3.8,14.95] 0t7z-lpm3-82-@nzh6"
    ]
   },
   {
-   "name": "볼트 4",
+   "name": "screw 4",
    "faces": [
     "post_bolts_3 concave [0,0,-1] from [101.8,-14.2,12.4] to [112.2,-3.8,14.95] 0t7z-lpm3-82-@71mz"
    ]
   },
   {
-   "name": "볼트 5",
+   "name": "screw 5",
    "faces": [
     "post_bolts_4 concave [0,0,-1] from [71.8,6.8,12.4] to [82.2,17.2,14.95] 0t7z-lpm3-82-@18sg"
    ]
   },
   {
-   "name": "볼트 6",
+   "name": "screw 6",
    "faces": [
     "post_bolts_5 concave [0,0,-1] from [101.8,6.8,12.4] to [112.2,17.2,14.95] 0t7z-lpm3-82-@kg2h"
    ]
   },
   {
-   "name": "기둥 밑면",
+   "name": "bottom of the post",
    "faces": [
     "plate flat [0,0,1] from [68,-105,20] to [116,25,20] 0t7z-lpm3-89-@69vo"
    ],
@@ -68,7 +68,7 @@
  ],
  "forces": [
   {
-   "name": "발끝",
+   "name": "toes",
    "faces": [
     "plate flat [0,-1,0] from [82.62,-105,12.4] to [101.38,-105,20] 0t7z-lpm3-100-@fc7j"
    ],

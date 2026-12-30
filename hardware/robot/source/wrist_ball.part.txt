@@ -1,9 +1,9 @@
 partdown 2
-part "손목 십자축" {
+part "wrist cross" {
   material "4340 steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
   color "#8C9196"
   made by machine then heat_treat
-  // 손목 앞뒤 축과 좌우 축이 만나는 십자. 네 구멍에 미끄럼 부시가 들어갑니다
+  // Cross where pitch and roll axis of the wrist meet. Plain bushes go into its four holes
   sketch along_x_plan on yz(-7.4) { outline = circle(r: 4.4, center: [0, 770]) }
   along_x = extrude(along_x_plan, 14.8)
   sketch along_y_plan on place(origin: [0, -7.4, 770], z: [0, 1, 0], x: [1, 0, 0]) { outline = circle(r: 4.7, center: [0, 0]) }

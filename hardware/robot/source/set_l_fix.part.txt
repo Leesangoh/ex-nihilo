@@ -1,5 +1,5 @@
 partdown 2
-part "무릎 모터 고정 볼트 6개" {
+part "6 mounting screws of the knee motor" {
   material "alloy steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
   color "#5C6066"
   mass 26.2 g

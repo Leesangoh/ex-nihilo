@@ -1,12 +1,12 @@
 partdown 2
-part "낮은 머리 볼트" {
+part "low head screw" {
   material "Alloy steel" (density: 0.00785 g/mm3)
   color "#53585f"
   bought
-  designation "납작한 낮은 머리 볼트 M{d} x {len}, 머리 높이 0.8 mm. 접시머리는 쓰지 않는다"
-  param d: length = 2.5 in 1.4..4 "나사 지름"
-  param len: length = 5 in 2..20 "길이"
-  // 머리가 기판 겉면에 평평하게 앉는다. 접시머리는 기판 속 48 V 구리층을 파고들어 합선을 일으킨다
+  designation "flat low head screw M{d} x {len}, head 0.8 mm high. No countersunk heads here"
+  param d: length = 2.5 in 1.4..4 "thread diameter"
+  param len: length = 5 in 2..20 "length"
+  // The head sits flat on the board. A countersunk head would cut into the 48 V copper inside the board and cause a short
   sketch half on xz { half = polygon([[0, 0.8], [d * 0.92, 0.8], [d * 0.92, 0], [d / 2, 0], [d / 2, -len], [0, -len]]) }
   body = revolve(half, axis: y)
   socket = hole(body.top, at: [0, 0], d: d * 0.7, depth: 0.45)

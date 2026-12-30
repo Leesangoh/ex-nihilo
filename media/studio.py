@@ -49,15 +49,15 @@ Y2X=np.array([[0,-1.,0],[1,0,0],[0,0,1]])                                       
 def stationL(p):
     """place of a part of motor L on the line when taken apart, along the axis"""
     n=p.group
-    if '방열 시트' in n: return -2.4
-    if '멈춤 완충' in n: return 3.45
-    if '접시머리' in n and p.c[0]<.014: return -1.85
-    T=[('뒤 커버 구리색',-3.15),('뒤 커버',-2.7),('구동 회로',-2.1),('전원 단자 덮개',-3.1),('단자',-2.4),('얇은 너트',-2.4),('배선 통로',-1.6),('배선 안내',-1.4),('CAN',-2.4),('모터 하우징',-1.55),('61803',-1.75),('모터 엔코더',-1.0),('모터 축',-.55),('회전자 원판',-.85),('자석 뒤쪽',-.85),('자석 42',-.85),('권선 온도',.12),('권선',0),('고정자 철심',0),('고정자와',.35),('1단 링',.75),('1단 유성',1.02),('K7x10',1.02),('688',.9),('중간 지지판',.45),('61805',1.25),('1단 캐리어',1.35),('출력 엔코더 자석',1.6),('출력 엔코더 칩',1.6),('2단 링',1.95),('간격 링',2.15),('2단 유성',2.28),('K10x14',2.28),('유성 핀',2.28),('61800',2.5),('출력 캐리어',2.55),('크로스 롤러',3.05),('기어 하우징',3.65),('구리색 고정',4.1)]
+    if 'heat pad' in n: return -2.4
+    if 'stop bumper' in n: return 3.45
+    if 'countersunk' in n and p.c[0]<.014: return -1.85
+    T=[('copper coloured ring of the rear cover',-3.15),('rear cover',-2.7),('drive circuit',-2.1),('power terminal cover',-3.1),('terminal',-2.4),('thin M4 nut',-2.4),('wire channel',-1.6),('wire guide',-1.4),('CAN',-2.4),('motor housing',-1.55),('61803',-1.75),('motor encoder',-1.0),('motor shaft',-.55),('rotor disc',-.85),('iron ring behind',-.85),('42 magnets',-.85),('winding temperature',.12),('winding',0),('stator core',0),('clamp washer for stator',.35),('stage 1 ring',.75),('stage 1 planet',1.02),('K7x10',1.02),('688',.9),('middle support plate',.45),('61805',1.25),('stage 1 carrier',1.35),('output encoder magnet',1.6),('output encoder chip',1.6),('stage 2 ring',1.95),('spacer ring',2.15),('stage 2 planet',2.28),('K10x14',2.28),('planet pin',2.28),('61800',2.5),('output carrier',2.55),('crossed roller',3.05),('gear housing',3.65),('copper coloured clamp',4.1)]
     for a,s in T:
         if a in n: return s
-    if '고정 핀' in n: return .75 if p.c[0]<.045 else 1.95
-    if '접시머리' in n: return -.7 if p.c[0]<.03 else 4.4
-    if '육각' in n: return (-3.3 if p.c[0]<.02 and np.hypot(p.c[1],p.c[2]-.07)>.05 else .35 if p.c[0]<.032 else 4.35) if np.hypot(p.c[1],p.c[2]-.07)>.02 or 1 else 0
+    if 'dowel pin' in n: return .75 if p.c[0]<.045 else 1.95
+    if 'countersunk' in n: return -.7 if p.c[0]<.03 else 4.4
+    if 'socket head' in n: return (-3.3 if p.c[0]<.02 and np.hypot(p.c[1],p.c[2]-.07)>.05 else .35 if p.c[0]<.032 else 4.35) if np.hypot(p.c[1],p.c[2]-.07)>.02 or 1 else 0
     return 0
 if SC=='motor_build':
     L=load('mL',R=Y2X); lights(.42,(.04,0,.07),.8); st=np.array([stationL(p) for p in L]); D=.062
@@ -66,18 +66,18 @@ if SC=='motor_build':
         e=1-ease((k/(n-1)-.1)/.75); az=math.radians(-52+26*(1-e)); r=.50+.68*e; to=Vector((.044+.03*e,0,.066)); look(to+Vector((math.sin(-az)*r*(1 if 1 else 0),-math.cos(az)*r,.20*r+.03)),to,62)
     shoot(64,f)
 if SC=='motor_run':
-    L=load('mL',R=Y2X,skip=('커버','회로','단자','너트','덮개','홈통','하우징','접시머리','육각','와셔','칩','지지판','고정 핀')); lights(.40,(.04,0,.07),.8); st=[]; ax=(1,0,0); c0=(0,0,.07)
+    L=load('mL',R=Y2X,skip=('cover','board','terminal','nut','cover','channel','housing','countersunk','socket head','washer','chip','support plate','dowel pin')); lights(.40,(.04,0,.07),.8); st=[]; ax=(1,0,0); c0=(0,0,.07)
     gl=bpy.data.materials.new('clear'); gl.use_nodes=True; b_=gl.node_tree.nodes['Principled BSDF']; b_.inputs['Base Color'].default_value=(.55,.75,.95,1); b_.inputs['Roughness'].default_value=.15; b_.inputs['Alpha'].default_value=.22
     for p in L:
-        if '링 기어' in p.group and '사이' not in p.group: p.o.data.materials[0]=gl
-    ST={'권선':-1.0,'고정자 철심':-1.0,'권선 온도 센서':-1.0,'모터 축과 1단 태양 기어 18T':-.55,'회전자 원판':-2.3,'자석 뒤쪽 철 링':-2.3,'자석 42개':-2.3,'모터 엔코더 자석':-2.4,'1단 링 기어 66T':.35,'1단 캐리어와 2단 태양 기어':1.15,'출력 엔코더 자석 링':2.0,'2단 링 기어 83T':1.75,'링 기어와 베어링 사이 간격 링':2.05,'출력 캐리어':3.1,'크로스 롤러 베어링':3.55,'구리색 고정 링':4.1}
+        if 'ring gear' in p.group and 'between' not in p.group: p.o.data.materials[0]=gl
+    ST={'winding':-1.0,'stator core':-1.0,'winding temperature sensor':-1.0,'motor shaft with stage 1 sun gear 18T':-.55,'rotor disc':-2.3,'iron ring behind the magnets':-2.3,'42 magnets':-2.3,'motor encoder magnet':-2.4,'stage 1 ring gear 66T':.35,'stage 1 carrier with stage 2 sun gear':1.15,'output encoder magnet ring':2.0,'stage 2 ring gear 83T':1.75,'spacer ring between ring gear and bearing':2.05,'output carrier':3.1,'crossed roller bearing':3.55,'copper coloured clamp ring':4.1}
     def f(k,n):
         th=math.radians(300)*(1-math.cos(math.pi*k/(n-1)))/2*1.6; c1=th/(1+66/18); c2=c1/(1+83/21)
         for p in L:
-            g=p.group; s=ST.get(g,.35 if ('1단 유성' in g or 'K7x10' in g or '688' in g) else 1.75 if ('2단 유성' in g or 'K10x14' in g or '유성 핀' in g) else -2.6 if '61803' in g else .75 if '61805' in g else 2.7); X=Matrix.Translation((s*.040,0,0)); a=0; own=None
-            if g in('모터 축과 1단 태양 기어 18T','회전자 원판','자석 뒤쪽 철 링','자석 42개','모터 엔코더 자석'): a=th
-            elif g=='1단 캐리어와 2단 태양 기어' or '1단 유성' in g or 'K7x10' in g: a=c1; own=(-66/24*c1) if '1단 유성' in g else None
-            elif g in('출력 캐리어','출력 엔코더 자석 링') or '유성 핀' in g or '2단 유성' in g or 'K10x14' in g: a=c2; own=(-83/31*c2) if '2단 유성' in g else None
+            g=p.group; s=ST.get(g,.35 if ('stage 1 planet' in g or 'K7x10' in g or '688' in g) else 1.75 if ('stage 2 planet' in g or 'K10x14' in g or 'planet pin' in g) else -2.6 if '61803' in g else .75 if '61805' in g else 2.7); X=Matrix.Translation((s*.040,0,0)); a=0; own=None
+            if g in('motor shaft with stage 1 sun gear 18T','rotor disc','iron ring behind the magnets','42 magnets','motor encoder magnet'): a=th
+            elif g=='stage 1 carrier with stage 2 sun gear' or 'stage 1 planet' in g or 'K7x10' in g: a=c1; own=(-66/24*c1) if 'stage 1 planet' in g else None
+            elif g in('output carrier','output encoder magnet ring') or 'planet pin' in g or 'stage 2 planet' in g or 'K10x14' in g: a=c2; own=(-83/31*c2) if 'stage 2 planet' in g else None
             M=X@spin(p,ax,a,c0)
             if own is not None: M=M@spin(p,ax,own,p.c)
             p.o.matrix_world=M@Matrix.Translation(Vector(p.c))
@@ -96,25 +96,25 @@ if SC=='motor_family':
         look((0,-1.22,.36),(0,0,.056),62)
     shoot(60,f)
 if SC=='wrist_run':
-    L=load('mW',cut=True); lights(.10,(-.01,0,.016),.9); SL=('나사','피스톤'); names=sorted({p.group for p in L}); print('W',names)
-    RO=('회전자','자석','너트','볼')
+    L=load('mW',cut=True); lights(.10,(-.01,0,.016),.9); SL=('screw','piston'); names=sorted({p.group for p in L}); print('W',names)
+    RO=('rotor','magnet','nut','balls')
     def f(k,n):
         d=.0025*math.sin(2*math.pi*k/n); a=2*math.pi*d/.001
         for p in L:
             g=p.group; M=Matrix.Identity(4)
-            if g in('W 나사','W 나사 축','W 볼 나사') or ('나사' in g and '볼' not in g) or '피스톤' in g: M=Matrix.Translation((0,0,d))
-            elif '회전자' in g or '자석' in g: M=spin(p,(0,0,1),a,(0,0,0))
-            elif g=='W 나사 볼': M=Matrix.Translation((0,0,d/2))@spin(p,(0,0,1),a/2,(0,0,0))
+            if g in('W screw','W screw rod','W ball screw') or ('screw' in g and 'balls' not in g) or 'piston' in g: M=Matrix.Translation((0,0,d))
+            elif 'rotor' in g or 'magnet' in g: M=spin(p,(0,0,1),a,(0,0,0))
+            elif g=='W screw balls': M=Matrix.Translation((0,0,d/2))@spin(p,(0,0,1),a/2,(0,0,0))
             p.o.matrix_world=M@Matrix.Translation(Vector(p.c))
         look((.160,-.058,.040),(-.002,0,.0165),52)
     shoot(40,f)
 if SC=='robot_build':
     L=load('robot'); lights(1.25,(0,0,.85),1.35); w.node_tree.nodes['Background'].inputs[1].default_value=1.6; area((-2.2,2.6,1.6),(0,0,.8),1.,420,(.75,.87,1),2.6); area((2.2,2.6,1.6),(0,0,.8),1.,420,(1,.88,.75),2.6)
-    SH=('갑옷판','겉면','외피','천','가슴판','등판','뚜껑','앞유리','신발','밑창','마이크','머리','패드','고무막','마개','문','커프','목 구리선','정강이','아래팔','허벅지','위팔'); IN=('무릎 판','연결봉','크랭크','볼트','나사','기둥','핀')
+    SH=('shell','shell','shell','cloth','chest plate','back plate','lid','visor','shoe','sole','microphone','head','pad','membrane','plug','door','cuff','neck copper line','shin','forearm','thigh','upper arm'); IN=('knee plate','connecting rod','crank','screw','screw','post','pin')
     skin=lambda p: any(s in p.name for s in SH) and not any(s in p.name for s in IN)
     rs=np.random.default_rng(3); T0=[]
     for p in L:
-        h=p.c[2]/1.6; p.sk=skin(p); hand=('손' in p.path[-1] if p.path else False); p.t=(.52+.26*h if p.sk else .02+.42*h)+rs.uniform(0,.03); r=np.array([p.c[0],p.c[1],0]); r=r/(np.linalg.norm(r)+.03); p.d=Vector(r*(.42 if p.sk else .30)+np.array([0,(-.5 if p.c[1]<.0 else .5) if p.sk else 0,.10 if p.sk else .22]))
+        h=p.c[2]/1.6; p.sk=skin(p); hand=('hand' in p.path[-1] if p.path else False); p.t=(.52+.26*h if p.sk else .02+.42*h)+rs.uniform(0,.03); r=np.array([p.c[0],p.c[1],0]); r=r/(np.linalg.norm(r)+.03); p.d=Vector(r*(.42 if p.sk else .30)+np.array([0,(-.5 if p.c[1]<.0 else .5) if p.sk else 0,.10 if p.sk else .22]))
     def f(k,n):
         u=k/(n-1)*1.06; B=Matrix.Rotation(math.radians(-150+190*ease(k/(n-1))),4,'Z')
         for p in L:
@@ -124,7 +124,7 @@ if SC=='robot_build':
 if SC=='hand_build':
     L=load('hand'); lights(.24,(0,-.02,.08),.85); c0=np.array([-.005,-.03,.075])
     for p in L:
-        m='모터' in (p.path[1] if len(p.path)>1 else p.name); q=p.c-c0; out=np.array([q[0]*1.0,0,q[2]*.75]); y=(-.085 if '패드' in p.name or '카메라' in p.name or '구리 링' in p.name else .085 if '외피' in p.name else 0); y+=(.05 if '겉면' in p.name else 0)+(-.05 if m else 0); p.d=Vector(out*(1.0 if not m else .75)+np.array([0,y,0]))
+        m='motor' in (p.path[1] if len(p.path)>1 else p.name); q=p.c-c0; out=np.array([q[0]*1.0,0,q[2]*.75]); y=(-.085 if 'pad' in p.name or 'camera' in p.name or 'copper ring' in p.name else .085 if 'shell' in p.name else 0); y+=(.05 if 'shell' in p.name else 0)+(-.05 if m else 0); p.d=Vector(out*(1.0 if not m else .75)+np.array([0,y,0]))
     def f(k,n):
         e=ease(k/(n-1)); a=math.radians(-35+40*e)
         for p in L: p.o.matrix_world=Matrix.Rotation(a,4,'Z')@Matrix.Translation(Vector(p.c)+p.d*e)
@@ -137,10 +137,10 @@ if SC=='hand_xray':
         m=bpy.data.materials.new('n'); m.use_nodes=True; b=m.node_tree.nodes['Principled BSDF']; b.inputs['Base Color'].default_value=(*col,1); b.inputs['Alpha'].default_value=al; b.inputs['Metallic'].default_value=me; b.inputs['Roughness'].default_value=ro; return m,b
     sh,bs=new(srgb((.93,.91,.87))); pd,bp=new((.03,.032,.036)); mo,bm=new((.95,.30,.04),1,.25,.35); bm.inputs['Emission Color'].default_value=(.95,.25,.03,1)
     for p in L:
-        if '모터' in p.name: p.o.data.materials[0]=mo
-        elif any(s in p.name for s in('겉면','받침')) and '회전' not in p.name: p.o.data.materials[0]=sh
-        elif any(s in p.name for s in('외피','패드','고무막','소매')): p.o.data.materials[0]=pd
-    print('motors',sum('모터' in p.name for p in L))
+        if 'motor' in p.name: p.o.data.materials[0]=mo
+        elif any(s in p.name for s in('shell','mount')) and 'twist' not in p.name: p.o.data.materials[0]=sh
+        elif any(s in p.name for s in('shell','pad','membrane','sleeve')): p.o.data.materials[0]=pd
+    print('motors',sum('motor' in p.name for p in L))
     def f(k,n):
         e=ease((k-8)/14)*(1-ease((k-n+14)/13)); bs.inputs['Alpha'].default_value=1-.95*e; bp.inputs['Alpha'].default_value=1-.95*e; bm.inputs['Emission Strength'].default_value=.35*e; a=math.radians(-25+360*k/n)
         for p in L: p.o.matrix_world=Matrix.Translation(Vector((0,0,c[2])))@Matrix.Rotation(a,4,'Z')@Matrix.Translation(Vector(p.c)-Vector(c))

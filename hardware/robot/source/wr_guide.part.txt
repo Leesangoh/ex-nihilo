@@ -1,9 +1,9 @@
 partdown 2
-part "손목 피스톤 안내 통" {
+part "wrist piston guide" {
   material "7075-T6"
   color "#8E9399"
   made by machine then "hard anodize"
-  // 피스톤 두 개를 곧게 안내하는 통. 아래 턱이 베어링 안쪽 고리에 들어갑니다
+  // Tube that guides both pistons straight. Its lower collar goes into the inner ring of the bearing
   sketch spigot_plan on xy(821.55) { outline = circle(r: 17.48, center: [0, 0]) }
   spigot = extrude(spigot_plan, 6.45)
   sketch low_plan on xy(826.5) { outline = circle(r: 21.5, center: [0, 0]) }
@@ -20,10 +20,10 @@ part "손목 피스톤 안내 통" {
   long_holes = cut(long_holes_plan, depth: 44.45)
   sketch dowels_plan on xy(866) { outline = circle(r: 1.5, center: [5.4, 7.6]) + circle(r: 1.5, center: [-5.4, 7.6]) }
   dowels = cut(dowels_plan, depth: 4)
-  // 피스톤의 멈춤 핀이 오르내리는 홈. 피스톤이 돌지 않게 합니다
+  // slot for the stop pin of the piston. Keeps the piston from turning
   sketch key_ways_plan on xy(866) { outline = rect(3.1, 18, center: [12.7, -13]) + rect(3.1, 18, center: [-12.7, -13]) }
   key_ways = cut(key_ways_plan, depth: 24.4)
-  // 손 전선이 지나는 길
+  // path of the hand wires
   sketch cable_way_plan on xy(866) { outline = circle(r: 3.75, center: [0, 10.9]) }
   cable_way = cut(cable_way_plan, depth: 44.45)
   sketch cable_open_plan on xy(866) { outline = rect(7.5, 11.1, center: [0, 16.45]) }

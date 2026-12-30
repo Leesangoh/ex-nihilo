@@ -1,12 +1,12 @@
 partdown 2
-part "발목 앞뒤 긴 봉" {
+part "ankle pitch long rod" {
   material "4340 steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
   color "#8C9196"
   made by machine then heat_treat
-  // 벨크랭크에서 발등 앞까지 내려가는 봉. 아래 눈은 좌우 축의 연장선 위에 있어 발을 옆으로 기울여도 당겨지지 않습니다
+  // Rod from the bell crank down to the instep. Its lower eye lies on the roll axis, so tilting the foot does not pull it
   frame top = place(origin: [92, -34, 392.6], z: [1, 0, 0], x: [0, -1, 0])
   frame low = place(origin: [92, -24, 90], z: [1, 0, 0], x: [0, -1, 0])
-  // 정강이 앞판 안쪽을 따라 휘어진 넓은 봉. 눌리는 힘에 휘지 않게 넓혔습니다
+  // wide rod, bent along the inside of the shin front. Widened so that it does not buckle
   let core_s = [500, 478, 455, 430, 400, 370, 340, 308, 275, 242, 232, 208, 172, 136, 104, 72]
   let core_w = [45.01, 43.46, 42.58, 42.57, 43.57, 45.19, 46.27, 45.24, 41.47, 36.73, 35.456, 32.4, 29.09, 27.18, 27.28, 28.7]
   let core_f = [48.38, 45.66, 43.65, 42.48, 41.79, 41.5, 41.38, 41.05, 40.23, 39.06, 38.666, 37.72, 36.29, 34.87, 34.49, 34.96]
@@ -16,7 +16,7 @@ part "발목 앞뒤 긴 봉" {
   let core_x = [87.13, 87.01, 87.15, 87.7, 89.72, 91.6, 92.28, 92.59, 92.51, 92.2, 92.135, 91.98, 91.99, 92, 92, 92]
   let core_curves = plot(i, from: 0, to: 15, count: 16, at: plot(j, from: 0, to: 36, count: 37, at: [core_x[i] + (core_w[i] - 1.9) * cos(core_t[j] * 1 deg) * (1 + core_q[i] * sin(core_t[j] * 1 deg) * sin(core_t[j] * 1 deg)), (max(0, sin(core_t[j] * 1 deg)) * (core_b[i] - 1.9) + min(0, sin(core_t[j] * 1 deg)) * (core_f[i] - 1.9)) * (1 + core_q[i] * cos(core_t[j] * 1 deg) * cos(core_t[j] * 1 deg)), core_s[i]]))
   core = sew([core_curves])
-  sketch zone_plan on yz { zone = polygon([[-60, 162], [-60, 352], [-20, 352], [-20, 162]]) }
+  sketch zone_plan on yz { zone = polygon([[-60, 162], [-60, 340], [-20, 340], [-20, 162]]) }
   zone = cut(zone_plan, outside: true)
   sketch side_plan on xy { side = rect(30, 90, center: [92, -50]) }
   side = cut(side_plan, outside: true)
@@ -38,7 +38,7 @@ part "발목 앞뒤 긴 봉" {
   bar = extrude(bar_plan, 5.6)
   sketch bar_wide_plan on yz(82) { outline = round(polygon([[-38.5, 392.6], [-39.6, 384], [-39.95, 375], [-39.95, 335], [-40, 326], [-39.3, 300], [-38.7, 278], [-37.2, 252], [-36.5, 214], [-34.7, 198], [-31.744, 170], [-27.964, 98], [-20.564, 98], [-23.144, 170], [-27.7, 198], [-29.9, 214], [-30.2, 252], [-31.7, 278], [-31.9, 300], [-32.4, 326], [-33.45, 335], [-33.45, 375], [-31.6, 384], [-29.5, 392.6]]) & rect(200, 65, center: [-30, 141.5]), 3) }
   bar_wide = extrude(bar_wide_plan, 20)
-  sketch bar_wide_top_plan on yz(83.5) { outline = polygon([[-38.5, 392.6], [-39.6, 384], [-39.95, 375], [-39.95, 335], [-40, 326], [-39.3, 300], [-38.7, 278], [-37.2, 252], [-36.5, 214], [-34.7, 198], [-31.744, 170], [-27.964, 98], [-20.564, 98], [-23.144, 170], [-27.7, 198], [-29.9, 214], [-30.2, 252], [-31.7, 278], [-31.9, 300], [-32.4, 326], [-33.45, 335], [-33.45, 375], [-31.6, 384], [-29.5, 392.6]]) & rect(200, 36, center: [-30, 362.5]) }
+  sketch bar_wide_top_plan on yz(83.5) { outline = polygon([[-38.5, 392.6], [-39.6, 384], [-39.95, 375], [-39.95, 335], [-40, 326], [-39.3, 300], [-38.7, 278], [-37.2, 252], [-36.5, 214], [-34.7, 198], [-31.744, 170], [-27.964, 98], [-20.564, 98], [-23.144, 170], [-27.7, 198], [-29.9, 214], [-30.2, 252], [-31.7, 278], [-31.9, 300], [-32.4, 326], [-33.45, 335], [-33.45, 375], [-31.6, 384], [-29.5, 392.6]]) & rect(200, 56, center: [-30, 352.5]) }
   bar_wide_top = extrude(bar_wide_top_plan, 17)
   sketch eye_top_plan on yz(88.1) { outline = circle(r: 8.6, center: [-34, 392.6]) }
   eye_top = extrude(eye_top_plan, 7.8)
@@ -46,14 +46,17 @@ part "발목 앞뒤 긴 봉" {
   eye_low = extrude(eye_low_plan, 5.6)
   sketch eye_low_b_plan on yz(89.2) { outline = circle(r: 9.5, center: [-24, 88.5]) }
   eye_low_b = extrude(eye_low_b_plan, 5.6)
-  // why: 날카로운 안쪽 구석에 힘이 몰려 둥글렸습니다
+  // why: with the toes fully down the rod met the shin here
+  sketch toe_room_plan on yz(114) { outline = polygon([[-29.0, 205], [-30.0, 212], [-30.0, 246], [-29.0, 253], [-10, 253], [-10, 205]]) }
+  toe_room = cut(toe_room_plan, depth: 44)
+  // why: load gathered in the sharp inner corner, so it is rounded
   low_front = fillet(edges(bar.sides, eye_low.sides, near: [92, -28, 99.3]), 4)
   low_back = fillet(edges(bar.sides, eye_low.sides, near: [92, -20.6, 99.5]), 4)
   sketch bush_seat_plan on yz(98) { outline = circle(r: 6, center: [-34, 392.6]) }
   bush_seat = cut(bush_seat_plan, depth: 12)
   sketch cup_plan on place(origin: [92, -24, 90], z: [0, 0, 1], x: [1, 0, 0]) { half = path([0, -6.5], arc([0, 6.5], through: [6.5, 0])) }
   cup = cut(cup_plan, axis: y, at: 0)
-  // 공을 90도 돌려 넣는 홈. 힘을 받는 위아래 자리는 깎이지 않습니다
+  // Slot through which the ball goes in turned by 90 degrees. The loaded faces above and below stay whole
   sketch low_slot_plan on place(origin: [94.9, -24, 90], z: [1, 0, 0], x: [0, 0, 1]) { outline = rect(9.5, 13.06) }
   low_slot = cut(low_slot_plan, depth: 2.9)
 }

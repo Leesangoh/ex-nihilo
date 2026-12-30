@@ -1,0 +1,14 @@
+partdown 2
+part "two screws of the ankle ear" {
+  material "alloy steel" (density: 0.00785 g/mm3, yield: 1100 MPa)
+  color "#25272A"
+  bought
+  designation "ISO 4762 M5x16 12.9, 2 pcs, thread lock"
+  sketch shank_plan on xy(110) { outline = repeat(circle(r: 2.0), at: [[86.9, -11.5], [86.9, 11.5]]) }
+  shank = extrude(shank_plan, 16)
+  sketch head_plan on xy(105) { outline = repeat(circle(r: 4.25), at: [[86.9, -11.5], [86.9, 11.5]]) }
+  head = extrude(head_plan, 5)
+  sketch key_plan on xy(107.5) { outline = repeat(circle(r: 2.2), at: [[86.9, -11.5], [86.9, 11.5]]) }
+  key = cut(key_plan, depth: 4)
+  frame seat = place(origin: [92, 0, 90], z: [0, 0, 1], x: [1, 0, 0])
+}

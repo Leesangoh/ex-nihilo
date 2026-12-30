@@ -1,40 +1,36 @@
 partdown 2
-part "허리 십자축" {
+part "waist cross" {
   material "18Ni300 maraging steel" (density: 0.008 g/mm3, modulus: 190000 MPa, yield: 1600 MPa)
   color "#383B3F"
-  // why: 허리를 뒤로 20도 젖히면 모터 최대 힘에서 관절에 516 Nm가 걸려, 더 강한 강을 씁니다
+  // why: with the waist 20 degrees back the full motor puts 516 Nm on the joint, so a stronger steel is used
   made by machine then heat_treat
-  // 액추에이터 출력에 붙고 베어링 안쪽 고리를 끼우는 원판
+  // disc on the output of the actuator, carries the inner ring of the bearing
   sketch hub_plan on xz(30.8) { outline = circle(r: 34.9, center: [0, 992]) }
   hub = extrude(hub_plan, 8.7)
-  // why: 날카로운 안쪽 구석에서 응력이 항복을 넘어, 팔과 가로 막대를 한 번에 이어 그리고 구석을 둥글렸습니다
-  // 오른쪽 가는 팔. 안쪽 구석 2 mm는 베어링 바깥 고리와 0.4 mm 떨어지는 가장 큰 값입니다
+  // why: stress passed yield in the sharp inner corner, so arms and cross bar are drawn in one go with rounded corners
+  // Thin right arm. The 2 mm inner corner is the largest that stays 0.4 mm clear of the outer ring of the bearing
   sketch arm_right_plan on xy(981) { outline = polygon([[2, -39.4], [-44.2, -39.4], [-44.2, 8.5], [-52.2, 8.5], [-52.2, -27], [-54.4, -33], [-54.4, -44], [-50, -49.4], [2, -49.4]], corner: [0, 2, 0, 0, 5, 5, 3, 4, 0]) }
   arm_right = extrude(arm_right_plan, 22)
-  // 왼쪽 팔은 허리 굽힘 토크를 받으므로 더 굵고, 뿌리에서 바깥으로 살을 붙였습니다
+  // The left arm takes the torque of waist pitch, so it is thicker and has more material outside at the root
   sketch arm_left_plan on xy(971.5) { outline = polygon([[0, -39.4], [44.2, -39.4], [44.2, 8.5], [52.2, 8.5], [52.2, -13], [55.6, -26], [55.6, -45], [51.5, -52], [43, -55], [0, -55]], corner: [0, 2, 0, 0, 5, 5, 1.5, 4, 4, 0]) }
   arm_left = extrude(arm_left_plan, 41)
-  // 팔은 끝으로 갈수록 낮아집니다
+  // the arms get lower towards the end
   sketch arm_side_plan on yz(60) { low = polygon([[-32, 960], [-32, 971.5], [-8, 976], [20, 976], [20, 960]], corner: [0, 8, 8, 0, 0])
     high = polygon([[-32, 1024], [-32, 1012.5], [-14, 1011.2], [20, 1011.0], [20, 1024]], corner: [0, 8, 8, 0, 0]) }
   arm_side = cut(arm_side_plan, depth: 16)
-  // why: 좌우로 20도 기울일 때 멈춤 고무가 닿는 구간은 높이를 16 mm로 지킵니다
+  // why: stays 16 mm high where the rubber stop touches at 20 degrees of roll
   sketch arm_side_r_plan on yz(-40) { low = polygon([[-35, 970], [-35, 981], [-28, 984], [20, 984], [20, 970]], corner: [0, 4, 8, 0, 0])
     high = polygon([[-35, 1014], [-35, 1003], [-28, 1000], [20, 1000], [20, 1014]], corner: [0, 4, 8, 0, 0]) }
   arm_side_r = cut(arm_side_r_plan, depth: 16)
-  // 팔이 원판에서 갈라지는 자리를 받치는 넓은 원판
+  // wide disc that supports the place where the arms leave the disc
   sketch flange_plan on xz(39.4) { outline = circle(r: 37.5, center: [0, 992]) }
   flange = extrude(flange_plan, 4)
-  sketch pin_l_plan on yz(48) { outline = circle(r: 8.5, center: [0, 992]) }
-  pin_l = extrude(pin_l_plan, 23.5)
-  sketch pin_r_plan on yz(-71.5) { outline = circle(r: 8.5, center: [0, 992]) }
-  pin_r = extrude(pin_r_plan, 23.5)
   frame roll = place(origin: [0, 0, 992], z: [0, -1, 0], x: [0, 0, 1])
   frame pitch = place(origin: [0, 0, 992], z: [1, 0, 0], x: [0, -1, 0])
-  // 좌우 모터 출력면에 닿는 턱
+  // collar on the output of the roll motor
   sketch out_boss_plan on xz(27.4) { outline = circle(r: 31.4, center: [0, 992]) }
   out_boss = extrude(out_boss_plan, 3.6)
-  // 출력 볼트 네 개와 맞춤 핀 네 개
+  // four output screws and four dowels
   sketch bolt_heads_plan on xz(46) { outline = repeat(circle(r: 3.8), at: [[-7.654, 1010.48], [-7.654, 973.522], [7.654, 973.522], [7.654, 1010.48]]) }
   bolt_heads = cut(bolt_heads_plan, depth: 12.6)
   sketch bolt_holes_plan on xz(34) { outline = repeat(circle(r: 2.15), at: [[-7.654, 1010.48], [-7.654, 973.522], [7.654, 973.522], [7.654, 1010.48]]) }
@@ -42,13 +38,16 @@ part "허리 십자축" {
   sketch pin_holes_plan on xz(30.8) { outline = repeat(circle(r: 1.5), at: [[-14.142, 1006.14], [-14.142, 977.858], [14.142, 977.858], [14.142, 1006.14]]) }
   pin_holes = cut(pin_holes_plan, depth: 3.8)
   frame m_out = place(origin: [0, -27.4, 992], z: [0, -1, 0], x: [0, 0, 1])
-  // 연결봉이 미는 팔, 허리 축에서 40 mm
+  // thick end that holds the right pin
+  sketch end_right_plan on yz(-52.2) { outline = circle(r: 11.2, center: [0, 992]) }
+  end_right = extrude(end_right_plan, 11)
+  // arm pushed by the rod, 40 mm from the waist axis
   sketch rocker_plan on yz(44.2) { outline = slot(from: [0, 992], to: [37.588, 1005.68], width: 30) }
   rocker = extrude(rocker_plan, 8)
-  // why: 연결봉 힘이 핀 받침 가장자리에 몰려 안쪽으로 2 mm 더 두껍게 했습니다. 좌우 모터의 앞 테두리는 비켜 갑니다
+  // why: the rod load gathered at the edge of the pin seat, so it is 2 mm thicker to the inside. Clear of the front rim of the roll motor
   sketch rocker_in_plan on yz(41) { outline = slot(from: [0, 992], to: [37.588, 1005.68], width: 30) + polygon([[-6, 976], [8.5, 976], [8.5, 1011], [-6, 1011]]) }
   rocker_in = extrude(rocker_in_plan, 3.4)
-  // 두꺼워지는 자리는 계단 없이 비탈로 시작합니다
+  // the thicker part begins with a slope, not with a step
   sketch rocker_ramp_plan on xy(1030) { outline = polygon([[30, -25], [44.2, -25], [44.2, -5], [41, 13], [30, 13]]) }
   rocker_ramp = cut(rocker_ramp_plan, depth: 80)
   sketch foot_q_plan on yz(51) { outline = circle(r: 11.2, center: [37.588, 1005.68]) }
@@ -56,7 +55,7 @@ part "허리 십자축" {
   sketch pin_q_plan on yz(51) { outline = circle(r: 8, center: [37.588, 1005.68]) }
   pin_q = extrude(pin_q_plan, 10.5)
   neck_q = fillet(edges(foot_q.end, pin_q.sides), 1.6)
-  // 핀 끝: 뚜껑의 턱이 물리는 홈과 M4 나사 구멍
+  // end of the pin: groove for the lip of the cap and M4 hole
   sketch lock_q_plan on yz(61.5) { outline = circle(r: 5.55, center: [37.588, 1005.68]) & rect(11.2, 11.2, center: [36.638, 1005.68]) }
   lock_q = cut(lock_q_plan, depth: 1.2)
   sketch tap_q_plan on yz(61.5) { outline = circle(r: 1.65, center: [37.588, 1005.68]) }
@@ -64,16 +63,20 @@ part "허리 십자축" {
   sketch bolt_heads_b_plan on xz(57) { outline = repeat(circle(r: 3.8), at: [[-7.654, 1010.48], [-7.654, 973.522], [7.654, 973.522], [7.654, 1010.48]]) }
   bolt_heads_b = cut(bolt_heads_b_plan, depth: 23.6)
   frame rod_pin = place(origin: [57.4, 37.588, 1005.68], z: [1, 0, 0], x: [0, -1, 0])
-  // 가로 막대와 원판 둘레가 만나는 구석, 연결봉 핀 받침의 구석
+  // corners between cross bar and disc, and at the pin seat of the rod
   rim_left = fillet(edges(flange.sides, arm_left, concave), 3)
   rim_right = fillet(edges(flange.sides, arm_right, concave), 3)
   foot_q_round = fillet(edges(rocker.end, foot_q.sides), 0.8)
-  // 베어링이 닿는 구석은 둥글게 파내어 베어링 모서리와 닿지 않게 합니다
+  // the corner at the bearing is undercut so that it stays clear of the bearing edge
   sketch relief_plan on place(origin: [0, 0, 992], z: [1, 0, 0], x: [0, 1, 0]) { outline = circle(r: 1.2, center: [-39.3, 35.3]) }
   relief = cut(relief_plan, axis: x)
-  // why: 더 무거운 강으로 바꾼 만큼 양옆 축 속을 비워 무게를 맞췄습니다
-  sketch bore_l_plan on yz(71.5) { outline = circle(r: 4.5, center: [0, 992]) }
-  bore_l = cut(bore_l_plan, depth: 21.5)
-  sketch bore_r_plan on yz(-50) { outline = circle(r: 4.5, center: [0, 992]) }
-  bore_r = cut(bore_r_plan, depth: 21.5)
+  // why: the left pin alone carries 20 kN, so its socket is 19 mm long, not 11. It is thin front to back because it passes the gap at the belly
+  sketch end_left_plan on yz(52.2) { outline = rect(19.6, 36.6, center: [0, 992], corner: 5) }
+  end_left = extrude(end_left_plan, 7.6)
+  // material above and below the pin hole
+  sketch cheek_left_plan on yz(44.2) { outline = polygon([[-20, 976], [-9.8, 973.7], [9.8, 973.7], [9.8, 1013.3], [-9.8, 1013.3], [-20, 1010]]) }
+  cheek_left = extrude(cheek_left_plan, 8)
+  // why: The two waist pins are parts of their own and go in from outside the chest ears. In one piece the cross could not get between the ears
+  sketch pins_bore_plan on yz(80) { outline = circle(r: 8.5, center: [0, 992]) }
+  pins_bore = cut(pins_bore_plan, depth: 160)
 }

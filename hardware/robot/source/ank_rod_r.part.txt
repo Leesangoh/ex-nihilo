@@ -1,9 +1,9 @@
 partdown 2
-part "발목 좌우 긴 봉" {
+part "ankle roll long rod" {
   material "4340 steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
   color "#8C9196"
   made by machine then heat_treat
-  // 벨크랭크에서 발 바깥쪽 공까지 내려가는 봉. 아래 눈은 두 쪽으로 나뉘어 공을 감싸고 조입니다
+  // Rod from the bell crank down to the ball at the outside of the foot. The lower eye is split in two and clamped around the ball
   frame top = place(origin: [97, 0, 204], z: [0, -1, 0], x: [0, 0, 1])
   frame low = place(origin: [113, 0, 90], z: [1, 0, 0], x: [0, -1, 0])
   sketch eye_top_plan on xz(-2) { outline = circle(r: 7, center: [97, 204]) }
@@ -16,7 +16,7 @@ part "발목 좌우 긴 봉" {
   cup_a = cut(cup_a_plan, axis: y, at: 0)
   sketch cup_b_plan on place(origin: [113, 0, 90], z: [0, 0, 1], x: [1, 0, 0]) { half = path([0, -5.0], arc([0, 5.0], through: [5.0, 0])) }
   cup_b = cut(cup_b_plan, axis: y, at: 0)
-  // 공을 90도 돌려 넣는 홈. 힘을 받는 위아래 자리는 깎이지 않습니다
+  // Slot through which the ball goes in turned by 90 degrees. The loaded faces above and below stay whole
   sketch top_slot_plan on place(origin: [97, -2.1, 204], z: [0, -1, 0], x: [0, 0, 1]) { outline = rect(6.1, 10.06) }
   top_slot = cut(top_slot_plan, depth: 2.1)
 }

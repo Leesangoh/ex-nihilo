@@ -1,5 +1,5 @@
 {
- "title": "배터리 가로대, 앞으로 50배",
+ "title": "battery crossbar, 50 g forward",
  "format": "5.160",
  "target": 1.5,
  "body": "main.asm#battery_bar",
@@ -19,13 +19,13 @@
  "down": [0,0,0],
  "clamps": [
   {
-   "name": "왼쪽 나사",
+   "name": "left screw",
    "faces": [
     "bolts hole [0,1,0] from [90.7,-73,1216.3] to [96.1,-66.1,1221.7] 0t7z-s0yb-314-kqn0-@davq"
    ]
   },
   {
-   "name": "오른쪽 나사",
+   "name": "right screw",
    "faces": [
     "bolts hole [0,1,0] from [-96.1,-73,1216.3] to [-90.7,-66.1,1221.7] 0t7z-m3x4-314-v7hp-@bdo5"
    ]
@@ -33,7 +33,7 @@
  ],
  "forces": [
   {
-   "name": "배터리 2.23 kg의 50배",
+   "name": "50 times 2.23 kg of battery",
    "faces": [
     "bar flat [0,1,0] from [-80.1,-79.4,1206] to [80.1,-79.4,1232] 0t7z-rmna-100-c66s-bton-@1xw4"
    ],

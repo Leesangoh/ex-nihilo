@@ -1,5 +1,5 @@
 {
- "title": "손목 연결봉 870 N 당김",
+ "title": "wrist rod 870 N pull",
  "format": "5.161",
  "target": 1.5,
  "body": "main.asm#wr_rod_p[0]",
@@ -19,7 +19,7 @@
  "down": [0,0,0],
  "clamps": [
   {
-   "name": "위 공자리",
+   "name": "upper ball seat",
    "faces": [
     "cup_top curved [0.08,0,0] from [-1.5,-3.5,-3.5] to [1.5,3.5,3.49] 0t7z-lpm3-98-@0vxy"
    ]
@@ -27,7 +27,7 @@
  ],
  "forces": [
   {
-   "name": "아래 공자리",
+   "name": "lower ball seat",
    "faces": [
     "cup_low curved [0.04,0,0] from [-5.9,-17.95,-78.63] to [-2.9,-7.95,-68.67] 0t7z-lpm3-74-@yrrf"
    ],

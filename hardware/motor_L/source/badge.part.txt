@@ -1,5 +1,5 @@
 partdown 2
-part "뒤 커버 구리색 링" {
+part "copper coloured ring of the rear cover" {
   material "6061-T6"
   color "#b8693a"
   made by machine

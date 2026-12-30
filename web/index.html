@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="utf-8"><title>Ex Nihilo, 휴머노이드 직접 조종</title>
+<html lang="en"><head><meta charset="utf-8"><title>Ex Nihilo, Drive the humanoid</title>
 <meta name="claude:search" content="A humanoid robot in a physics simulation that you drive with the arrow keys or an on-screen pad, and whose hands you drag to make it reach, squat and lean, through a hall of 72 dishwasher kitchens or on an empty floor. A controller trained by reinforcement learning keeps it balanced while it walks, turns and sidesteps, and you can shove it to test its balance. Full-screen 3D scene with footprints and live speed and motor load. Like a robot walking demo or MuJoCo viewer in the browser.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
@@ -27,19 +27,19 @@ h1{font-size:28px;line-height:1.1;font-weight:700;margin:0 0 4px;letter-spacing:
 .row{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;align-items:center}
 .row span{font-size:14px;color:var(--soft);margin-right:4px}
 </style>
-<canvas id="view" tabindex="0" aria-label="로봇 시뮬레이션 화면. 방향키로 조종합니다."></canvas>
+<canvas id="view" tabindex="0" aria-label="Robot simulation. Drive it with the arrow keys."></canvas>
 <div class="ui">
-<header><h1>휴머노이드 직접 조종</h1><p id="say" role="status">불러오는 중입니다.</p>
-<div class="read"><div class="big"><span id="v">0.00</span> <small>m/s</small></div><p id="ask">명령 0.00 m/s</p><p id="dist">이동 0.0 m, 버틴 시간 0초</p></div></header>
-<button id="more" aria-expanded="false" aria-controls="opts">설정</button>
+<header><h1>Drive the humanoid</h1><p id="say" role="status">Loading.</p>
+<div class="read"><div class="big"><span id="v">0.00</span> <small>m/s</small></div><p id="ask">command 0.00 m/s</p><p id="dist">moved 0.0 m, upright for 0 s</p></div></header>
+<button id="more" aria-expanded="false" aria-controls="opts">Settings</button>
 <div class="opts" id="opts">
-<div class="row" id="places"><span>장소</span><button data-s="kitchen" aria-pressed="true">주방</button><button data-s="empty">빈 공간</button></div>
-<div class="row" id="brains"><span>학습한 시간</span><button data-p="body_8min">8분</button><button data-p="body_60min" aria-pressed="true">1시간</button></div>
-<div class="row" id="gears"><span>속도</span><button data-g="0">느림</button><button data-g="1" aria-pressed="true">보통</button><button data-g="2">빠름</button></div>
-<div class="row" id="poses"><span>자세</span><button data-b="up" aria-pressed="true">서기</button><button data-b="squat">앉기</button><button data-b="lean">숙이기</button></div>
-<div class="row" id="arms"><span>팔</span><button data-a="hang" aria-pressed="true">내리기</button><button data-a="out">앞으로 뻗기</button></div>
-<div class="row" id="guards"><span>가구 앞에서 멈춤</span><button data-w="1" aria-pressed="true">켬</button><button data-w="0">끔</button></div>
-<div class="row" id="kicks"><span>미는 세기</span><button data-k="0.5">약</button><button data-k="0.9" aria-pressed="true">중</button><button data-k="1.5">강</button></div>
+<div class="row" id="places"><span>Place</span><button data-s="kitchen" aria-pressed="true">Kitchen</button><button data-s="empty">Empty</button></div>
+<div class="row" id="brains"><span>Training time</span><button data-p="body_8min">8 min</button><button data-p="body_60min" aria-pressed="true">1 hour</button></div>
+<div class="row" id="gears"><span>Speed</span><button data-g="0">Slow</button><button data-g="1" aria-pressed="true">Normal</button><button data-g="2">Fast</button></div>
+<div class="row" id="poses"><span>Pose</span><button data-b="up" aria-pressed="true">Stand</button><button data-b="squat">Squat</button><button data-b="lean">Lean</button></div>
+<div class="row" id="arms"><span>Arms</span><button data-a="hang" aria-pressed="true">Down</button><button data-a="out">Reach out</button></div>
+<div class="row" id="guards"><span>Stop at furniture</span><button data-w="1" aria-pressed="true">On</button><button data-w="0">Off</button></div>
+<div class="row" id="kicks"><span>Push</span><button data-k="0.5">Light</button><button data-k="0.9" aria-pressed="true">Medium</button><button data-k="1.5">Hard</button></div>
 </div>
 <style>
 header{justify-self:start;align-self:start;width:min(376px,100%);background:var(--panel);border-radius:12px;padding:14px 16px}.read{margin-top:12px}
@@ -56,16 +56,16 @@ header{justify-self:start;align-self:start;width:min(376px,100%);background:var(
 @media(max-height:560px){#say{display:none}.pad button{height:46px}}
 </style>
 <div class="pad" id="pad">
-<button data-m="q"><b>⇠</b>옆 Q</button><button data-m="up"><b>↑</b>앞으로</button><button data-m="e"><b>⇢</b>옆 E</button>
-<button data-m="left"><b>↺</b>왼쪽</button><button data-m="down"><b>↓</b>뒤로</button><button data-m="right"><b>↻</b>오른쪽</button>
-<button id="shove" class="wide">밀기 (스페이스)</button><button id="again">다시 R</button>
+<button data-m="q"><b>⇠</b>Side Q</button><button data-m="up"><b>↑</b>Forward</button><button data-m="e"><b>⇢</b>Side E</button>
+<button data-m="left"><b>↺</b>Left</button><button data-m="down"><b>↓</b>Back</button><button data-m="right"><b>↻</b>Right</button>
+<button id="shove" class="wide">Push (space)</button><button id="again">Again R</button>
 </div>
-<div class="load"><h2>모터 부하, 최근 5초 평균 / 연속 한계</h2><div id="bars"></div></div>
+<div class="load"><h2>Motor load, mean of the last 5 s / continuous limit</h2><div id="bars"></div></div>
 </div>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.187.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.187.0/examples/jsm/"}}</script>
 <script type="module">
 const $ = i => document.getElementById(i), say = t => { if ($('say').textContent !== t) $('say').textContent = t; };
-const HELP = '방향키로 걷습니다. 손에 있는 주황색 고리를 끌면 그곳으로 손을 뻗고, 낮은 곳은 몸을 굽혀 닿습니다.';
+const HELP = 'Walk with the arrow keys. Drag the orange ring on a hand and the robot reaches there, bending down for low places.';
 const VX = [[.4, -.3], [.7, -.4], [1, -.5]], VY = [.2, .25, .3], WZ = [.5, .65, .8];
 let gear = 1, kick = .9;
 const held = new Set(), KEY = { ArrowUp: 'up', ArrowDown: 'down', ArrowLeft: 'left', ArrowRight: 'right', KeyW: 'up', KeyS: 'down', KeyA: 'left', KeyD: 'right', KeyQ: 'q', KeyE: 'e' };
@@ -79,7 +79,7 @@ async function get(name, bytes, onBytes) {                         // file with 
 }
 try {
   const SIZE = {"mujoco.wasm": 6143410, "robot_look.b64.txt": 3712392, "body_8min.b64.txt": 1711312, "body_60min.b64.txt": 1711312}; let got = 0; const all = Object.values(SIZE).reduce((a, b) => a + b, 0);
-  const tick = n => { got += n; say(`불러오는 중입니다. ${Math.round(got / 1e5) / 10} / ${Math.round(all / 1e5) / 10} MB`); };
+  const tick = n => { got += n; say(`Loading. ${Math.round(got / 1e5) / 10} / ${Math.round(all / 1e5) / 10} MB`); };
   const [T, env, BG, RB, K, dishes, { default: load }, W, xml, R, look, ...bufs] = await Promise.all([import('three'), import('three/addons/environments/RoomEnvironment.js'), import('three/addons/utils/BufferGeometryUtils.js'), import('three/addons/geometries/RoundedBoxGeometry.js'), import('./kitchen.js'), fetch('station.json').then(r => r.json()), import('./mujoco.js'), import('./walker.js'),
     fetch('walk.txt').then(r => r.text()), fetch('control.json').then(r => r.json()), fetch('robot_look.json').then(r => r.json()), ...Object.entries(SIZE).map(([k, n]) => get(k, n, tick))]);
   const file = Object.fromEntries(Object.keys(SIZE).map((k, i) => [k.replace(/\..*/, ''), bufs[i]]));
@@ -148,14 +148,14 @@ try {
   const fit = () => { const a = innerWidth, b = innerHeight; gl.setSize(a, b, false); cam.aspect = a / b; cam.fov = a < b ? 50 : 34; a < b ? cam.setViewOffset(a, b, 0, -b * .035, a, b) : cam.clearViewOffset(); cam.updateProjectionMatrix(); }; fit(); addEventListener('resize', fit);
 
   // ---------- read-outs
-  const NAMES = [['무릎', 'knee'], ['골반 앞뒤', 'hip_pitch'], ['골반 옆', 'hip_roll'], ['발목', 'ankle_pitch'], ['허리 숙임', 'waist_pitch'], ['어깨', 'shoulder_pitch']];
+  const NAMES = [['knee', 'knee'], ['hip pitch', 'hip_pitch'], ['hip side', 'hip_roll'], ['ankle', 'ankle_pitch'], ['waist pitch', 'waist_pitch'], ['shoulder', 'shoulder_pitch']];
   $('bars').innerHTML = NAMES.map(([n]) => `<div class="bar"><span>${n}</span><i><u></u></i><em></em></div>`).join(''); const bars = [...$('bars').children];
   let slowUI = 0, stopped = 0;
   const readouts = dt => {
     slowUI += dt; if (slowUI < .12) return; slowUI = 0; const s = w.speed, c = w.cmd;
-    $('v').textContent = Math.hypot(s[0], s[1]).toFixed(2); $('ask').textContent = `명령 ${Math.hypot(c[0], c[1]).toFixed(2)} m/s, 회전 ${c[2].toFixed(2)} rad/s`; $('dist').textContent = `이동 ${path.toFixed(1)} m, 버틴 시간 ${Math.floor(w.time)}초`;
+    $('v').textContent = Math.hypot(s[0], s[1]).toFixed(2); $('ask').textContent = `command ${Math.hypot(c[0], c[1]).toFixed(2)} m/s, turn ${c[2].toFixed(2)} rad/s`; $('dist').textContent = `moved ${path.toFixed(1)} m, upright for ${Math.floor(w.time)} s`;
     NAMES.forEach(([, k], i) => { const j = k in w.ix ? [w.ix[k]] : [w.ix['left_' + k], w.ix['right_' + k]], h = Math.max(...j.map(q => Math.sqrt(w.heat[q]))), lim = R.cont[j[0]]; bars[i].querySelector('u').style.width = Math.min(100, h / lim * 100) + '%'; bars[i].querySelector('em').textContent = `${h.toFixed(0)} / ${lim.toFixed(0)} Nm`; bars[i].classList.toggle('over', h > lim); });
-    say(w.fell ? '넘어졌습니다. 곧 다시 세웁니다.' : (stopped -= .12) > 0 ? '앞에 가구가 있어 멈췄습니다. 돌아서 가거나 손을 뻗어 보세요.' : miss > .06 ? '거기까지는 손이 닿지 않습니다.' : HELP);
+    say(w.fell ? 'It fell. It will be set up again in a moment.' : (stopped -= .12) > 0 ? 'Stopped in front of furniture. Turn away or reach out.' : miss > .06 ? 'The hand does not reach that far.' : HELP);
   };
 
   // ---------- loop
@@ -187,6 +187,6 @@ try {
     readouts(dt); gl.render(sc, cam);
   }
   jump(); say(HELP); cv.focus({ preventScroll: true }); requestAnimationFrame(frame);
-} catch (e) { console.error(e); say('여기서는 실행하지 못했습니다. 최신 크롬이나 사파리에서 열어 주세요. (' + e.message + ')'); }
+} catch (e) { console.error(e); say('It could not run here. Please open it in a current Chrome or Safari. (' + e.message + ')'); }
 </script>
 </body></html>

@@ -1,5 +1,5 @@
 partdown 2
-part "모터 뚜껑 나사 2개" {
+part "2 motor lid screws" {
   material "alloy steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
   color "#5C6066"
   mass 1.3 g

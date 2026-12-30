@@ -1,5 +1,5 @@
 partdown 2
-assembly "XS 관절 모터 11 Nm" {
+assembly "XS joint motor 11 Nm" {
   use front = part("x_front.part")
   use cup = part("x_cup.part")
   use ring = part("x_ring.part")
@@ -56,7 +56,7 @@ assembly "XS 관절 모터 11 Nm" {
   joint signal_tab_joint = fixed(front.o, signal_tab.o, same_way: true)
   joint cable_exit_joint = fixed(front.o, cable_exit.o, same_way: true)
   joint cable_cover_joint = fixed(front.o, cable_cover.o, same_way: true)
-  // 출력이 1바퀴 돌 때 모터는 17.83바퀴 돈다
+  // the motor turns 17.83 times for one turn of the output
   joint output = revolute(front.o, carrier2.o, limit: -75..75 deg, at: 0 deg, same_way: true)
   joint stage1 = revolute(front.o, carrier1.o, follows: output, ratio: 3.714286, at: 0 deg, same_way: true)
   joint motor = revolute(front.o, rotor.o, follows: output, ratio: 17.828571, at: 0 deg, same_way: true)

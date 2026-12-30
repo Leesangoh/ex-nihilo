@@ -1,19 +1,20 @@
 partdown 2
-part "S 1단 캐리어와 2단 태양 기어 21T" {
+part "S stage 1 carrier with stage 2 sun gear 21T" {
   material "18CrNiMo7-6 case-hardened" (density: 0.00785 g/mm3, modulus: 207000 MPa, yield: 1000 MPa)
   color "#9aa0a8"
   made by machine then heat_treat then grind
   or made by "power skiving" then heat_treat
-  // 1단 유성 기어의 핀과 2단 태양 기어가 한 덩어리
+  // pins of the stage 1 planets and the stage 2 sun gear in one piece
   sketch plate_plan on xy(15.1) { plate = round(circle(r: 6.35) + spin(slot(from: [0, 0], to: [8.5, 0], width: 6.2), count: 4), 1.02) }
   plate = extrude(plate_plan, 2)
   sketch pin_plan on xy(7.5) { pins = spin(circle(d: 4, center: [8.5, 0]), count: 4) }
   pins = extrude(pin_plan, 9.5)
+  // why: the sun twists under load. Grind both flanks with a lead relief of 16.2 um at the driven end, falling as a parabola to 0 at the far end, so that the whole tooth carries (hardware/joint_motors/gear_teeth.py)
   sketch sun_plan on xy(16.8) { sun = gear(21, module: 0.5, turn: 0 deg, arcs: true) }
   sun = extrude(sun_plan, 29.7)
   sketch nose_plan on xy(45.4) { nose = circle(r: 1.5) }
   nose = extrude(nose_plan, 3.7)
-  // 회전자 끝이 들어오는 자리
+  // space for the end of the rotor
   sketch pocket_plan on plate.bottom { pocket = circle(r: 2.5) }
   pocket = cut(pocket_plan, depth: 2.45)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])

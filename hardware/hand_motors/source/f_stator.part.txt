@@ -1,10 +1,10 @@
 partdown 2
-part "고정자 철심" {
+part "stator core" {
   material "Silicon steel 0.1 mm" (density: 0.0076 g/mm3)
   color "#7f858d"
   made by "wire EDM" then "laminate stacking"
   or made by stamp then "laminate stacking"
-  // 0.1 mm 규소강판을 쌓은 12슬롯 철심
+  // 12 slot core of 0.1 mm silicon steel sheets
   sketch lam_plan on xy(2.7) {
     yoke = circle(r: 7.5) - circle(r: 6.75)
     tooth = rect(2.65, 1.0, center: [5.625, 0])

@@ -1,257 +1,268 @@
 part,name,pieces,mirrored,made,or_made,material,bought_part,mass
-abdomen,허리 받침,1,,machine then coat,"cast, material ""6061-T6""",7075-T6,,
-air_duct,바람길 틀,1,,injection_mold,"print, material ""PolyMax PC-FR, UL94 V-0"" (density: 0.0012 g/mm3, modulus: 2634 MPa, yield: 46 MPa)","Bayblend FR3010 PC-ABS, UL94 V-0",,
-air_fans,바람개비 두 개,1,,bought,,"PBT, UL94 V-0","2 x Delta AFB0512HHB-F00, 50 x 50 x 15 mm, 12 V 0.13 A, 16 CFM free flow, 8 mmH2O, ball bearing, tacho",60 g
-ank_bell_p,발목 앞뒤 벨크랭크,2,some mirrored,machine then heat_treat,,4340 steel,,
-ank_bell_r,발목 좌우 벨크랭크,2,some mirrored,machine then heat_treat,,4340 steel,,
-ank_cap,발목 좌우 핀 뚜껑,2,,machine then heat_treat,,4340 steel,,
-ank_crank_p,발목 앞뒤 크랭크,2,some mirrored,machine then heat_treat,,4340 steel,,
-ank_crank_r,발목 좌우 크랭크,2,some mirrored,machine then heat_treat,,4340 steel,,
-ank_link_p,발목 앞뒤 짧은 링크,2,some mirrored,machine then heat_treat,,4340 steel,,
-ank_link_r,발목 좌우 짧은 링크,2,some mirrored,machine then heat_treat,,4340 steel,,
-ank_rod_p,발목 앞뒤 긴 봉,2,some mirrored,machine then heat_treat,,4340 steel,,
-ank_rod_r,발목 좌우 긴 봉,2,some mirrored,machine then heat_treat,,4340 steel,,
-ankle_ball,발목 십자축,2,some mirrored,machine then heat_treat,,4340 steel,,
-ankle_cuff,발목 천,2,some mirrored,"print, material ""TPU"" (density: 0.0012 g/mm3)",,TPU,,12 g
-ankle_patch,발목 바깥 천,2,some mirrored,"print, material ""TPU"" (density: 0.0012 g/mm3)",,TPU,,2 g
-ankle_post,발목 기둥,2,some mirrored,machine then heat_treat,,4340 steel,,
-arm_plate,어깨 갑옷판 앞쪽,2,some mirrored,machine then coat,"cast, material ""6061-T6""",7075-T6,,
-arm_plate_back,어깨 갑옷판 뒤쪽,2,some mirrored,machine then coat,"cast, material ""6061-T6""",7075-T6,,
-arm_top,위팔 윗부분,2,some mirrored,"machine then ""knit cover""","cast then ""knit cover"", material ""6061-T6""",7075-T6,,
-ball_30,볼 베어링 30,2,,bought,,4340 steel,"6806, 30 x 42 x 7",26 g
-ball_35,얇은 볼 베어링 35,2,,bought,,4340 steel,"6707, 35 x 44 x 5",17 g
-battery_bar,배터리 앞 가로대,1,,machine,,7075-T6,,
-battery_board,배터리 기판,1,,bought,,"FR-4 glass epoxy, UL94 V-0","battery_tap board, 74 x 62.5 x 1.6 mm, KiCad 파일 있음, with bolt fuse Littelfuse BF1 100 A 58 V. 배터리 전류는 기판 구리를 지나지 않습니다",60 g
-battery_case,배터리 통,1,,"injection_mold then ""ultrasonic weld""","print, material ""PolyMax PC-FR, UL94 V-0"" (density: 0.0012 g/mm3, modulus: 2634 MPa, yield: 46 MPa)","Bayblend FR3010 PC-ABS, UL94 V-0",,
-battery_cells,배터리 셀 26개,1,,bought,,Li-ion cell,"Molicel INR-21700-P50B, 21.55 x 70.15 mm max, 70 g, 5.0 Ah, 3.6 V, 60 A, 26 pcs, 13s2p, 468 Wh",1820 g
-battery_film,배터리 가스 막,1,,bought,,PTFE membrane,"Breathing burst membrane 40 x 16 mm, opens near 10 kPa (assumed, to be chosen)",
-battery_holder,셀 받침 네 장,1,,injection_mold,"print, material ""PolyMax PC-FR, UL94 V-0"" (density: 0.0012 g/mm3, modulus: 2634 MPa, yield: 46 MPa)","Bayblend FR3010 PC-ABS, UL94 V-0",,
-battery_insulator,절연판 세 장,1,,laser,machine,"FR-4 glass epoxy, UL94 V-0",,
-battery_plug,배터리 구멍 단자,1,,injection_mold,"print(process: ""SLS""), material ""PA12"", warning ""V-0 등급의 난연 재료가 아니면 쓰지 마세요""","PA66 GF25, UL94 V-0",,24 g
-battery_seal,배터리 가스 통로 고무,1,,bought,,"silicone sponge, UL94 V-0","Silicone sponge gasket 3 mm, UL94 V-0, pressed to 2.6 mm",
-battery_strips,배터리 니켈 띠,1,,laser then bend,,nickel-clad copper,,
-brake_resistor,제동 저항 두 개,1,,bought,,6061-T6,"HS50 형 알루미늄 외함 저항 1.5 옴 50 W, 두 개를 직렬로 연결해 3 옴. 한 개에 온도 센서(NTC)를 붙임. 앞에 10 A 퓨즈",64 g
-brake_screws,제동 저항 볼트와 너트,1,,bought,,alloy steel,"낮은 머리 M2.5x8 8개, 풀림 방지 너트 8개. 바깥에서 끼우고 안쪽에서 너트로 조임",
-bush_10,미끄럼 부시 10,2,,bought,,304 stainless,PTFE lined plain bush 10 x 12 x 7.6,1.2 g
-bush_12a,미끄럼 부시 12,4,,bought,,304 stainless,PTFE lined plain bush 12 x 14 x 4.5,0.8 g
-bush_12b,미끄럼 부시 12,4,,bought,,304 stainless,PTFE lined plain bush 12 x 14 x 6.6,1.2 g
-bush_12t,미끄럼 부시 12,4,,bought,,304 stainless,PTFE lined plain bush 12 x 14 x 12,2.2 g
-bush_8t,미끄럼 부시 8,4,,bought,,304 stainless,PTFE lined plain bush 8 x 10 x 10,1.3 g
-calf_cover,종아리 뒤 뚜껑,2,some mirrored,"print(process: ""SLS"")",,PA12,,87 g
-chest_back,등판,1,,injection_mold then coat,"print, material ""PolyMax PC-FR, UL94 V-0"" (density: 0.0012 g/mm3, modulus: 2634 MPa, yield: 46 MPa)","Bayblend FR3010 PC-ABS, UL94 V-0",,100 g
-chest_back_door,가슴 등뚜껑,1,,"print(process: ""DMLS"")",machine,6061-T6,,
-chest_door,가슴 앞뚜껑,1,,"print(process: ""DMLS"")",machine,6061-T6,,
-chest_front,가슴판,1,,injection_mold then coat,"print, material ""PolyMax PC-FR, UL94 V-0"" (density: 0.0012 g/mm3, modulus: 2634 MPa, yield: 46 MPa)","Bayblend FR3010 PC-ABS, UL94 V-0",,110 g
-chest_screws,가슴 나사 22개,1,,bought,,alloy steel,"ISO 10642 M3x8, 16 pcs. ISO 4762 M5x12, 2 pcs. ISO 4762 M5x16, 2 pcs. ISO 7380 M4x8, 2 pcs",
-chest_wing,어깨판,2,some mirrored,injection_mold then coat,"print, material ""PolyMax PC-FR, UL94 V-0"" (density: 0.0012 g/mm3, modulus: 2634 MPa, yield: 46 MPa)","Bayblend FR3010 PC-ABS, UL94 V-0",,89 g
-computer,메인 컴퓨터,1,,bought,,6061-T6,"Jetson T5000 module 100 x 87 mm (40 to 130 W, set to 60 W) on a custom carrier with 96 x 83 mm finned heat sink (thickness and 680 g assumed)",680 g
-computer_tray,컴퓨터 받침판,1,,laser then bend,machine,6061-T6,,
-csk_m3x8,접시머리 M3x8,14,,bought,,alloy steel,"ISO 10642 M3x8 10.9, thread lock",0.5 g
-csk_m4x12,접시머리 M4x12,10,,bought,,alloy steel,"ISO 10642 M4x12 10.9, thread lock",1.2 g
-csk_m4x16,접시머리 M4x16,2,,bought,,alloy steel,"ISO 10642 M4x16 10.9, thread lock",1.5 g
-elbow_axle,팔꿈치 축,2,some mirrored,turn then heat_treat,machine then heat_treat,4340 steel,,
-elbow_cap,팔꿈치 바깥 뚜껑,2,some mirrored,injection_mold then coat,"print(process: ""SLS""), material ""PA12""",PA12,,16 g
-elbow_crank,팔꿈치 크랭크,2,some mirrored,machine then heat_treat,forge then machine then heat_treat,18Ni300 maraging steel,,
-elbow_knit,팔꿈치 안쪽 천,2,some mirrored,"injection_mold then ""knit cover""","print, material ""TPU"" (density: 0.0012 g/mm3)",TPU,,14 g
-elbow_lever,팔꿈치 강철 갈래,2,some mirrored,machine then heat_treat,forge then machine then heat_treat,4340 steel,,
-elbow_motor_cover,팔꿈치 모터 뚜껑,2,some mirrored,"print(process: ""SLS"")",,PA12,,12 g
-elbow_plate,위팔 갑옷판,2,some mirrored,injection_mold then coat,"print, material ""PolyMax PC-FR, UL94 V-0"" (density: 0.0012 g/mm3, modulus: 2634 MPa, yield: 46 MPa)","Bayblend FR3010 PC-ABS, UL94 V-0",,89 g
-elbow_rod,팔꿈치 연결봉,4,some mirrored,machine then heat_treat,forge then machine,4340 steel,,
-foot,신발,2,some mirrored,injection_mold then coat,"print(process: ""SLS""), material ""PA12""",PA12,,280 g
-foot_frame,발 받침,2,some mirrored,machine then coat,,7075-T6,,120 g
-forearm,아래팔,2,some mirrored,machine then coat,"cast then coat, material ""6061-T6""",7075-T6,,170 g
-forearm_plate,아래팔 갑옷판,2,some mirrored,injection_mold then coat,"print, material ""PolyMax PC-FR, UL94 V-0"" (density: 0.0012 g/mm3, modulus: 2634 MPa, yield: 46 MPa)","Bayblend FR3010 PC-ABS, UL94 V-0",,78 g
-grub_10,막음 나사 M10,2,,bought,,4340 steel,"DIN 913 M10x6, thread lock",
-hand_back_cover,손등 덮개,2,some mirrored,injection_mold then coat,"print(process: ""SLS""), material ""PA12"", warning ""보통 PA12는 불이 붙으면 계속 탑니다. V-0 등급 난연 분말만 쓰세요""","PA66-GF30, V-0",,
-hand_base_shell_a,첫 마디 겉면,4,some mirrored,machine then coat,"print(process: ""DMLS""), material ""AlSi10Mg"" (density: 0.00268 g/mm3)",7075-T6,,
-hand_base_shell_b,첫 마디 겉면,2,some mirrored,machine then coat,"print(process: ""DMLS""), material ""AlSi10Mg"" (density: 0.00268 g/mm3)",7075-T6,,
-hand_base_shell_c,첫 마디 겉면,2,some mirrored,machine then coat,"print(process: ""DMLS""), material ""AlSi10Mg"" (density: 0.00268 g/mm3)",7075-T6,,
-hand_camera,손바닥 카메라,2,some mirrored,bought,,Glass,광각 카메라 모듈 지름 13 mm,4 g
-hand_camera_ring,카메라 구리 링,2,some mirrored,turn then coat,,7075-T6,,
-hand_chassis,손바닥 뼈대,2,some mirrored,machine then coat,"print(process: ""DMLS""), material ""AlSi10Mg"" (density: 0.00268 g/mm3)",7075-T6,,605 g
-hand_cover_screws,손등 덮개 나사,2,some mirrored,bought,,Alloy steel,"ISO 14580 M2 x 6, 낮은 머리",
-hand_hand_board,손 구동 기판,2,some mirrored,bought,,FR4 board,"손 맞춤 FOC 구동 기판 72 x 60 x 1.0, KiCad 파일 hand_drive. 여섯 층, 전원 18 V",
-hand_mid_frame_a,가운데 마디 뼈대,4,some mirrored,machine then coat,"print(process: ""DMLS""), material ""Ti-6Al-4V"" (density: 0.00443 g/mm3)",Ti-6Al-4V,,
-hand_mid_frame_b,가운데 마디 뼈대,2,some mirrored,machine then coat,"print(process: ""DMLS""), material ""Ti-6Al-4V"" (density: 0.00443 g/mm3)",Ti-6Al-4V,,
-hand_mid_frame_c,가운데 마디 뼈대,2,some mirrored,machine then coat,"print(process: ""DMLS""), material ""Ti-6Al-4V"" (density: 0.00443 g/mm3)",Ti-6Al-4V,,
-hand_mid_shell_a,가운데 마디 겉면,4,some mirrored,machine then coat,"print(process: ""DMLS""), material ""AlSi10Mg"" (density: 0.00268 g/mm3)",7075-T6,,
-hand_mid_shell_b,가운데 마디 겉면,2,some mirrored,machine then coat,"print(process: ""DMLS""), material ""AlSi10Mg"" (density: 0.00268 g/mm3)",7075-T6,,
-hand_mid_shell_c,가운데 마디 겉면,2,some mirrored,machine then coat,"print(process: ""DMLS""), material ""AlSi10Mg"" (density: 0.00268 g/mm3)",7075-T6,,
-hand_palm_pad,손바닥 패드,2,some mirrored,mold,"print, material ""TPU"" (density: 0.00121 g/mm3)",Silicone rubber,,
-hand_palm_shell,손바닥 외피,2,some mirrored,injection_mold then coat,"print(process: ""SLS""), material ""PA12"", warning ""보통 PA12는 불이 붙으면 계속 탑니다. V-0 등급 난연 분말만 쓰세요""","PA66-GF30, V-0",,
-hand_root_index,손가락 뿌리 십자축,2,some mirrored,machine then heat_treat then coat,"print(process: ""DMLS""), material ""17-4PH stainless"" (density: 0.00775 g/mm3)",17-4PH stainless,,
-hand_root_little,손가락 뿌리 십자축,2,some mirrored,machine then heat_treat then coat,"print(process: ""DMLS""), material ""17-4PH stainless"" (density: 0.00775 g/mm3)",17-4PH stainless,,
-hand_root_middle,손가락 뿌리 십자축,2,some mirrored,machine then heat_treat then coat,"print(process: ""DMLS""), material ""17-4PH stainless"" (density: 0.00775 g/mm3)",17-4PH stainless,,
-hand_root_ring,손가락 뿌리 십자축,2,some mirrored,machine then heat_treat then coat,"print(process: ""DMLS""), material ""17-4PH stainless"" (density: 0.00775 g/mm3)",17-4PH stainless,,
-hand_thumb_base,엄지 첫 마디,2,some mirrored,machine then coat,"print(process: ""DMLS""), material ""AlSi10Mg"" (density: 0.00268 g/mm3)",7075-T6,,
-hand_thumb_gear,엄지 뿌리 큰 기어,2,some mirrored,machine then heat_treat then grind,,17-4PH stainless,,
-hand_thumb_mid_frame,엄지 가운데 뼈대,2,some mirrored,machine then coat,"print(process: ""DMLS""), material ""Ti-6Al-4V"" (density: 0.00443 g/mm3)",Ti-6Al-4V,,
-hand_thumb_mid_shell,엄지 가운데 마디 겉면,2,some mirrored,machine then coat,"print(process: ""DMLS""), material ""AlSi10Mg"" (density: 0.00268 g/mm3)",7075-T6,,
-hand_thumb_muscle,엄지 뿌리 겉면,2,some mirrored,injection_mold then coat,"machine, material ""7075-T6""",PA12-CF,,
-hand_thumb_post,엄지 회전 받침,2,some mirrored,machine then coat,"print(process: ""DMLS""), material ""Ti-6Al-4V"" (density: 0.00443 g/mm3)",Ti-6Al-4V,,
-hand_thumb_tip_frame,끝마디 뼈대,2,some mirrored,machine then coat,"print(process: ""DMLS""), material ""Ti-6Al-4V"" (density: 0.00443 g/mm3)",Ti-6Al-4V,,
-hand_thumb_tip_pad,손끝 패드,2,some mirrored,mold,"print, material ""TPU"" (density: 0.00121 g/mm3)",Silicone rubber,,
-hand_thumb_tip_shell,엄지 끝 겉면,2,some mirrored,injection_mold then coat,"machine, material ""7075-T6""",PA12-CF,,
-hand_tip_frame,끝마디 뼈대,8,some mirrored,machine then coat,"print(process: ""DMLS""), material ""AlSi10Mg"" (density: 0.00268 g/mm3)",7075-T6,,
-hand_tip_pad,손끝 패드,8,some mirrored,mold,"print, material ""TPU"" (density: 0.00121 g/mm3)",Silicone rubber,,
-hand_tip_shell,손끝 겉면,8,some mirrored,injection_mold then coat,"machine, material ""7075-T6""",PA12-CF,,
-hand_web,손가락 사이 고무막,2,some mirrored,mold,"print, material ""TPU"" (density: 0.00121 g/mm3)",Silicone rubber,,
-hand_wrist_ball,손목 손 쪽 받침,2,some mirrored,machine then coat,,4340 steel,,
-hand_wrist_frame,손목 쪽 받침,2,some mirrored,machine then coat,"print(process: ""DMLS""), material ""Ti-6Al-4V"" (density: 0.00443 g/mm3)",Ti-6Al-4V,,
-head_b,머리,1,,injection_mold then coat,"print(process: ""SLS""), material ""PA12""",PA12,,520 g
-head_b_blade,옆 마이크 띠,2,some mirrored,injection_mold then coat,"print(process: ""SLS""), material ""PA12""",PC-ABS,,9 g
-head_b_camera,머리 카메라,2,,bought,,PC-ABS,"Arducam B0627 board without housing, Sony IMX900, 3.2 MP global shutter, USB 3, 34 x 34 mm, 125 degree lens (depth of board and lens assumed)",14 g
-head_b_glass,앞유리,1,,thermoform then coat,injection_mold,Polycarbonate,,70 g
-hip_band,고관절 모터 뒤 지지 고리,2,some mirrored,turn then machine,,7075-T6,,
-hip_cup,고관절 앞 받침,2,some mirrored,machine then coat,"cast, material ""6061-T6""",7075-T6,,
-hip_fill,사타구니 천,2,some mirrored,"injection_mold then ""knit cover""","print, material ""TPU"" (density: 0.0012 g/mm3)",TPU,,8 g
-hip_knit,고관절 천,2,some mirrored,"injection_mold then ""knit cover""","print, material ""TPU"" (density: 0.0012 g/mm3)",TPU,,60 g
-hip_link,고관절 뒤 받침,2,some mirrored,machine then coat,"cast, material ""6061-T6""",7075-T6,,
-hip_plugs,고관절 렌치 구멍 마개,2,some mirrored,"print, material ""TPU"" (density: 0.0012 g/mm3)",,TPU,,2 g
-hip_ring_l,고관절 모터 앞 고리 왼쪽,1,,machine then coat,,7075-T6,,
-hip_ring_r,고관절 모터 앞 고리 오른쪽,1,,machine then coat,,7075-T6,,
-hip_roll_pin,고관절 반대편 축,2,,machine then heat_treat,"machine, material ""17-4PH stainless""",4340 steel,,50 g
-hip_seat,엉덩이 천,2,some mirrored,"injection_mold then ""knit cover""","print, material ""TPU"" (density: 0.0012 g/mm3)",TPU,,40 g
-hip_yaw_tube,다리 회전 모터 통,2,some mirrored,machine then coat,,7075-T6,,
-joint_e,미끄럼 부시 12,8,,bought,,304 stainless,PTFE lined plain bush 12 x 14 x 7,2.3 g
-joint_k,미끄럼 부시 15,4,,bought,,304 stainless,PTFE lined plain bush 15 x 17 x 8,3.2 g
-joint_t,미끄럼 부시 16,6,,bought,,304 stainless,PTFE lined plain bush 16 x 18 x 8,3.4 g
-knee_axle,무릎 축,2,some mirrored,turn then heat_treat,machine then heat_treat,4340 steel,,
-knee_cap,무릎 안쪽 뚜껑,2,some mirrored,injection_mold then coat,"print(process: ""SLS""), material ""PA12""",PA12,,8 g
-knee_crank,무릎 크랭크,2,some mirrored,machine then heat_treat,forge then machine then heat_treat,4340 steel,,
-knee_knit,무릎 뒤 천,2,some mirrored,"injection_mold then ""knit cover""","print, material ""TPU"" (density: 0.0012 g/mm3)",TPU,,30 g
-knee_lever,정강이 무릎 판,2,some mirrored,machine then heat_treat,forge then machine then heat_treat,4340 steel,,
-knee_rod,무릎 연결봉,4,some mirrored,machine then heat_treat,forge then machine,4340 steel,,
-l_body,모터 하우징,2,,machine,"cast then machine as ""Die casting"", material ""ADC12"" (density: 0.0027 g/mm3)",6061-T6,,650 g
-l_carrier2,출력 캐리어,2,some mirrored,machine,"machine then heat_treat, material ""42CrMo4 steel"" (density: 0.00785 g/mm3)",7075-T6,,400 g
-l_cover,뒤 커버,2,,machine,"cast then machine as ""Die casting"", material ""ADC12"" (density: 0.0027 g/mm3)",6061-T6,,120 g
-l_front,기어 하우징,2,some mirrored,machine,"cast then machine as ""Die casting"", material ""ADC12"" (density: 0.0027 g/mm3)",7075-T6,,700 g
-l_mid,중간 지지판,2,,machine,"cast then machine as ""Die casting"", material ""ADC12"" (density: 0.0027 g/mm3)",6061-T6,,900 g
-l_trim,구리색 고정 링,2,,machine,"print(process: ""SLM""), material ""AlSi10Mg"" (density: 0.00267 g/mm3)",6061-T6,,30 g
-lift_eyes,들어 올리는 고리 두 개,1,,bought,,C15E steel,"DIN 580 lifting eye bolt M8 x 13, 2 pcs, rated 140 kg straight and 95 kg at 45 deg each (rating from the standard, check the supplier)",
-motor_f,허리와 고관절 액추에이터 F,3,,bought,,7075-T6,허리와 고관절 액추에이터 F,1770 g
-motor_m,관절 액추에이터 M,11,,bought,,7075-T6,관절 액추에이터 M,1400 g
-motor_s,관절 액추에이터 S,7,,bought,,7075-T6,관절 액추에이터 S,790 g
-motor_w,손목 나사 모터 W,4,some mirrored,bought,,7075-T6,손목 나사 모터 W,110.5 g
-motor_xs,손목과 목 액추에이터 XS,3,,bought,,7075-T6,손목과 목 액추에이터 XS,360 g
-neck,목,1,,"injection_mold then ""knit cover""","print, material ""TPU"" (density: 0.0012 g/mm3)",TPU,,80 g
-neck_can,목 모터 통,1,,turn then machine then coat,,7075-T6,,
-neck_hub,목 출력 꼭지,1,,turn then machine,,4340 steel,,
-neck_line,목 구리선,1,,form,"print(process: ""SLM""), material ""C18150 copper"" (density: 0.00889 g/mm3)",C110 copper,,3 g
-neck_post,머리 기둥,1,,turn then machine then coat,,7075-T6,,
-needle_10,바늘 베어링 10,4,,bought,,4340 steel,"HK1012, 10 x 14 x 12",6 g
-needle_15,바늘 베어링 15,6,,bought,,4340 steel,"NA4902, 15 x 28 x 13",34 g
-pelvis,골반,1,,machine then coat,"cast, material ""6061-T6""",7075-T6,,620 g
-pelvis_knit,골반 천,1,,"injection_mold then ""knit cover""","print, material ""TPU"" (density: 0.0012 g/mm3)",TPU,,80 g
-pelvis_sensor,기울기 센서,1,,bought,,FR4 board,"Xsens MTi-630, 31.5 x 28 x 13 mm, 8.9 g, RS232",9 g
-pin_10,축 10x20,2,,turn then heat_treat,,4340 steel,,
-pin_12,축 12x52.2,2,,turn then heat_treat,,4340 steel,,
-pin_6a,축 6x15.6,4,,turn then heat_treat,,4340 steel,,
-pin_8a,축 8x17.6,2,,turn then heat_treat,,4340 steel,,
-pin_8b,축 8x20.8,2,,turn then heat_treat,,4340 steel,,
-pin_8c,축 8x22.8,2,,turn then heat_treat,,4340 steel,,
-pin_8d,축 8x45.5,2,,turn then heat_treat,,4340 steel,,
-power_boards,전원함 기판 두 장,1,,bought,,FR4 board,"power_supply (아래)와 power_switch (위), 82 x 65 x 1.6 mm, KiCad 파일 있음. 20줄 2 mm 리본 케이블과 2.5 mm2 선 두 가닥으로 이음. 무게는 추정",190 g
-power_box,전원함,1,,injection_mold,"print(process: ""SLS""), material ""PA12"", warning ""V-0 등급의 난연 재료가 아니면 쓰지 마세요""","PA66-GF30, V-0",,
-power_lid,전원함 뚜껑,1,,injection_mold,,"PA66-GF30, V-0",,
-power_sleeves,전원함 기판 받침대,1,,injection_mold,,"PA66-GF30, V-0",,
-ring_50,교차 롤러 베어링 50,2,,bought,,4340 steel,crossed roller ring 50 x 66 x 8,80 g
-ring_70,교차 롤러 베어링 70,6,,bought,,4340 steel,crossed roller ring 70 x 86 x 8,100 g
-rod_cap_12,팔꿈치 핀 뚜껑,8,,turn then machine then coat,,4340 steel,,
-rod_cap_16,무릎 핀 뚜껑,10,,turn then machine then coat,,4340 steel,,
-set_ank_p,발목 앞뒤 크랭크 볼트,1,,bought,,alloy steel,"ISO 10642 M4x14 12.9, 5 pcs + M4x12 12.9, 1 pc + ISO 8734 3x9 pins, 4 pcs",13.6 g
-set_ank_pr,발목 앞뒤 크랭크 볼트 오른쪽,1,,bought,,alloy steel,"ISO 10642 M4x14 12.9, 5 pcs + M4x12 12.9, 1 pc + ISO 8734 3x9 pins, 4 pcs",13.6 g
-set_ank_r,발목 좌우 크랭크 볼트,2,,bought,,alloy steel,"ISO 10642 M3x12 12.9, 6 pcs + ISO 8734 2x8 pins, 2 pcs",5.7 g
-set_band,뒤 지지 고리 나사 6개,2,some mirrored,bought,,alloy steel,"ISO 10642 M3x10 10.9, 6 pcs",4.7 g
-set_can,목 통 볼트 8개,1,,bought,,alloy steel,"ISO 4762 M4x12 10.9, 8 pcs",17.7 g
-set_cap,뒤 뚜껑 나사,2,some mirrored,bought,,alloy steel,"ISO 10642 M3x12 10.9, 4 pcs",3.6 g
-set_door,문 나사 4개,1,,bought,,alloy steel,"ISO 10642 M3x8 10.9, 4 pcs",2.7 g
-set_eb_l,팔꿈치 모터 고정 나사,1,,bought,,alloy steel,"ISO 10642 M4x10 12.9, 5 pcs",7.7 g
-set_eb_r,팔꿈치 모터 고정 나사,1,,bought,,alloy steel,"ISO 10642 M4x10 12.9, 4 pcs",6.1 g
-set_ecov,모터 뚜껑 나사 2개,2,some mirrored,bought,,alloy steel,"ISO 10642 M3x8 10.9, 2 pcs",1.3 g
-set_ecrank_l,팔꿈치 크랭크 볼트 2개와 핀 3개,1,,bought,,alloy steel,"ISO 4762 M4x14 12.9, 2 pcs + ISO 8734 3x9 pins, 3 pcs",6.3 g
-set_ecrank_r,팔꿈치 크랭크 볼트 2개와 핀 3개,1,,bought,,alloy steel,"ISO 4762 M4x14 12.9, 2 pcs + ISO 8734 3x9 pins, 3 pcs",6.3 g
-set_f_fix,F 고정 나사 6개,3,,bought,,alloy steel,"ISO 10642 M5x10 10.9, 6 pcs",15.5 g
-set_f_hip,고관절 앞뒤 출력 볼트 6개와 핀 4개,2,,bought,,alloy steel,"ISO 4762 M5x14 12.9, 6 pcs at 9.5 N m + ISO 8734 4x12 pins, 4 pcs",29.0 g
-set_f_waist,허리 크랭크 볼트 8개,1,,bought,,alloy steel,"ISO 10642 M5x16 12.9, 8 pcs",28.0 g
-set_foot,발목 기둥 볼트 6개,2,some mirrored,bought,,alloy steel,"ISO 10642 M5x14 12.9, 6 pcs",19.2 g
-set_kcrank,무릎 크랭크 볼트 2개와 핀 4개,2,some mirrored,bought,,alloy steel,"ISO 4762 M6x14 12.9, 2 pcs + ISO 8734 5x10 pins, 4 pcs",18.7 g
-set_l_fix,무릎 모터 고정 볼트 6개,2,some mirrored,bought,,alloy steel,"ISO 4762 M5x16 12.9, 6 pcs",26.2 g
-set_m_arm,어깨 좌우 출력 볼트,2,,bought,,alloy steel,"ISO 4762 M4x16 12.9, 8 pcs + ISO 8734 3x9 pins, 4 pcs",22.8 g
-set_m_fix,M 고정 나사 6개,7,,bought,,alloy steel,"ISO 10642 M4x10 12.9, 6 pcs",9.2 g
-set_m_fix5,M 고정 볼트 6개,2,,bought,,alloy steel,"ISO 4762 M4x12 12.9, 6 pcs",13.3 g
-set_m_hip_l,고관절 좌우 출력 볼트 왼쪽,1,,bought,,alloy steel,"ISO 4762 M4x16 12.9, 6 pcs + ISO 8734 3x9 pins, 4 pcs",17.6 g
-set_m_hip_r,고관절 좌우 출력 볼트 오른쪽,1,,bought,,alloy steel,"ISO 4762 M4x16 12.9, 6 pcs + ISO 8734 3x9 pins, 4 pcs",17.6 g
-set_m_neck,어깨 앞뒤 출력 볼트,2,,bought,,alloy steel,"ISO 4762 M4x16 12.9, 8 pcs + ISO 8734 3x9 pins, 4 pcs",22.8 g
-set_m_waist,허리 좌우 출력 볼트,1,,bought,,alloy steel,"ISO 4762 M4x16 12.9, 4 pcs + ISO 8734 3x9 pins, 4 pcs",12.4 g
-set_ncross,목 가로 볼트 2개,1,,bought,,alloy steel,"ISO 4762 M4x25 10.9 with lock nut, 2 pcs",5 g
-set_neck5,어깨 목 볼트 4개,2,,bought,,alloy steel,"ISO 4762 M5x16 12.9, 4 pcs",17.4 g
-set_nout,목 출력 나사 6개,1,,bought,,alloy steel,"ISO 4762 M2.5x8 12.9, 6 pcs",3.4 g
-set_ntop,머리 기둥 볼트 6개,1,,bought,,alloy steel,"ISO 4762 M4x14 10.9, 6 pcs",14.4 g
-set_ring_l,앞 고리 나사 8개,1,,bought,,alloy steel,"ISO 10642 M4x12 10.9, 8 pcs",13.8 g
-set_ring_r,앞 고리 나사 8개,1,,bought,,alloy steel,"ISO 10642 M4x12 10.9, 8 pcs",13.8 g
-set_s_fix,S 고정 나사 6개,7,,bought,,alloy steel,"ISO 10642 M3x8 10.9, 6 pcs",4.0 g
-set_s_hip,다리 회전 출력 볼트,4,,bought,,alloy steel,"ISO 4762 M3x10 12.9, 8 pcs + ISO 8734 2x8 pins, 2 pcs",8.6 g
-set_s_yaw,허리 회전 출력 볼트,1,,bought,,alloy steel,"ISO 10642 M3x10 12.9, 8 pcs + ISO 8734 2x8 pins, 2 pcs",6.6 g
-set_tube,회전 통 볼트 7개,2,some mirrored,bought,,alloy steel,"ISO 4762 M4x12 12.9, 7 pcs",15.5 g
-set_wr_long,손목 긴 볼트,2,,bought,,alloy steel,"ISO 4762 M3x55 12.9, 3 pcs + pin 3x8",11.3 g
-set_wr_w,손목 도는 틀의 볼트,2,,bought,,alloy steel,"ISO 4762 M2.5x12 12.9, 6 pcs + M2.5x5 12.9, 8 pcs + pin 3x7, 2 pcs + M1.6x5, 4 pcs + M1.4x4.5, 4 pcs",10.2 g
-set_wr_wall,아래팔 벽 나사,2,,bought,,alloy steel,"ISO 7380 type low head M3x10 10.9, 6 pcs",6.1 g
-set_wr_xs,손목 회전 모터 볼트,2,,bought,,alloy steel,"ISO 4762 M2.5x8 12.9, 6 pcs + pin 2x12, 2 pcs",4.3 g
-set_x_fix,XS 고정 나사 6개,1,,bought,,alloy steel,"ISO 10642 M2.5x8 10.9, 6 pcs",2.6 g
-set_yoke,위팔 윗부분 볼트 7개,2,some mirrored,bought,,alloy steel,"ISO 4762 M4x20 12.9, 7 pcs",21.0 g
-shin,정강이,2,some mirrored,"machine then ""knit cover""","cast then ""knit cover"", material ""6061-T6""",7075-T6,,900 g
-shin_plate,정강이 갑옷판,2,some mirrored,injection_mold then coat,"print, material ""PolyMax PC-FR, UL94 V-0"" (density: 0.0012 g/mm3, modulus: 2634 MPa, yield: 46 MPa)","Bayblend FR3010 PC-ABS, UL94 V-0",,205 g
-shoulder_ball,어깨 공,2,some mirrored,machine then coat,"cast, material ""6061-T6""",7075-T6,,
-shoulder_cap,어깨 공 뒤 뚜껑,2,some mirrored,machine then coat,"cast, material ""6061-T6""",7075-T6,,
-shoulder_front_cap,어깨 앞 뚜껑,2,some mirrored,"print(process: ""SLS"")",,PA12,,6 g
-shoulder_neck,어깨 목 판,2,some mirrored,turn then machine then heat_treat,,4340 steel,,
-sole,밑창,2,some mirrored,injection_mold,"print, material ""TPU"" (density: 0.0012 g/mm3)",TPU,,100 g
-sph_10,둥근 베어링 속 공 10,4,,bought,,440C stainless,"loader slot spherical bearing ball 6 x 10 x 6, 58 HRC, MoS2 dry film, greased",2 g
-sph_12w,둥근 베어링 속 공 12 굵은 축,4,,bought,,440C stainless,"loader slot spherical bearing ball 8 x 12 x 7.4, 58 HRC, MoS2 dry film, greased",4 g
-sph_13w,둥근 베어링 속 공 13 넓은 것,2,,bought,,440C stainless,"loader slot spherical bearing ball 8 x 13 x 9.4, tilt 20 deg, 58 HRC, MoS2 dry film, greased",5 g
-sph_14,둥근 베어링 속 공 14,2,,bought,,440C stainless,"loader slot spherical bearing ball 8 x 14 x 7.4, tilt 11 deg, 58 HRC, MoS2 dry film, greased",6 g
-stop_bend,허리 굽힘 고무 멈춤,1,,mold then glue,,polyurethane 95A,,
-stop_button,비상 정지 버튼,1,,bought,,PA66,"EAO series 84, 22 mm hole, 2 NC, twist release, plug-in contacts, 26 mm deep",40 g
-stop_cup,고관절 좌우 고무 멈춤,2,some mirrored,mold then glue,,polyurethane 95A,,
-stop_elbow,팔꿈치 고무 멈춤,2,some mirrored,mold then glue,,polyurethane 95A,,
-stop_elbow_f,팔꿈치 펴짐 멈춤,2,some mirrored,mold then glue,,polyurethane 75D,,
-stop_guard,비상 정지 둘레 턱,1,,injection_mold,"print, material ""PolyMax PC-FR, UL94 V-0"" (density: 0.0012 g/mm3, modulus: 2634 MPa, yield: 46 MPa)","Bayblend FR3010 PC-ABS, UL94 V-0",,
-stop_hip,고관절 뒤 고무 멈춤,2,some mirrored,mold then glue,,polyurethane 95A,,
-stop_knee,무릎 고무 멈춤,2,some mirrored,mold then glue,,polyurethane 95A,,
-stop_knee_f,무릎 펴짐 멈춤,2,some mirrored,mold then glue,,polyurethane 75D,,
-stop_waist,허리 좌우 고무 멈춤,1,,mold then glue,,polyurethane 95A,,
-stop_yaw,허리 회전 고무 멈춤,1,,mold then glue,,polyurethane 95A,,
-thigh,허벅지,2,some mirrored,"machine then ""knit cover""","cast then ""knit cover"", material ""6061-T6""",7075-T6,,650 g
-thigh_plate,허벅지 갑옷판,2,some mirrored,injection_mold then coat,"print, material ""PolyMax PC-FR, UL94 V-0"" (density: 0.0012 g/mm3, modulus: 2634 MPa, yield: 46 MPa)","Bayblend FR3010 PC-ABS, UL94 V-0",,232 g
-thigh_plugs,허벅지 렌치 구멍 마개,2,some mirrored,"print, material ""TPU"" (density: 0.0012 g/mm3)",,TPU,,3 g
-torso,가슴,1,,"print(process: ""DMLS"")",,Scalmalloy,,
-upper_arm,위팔 아랫부분,2,some mirrored,"machine then ""knit cover""","cast then ""knit cover"", material ""6061-T6""",7075-T6,,260 g
-w_screw,손목 나사봉 6x1,4,,grind then heat_treat,,100Cr6 bearing steel,,
-waist_crank,허리 크랭크,1,,machine then heat_treat,,4340 steel,,
-waist_cross,허리 십자축,1,,machine then heat_treat,,18Ni300 maraging steel,,
-waist_door,허리 모터 문,1,,"print(process: ""SLS"")",,PA12,,110 g
-waist_knit,배 천,1,,"injection_mold then ""knit cover""","print, material ""TPU"" (density: 0.0012 g/mm3)",TPU,,150 g
-waist_panel,등 아래 조작부,1,,bought,,nickel-plated brass,"12 mm key switch 1 NO 60 V 1 A (key removable when off), 12 mm push button 1 NO flush, GX12 2-pin socket with female contacts and cap (charging, 54.6 V, 5 A), 8 mm red/green lamp 5 V",62 g
-waist_rod,허리 연결봉,1,,machine then heat_treat,,18Ni300 maraging steel,,
-wr_axle_x,손목 앞뒤 축 핀,2,,grind then heat_treat,,4340 steel,,
-wr_axle_y,손목 좌우 축 핀,2,,grind then heat_treat,,4340 steel,,
-wr_ball10,"둥근 베어링 속 공 10, 구멍 5",4,,bought,,440C stainless,"loader slot spherical bearing ball 5 x 10 x 6, 58 HRC, MoS2 dry film, greased",1.9 g
-wr_ball7,둥근 베어링 속 공 7,4,,bought,,440C stainless,"loader slot spherical bearing ball 4 x 7 x 5, 58 HRC, MoS2 dry film, greased",0.7 g
-wr_board,손목 구동 기판 두 장,2,,bought,,FR4 board,"drive_W 두 장, 46 x 20 x 1.2 mm, KiCad 파일 있음. 나사 모터 하나에 한 장",
-wr_bush5,미끄럼 부시 5 네 개,2,,bought,,304 stainless,"PTFE lined plain bush 5 x 7, cut to 3.1 mm, 4 pcs",1.8 g
-wr_carrier,손목 도는 틀,2,,machine,,7075-T6,,
-wr_guide,손목 피스톤 안내 통,2,,"machine then ""hard anodize""",,7075-T6,,
-wr_horn_pin,손목 연결봉 핀 5,2,,grind then heat_treat,,4340 steel,,
-wr_horn_rings,연결봉 핀 고리,2,,bought,,4340 steel,"spacer 5 x 5.8 x 2, 4 pcs + E-clip DIN 6799-4, 2 pcs",0.8 g
-wr_key,피스톤 멈춤 핀,4,,turn,,4340 steel,,
-wr_pin4,연결봉 위쪽 핀 4,4,,grind,,4340 steel,,
-wr_piston,손목 피스톤,4,,turn then machine then coat,,4340 steel,,
-wr_plugs,아래팔 나사 마개,2,,injection_mold,"print, material ""TPU"" (density: 0.0012 g/mm3)",TPU,,
-wr_ring,손목 회전 모터 받침 고리,2,,turn then machine,,7075-T6,,
-wr_rod,손목 연결봉,4,some mirrored,machine then heat_treat,,4340 steel,,
-wr_sense,피스톤 위치 센서 기판,2,,bought,,FR4 board,"sense_wrist_rods, 33 x 26.5 x 1.2 mm, KiCad 파일 있음",2 g
-wr_stops,손목 나사 모터의 고무 멈춤,2,,mold then glue,,polyurethane 95A,,
-wrist_ball,손목 십자축,2,some mirrored,machine then heat_treat,,4340 steel,,
-wrist_knit,손목 주름천,2,,"injection_mold then ""knit cover""","print, material ""TPU"" (density: 0.0012 g/mm3)",TPU,,3 g
-wrist_sleeve,손목 커프,2,some mirrored,machine then coat,,Ti-6Al-4V,,
+abdomen,waist mount,1,,machine then coat,"cast, material ""6061-T6""",7075-T6,,
+air_duct,fan duct,1,,injection_mold,"print, material ""PolyMax PC-FR, UL94 V-0"" (density: 0.0012 g/mm3, modulus: 2634 MPa, yield: 46 MPa)","Bayblend FR3010 PC-ABS, UL94 V-0",,
+air_fans,two fan wheels,1,,bought,,"PBT, UL94 V-0","2 x Delta AFB0512HHB-F00, 50 x 50 x 15 mm, 12 V 0.13 A, 16 CFM free flow, 8 mmH2O, ball bearing, tacho",60 g
+ank_bell_p,ankle pitch bell crank,2,some mirrored,machine then heat_treat,,4340 steel,,
+ank_bell_r,ankle roll bell crank,2,some mirrored,machine then heat_treat,,4340 steel,,
+ank_cap,ankle roll pin cap,2,,machine then heat_treat,,4340 steel,,
+ank_crank_p,ankle pitch crank,2,some mirrored,machine then heat_treat,,4340 steel,,
+ank_crank_r,ankle roll crank,2,some mirrored,machine then heat_treat,,4340 steel,,
+ank_link_p,ankle pitch short link,2,some mirrored,machine then heat_treat,,4340 steel,,
+ank_link_r,ankle roll short link,2,some mirrored,machine then heat_treat,,4340 steel,,
+ank_rod_p,ankle pitch long rod,2,some mirrored,machine then heat_treat,,4340 steel,,
+ank_rod_r,ankle roll long rod,2,some mirrored,machine then heat_treat,,4340 steel,,
+ankle_ball,ankle cross,2,some mirrored,machine then heat_treat,,4340 steel,,
+ankle_cuff,ankle cloth,2,some mirrored,"print, material ""TPU"" (density: 0.0012 g/mm3)",,TPU,,12 g
+ankle_ear,ankle ear,4,,machine then heat_treat,,4340 steel,,
+ankle_patch,ankle outer cloth,2,some mirrored,"print, material ""TPU"" (density: 0.0012 g/mm3)",,TPU,,2 g
+ankle_post,ankle post,2,some mirrored,machine then heat_treat,,4340 steel,,
+ankle_post_ear,rear ear of the ankle post,2,,machine then heat_treat,,4340 steel,,
+arm_plate,shoulder shell front,2,some mirrored,machine then coat,"cast, material ""6061-T6""",7075-T6,,
+arm_plate_back,shoulder shell rear,2,some mirrored,machine then coat,"cast, material ""6061-T6""",7075-T6,,
+arm_top,upper arm top,2,some mirrored,machine,"cast, material ""6061-T6""",7075-T6,,
+ball_30,ball bearing 30,2,,bought,,4340 steel,"6806, 30 x 42 x 7",26 g
+ball_35,thin ball bearing 35,2,,bought,,4340 steel,"6707, 35 x 44 x 5",17 g
+battery_bar,crossbar in front of the battery,1,,machine,,7075-T6,,
+battery_board,battery board,1,,bought,,"FR-4 glass epoxy, UL94 V-0","battery_tap board, 74 x 62.5 x 1.6 mm, KiCad files included, with bolt fuse Littelfuse BF1 100 A 58 V. The battery current does not pass through copper of the board",60 g
+battery_case,battery box,1,,"injection_mold then ""ultrasonic weld""","print, material ""PolyMax PC-FR, UL94 V-0"" (density: 0.0012 g/mm3, modulus: 2634 MPa, yield: 46 MPa)","Bayblend FR3010 PC-ABS, UL94 V-0",,
+battery_cells,26 battery cells,1,,bought,,Li-ion cell,"Molicel INR-21700-P50B, 21.55 x 70.15 mm max, 70 g, 5.0 Ah, 3.6 V, 60 A, 26 pcs, 13s2p, 468 Wh",1820 g
+battery_film,battery gas membrane,1,,bought,,PTFE membrane,"Breathing burst membrane 40 x 16 mm, opens near 10 kPa (assumed, to be chosen)",
+battery_holder,four cell holders,1,,injection_mold,"print, material ""PolyMax PC-FR, UL94 V-0"" (density: 0.0012 g/mm3, modulus: 2634 MPa, yield: 46 MPa)","Bayblend FR3010 PC-ABS, UL94 V-0",,
+battery_insulator,three insulating plates,1,,laser,machine,"FR-4 glass epoxy, UL94 V-0",,
+battery_plug,battery bore contacts,1,,injection_mold,"print(process: ""SLS""), material ""PA12"", warning ""Use only flame retardant material of class V-0""","PA66 GF25, UL94 V-0",,24 g
+battery_seal,battery gas duct seal,1,,bought,,"silicone sponge, UL94 V-0","Silicone sponge gasket 3 mm, UL94 V-0, pressed to 2.6 mm",
+battery_strips,battery nickel strips,1,,laser then bend,,nickel-clad copper,,
+brake_resistor,two braking resistors,1,,bought,,6061-T6,"HS50 type aluminium cased resistor 1.5 ohm 50 W, two in series for 3 ohm. One carries a temperature sensor (NTC). 10 A fuse in front",64 g
+brake_screws,screws and nuts of the braking resistors,1,,bought,,alloy steel,"8 low head M2.5x8, 8 locking nuts. Put in from outside, nuts inside",
+bush_10,plain bush 10,2,,bought,,304 stainless,PTFE lined plain bush 10 x 12 x 7.6,1.2 g
+bush_12a,plain bush 12,4,,bought,,304 stainless,PTFE lined plain bush 12 x 14 x 4.5,0.8 g
+bush_12b,plain bush 12,4,,bought,,304 stainless,PTFE lined plain bush 12 x 14 x 6.6,1.2 g
+bush_12t,plain bush 12,4,,bought,,304 stainless,PTFE lined plain bush 12 x 14 x 12,2.2 g
+bush_8t,plain bush 8,4,,bought,,304 stainless,PTFE lined plain bush 8 x 10 x 10,1.3 g
+calf_cover,calf rear lid,2,some mirrored,"print(process: ""DMLS"")",,Scalmalloy,,
+chest_back,back plate,1,,injection_mold then coat,"print, material ""PolyMax PC-FR, UL94 V-0"" (density: 0.0012 g/mm3, modulus: 2634 MPa, yield: 46 MPa)","Bayblend FR3010 PC-ABS, UL94 V-0",,100 g
+chest_back_door,chest back lid,1,,"print(process: ""DMLS"")",machine,6061-T6,,
+chest_door,chest front lid,1,,"print(process: ""DMLS"")",machine,6061-T6,,
+chest_front,chest plate,1,,injection_mold then coat,"print, material ""PolyMax PC-FR, UL94 V-0"" (density: 0.0012 g/mm3, modulus: 2634 MPa, yield: 46 MPa)","Bayblend FR3010 PC-ABS, UL94 V-0",,110 g
+chest_screws,22 chest screws,1,,bought,,alloy steel,"ISO 10642 M3x8, 16 pcs. ISO 4762 M5x12, 2 pcs. ISO 4762 M5x16, 2 pcs. ISO 7380 M4x8, 2 pcs",
+chest_wing,shoulder plate,2,some mirrored,injection_mold then coat,"print, material ""PolyMax PC-FR, UL94 V-0"" (density: 0.0012 g/mm3, modulus: 2634 MPa, yield: 46 MPa)","Bayblend FR3010 PC-ABS, UL94 V-0",,89 g
+computer,main computer,1,,bought,,6061-T6,"Jetson T5000 module 100 x 87 mm (40 to 130 W, set to 60 W) on a custom carrier with 96 x 83 mm finned heat sink (thickness and 680 g assumed)",680 g
+computer_tray,computer tray,1,,laser then bend,machine,6061-T6,,
+csk_m3x8,countersunk M3x8,14,,bought,,alloy steel,"ISO 10642 M3x8 10.9, thread lock",0.5 g
+csk_m4x12,countersunk M4x12,10,,bought,,alloy steel,"ISO 10642 M4x12 10.9, thread lock",1.2 g
+csk_m4x16,countersunk M4x16,2,,bought,,alloy steel,"ISO 10642 M4x16 10.9, thread lock",1.5 g
+elbow_axle,elbow axle,2,some mirrored,turn then heat_treat,machine then heat_treat,4340 steel,,
+elbow_cap,elbow outer cap,2,some mirrored,injection_mold then coat,"print(process: ""SLS""), material ""PA12""",PA12,,16 g
+elbow_crank,elbow crank,2,some mirrored,machine then heat_treat,forge then machine then heat_treat,18Ni300 maraging steel,,
+elbow_knit,elbow inner cloth,2,some mirrored,injection_mold,"print, material ""TPU"" (density: 0.0012 g/mm3)",TPU,,
+elbow_lever,elbow steel fork,2,some mirrored,machine then heat_treat,forge then machine then heat_treat,4340 steel,,
+elbow_motor_cover,elbow motor lid,2,some mirrored,"print(process: ""SLS"")",,PA12,,12 g
+elbow_plate,upper arm shell,2,some mirrored,injection_mold then coat,"print, material ""PolyMax PC-FR, UL94 V-0"" (density: 0.0012 g/mm3, modulus: 2634 MPa, yield: 46 MPa)","Bayblend FR3010 PC-ABS, UL94 V-0",,89 g
+elbow_rod,elbow rod,4,some mirrored,machine then heat_treat,forge then machine,4340 steel,,
+foot,shoe,2,some mirrored,injection_mold then coat,"print(process: ""SLS""), material ""PA12""",PA12,,
+foot_frame,foot frame,2,some mirrored,machine then coat,,7075-T6,,120 g
+forearm,forearm,2,some mirrored,machine then coat,,AZ80A-T5 magnesium,,
+forearm_plate,forearm shell,2,some mirrored,injection_mold then coat,"print, material ""PolyMax PC-FR, UL94 V-0"" (density: 0.0012 g/mm3, modulus: 2634 MPa, yield: 46 MPa)","Bayblend FR3010 PC-ABS, UL94 V-0",,78 g
+grub_10,plug screw M10,2,,bought,,4340 steel,"DIN 913 M10x6, thread lock",
+hand_back_cover,hand back cover,2,some mirrored,injection_mold then coat,"print(process: ""SLS""), material ""PA12"", warning ""Ordinary PA12 keeps burning once lit. Use only flame retardant powder of class V-0""","PA66-GF30, V-0",,
+hand_base_shell_a,first phalanx shell,4,some mirrored,machine then coat,"print(process: ""DMLS""), material ""AlSi10Mg"" (density: 0.00268 g/mm3)",7075-T6,,
+hand_base_shell_b,first phalanx shell,2,some mirrored,machine then coat,"print(process: ""DMLS""), material ""AlSi10Mg"" (density: 0.00268 g/mm3)",7075-T6,,
+hand_base_shell_c,first phalanx shell,2,some mirrored,machine then coat,"print(process: ""DMLS""), material ""AlSi10Mg"" (density: 0.00268 g/mm3)",7075-T6,,
+hand_camera,palm camera,2,some mirrored,bought,,Glass,"wide angle camera module, 13 mm diameter",4 g
+hand_camera_ring,camera copper ring,2,some mirrored,turn then coat,,7075-T6,,
+hand_chassis,palm frame,2,some mirrored,machine then coat,"print(process: ""DMLS""), material ""AlSi10Mg"" (density: 0.00268 g/mm3)",7075-T6,,605 g
+hand_cover_screws,hand back cover screws,2,some mirrored,bought,,Alloy steel,"ISO 14580 M2 x 6, low head",
+hand_hand_board,hand drive board,2,some mirrored,bought,,FR4 board,"own FOC drive board of the hand 72 x 60 x 1.0, KiCad file hand_drive. Six layers, 18 V supply",
+hand_mid_frame_a,middle phalanx skeleton,4,some mirrored,machine then coat,"print(process: ""DMLS""), material ""Ti-6Al-4V"" (density: 0.00443 g/mm3)",Ti-6Al-4V,,
+hand_mid_frame_b,middle phalanx skeleton,2,some mirrored,machine then coat,"print(process: ""DMLS""), material ""Ti-6Al-4V"" (density: 0.00443 g/mm3)",Ti-6Al-4V,,
+hand_mid_frame_c,middle phalanx skeleton,2,some mirrored,machine then coat,"print(process: ""DMLS""), material ""Ti-6Al-4V"" (density: 0.00443 g/mm3)",Ti-6Al-4V,,
+hand_mid_shell_a,middle phalanx shell,4,some mirrored,machine then coat,"print(process: ""DMLS""), material ""AlSi10Mg"" (density: 0.00268 g/mm3)",7075-T6,,
+hand_mid_shell_b,middle phalanx shell,2,some mirrored,machine then coat,"print(process: ""DMLS""), material ""AlSi10Mg"" (density: 0.00268 g/mm3)",7075-T6,,
+hand_mid_shell_c,middle phalanx shell,2,some mirrored,machine then coat,"print(process: ""DMLS""), material ""AlSi10Mg"" (density: 0.00268 g/mm3)",7075-T6,,
+hand_palm_pad,palm pad,2,some mirrored,mold,"print, material ""TPU"" (density: 0.00121 g/mm3)",Silicone rubber,,
+hand_palm_shell,palm shell,2,some mirrored,injection_mold then coat,"print(process: ""SLS""), material ""PA12"", warning ""Ordinary PA12 keeps burning once lit. Use only flame retardant powder of class V-0""","PA66-GF30, V-0",,
+hand_root_index,finger root cross,2,some mirrored,machine then heat_treat then coat,"print(process: ""DMLS""), material ""17-4PH stainless"" (density: 0.00775 g/mm3)",17-4PH stainless,,
+hand_root_little,finger root cross,2,some mirrored,machine then heat_treat then coat,"print(process: ""DMLS""), material ""17-4PH stainless"" (density: 0.00775 g/mm3)",17-4PH stainless,,
+hand_root_middle,finger root cross,2,some mirrored,machine then heat_treat then coat,"print(process: ""DMLS""), material ""17-4PH stainless"" (density: 0.00775 g/mm3)",17-4PH stainless,,
+hand_root_ring,finger root cross,2,some mirrored,machine then heat_treat then coat,"print(process: ""DMLS""), material ""17-4PH stainless"" (density: 0.00775 g/mm3)",17-4PH stainless,,
+hand_thumb_base,thumb first phalanx,2,some mirrored,machine then coat,"print(process: ""DMLS""), material ""AlSi10Mg"" (density: 0.00268 g/mm3)",7075-T6,,
+hand_thumb_gear,thumb root large gear,2,some mirrored,machine then heat_treat then grind,,17-4PH stainless,,
+hand_thumb_mid_frame,thumb middle skeleton,2,some mirrored,machine then coat,"print(process: ""DMLS""), material ""Ti-6Al-4V"" (density: 0.00443 g/mm3)",Ti-6Al-4V,,
+hand_thumb_mid_shell,thumb middle phalanx shell,2,some mirrored,machine then coat,"print(process: ""DMLS""), material ""AlSi10Mg"" (density: 0.00268 g/mm3)",7075-T6,,
+hand_thumb_muscle,thumb root shell,2,some mirrored,injection_mold then coat,"machine, material ""7075-T6""",PA12-CF,,
+hand_thumb_post,thumb turn post,2,some mirrored,machine then coat,"print(process: ""DMLS""), material ""Ti-6Al-4V"" (density: 0.00443 g/mm3)",Ti-6Al-4V,,
+hand_thumb_tip_frame,end phalanx skeleton,2,some mirrored,machine then coat,"print(process: ""DMLS""), material ""Ti-6Al-4V"" (density: 0.00443 g/mm3)",Ti-6Al-4V,,
+hand_thumb_tip_pad,fingertip pad,2,some mirrored,mold,"print, material ""TPU"" (density: 0.00121 g/mm3)",Silicone rubber,,
+hand_thumb_tip_shell,thumb end shell,2,some mirrored,injection_mold then coat,"machine, material ""7075-T6""",PA12-CF,,
+hand_tip_frame,end phalanx skeleton,8,some mirrored,machine then coat,"print(process: ""DMLS""), material ""AlSi10Mg"" (density: 0.00268 g/mm3)",7075-T6,,
+hand_tip_pad,fingertip pad,8,some mirrored,mold,"print, material ""TPU"" (density: 0.00121 g/mm3)",Silicone rubber,,
+hand_tip_shell,fingertip shell,8,some mirrored,injection_mold then coat,"machine, material ""7075-T6""",PA12-CF,,
+hand_web,membrane between the fingers,2,some mirrored,mold,"print, material ""TPU"" (density: 0.00121 g/mm3)",Silicone rubber,,
+hand_wrist_ball,wrist hand side mount,2,some mirrored,machine then coat,,4340 steel,,
+hand_wrist_frame,wrist side base,2,some mirrored,machine then coat,"print(process: ""DMLS""), material ""Ti-6Al-4V"" (density: 0.00443 g/mm3)",Ti-6Al-4V,,
+head_b,head,1,,injection_mold then coat,"print(process: ""SLS""), material ""PA12""",PA12,,
+head_b_blade,side microphone band,2,some mirrored,injection_mold then coat,"print(process: ""SLS""), material ""PA12""",PC-ABS,,9 g
+head_b_camera,head camera,2,,bought,,PC-ABS,"Arducam B0627 board without housing, Sony IMX900, 3.2 MP global shutter, USB 3, 34 x 34 mm, 125 degree lens (depth of board and lens assumed)",14 g
+head_b_glass,visor,1,,thermoform then coat,injection_mold,Polycarbonate,,70 g
+hip_band,rear support ring of the hip motor,2,some mirrored,turn then machine,,7075-T6,,
+hip_cup,front hip bracket,2,some mirrored,machine then coat,"cast, material ""6061-T6""",7075-T6,,
+hip_fill,groin cloth,2,some mirrored,injection_mold,"print, material ""TPU"" (density: 0.0012 g/mm3)",TPU,,8 g
+hip_knit,hip cloth,2,some mirrored,injection_mold,"print, material ""TPU"" (density: 0.0012 g/mm3)",TPU,,
+hip_link,rear hip bracket,2,some mirrored,machine then coat,"cast, material ""6061-T6""",7075-T6,,
+hip_plugs,plug of the hip wrench hole,2,some mirrored,"print, material ""TPU"" (density: 0.0012 g/mm3)",,TPU,,2 g
+hip_ring_l,front ring of the hip motor left,1,,machine then coat,,7075-T6,,
+hip_ring_r,front ring of the hip motor right,1,,machine then coat,,7075-T6,,
+hip_roll_pin,far side hip axle,2,,machine then heat_treat,"machine, material ""17-4PH stainless""",4340 steel,,50 g
+hip_seat,seat cloth,2,some mirrored,injection_mold,"print, material ""TPU"" (density: 0.0012 g/mm3)",TPU,,
+hip_yaw_tube,leg twist motor tube,2,some mirrored,machine then coat,,7075-T6,,
+joint_e,plain bush 12,8,,bought,,304 stainless,PTFE lined plain bush 12 x 14 x 7,2.3 g
+joint_k,plain bush 15,4,,bought,,304 stainless,PTFE lined plain bush 15 x 17 x 8,3.2 g
+joint_t,plain bush 16,6,,bought,,304 stainless,PTFE lined plain bush 16 x 18 x 8,3.4 g
+knee_axle,knee axle,2,some mirrored,turn then heat_treat,machine then heat_treat,4340 steel,,
+knee_cap,knee inner cap,2,some mirrored,injection_mold then coat,"print(process: ""SLS""), material ""PA12""",PA12,,8 g
+knee_crank,knee crank,2,some mirrored,machine then heat_treat,forge then machine then heat_treat,4340 steel,,
+knee_knit,knee rear cloth,2,some mirrored,injection_mold,"print, material ""TPU"" (density: 0.0012 g/mm3)",TPU,,
+knee_lever,shin knee plate,2,some mirrored,machine then heat_treat,forge then machine then heat_treat,4340 steel,,
+knee_rod,knee rod,4,some mirrored,machine then heat_treat,forge then machine,4340 steel,,
+l_body,motor housing,2,,machine,"cast then machine as ""Die casting"", material ""ADC12"" (density: 0.0027 g/mm3)",6061-T6,,650 g
+l_carrier2,output carrier,2,some mirrored,machine,"machine then heat_treat, material ""42CrMo4 steel"" (density: 0.00785 g/mm3)",7075-T6,,400 g
+l_cover,rear cover,2,,machine,"cast then machine as ""Die casting"", material ""ADC12"" (density: 0.0027 g/mm3)",6061-T6,,120 g
+l_front,gear housing,2,some mirrored,machine,"cast then machine as ""Die casting"", material ""ADC12"" (density: 0.0027 g/mm3)",7075-T6,,700 g
+l_mid,middle support plate,2,,machine,"cast then machine as ""Die casting"", material ""ADC12"" (density: 0.0027 g/mm3)",6061-T6,,900 g
+l_trim,copper coloured clamp ring,2,,machine,"print(process: ""SLM""), material ""AlSi10Mg"" (density: 0.00267 g/mm3)",6061-T6,,30 g
+lift_eyes,two lifting eyes,1,,bought,,C15E steel,"DIN 580 lifting eye bolt M8 x 13, 2 pcs, rated 140 kg straight and 95 kg at 45 deg each (rating from the standard, check the supplier)",
+motor_f,waist and hip actuator F,3,,bought,,7075-T6,waist and hip actuator F,1770 g
+motor_m,joint actuator M,11,,bought,,7075-T6,joint actuator M,1400 g
+motor_s,joint actuator S,7,,bought,,7075-T6,joint actuator S,790 g
+motor_w,wrist screw motor W,4,some mirrored,bought,,7075-T6,wrist screw motor W,110.5 g
+motor_xs,wrist and neck actuator XS,3,,bought,,7075-T6,wrist and neck actuator XS,360 g
+neck,neck,1,,injection_mold,"print, material ""TPU"" (density: 0.0012 g/mm3)",TPU,,
+neck_can,neck motor tube,1,,turn then machine then coat,,7075-T6,,
+neck_hub,neck output hub,1,,turn then machine,,4340 steel,,
+neck_line,neck copper line,1,,form,"print(process: ""SLM""), material ""C18150 copper"" (density: 0.00889 g/mm3)",C110 copper,,3 g
+neck_post,head post,1,,turn then machine then coat,,7075-T6,,
+needle_10,needle bearing 10,4,,bought,,4340 steel,"HK1012, 10 x 14 x 12",6 g
+needle_15,needle bearing 15,6,,bought,,4340 steel,"NA4902, 15 x 28 x 13",34 g
+pelvis,pelvis,1,,machine then coat,"cast, material ""6061-T6""",7075-T6,,620 g
+pelvis_knit,pelvis cloth,1,,injection_mold,"print, material ""TPU"" (density: 0.0012 g/mm3)",TPU,,
+pelvis_sensor,tilt sensor,1,,bought,,FR4 board,"Xsens MTi-630, 31.5 x 28 x 13 mm, 8.9 g, RS232",9 g
+pin_10,pin 10x20,2,,turn then heat_treat,,4340 steel,,
+pin_12,pin 12x52.2,2,,turn then heat_treat,,4340 steel,,
+pin_6a,pin 6x15.6,4,,turn then heat_treat,,4340 steel,,
+pin_8a,pin 8x17.6,2,,turn then heat_treat,,4340 steel,,
+pin_8b,pin 8x20.8,2,,turn then heat_treat,,4340 steel,,
+pin_8c,pin 8x22.8,2,,turn then heat_treat,,4340 steel,,
+pin_8d,pin 8x45.5,2,,turn then heat_treat,,4340 steel,,
+power_boards,two power box boards,1,,bought,,FR4 board,"power_supply (lower) and power_switch (upper), 82 x 65 x 1.6 mm, KiCad files included. Joined by a 20 way 2 mm ribbon cable and two 2.5 mm2 wires. Weight estimated",190 g
+power_box,power box,1,,injection_mold,"print(process: ""SLS""), material ""PA12"", warning ""Use only flame retardant material of class V-0""","PA66-GF30, V-0",,
+power_lid,power box lid,1,,injection_mold,,"PA66-GF30, V-0",,
+power_sleeves,power box board holder,1,,injection_mold,,"PA66-GF30, V-0",,
+ring_50,crossed roller bearing 50,2,,bought,,4340 steel,crossed roller ring 50 x 66 x 8,80 g
+ring_50_spacer,ring that supports the shoulder bearing,2,,turn,,7075-T6,,
+ring_70,crossed roller bearing 70,6,,bought,,4340 steel,crossed roller ring 70 x 86 x 8,100 g
+rod_cap_12,elbow pin cap,8,,turn then machine then coat,,4340 steel,,
+rod_cap_16,knee pin cap,10,,turn then machine then coat,,4340 steel,,
+set_ank_p,ankle pitch crank screws,1,,bought,,alloy steel,"ISO 10642 M4x14 12.9, 5 pcs + M4x12 12.9, 1 pc + ISO 8734 3x9 pins, 4 pcs",13.6 g
+set_ank_pr,ankle pitch crank screws right,1,,bought,,alloy steel,"ISO 10642 M4x14 12.9, 5 pcs + M4x12 12.9, 1 pc + ISO 8734 3x9 pins, 4 pcs",13.6 g
+set_ank_r,ankle roll crank screws,2,,bought,,alloy steel,"ISO 10642 M3x12 12.9, 6 pcs + ISO 8734 2x8 pins, 2 pcs",5.7 g
+set_band,6 screws of the rear support ring,2,some mirrored,bought,,alloy steel,"ISO 10642 M3x10 10.9, 6 pcs",4.7 g
+set_calf,sixteen screws of the calf lid,2,some mirrored,bought,,alloy steel,"ISO 4762 M3x12 12.9, 16 pcs, thread lock",
+set_can,8 screws of the neck tube,1,,bought,,alloy steel,"ISO 4762 M4x12 10.9, 8 pcs",17.7 g
+set_cap,rear lid screws,2,some mirrored,bought,,alloy steel,"ISO 10642 M3x12 10.9, 4 pcs",3.6 g
+set_door,4 door screws,1,,bought,,alloy steel,"ISO 10642 M3x8 10.9, 4 pcs",2.7 g
+set_ear,two screws of the ankle ear,4,,bought,,alloy steel,"ISO 4762 M5x16 12.9, 2 pcs, thread lock",
+set_eb_l,elbow motor mounting screws,1,,bought,,alloy steel,"ISO 10642 M4x10 12.9, 5 pcs",7.7 g
+set_eb_r,elbow motor mounting screws,1,,bought,,alloy steel,"ISO 10642 M4x10 12.9, 4 pcs",6.1 g
+set_ecov,2 motor lid screws,2,some mirrored,bought,,alloy steel,"ISO 10642 M3x8 10.9, 2 pcs",1.3 g
+set_ecrank_l,2 screws and 3 pins of the elbow crank,1,,bought,,alloy steel,"ISO 4762 M4x14 12.9, 2 pcs + ISO 8734 3x9 pins, 3 pcs",6.3 g
+set_ecrank_r,2 screws and 3 pins of the elbow crank,1,,bought,,alloy steel,"ISO 4762 M4x14 12.9, 2 pcs + ISO 8734 3x9 pins, 3 pcs",6.3 g
+set_f_fix,6 mounting screws F,3,,bought,,alloy steel,"ISO 10642 M5x10 10.9, 6 pcs",15.5 g
+set_f_hip,6 output screws and 4 pins of hip pitch,2,,bought,,alloy steel,"ISO 4762 M5x14 12.9, 6 pcs at 9.5 N m + ISO 8734 4x12 pins, 4 pcs",29.0 g
+set_f_waist,8 waist crank screws,1,,bought,,alloy steel,"ISO 10642 M5x16 12.9, 8 pcs",28.0 g
+set_foot,6 ankle post screws,2,some mirrored,bought,,alloy steel,"ISO 10642 M5x14 12.9, 6 pcs",19.2 g
+set_kcrank,2 screws and 4 pins of the knee crank,2,some mirrored,bought,,alloy steel,"ISO 4762 M6x14 12.9, 2 pcs + ISO 8734 5x10 pins, 4 pcs",18.7 g
+set_l_fix,6 mounting screws of the knee motor,2,some mirrored,bought,,alloy steel,"ISO 4762 M5x16 12.9, 6 pcs",26.2 g
+set_m_arm,shoulder roll output screws,2,,bought,,alloy steel,"ISO 4762 M4x16 12.9, 8 pcs + ISO 8734 3x9 pins, 4 pcs",22.8 g
+set_m_fix,6 mounting screws M,7,,bought,,alloy steel,"ISO 10642 M4x10 12.9, 6 pcs",9.2 g
+set_m_fix5,6 mounting bolts M,2,,bought,,alloy steel,"ISO 4762 M4x12 12.9, 6 pcs",13.3 g
+set_m_hip_l,hip roll output screws left,1,,bought,,alloy steel,"ISO 4762 M4x16 12.9, 6 pcs + ISO 8734 3x9 pins, 4 pcs",17.6 g
+set_m_hip_r,hip roll output screws right,1,,bought,,alloy steel,"ISO 4762 M4x16 12.9, 6 pcs + ISO 8734 3x9 pins, 4 pcs",17.6 g
+set_m_neck,shoulder pitch output screws,2,,bought,,alloy steel,"ISO 4762 M4x16 12.9, 8 pcs + ISO 8734 3x9 pins, 4 pcs",22.8 g
+set_m_waist,waist roll output screws,1,,bought,,alloy steel,"ISO 4762 M4x16 12.9, 4 pcs + ISO 8734 3x9 pins, 4 pcs",12.4 g
+set_ncross,2 neck cross screws,1,,bought,,alloy steel,"ISO 4762 M4x25 10.9 with lock nut, 2 pcs",5 g
+set_neck5,4 shoulder neck screws,2,,bought,,alloy steel,"ISO 4762 M5x16 12.9, 4 pcs",17.4 g
+set_nout,6 neck output screws,1,,bought,,alloy steel,"ISO 4762 M2.5x8 12.9, 6 pcs",3.4 g
+set_ntop,6 head post screws,1,,bought,,alloy steel,"ISO 4762 M4x14 10.9, 6 pcs",14.4 g
+set_post_ear,three screws and two pins of the ankle post ear,2,,bought,,alloy steel,"ISO 4762 M4x10 12.9 low head, 3 pcs, with 2 dowel pins ISO 8734 3x12, thread lock",
+set_ring_l,8 front ring screws,1,,bought,,alloy steel,"ISO 10642 M4x12 10.9, 8 pcs",13.8 g
+set_ring_r,8 front ring screws,1,,bought,,alloy steel,"ISO 10642 M4x12 10.9, 8 pcs",13.8 g
+set_s_fix,6 mounting screws S,7,,bought,,alloy steel,"ISO 10642 M3x8 10.9, 6 pcs",4.0 g
+set_s_hip,leg twist output screws,4,,bought,,alloy steel,"ISO 4762 M3x10 12.9, 8 pcs + ISO 8734 2x8 pins, 2 pcs",8.6 g
+set_s_yaw,waist yaw output screws,1,,bought,,alloy steel,"ISO 10642 M3x10 12.9, 8 pcs + ISO 8734 2x8 pins, 2 pcs",6.6 g
+set_tube,7 twist tube screws,2,some mirrored,bought,,alloy steel,"ISO 4762 M4x12 12.9, 7 pcs",15.5 g
+set_wr_long,wrist long screws,2,,bought,,alloy steel,"ISO 4762 M3x55 12.9, 3 pcs + pin 3x8",11.3 g
+set_wr_w,screws of the turning wrist frame,2,,bought,,alloy steel,"ISO 4762 M2.5x12 12.9, 6 pcs + M2.5x5 12.9, 8 pcs + pin 3x7, 2 pcs + M1.6x5, 4 pcs + M1.4x4.5, 4 pcs",10.2 g
+set_wr_wall,forearm wall screws,2,,bought,,alloy steel,"ISO 7380 type low head M3x10 10.9, 6 pcs",6.1 g
+set_wr_xs,wrist twist motor screws,2,,bought,,alloy steel,"ISO 4762 M2.5x8 12.9, 6 pcs + pin 2x12, 2 pcs",4.3 g
+set_x_fix,6 mounting screws XS,1,,bought,,alloy steel,"ISO 10642 M2.5x8 10.9, 6 pcs",2.6 g
+set_yoke,7 screws of the upper arm top,2,some mirrored,bought,,alloy steel,"ISO 4762 M4x20 12.9, 7 pcs",21.0 g
+shin,shin,2,some mirrored,"print(process: ""DMLS"")",,Ti-6Al-4V,,
+shin_plate,shin shell,2,some mirrored,injection_mold then coat,"print, material ""PolyMax PC-FR, UL94 V-0"" (density: 0.0012 g/mm3, modulus: 2634 MPa, yield: 46 MPa)","Bayblend FR3010 PC-ABS, UL94 V-0",,205 g
+shoulder_ball,shoulder ball,2,some mirrored,machine then coat,"cast, material ""6061-T6""",7075-T6,,
+shoulder_cap,shoulder ball rear lid,2,some mirrored,machine then coat,"cast, material ""6061-T6""",7075-T6,,
+shoulder_front_cap,shoulder front lid,2,some mirrored,"print(process: ""SLS"")",,PA12,,6 g
+shoulder_neck,shoulder neck plate,2,some mirrored,turn then machine then heat_treat,,4340 steel,,
+sole,sole,2,some mirrored,injection_mold,"print, material ""TPU"" (density: 0.0012 g/mm3)",TPU,,
+sph_10,inner ball of round bearing 10,4,,bought,,440C stainless,"loader slot spherical bearing ball 6 x 10 x 6, 58 HRC, MoS2 dry film, greased",2 g
+sph_12w,"inner ball of round bearing 12, thick axle",4,,bought,,440C stainless,"loader slot spherical bearing ball 8 x 12 x 7.4, 58 HRC, MoS2 dry film, greased",4 g
+sph_13w,"inner ball of round bearing 13, wide",2,,bought,,440C stainless,"loader slot spherical bearing ball 8 x 13 x 9.4, tilt 20 deg, 58 HRC, MoS2 dry film, greased",5 g
+sph_14,inner ball of round bearing 14,2,,bought,,440C stainless,"loader slot spherical bearing ball 8 x 14 x 7.4, tilt 11 deg, 58 HRC, MoS2 dry film, greased",6 g
+stop_bend,rubber stop of waist pitch,1,,mold then glue,,polyurethane 95A,,
+stop_button,emergency stop button,1,,bought,,PA66,"EAO series 84, 22 mm hole, 2 NC, twist release, plug-in contacts, 26 mm deep",40 g
+stop_cup,rubber stop of hip roll,2,some mirrored,mold then glue,,polyurethane 95A,,
+stop_elbow,rubber stop of the elbow,2,some mirrored,mold then glue,,polyurethane 95A,,
+stop_elbow_f,straight stop of the elbow,2,some mirrored,mold then glue,,polyurethane 75D,,
+stop_guard,rim around the emergency stop,1,,injection_mold,"print, material ""PolyMax PC-FR, UL94 V-0"" (density: 0.0012 g/mm3, modulus: 2634 MPa, yield: 46 MPa)","Bayblend FR3010 PC-ABS, UL94 V-0",,
+stop_hip,rear rubber stop of the hip,2,some mirrored,mold then glue,,polyurethane 95A,,
+stop_knee,rubber stop of the knee,2,some mirrored,mold then glue,,polyurethane 95A,,
+stop_knee_f,straight stop of the knee,2,some mirrored,mold then glue,,polyurethane 75D,,
+stop_waist,rubber stop of waist roll,1,,mold then glue,,polyurethane 95A,,
+stop_yaw,rubber stop of waist yaw,1,,mold then glue,,polyurethane 95A,,
+thigh,thigh,2,some mirrored,"print(process: ""DMLS"")",,Scalmalloy,,
+thigh_lid_in,inner cover of the thigh,2,some mirrored,"print, material ""TPU"" (density: 0.0012 g/mm3)",,TPU,,
+thigh_lid_out,outer cover of the thigh,2,some mirrored,"print, material ""TPU"" (density: 0.0012 g/mm3)",,TPU,,
+thigh_plate,thigh shell,2,some mirrored,injection_mold then coat,"print, material ""PolyMax PC-FR, UL94 V-0"" (density: 0.0012 g/mm3, modulus: 2634 MPa, yield: 46 MPa)","Bayblend FR3010 PC-ABS, UL94 V-0",,232 g
+torso,chest,1,,"print(process: ""DMLS"")",,Scalmalloy,,
+upper_arm,upper arm bottom,2,some mirrored,machine,"cast, material ""6061-T6""",7075-T6,,
+w_screw,wrist screw rod 6x1,4,,grind then heat_treat,,100Cr6 bearing steel,,
+waist_bush_l,waist pin bush left,1,,bought,,304 stainless,PTFE lined plain bush 17 x 19 x 10,
+waist_bush_r,waist pin bush right,1,,bought,,304 stainless,PTFE lined plain bush 17 x 19 x 7.2,
+waist_crank,waist crank,1,,machine then heat_treat,,4340 steel,,
+waist_cross,waist cross,1,,machine then heat_treat,,18Ni300 maraging steel,,
+waist_door,waist motor door,1,,"print(process: ""SLS"")",,PA12,,110 g
+waist_knit,belly cloth,1,,injection_mold,"print, material ""TPU"" (density: 0.0012 g/mm3)",TPU,,
+waist_panel,lower back control panel,1,,bought,,nickel-plated brass,"12 mm key switch 1 NO 60 V 1 A (key removable when off), 12 mm push button 1 NO flush, GX12 2-pin socket with female contacts and cap (charging, 54.6 V, 5 A), 8 mm red/green lamp 5 V",62 g
+waist_pin,waist axle pin,2,,turn then heat_treat then grind,,18Ni300 maraging steel,,
+waist_rod,waist rod,1,,machine then heat_treat,,18Ni300 maraging steel,,
+waist_snap,retaining ring of the waist pin,2,,bought,,spring steel,"retaining ring for bores 19 x 1, DIN 472",
+wr_axle_x,wrist pitch axle pin,2,,grind then heat_treat,,4340 steel,,
+wr_axle_y,wrist roll axle pin,2,,grind then heat_treat,,4340 steel,,
+wr_ball10,"inner ball of round bearing 10, bore 5",4,,bought,,440C stainless,"loader slot spherical bearing ball 5 x 10 x 6, 58 HRC, MoS2 dry film, greased",1.9 g
+wr_ball7,inner ball of round bearing 7,4,,bought,,440C stainless,"loader slot spherical bearing ball 4 x 7 x 5, 58 HRC, MoS2 dry film, greased",0.7 g
+wr_board,two wrist drive boards,2,,bought,,FR4 board,"two drive_W, 46 x 20 x 1.2 mm, KiCad files included. One per screw motor",
+wr_bush5,four plain bushes 5,2,,bought,,304 stainless,"PTFE lined plain bush 5 x 7, cut to 3.1 mm, 4 pcs",1.8 g
+wr_carrier,turning wrist frame,2,,machine,,7075-T6,,
+wr_guide,wrist piston guide,2,,"machine then ""hard anodize""",,7075-T6,,
+wr_horn_pin,wrist rod pin 5,2,,grind then heat_treat,,4340 steel,,
+wr_horn_rings,rod pin rings,2,,bought,,4340 steel,"spacer 5 x 5.8 x 2, 4 pcs + E-clip DIN 6799-4, 2 pcs",0.8 g
+wr_key,piston stop pin,4,,turn,,4340 steel,,
+wr_pin4,upper rod pin 4,4,,grind,,4340 steel,,
+wr_piston,wrist piston,4,,turn then machine then coat,,4340 steel,,
+wr_plugs,forearm screw plugs,2,,injection_mold,"print, material ""TPU"" (density: 0.0012 g/mm3)",TPU,,
+wr_ring,support ring of the wrist twist motor,2,,turn then machine,,7075-T6,,
+wr_rod,wrist rod,4,some mirrored,machine then heat_treat,,4340 steel,,
+wr_sense,piston position sensor board,2,,bought,,FR4 board,"sense_wrist_rods, 33 x 26.5 x 1.2 mm, KiCad files included",2 g
+wr_stops,rubber stops of the wrist screw motor,2,,mold then glue,,polyurethane 95A,,
+wrist_ball,wrist cross,2,some mirrored,machine then heat_treat,,4340 steel,,
+wrist_knit,wrist bellows,2,,injection_mold,"print, material ""TPU"" (density: 0.0012 g/mm3)",TPU,,3 g
+wrist_sleeve,wrist cuff,2,some mirrored,machine then coat,,Ti-6Al-4V,,

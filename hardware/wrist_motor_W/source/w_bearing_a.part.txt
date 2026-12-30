@@ -1,11 +1,11 @@
 partdown 2
-part "W 스러스트 베어링 1" {
+part "W thrust bearing 1" {
   material "100Cr6 bearing steel" (density: 0.00781 g/mm3, modulus: 205000 MPa, yield: 1700 MPa)
   color "#B9BEC4"
   mass 6 g
   bought
-  // why: 등을 맞댄 배열이라 힘 선이 바깥으로 벌어져 위아래 힘과 기우는 힘을 함께 받습니다. 안쪽 고리를 잠금 너트로 조이면 예압이 걸립니다
-  designation "71801 ACD/P4 DB (12 x 21 x 5), 접촉각 25도, 등을 맞댄 한 쌍, 예압 100 N, 아래쪽"
+  // why: Back to back, so the load lines spread outwards and take loads in both directions and tilting. The lock nut on the inner rings sets the preload
+  designation "71801 ACD/P4 DB (12 x 21 x 5), contact angle 25 degrees, matched pair back to back, preload 100 N, lower one"
   sketch section on xz {
     ring_in = rect(1.44, 5, center: [6.72, 6])
     ring_out = rect(1.44, 5, center: [9.78, 6])

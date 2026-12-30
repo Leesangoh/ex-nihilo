@@ -1,10 +1,10 @@
 partdown 2
-part "손목 나사 모터의 고무 멈춤" {
+part "rubber stops of the wrist screw motor" {
   material "polyurethane 95A" (density: 0.0012 g/mm3)
   color "#D9822B"
   made by mold then glue
-  // why: 피스톤이 허용 범위를 약 0.2 mm 넘으면 닿습니다. 위 고무(90A)는 모터의 강철판에, 아래 고무(95A)는 안내 통 바닥에 붙입니다
-  // why: 모터 속도 160 mm/s로 닿으면 아래 약 1,100 N, 위 약 1,460 N입니다. 끝 3 mm에서는 구동 기판이 속도를 120 mm/s로 줄입니다
+  // why: Touches when the piston passes its range by about 0.2 mm. The upper rubber (90A) is glued to the steel plate of the motor, the lower one (95A) to the floor of the guide
+  // why: at the full motor speed of 160 mm/s about 1,100 N below and 1,460 N above. The drive board slows down to 120 mm/s in the last 3 mm
   sketch top_plan on xy(868.55) { outline = circle(r: 5.9, center: [12.7, 0]) - circle(r: 3.6, center: [12.7, 0]) + (circle(r: 5.9, center: [-12.7, 0]) - circle(r: 3.6, center: [-12.7, 0])) }
   top = extrude(top_plan, 2.4)
   sketch low_plan on xy(827.05) { outline = (circle(r: 6.1, center: [12.7, 0]) - polygon([[7.05, -8.82], [7.15, 1.52], [10.45, 1.92], [10.45, 6.95], [15.05, 6.95], [15.05, -6.79], [12.70, -9.46]])) + (circle(r: 6.1, center: [-12.7, 0]) - polygon([[-7.05, -8.82], [-7.15, 1.52], [-10.45, 1.92], [-10.45, 6.95], [-15.05, 6.95], [-15.05, -6.79], [-12.70, -9.46]])) }

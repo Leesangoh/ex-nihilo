@@ -1,5 +1,5 @@
 {
- "title": "하우징 끝 멈춤 1,500 N",
+ "title": "stop at the end of the housing 1,500 N",
  "format": "5.159",
  "target": 1.5,
  "body": "main.asm#w_housing",
@@ -19,25 +19,25 @@
  "down": [0,0,0],
  "clamps": [
   {
-   "name": "볼트 1",
+   "name": "screw 1",
    "faces": [
     "mount hole [0,0,-1] from [6.02,6.02,0] to [8.12,8.12,3.5] 0t7z-seke-314-0wmo-vwji-@pgjn"
    ]
   },
   {
-   "name": "볼트 2",
+   "name": "screw 2",
    "faces": [
     "mount hole [0,0,-1] from [-8.12,6.02,0] to [-6.02,8.12,3.5] 0t7z-bkrc-314-g37z-u4o3-@91ux"
    ]
   },
   {
-   "name": "볼트 3",
+   "name": "screw 3",
    "faces": [
     "mount hole [0,0,-1] from [-8.12,-8.12,0] to [-6.02,-6.02,3.5] 0t7z-lbb2-314-vwji-0wmo-@8njw"
    ]
   },
   {
-   "name": "볼트 4",
+   "name": "screw 4",
    "faces": [
     "mount hole [0,0,-1] from [6.02,-8.12,0] to [8.12,-6.02,3.5] 0t7z-em1k-314-g37z-u4o3-@9g5y"
    ]
@@ -45,7 +45,7 @@
  ],
  "forces": [
   {
-   "name": "멈춤판 턱",
+   "name": "shoulder of the stop plate",
    "faces": [
     "stop_seat flat [0,0,-1] from [-8.45,-8.45,1.4] to [8.45,8.45,1.4] 0t7z-lpm3-8-@7nz1"
    ],
@@ -53,7 +53,7 @@
    "supports": false
   },
   {
-   "name": "베어링 자리",
+   "name": "bearing seat",
    "faces": [
     "bore_bearing flat [0,0,1] from [-10.5,-10.5,3.5] to [10.5,10.5,3.5] 0t7z-lpm3-30-@5zj2"
    ],

@@ -1,41 +1,41 @@
 partdown 2
-part "첫 마디 겉면" {
+part "first phalanx shell" {
   material "7075-T6"
   color "#F1ECE4"
   made by machine then coat
   or made by print(process: "DMLS"), material "AlSi10Mg" (density: 0.00268 g/mm3)
-  param half_w: length = 9.7 "반폭"
-  // 옆에서 본 매끈한 마디
+  param half_w: length = 9.7 "half width"
+  // smooth phalanx seen from the side
   sketch side_plan on yz { outline = path([-8.6, 0], line([-8.5, 41]), arc([10.15, 41], through: [0.825, 50.325]), arc([11.8, 0], through: [9.5, 20.5]), arc([-8.6, 0], through: [1.6, -10.2])) }
   body = extrude(side_plan, 2 * half_w, both: true)
   soft = fillet(edges(body.start) + edges(body.end), 4.5)
-  // 속을 비워 뼈대와 전선이 지나는 길
+  // hollow, for skeleton and wires
   sketch channel_plan on xy(61.0) { outline = rect(17.3, 14.5, center: [0.0, 0.55], corner: 1.6) }
   channel = cut(channel_plan, depth: 55.0)
-  // 다음 마디 비늘이 미끄러져 들어가는 자리
+  // where the scale of the next phalanx slides in
   sketch far_room_plan on yz { outline = circle(r: 9.1, center: [0, 41]) + polygon([[0.0, 41.0], [54.378, 66.357], [30.0, 101.0], [-30.0, 101.0], [-30.0, 8.829]]) }
   far_room = cut(far_room_plan)
-  // 뿌리 십자축이 들어가는 자리
+  // space for the root cross
   sketch hub_room_plan on yz(6.2) { outline = circle(r: 6.2) }
   hub_room = cut(hub_room_plan, depth: 12.4)
-  // 손등 쪽 살을 덜어 낸 자리
+  // material removed at the back of the hand
   sketch back_room_plan on yz(6.2) { outline = circle(r: 10.2, center: [0.0, 0.0]) & polygon([[0.0, 0.0], [7.089, -8.448], [9.912, -4.834], [11.021, -0.385], [10.225, 4.131], [7.661, 7.933], [3.772, 10.363]]) }
   back_room = cut(back_room_plan, depth: 12.4)
   sketch stem_room_plan on yz(4.4) { outline = polygon([[2.9, 0.0], [2.9, -20.0], [-20.0, -20.0], [-20.0, 5.4], [-3.0, 5.4], [0.0, 3.4]]) }
   stem_room = cut(stem_room_plan, depth: 8.8)
   sketch rod_l_plan on yz(-2.6) { outline = (circle(r: 11.0, center: [0.0, 0.0]) & polygon([[0.0, 0.0], [-10.304, -5.949], [-6.585, -9.911], [-1.491, -11.805], [3.913, -11.237], [8.501, -8.325], [11.316, -3.677]])) + (circle(r: 14.0, center: [0.0, 0.0]) & polygon([[0.0, 0.0], [-13.029, -7.522], [-7.861, -12.827], [-0.787, -15.024], [6.477, -13.579], [12.171, -8.843]])) }
   rod_l = cut(rod_l_plan, depth: 5.7)
-  // 미는 막대가 걸리는 핀
+  // pin for the push rod
   sketch horn_pins_plan on yz(-6.8) { outline = circle(d: 2.6, center: [6.156, -6.837]) }
   horn_pins = extrude(horn_pins_plan, 13.6)
   sketch bend_pin_plan on yz(7.9) { outline = circle(d: 4) }
   bend_pin = cut(bend_pin_plan, depth: 15.8)
-  // 모터 목을 나사로 붙이는 자리
+  // place where the motor neck is screwed on
   sketch seat_plan on yz(-8.8) { outline = rect(11.4, 3, center: [0, 25.95]) }
   seat = extrude(seat_plan, 17.6)
   sketch seat_wire_plan on yz(-5.2) { outline = rect(3.4, 8, center: [0, 26.0]) }
   seat_wire = cut(seat_wire_plan, depth: 3.2)
-  // 끝 관절 고리가 숨는 홈
+  // groove that hides the end joint loop
   sketch hook_slot_plan on yz(2.5) { outline = rect(2.3, 9.4, center: [-6.7, 30.7]) }
   hook_slot = cut(hook_slot_plan, depth: 1.6)
   frame base = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])

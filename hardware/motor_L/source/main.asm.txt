@@ -1,5 +1,5 @@
 partdown 3
-assembly "300 Nm 무릎 액추에이터" {
+assembly "300 Nm knee actuator" {
   use body = part("body.part")
   use cover = part("cover.part")
   use board = part("board.part")
@@ -58,7 +58,7 @@ assembly "300 Nm 무릎 액추에이터" {
   use cover_screws = part("screw.part", copies: 12, d: 3 mm, len: 14 mm)
   use bell_screws = part("flat_screw.part", copies: 6, len: 5 mm)
   use trim_screws = part("flat_screw.part", copies: 12)
-  // 무릎에 달리는 방향대로 출력축이 앞(-Y)을 본다
+  // the output shaft looks to the front (-Y), the way it sits in the knee
   frame stand = place(origin: [0 mm, 0 mm, 70 mm], z: [0, -1, 0], x: [1, 0, 0])
   joint stand_joint = fixed(stand, body.o, same_way: true)
   joint cover_joint = fixed(body.o, cover.o, same_way: true)
@@ -101,7 +101,7 @@ assembly "300 Nm 무릎 액추에이터" {
   joint ring2_pins_joint = fixed(front.ring2_pin_seats, ring2_pins.o, same_way: true)
   joint retainer_screws_joint = fixed(retainer.seats, retainer_screws.o, same_way: true)
 
-  // 출력이 1바퀴 돌 때 모터는 23.11바퀴 돈다
+  // the motor turns 23.11 times for one turn of the output
   joint output = revolute(body.o, carrier2.o, limit: -140..0 deg, at: 0 deg, same_way: true)
   joint stage1 = revolute(body.o, carrier1.o, follows: output, ratio: 4.952381, at: 0 deg, same_way: true)
   joint motor = revolute(body.o, rotor.o, follows: output, ratio: 23.111111, at: 0 deg, same_way: true)

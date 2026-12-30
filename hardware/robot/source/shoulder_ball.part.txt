@@ -1,16 +1,16 @@
 partdown 2
-part "어깨 공" {
+part "shoulder ball" {
   material "7075-T6"
   color "#F0ECE5"
   made by machine then coat
   or made by cast, material "6061-T6"
-  // why: 오른쪽은 같은 모터를 쓰므로 나사 자리만 30도 돌립니다
-  param hand: count = 0 in 0..1 "왼쪽 0, 오른쪽 1"
-  // 공 모양 어깨 관절
+  // why: the right side uses the same motor, so only its screw places turn by 30 degrees
+  param hand: count = 0 in 0..1 "0 left, 1 right"
+  // ball shaped shoulder joint
   sketch knit_plan on xz { half = path([200, 1236.2], arc([200, 1343.8], through: [253.8, 1290])) }
   knit = revolve(knit_plan, axis: y, at: 200)
-  // 베어링 안쪽 고리에 끼우는 목
-  // 어깨 앞뒤 액추에이터 출력에 붙는 목
+  // neck that goes into the inner ring of the bearing
+  // neck on the output of the shoulder pitch actuator
   sketch neck_plan on yz(143.4) { outline = circle(r: 18, center: [0, 1290]) }
   neck = extrude(neck_plan, 16.6)
   frame far_bearing = place(origin: [200, 39.5, 1290], z: [0, -1, 0], x: [0, 0, 1])
@@ -19,27 +19,27 @@ part "어깨 공" {
   frame roll = place(origin: [200, 0, 1290], z: [0, -1, 0], x: [0, 0, 1])
   frame motor = place(origin: [200, 2.5, 1290], z: [0, -1, 0], x: [0, 0, 1])
   frame motor_r = place(origin: [200, 2.5, 1290], z: [0, -1, 0], x: [0, 0, -1])
-  // 어깨 좌우 모터는 뒤에서 넣어 앞 턱에 닿게 합니다
+  // the shoulder roll motor goes in from the rear up to the front shoulder
   sketch motor_bore_plan on xz(29.5) { outline = circle(r: 42.3, center: [200, 1290]) }
   motor_bore = cut(motor_bore_plan, depth: 89.5)
   sketch out_way_plan on xz(34) { outline = circle(r: 32.5, center: [200, 1290]) }
   out_way = cut(out_way_plan, depth: 5)
-  // 앞쪽은 팔 쪽 판이 들어와 도는 자리
+  // at the front the plate of the arm comes in and turns
   sketch front_flat_plan on xz(60) { outline = circle(r: 60, center: [200, 1290]) }
   front_flat = cut(front_flat_plan, depth: 27.5)
-  // 뒤 뚜껑이 붙는 자리
+  // place of the rear lid
   sketch back_off_plan on xz(-20) { outline = circle(r: 60, center: [200, 1290]) & rect(110, 130, center: [215.2, 1290]) }
   back_off = cut(back_off_plan, depth: 40)
   sketch cable_plan on xz(21) { outline = rect(26, 15.2, center: [232.4, 1290]) }
   cable = cut(cable_plan, depth: 42)
   motor_screws = hole(front_flat.floor, at: ring(center: [200, 1290], d: 75.8, count: 6, start: 105 deg + hand * 30 deg), d: 4.3, countersink_d: 8.4)
-  // 뒤 뚜껑 M3 나사 구멍
+  // M3 holes for the rear lid
   sketch cap_taps_plan on xz(-8) { outline = repeat(circle(r: 1.25), at: [[239.144, 1312.6], [200, 1335.2], [200, 1244.8], [239.144, 1267.4]]) }
   cap_taps = cut(cap_taps_plan, depth: 12.5)
-  // 토크를 받는 턱. 목 판의 홈에 꼭 맞습니다
+  // Shoulder that carries the torque. Fits exactly into the groove of the neck plate
   sketch tongue_plan on yz(139.6) { outline = rect(28.8, 10, center: [0, 1290]) }
   tongue = extrude(tongue_plan, 4.4)
-  // 목 판에 조이는 M5 네 개. 어깨 좌우 모터를 넣기 전에 공 안에서 조입니다
+  // Four M5 into the neck plate. Tightened inside the ball before the shoulder roll motor goes in
   sketch neck_heads_plan on yz(170) { outline = repeat(circle(r: 4.6), at: [[-8, 1280.8], [-8, 1299.2], [8, 1280.8], [8, 1299.2]]) }
   neck_heads = cut(neck_heads_plan, depth: 20.6)
   sketch neck_bolts_plan on yz(150) { outline = repeat(circle(r: 2.7), at: [[-8, 1280.8], [-8, 1299.2], [8, 1280.8], [8, 1299.2]]) }

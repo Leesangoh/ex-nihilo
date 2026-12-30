@@ -1,9 +1,9 @@
 partdown 2
-part "F 출력 각도 자석 고리" {
+part "F output angle magnet ring" {
   material "NdFeB N42SH" (density: 0.0075 g/mm3)
   color "#5a5f66"
   bought
-  designation "자석 고리 65 x 60.64 x 1.5, 지름 방향으로 한 번 착자"
+  designation "magnet ring 65 x 60.64 x 1.5, magnetised once across the diameter"
   sketch plan on xy(34.6) { outline = circle(r: 32.5) - circle(r: 30.32) }
   scale = extrude(plan, 1.38)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])

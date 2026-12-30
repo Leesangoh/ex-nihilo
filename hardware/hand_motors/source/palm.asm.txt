@@ -1,5 +1,5 @@
 partdown 3
-assembly "손바닥 모터" {
+assembly "palm motor" {
   use body = part("p_body.part")
   use cap = part("p_cap.part")
   use board = part("p_board.part")
@@ -37,7 +37,7 @@ assembly "손바닥 모터" {
   joint output_bearing_joint = fixed(body.o, output_bearing.o, same_way: true, offset_a: place(origin: [0, 0, 21.35 mm], z: [0, 0, 1]))
   joint stop_ring_joint = fixed(body.o, stop_ring.o, same_way: true)
   joint angle_chip_joint = fixed(body.o, angle_chip.o, same_way: true)
-  // 출력이 1바퀴 돌 때 모터는 75.1바퀴 돈다
+  // the motor turns 75.1 times for one turn of the output
   joint crank_joint = revolute(body.o, hub.o, limit: -105..0 deg, at: -52 deg, same_way: true)
   joint stage1 = revolute(body.o, carrier1.o, follows: crank_joint, ratio: 8.666667, at: -450.666667 deg, same_way: true)
   joint motor = revolute(body.o, rotor.o, follows: crank_joint, ratio: 75.111111, at: -3905.777778 deg, same_way: true)

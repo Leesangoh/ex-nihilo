@@ -1,9 +1,9 @@
 partdown 2
-part "F 고정자 멈춤 링" {
+part "F stator retaining ring" {
   material "Spring steel" (density: 0.00785 g/mm3)
   color "#3b3f45"
   bought
-  designation "DIN 471형 멈춤 링, 축 79 x 1.1"
+  designation "DIN 471 type retaining ring, shaft 79 x 1.1"
   sketch plan on xy(9.3) {
     gap = rect(6, 6.32, center: [40.5, 0])
     outline = circle(r: 40.8) - circle(r: 39) - turn(gap, 90 deg)

@@ -1,5 +1,5 @@
 {
- "title": "발목 앞뒤 크랭크 158 N·m",
+ "title": "ankle pitch crank 158 Nm",
  "format": "5.161",
  "target": 1.5,
  "body": "main.asm#ank_crank_p_l",
@@ -19,7 +19,7 @@
  "down": [0,0,0],
  "clamps": [
   {
-   "name": "볼트",
+   "name": "screw",
    "faces": [
     "bolts_5 hole [0,0,-1] from [71.37,20.5,358] to [75.67,24.8,361.05] 0t7z-lpm3-222-@d28b",
     "bolts_4 hole [0,0,-1] from [82.2,31.33,358] to [86.5,35.63,361.05] 0t7z-lpm3-222-@chzy",
@@ -32,7 +32,7 @@
  ],
  "forces": [
   {
-   "name": "핀 아래팔",
+   "name": "pin, lower arm",
    "faces": [
     "pin_hole hole [0,0,-1] from [110,11,363] to [118,19,368.8] 0t7z-m3x4-227-xgmm-@b6ca"
    ],
@@ -40,7 +40,7 @@
    "supports": false
   },
   {
-   "name": "핀 위팔",
+   "name": "pin, upper arm",
    "faces": [
     "pin_hole hole [0,0,-1] from [110,11,377.6] to [118,19,381.4] 0t7z-bt4j-149-xgmm-@b6ca"
    ],

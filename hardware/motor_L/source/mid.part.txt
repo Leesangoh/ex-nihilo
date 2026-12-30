@@ -1,45 +1,45 @@
 partdown 3
-part "중간 지지판" {
+part "middle support plate" {
   material "6061-T6"
   color "#3b3f45"
   made by machine
-  or made by cast then machine as "Die casting", material "ADC12" (density: 0.0027 g/mm3), warning "주조 합금은 항복 강도가 가공재보다 낮아 강도를 다시 시험해야 합니다"
+  or made by cast then machine as "Die casting", material "ADC12" (density: 0.0027 g/mm3), warning "cast alloys yield earlier than wrought ones, so the strength must be tested again"
 
-  param plate_t: length = 4 mm in 3..6 mm "판 두께"
-  // 모터와 2단 기어를 나누는 판, 볼트 자리 귀 12개
+  param plate_t: length = 4 mm in 3..6 mm "plate thickness"
+  // plate between motor and stage 2, 12 screw ears
   sketch plate_plan on xy(50 mm) {
     ear = turn(circle(d: 8 mm, center: [58.2 mm, 0]), 15 deg)
     outline = round(circle(d: 117 mm) + spin(ear, count: 12) + rect(20 mm, 8.4 mm, center: [0, 59.2 mm]), 1.5 mm)
   }
   plate = extrude(plate_plan, plate_t)
-  // 고정자와 1단 링 기어를 잡는 통
+  // can that holds the stator and the stage 1 ring gear
   sketch sleeve_plan on xy(24 mm) { sleeve = circle(r: 35.3 mm) - circle(r: 31 mm) - spin(circle(r: 2.4 mm, center: [35.6 mm, 0]), count: 24) }
   sleeve = extrude(sleeve_plan, 27 mm)
-  // 1단 링 기어가 닿는 턱
+  // shoulder for the stage 1 ring gear
   sketch ring_stop_plan on xy(37.35 mm) { ring_stop = circle(r: 32 mm) - circle(r: 29.4 mm) }
   ring_stop = extrude(ring_stop_plan, 2 mm)
-  // 고정자 철심이 닿는 턱
+  // shoulder for the stator core
   sketch core_stop_plan on xy(44.05 mm) { core_stop = circle(r: 37.4 mm) - circle(r: 34 mm) }
   core_stop = extrude(core_stop_plan, 2.4 mm)
-  // 2단 태양 기어 축 베어링 자리
+  // bearing seat for the shaft of the stage 2 sun gear
   sketch hub_plan on xy(44 mm) { hub = circle(r: 22 mm) }
   hub = extrude(hub_plan, 8 mm)
   sketch bearing_plan on xy(51.5 mm) { seat = circle(d: 37 mm) }
   bearing_seat = cut(bearing_plan, depth: 8 mm)
   sketch neck_plan on plate.top { neck = circle(d: 31 mm) }
   neck = cut(neck_plan)
-  // 가볍게 하는 홈. 뚫지 않아서 기어 윤활유가 모터로 넘어가지 않는다
+  // weight pockets. Not cut through, so that gear grease cannot reach the motor
   sketch relief_plan on plate.bottom { windows = spin(slot(from: [42.7 mm, -8 mm], to: [42.7 mm, 8 mm], width: 9.4 mm), count: 6) }
   relief = cut(relief_plan, depth: 2.2 mm)
-  // 권선 선 3가닥이 밖으로 나가는 홈
+  // groove for the 3 winding leads
   sketch wire_plan on xy(52 mm) { wires = rect(13 mm, 21.5 mm, center: [0, 50.75 mm]) }
   wire_groove = cut(wire_plan, depth: 2 mm)
-  // 1단 링 기어를 못 돌게 잡는 핀 자리. 절반은 여기, 절반은 기어에 있다
+  // pin places that keep the stage 1 ring gear from turning. Half here, half in the gear
   sketch pin_plan on xy(24 mm) { pins = turn(spin(circle(d: 2.5 mm, center: [31 mm, 0]), count: 4), 7.5 deg) }
   pin_seats = cut(pin_plan, depth: 12.5 mm, from: -12.5 mm)
-  // 고정 와셔 나사. 나사 자리에서 4 mm만 뚫는다
+  // screws of the clamp washers. Drilled only 4 mm deep
   retainer_taps = hole(sleeve.bottom, at: ring(center: [0, 0], d: 66.2 mm, count: 4, start: -52.5 deg), thread: "M2", depth: 5 mm)
-  // 출력 엔코더 칩 자리
+  // place of the output encoder chip
   sketch chip_plan on plate.top { chip = rect(7 mm, 7 mm, center: [26.5 mm, 0]) }
   chip_seat = cut(chip_plan, depth: 2.2 mm)
   bolts = hole(plate.top, at: ring(center: [0, 0], d: 117.4 mm, count: 12, start: 15 deg), d: 3.3 mm)

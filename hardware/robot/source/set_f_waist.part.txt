@@ -1,5 +1,5 @@
 partdown 2
-part "허리 크랭크 볼트 8개" {
+part "8 waist crank screws" {
   material "alloy steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
   color "#5C6066"
   mass 28.0 g

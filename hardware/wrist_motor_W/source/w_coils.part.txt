@@ -1,11 +1,11 @@
 partdown 2
-part "W 권선" {
+part "W winding" {
   material "Copper winding, class 200 wire" (density: 0.00896 g/mm3)
   color "#c0642c"
   mass 13.5 g
   made by "coil winding"
   or made by "hairpin forming" then weld
-  // 이마다 0.33 mm 선을 21번 감은 코일 12개. 위아래로 나온 부분까지 29 mm
+  // 12 coils of 21 turns of 0.33 mm wire, one per tooth. 29 mm long with the end windings
   sketch coil_plan on xy(15.9) {
     coil = polygon([[8.2, -2.077], [10.22, -2.618], [10.22, 2.618], [8.2, 2.077]], corner: 0.3)
     outline = spin(coil, count: 12)

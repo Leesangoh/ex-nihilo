@@ -1,5 +1,5 @@
 partdown 2
-part "목 출력 나사 6개" {
+part "6 neck output screws" {
   material "alloy steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
   color "#5C6066"
   mass 3.4 g

@@ -1,9 +1,9 @@
 partdown 2
-part "권선 온도 센서" {
+part "winding temperature sensor" {
   material "Ceramic" (density: 0.005 g/mm3)
   color "#2b2f36"
   bought
-  designation "NTC 0402 10k, 권선에 열전도 접착"
+  designation "NTC 0402 10k, glued to the winding with heat conducting glue"
   sketch plan on xy(2.0799999999999996) { bead = rect(1.05, 0.55, center: [0, 7.1]) }
   bead = extrude(plan, 0.5)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])

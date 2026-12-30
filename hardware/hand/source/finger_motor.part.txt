@@ -1,10 +1,10 @@
 partdown 2
-part "관절 모터" {
+part "joint motor" {
   material "7075-T6"
   color "#45474A"
   mass 23.8 g
   made by machine then coat
-  // 속은 따로 설계한 모터와 감속기, 여기서는 겉모양만
+  // the motor and gears inside have their own drawing, this is only the outside
   sketch case_plan on yz { outline = circle(r: 7.98) }
   case = extrude(case_plan, 17.9, both: true)
   sketch neck_plan on xy(-13.5) { outline = rect(17.2, 11) }

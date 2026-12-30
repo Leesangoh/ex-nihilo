@@ -1,5 +1,5 @@
 partdown 2
-part "S 1단 유성 기어 17T" {
+part "S stage 1 planet gear 17T" {
   material "18CrNiMo7-6 case-hardened" (density: 0.00785 g/mm3, modulus: 207000 MPa, yield: 1000 MPa)
   color "#b9bec5"
   made by machine then heat_treat then grind

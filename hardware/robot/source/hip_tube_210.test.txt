@@ -1,5 +1,5 @@
 {
- "title": "다리 회전 통 210 N·m",
+ "title": "leg twist tube 210 Nm",
  "format": "5.161",
  "target": 1.3,
  "body": "main.asm#hip_yaw_tube_l",
@@ -19,7 +19,7 @@
  "down": [0,0,0],
  "clamps": [
   {
-   "name": "볼트",
+   "name": "screw",
    "faces": [
     "bolt_holes hole [0,0,-1] from [64.91,-31.87,760.6] to [69.21,-27.57,763.9] 0t7z-7pc5-241-w6q5-5osg-@yu0x",
     "bolt_holes hole [0,0,-1] from [108.06,-36.41,760.6] to [112.37,-32.11,763.9] 0t7z-wipg-241-x22v-95u5-@jgia",
@@ -33,7 +33,7 @@
  ],
  "forces": [
   {
-   "name": "베어링 자리",
+   "name": "bearing seat",
    "faces": [
     "tube convex [0,0,1] from [57,-35,726.1] to [126.99,35,754] 0t7z-9ak9-118-aohv-d6hp-@1igj"
    ],

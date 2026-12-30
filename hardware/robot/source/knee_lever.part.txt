@@ -1,28 +1,28 @@
 partdown 2
-part "정강이 무릎 판" {
+part "shin knee plate" {
   material "4340 steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
   color "#8C9196"
   made by machine then heat_treat
   or made by forge then machine then heat_treat
-  // 아래쪽 뼈대에 붙는 판, 핀 두 개가 위 크랭크와 나란합니다
+  // plate on the lower bone, two pins parallel to the upper crank
   sketch disc_plan on yz(59.9) { outline = circle(r: 33, center: [0, 460]) + polygon([[-22, 450], [22, 450], [23, 378], [-23, 378]], corner: 3) }
   disc = extrude(disc_plan, 9)
-  // 핀 뿌리 턱
+  // collar at the foot of the pin
   sketch foot_a_plan on yz(58.8) { outline = circle(r: 11.2, center: [-11.922, 481.404]) }
   foot_a = extrude(foot_a_plan, 2.1)
-  // 연결봉 핀
+  // rod pins
   sketch pin_a_plan on yz(50.3) { outline = circle(r: 7.5, center: [-11.922, 481.404]) }
   pin_a = extrude(pin_a_plan, 10.6)
   sketch foot_b_plan on yz(58.8) { outline = circle(r: 11.2, center: [11.922, 438.596]) }
   foot_b = extrude(foot_b_plan, 2.1)
   sketch pin_b_plan on yz(50.3) { outline = circle(r: 7.5, center: [11.922, 438.596]) }
   pin_b = extrude(pin_b_plan, 10.6)
-  // 핀 뿌리를 둥글려 응력이 몰리지 않게 합니다
+  // the foot of the pin is rounded so that stress spreads
   root_a = fillet(edges(disc.start, foot_a.sides), 1)
   root_b = fillet(edges(disc.start, foot_b.sides), 1)
   neck_a = fillet(edges(foot_a.start, pin_a.sides), 1.8)
   neck_b = fillet(edges(foot_b.start, pin_b.sides), 1.8)
-  // 정강이에 조이는 M6 볼트 여섯 개
+  // six M6 screws into the shin
   sketch bolt_1_plan on yz(69.9) { outline = circle(r: 3.1, center: [-17, 418]) }
   bolt_1 = cut(bolt_1_plan, depth: 11.0)
   sketch bolt_2_plan on yz(69.9) { outline = circle(r: 3.1, center: [5, 418]) }
@@ -35,14 +35,14 @@ part "정강이 무릎 판" {
   bolt_5 = cut(bolt_5_plan, depth: 11.0)
   sketch bolt_6_plan on yz(69.9) { outline = circle(r: 3.1, center: [7, 385]) }
   bolt_6 = cut(bolt_6_plan, depth: 11.0)
-  // 무릎 축 구멍
+  // knee axle hole
   sketch axle_hole_plan on yz(69.9) { outline = circle(r: 7.5, center: [0, 460]) }
   axle_hole = cut(axle_hole_plan, depth: 11.0)
-  // 핀 끝: 뚜껑의 턱이 물리는 홈과 M4 나사 구멍
+  // end of the pin: groove for the lip of the cap and M4 hole
   sketch lock_a_plan on yz(51.5) { outline = circle(r: 5.55, center: [-11.922, 481.404]) & rect(11.2, 11.2, center: [-12.872, 481.404]) }
   lock_a = cut(lock_a_plan, depth: 1.2)
   lock_tap_a = hole(pin_a.start, at: [11.922, 481.404], thread: "M4", depth: 13)
-  // 핀 끝: 뚜껑의 턱이 물리는 홈과 M4 나사 구멍
+  // end of the pin: groove for the lip of the cap and M4 hole
   sketch lock_b_plan on yz(51.5) { outline = circle(r: 5.55, center: [11.922, 438.596]) & rect(11.2, 11.2, center: [10.972, 438.596]) }
   lock_b = cut(lock_b_plan, depth: 1.2)
   lock_tap_b = hole(pin_b.start, at: [-11.922, 438.596], thread: "M4", depth: 13)

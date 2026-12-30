@@ -1,11 +1,10 @@
 partdown 2
-part "팔꿈치 안쪽 천" {
+part "elbow inner cloth" {
   material "TPU" (density: 0.0012 g/mm3)
   color "#383B3F"
-  mass 14 g
-  made by injection_mold then "knit cover"
+  made by injection_mold
   or made by print, material "TPU" (density: 0.0012 g/mm3)
-  // 팔꿈치 안쪽 천
+  // elbow inner cloth
   let cloth_s = [1124, 1112, 1100, 1088, 1076, 1064, 1050, 1036, 1022, 1010, 996, 984, 972]
   let cloth_w = [41.24, 40.84, 40.5, 39.71, 38.8, 37.84, 36.6, 33.94, 32.79, 32.59, 34.34, 36.4, 37.75]
   let cloth_f = [45.19, 44.37, 42.6, 39.76, 37.06, 34.9, 33.2, 32.99, 32.86, 32.56, 33.5, 35.6, 35.6]
@@ -16,10 +15,15 @@ part "팔꿈치 안쪽 천" {
   let cloth_y = [0, 0, 0, 0, 0, 0, 0, 0, 0, -2.31, -5.54, -8.31, -11.08]
   let cloth_curves = plot(i, from: 0, to: 12, count: 13, at: plot(j, from: 0, to: 32, count: 33, at: [cloth_x[i] + (cloth_w[i] - 1.5) * cos(cloth_t[j] * 1 deg) * (1 + cloth_q[i] * sin(cloth_t[j] * 1 deg) * sin(cloth_t[j] * 1 deg)), cloth_y[i] + (max(0, sin(cloth_t[j] * 1 deg)) * (cloth_b[i] - 1.5) + min(0, sin(cloth_t[j] * 1 deg)) * (cloth_f[i] - 1.5)) * (1 + cloth_q[i] * cos(cloth_t[j] * 1 deg) * cos(cloth_t[j] * 1 deg)), cloth_s[i]]))
   cloth = sew([cloth_curves])
-  // 바깥쪽 팔꿈치 통 앞을 덮는 천
+  // hollow
+  // why: the cloth is 2 mm thick, hollow inside
+  let cloth_in_curves = plot(i, from: 0, to: 12, count: 13, at: plot(j, from: 0, to: 32, count: 33, at: [cloth_x[i] + (cloth_w[i] - 3.5) * cos(cloth_t[j] * 1 deg) * (1 + cloth_q[i] * sin(cloth_t[j] * 1 deg) * sin(cloth_t[j] * 1 deg)), cloth_y[i] + (max(0, sin(cloth_t[j] * 1 deg)) * (cloth_b[i] - 3.5) + min(0, sin(cloth_t[j] * 1 deg)) * (cloth_f[i] - 3.5)) * (1 + cloth_q[i] * cos(cloth_t[j] * 1 deg) * cos(cloth_t[j] * 1 deg)), cloth_s[i]]))
+  inside = cut(sew: [cloth_in_curves])
+  // end of hollow
+  // cloth over the front of the outer elbow tube
   sketch drum_cover_plan on yz(210.1) { outline = circle(r: 32.9, center: [0, 1020]) }
   drum_cover = extrude(drum_cover_plan, 21.4)
-  // 위팔과 아래팔 사이의 접히는 자리를 채웁니다
+  // fills the fold between upper arm and forearm
   sketch crook_plan on yz { outline = path([-11.79, 995.82], line([-14.75, 997.51]), line([-17.48, 999.55]), line([-19.92, 1001.93]), line([-22.05, 1004.59]), line([-23.82, 1007.5]), line([-25.21, 1010.61]), line([-26.19, 1013.88]), line([-26.76, 1017.24]), line([-26.89, 1020.64]), line([-26.6, 1024.04]), line([-25.87, 1027.37]), line([-24.73, 1030.58]), line([-23.2, 1033.62]), line([-21.29, 1036.44]), line([-19.04, 1039.0]), line([-16.48, 1041.26]), line([-13.66, 1043.17]), line([-10.62, 1044.71]), line([-7.41, 1045.86]), line([-13.12, 1059.75]), line([-24.08, 1079.18]), line([-40.02, 1093.42]), line([-51.68, 1099.26]), line([-65.88, 1104.75]), line([-84.05, 1113.34]), line([-110, 1124]), line([-110, 980]), line([-62.2, 937.1]), line([-39.32, 970.51]), line([-27.44, 988.61]), line([-22.84, 988.69])) }
   crook = cut(crook_plan, outside: true)
   sketch inner_end_plan on yz(176.8) { outline = polygon([[-60, 960], [10, 960], [10, 991.6], [-60, 991.6]]) }

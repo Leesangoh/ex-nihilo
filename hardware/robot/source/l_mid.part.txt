@@ -1,50 +1,50 @@
 partdown 2
-part "중간 지지판" {
+part "middle support plate" {
   material "6061-T6"
   color "#3b3f45"
   mass 900 g
   made by machine
   or made by cast then machine as "Die casting", material "ADC12" (density: 0.0027 g/mm3)
 
-  param plate_t: length = 4 in 3..6 "판 두께"
-  // 모터와 2단 기어를 나누는 판, 볼트 자리 귀 12개
+  param plate_t: length = 4 in 3..6 "plate thickness"
+  // plate between motor and stage 2, 12 screw ears
   sketch plate_plan on xy(50) {
     ear = turn(circle(d: 8, center: [58.2, 0]), 15 deg)
     outline = round(circle(d: 117) + spin(ear, count: 12) + rect(20, 8.4, center: [0, 59.2]), 1.5)
   }
   plate = extrude(plate_plan, plate_t)
-  // 고정자와 1단 링 기어를 잡는 통
+  // can that holds the stator and the stage 1 ring gear
   sketch sleeve_plan on xy(24) { sleeve = circle(r: 35.3) - circle(r: 31) - spin(circle(r: 2.4, center: [35.6, 0]), count: 24) }
   sleeve = extrude(sleeve_plan, 27)
-  // 1단 링 기어가 닿는 턱
+  // shoulder for the stage 1 ring gear
   sketch ring_stop_plan on xy(37.35) { ring_stop = circle(r: 32) - circle(r: 29.4) }
   ring_stop = extrude(ring_stop_plan, 2)
-  // 고정자 철심이 닿는 턱
+  // shoulder for the stator core
   sketch core_stop_plan on xy(44.05) { core_stop = circle(r: 37.4) - circle(r: 34) }
   core_stop = extrude(core_stop_plan, 2.4)
-  // 2단 태양 기어 축 베어링 자리
+  // bearing seat for the shaft of the stage 2 sun gear
   sketch hub_plan on xy(44) { hub = circle(r: 22) }
   hub = extrude(hub_plan, 8)
   sketch bearing_plan on xy(51.5) { seat = circle(d: 37) }
   bearing_seat = cut(bearing_plan, depth: 8)
   sketch neck_plan on plate.top { neck = circle(d: 31) }
   neck = cut(neck_plan)
-  // 가볍게 하는 홈. 뚫지 않아서 기어 윤활유가 모터로 넘어가지 않는다
+  // weight pockets. Not cut through, so that gear grease cannot reach the motor
   sketch relief_plan on plate.bottom { windows = spin(slot(from: [42.7, -8], to: [42.7, 8], width: 9.4), count: 6) }
   relief = cut(relief_plan, depth: 2.2)
-  // 권선 선 3가닥이 밖으로 나가는 홈
+  // groove for the 3 winding leads
   sketch wire_plan on xy(52) { wires = rect(13, 21.5, center: [0, 50.75]) }
   wire_groove = cut(wire_plan, depth: 2)
-  // 1단 링 기어를 못 돌게 잡는 핀 자리. 절반은 여기, 절반은 기어에 있다
+  // pin places that keep the stage 1 ring gear from turning. Half here, half in the gear
   sketch pin_plan on xy(24) { pins = turn(spin(circle(d: 2.5, center: [31, 0]), count: 4), 7.5 deg) }
   pin_seats = cut(pin_plan, depth: 12.5, from: -12.5)
-  // 고정 와셔 나사. 나사 자리에서 4 mm만 뚫는다
+  // screws of the clamp washers. Drilled only 4 mm deep
   retainer_taps = hole(sleeve.bottom, at: ring(center: [0, 0], d: 66.2, count: 4, start: -52.5 deg), thread: "M2", depth: 5)
-  // 출력 엔코더 칩 자리
+  // place of the output encoder chip
   sketch chip_plan on plate.top { chip = rect(7, 7, center: [26.5, 0]) }
   chip_seat = cut(chip_plan, depth: 2.2)
   bolts = hole(plate.top, at: ring(center: [0, 0], d: 117.4, count: 12, start: 15 deg), d: 3.3)
-  // why: 허벅지에 들어가도록 고정 귀를 깎았습니다. 고정은 앞통 둘레 나사로 다시 정해야 합니다
+  // why: the mounting ears are cut so that it fits the thigh. It must be fixed with screws around the front housing instead
   sketch slim_plan on xy(-20) { outline = circle(r: 61.6) }
   slim = cut(slim_plan, outside: true)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])

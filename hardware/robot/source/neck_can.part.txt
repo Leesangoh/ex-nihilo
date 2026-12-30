@@ -1,9 +1,9 @@
 partdown 2
-part "목 모터 통" {
+part "neck motor tube" {
   material "7075-T6"
   color "#383B3F"
   made by turn then machine then coat
-  // 목 모터를 아래에서 끼워 위 턱에 M2.5 여섯 개로 조이고, 통째로 가슴 위에 M4 여덟 개로 답니다
+  // The neck motor goes in from below and is held by six M2.5 at the upper shoulder. The whole unit is then screwed to the top of the chest with eight M4
   frame neck = place(origin: [0, 0, 1380], z: [0, 0, 1], x: [0, -1, 0])
   sketch can_plan on xy(1352) { outline = circle(r: 27.2, center: [0, 0]) }
   can = extrude(can_plan, 19.3)

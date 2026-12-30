@@ -1,17 +1,17 @@
 partdown 2
-part "허리와 고관절 액추에이터 F" {
+part "waist and hip actuator F" {
   material "7075-T6"
   color "#5E6368"
   mass 1770 g
   bought
-  designation "허리와 고관절 액추에이터 F"
-  param turn = 0 deg in -180..180 deg "출력면이 돌아간 각도"
-  // why: 속 부품은 관절 액추에이터 설계에 따로 있고, 여기서는 바깥 모양과 무게만 씁니다
-  // 몸통, 실제로 그린 유닛의 바깥 크기와 같습니다
+  designation "waist and hip actuator F"
+  param turn = 0 deg in -180..180 deg "angle of the output face"
+  // why: the inside has its own drawing in the joint motors, only outside and weight are used here
+  // body, same outside as the unit that was drawn in full
   sketch can_plan on xy(-23.5) { outline = circle(d: 116.6) }
   can = extrude(can_plan, 43.8)
   soft = fillet(edges(can.bottom, can.sides), 3)
-  // 고정하는 앞 테두리
+  // front mounting rim
   sketch rim_plan on xy(12.3) { outline = circle(d: 122.4) }
   rim = extrude(rim_plan, 9)
   sketch pilot_plan on xy(21.3) { outline = circle(d: 86.4) }
@@ -20,9 +20,9 @@ part "허리와 고관절 액추에이터 F" {
   output = extrude(out_plan, 2.2)
   mount_holes = hole(rim.top, at: ring(center: [0, 0], d: 111.2, count: 6, start: 15 deg), d: 4.20, depth: 7)
   link_holes = hole(output.top, at: ring(center: [0, 0], d: 48, count: 10, start: 18 deg + turn), d: 4.20, depth: 12.2)
-  link_pins = hole(output.top, at: ring(center: [0, 0], d: 48, count: 5, start: 36 deg + turn), d: 4, depth: 7.4)  // 토크를 받는 핀 자리
+  link_pins = hole(output.top, at: ring(center: [0, 0], d: 48, count: 5, start: 36 deg + turn), d: 4, depth: 7.4)  // pin places that carry the torque
   bore = hole(output.top, at: [0, 0], d: 30, depth: 12)
-  // 전선이 나가는 턱, 실제 유닛의 전선 고정대는 11.2 mm까지 나와서 몸에 맞는 짧은 형이 필요합니다
+  // Lip where the wires leave. The wire clamp of the real unit stands out 11.2 mm, so a short version that fits the body is needed
   sketch cable_plan on xy(12.6) { outline = rect(13, 14, center: [0, -54.8]) }
   cable = extrude(cable_plan, 7.8)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

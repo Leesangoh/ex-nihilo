@@ -1,5 +1,5 @@
 {
- "title": "발목 앞뒤 짧은 링크 7.2 kN",
+ "title": "short link of ankle pitch 7.2 kN",
  "format": "5.161",
  "target": 1.5,
  "body": "main.asm#ank_link_p_l",
@@ -19,7 +19,7 @@
  "down": [0,0,0],
  "clamps": [
   {
-   "name": "뒤쪽 공자리",
+   "name": "rear ball seat",
    "faces": [
     "cup_a curved [0,0.01,0.07] from [108,9,369.88] to [120,21,375.8] 0t7z-lpm3-107-@ehu6"
    ]
@@ -27,7 +27,7 @@
  ],
  "forces": [
   {
-   "name": "앞쪽 공자리",
+   "name": "front ball seat",
    "faces": [
     "cup_b curved [-0.06,0,0] from [108.8,-16,364.6] to [114,-4,376.6] 0t7z-lpm3-106-@uofj"
    ],

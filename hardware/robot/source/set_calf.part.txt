@@ -1,0 +1,16 @@
+partdown 2
+part "sixteen screws of the calf lid" {
+  material "alloy steel" (density: 0.00785 g/mm3, yield: 1100 MPa)
+  color "#25272A"
+  bought
+  designation "ISO 4762 M3x12 12.9, 16 pcs, thread lock"
+  sketch shank_plan on xz(-9.6) { outline = circle(r: 1.2, center: [55.5, 258]) + circle(r: 1.2, center: [128.7, 258]) + circle(r: 1.2, center: [54.4, 270]) + circle(r: 1.2, center: [129.8, 270]) + circle(r: 1.2, center: [53.4, 285]) + circle(r: 1.2, center: [130.8, 285]) + circle(r: 1.2, center: [49.0, 305]) + circle(r: 1.2, center: [135.3, 305]) + circle(r: 1.2, center: [48.3, 322]) + circle(r: 1.2, center: [136.0, 322]) + circle(r: 1.2, center: [48.2, 338]) + circle(r: 1.2, center: [136.1, 338]) }
+  shank = extrude(shank_plan, 11.9, down: true)
+  sketch shank_b_plan on xz(-17.6) { outline = circle(r: 1.2, center: [51, 374]) + circle(r: 1.2, center: [133.3, 374]) + circle(r: 1.2, center: [52.5, 394]) + circle(r: 1.2, center: [131.8, 394]) }
+  shank_b = extrude(shank_b_plan, 11.9, down: true)
+  sketch head_plan on xz(-21.5) { outline = circle(r: 2.75, center: [55.5, 258]) + circle(r: 2.75, center: [128.7, 258]) + circle(r: 2.75, center: [54.4, 270]) + circle(r: 2.75, center: [129.8, 270]) + circle(r: 2.75, center: [53.4, 285]) + circle(r: 2.75, center: [130.8, 285]) + circle(r: 2.75, center: [49.0, 305]) + circle(r: 2.75, center: [135.3, 305]) + circle(r: 2.75, center: [48.3, 322]) + circle(r: 2.75, center: [136.0, 322]) + circle(r: 2.75, center: [48.2, 338]) + circle(r: 2.75, center: [136.1, 338]) }
+  head = extrude(head_plan, 3, down: true)
+  sketch head_b_plan on xz(-29.5) { outline = circle(r: 2.75, center: [51, 374]) + circle(r: 2.75, center: [133.3, 374]) + circle(r: 2.75, center: [52.5, 394]) + circle(r: 2.75, center: [131.8, 394]) }
+  head_b = extrude(head_b_plan, 3, down: true)
+  frame knee_axis = place(origin: [92, 0, 460], z: [1, 0, 0], x: [0, -1, 0])
+}

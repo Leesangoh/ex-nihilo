@@ -1,9 +1,9 @@
 partdown 2
-part "W 위 뚜껑" {
+part "W upper lid" {
   material "7075-T6"
   color "#5E6368"
   made by turn then machine then coat
-  // 위 베어링과 센서 기판을 잡습니다. 하우징에 가는 나사로 조여 끼웁니다
+  // Holds the upper bearing and the sensor board. Screwed into the housing with a fine thread
   sketch rim_plan on xy(46.45) { outline = circle(r: 12.5, center: [0, 0]) }
   rim = extrude(rim_plan, 4.45)
   sketch spigot_plan on xy(45.35) { outline = circle(r: 11.45, center: [0, 0]) }

@@ -1,21 +1,21 @@
 partdown 2
-part "팔꿈치 바깥 뚜껑" {
+part "elbow outer cap" {
   material "PA12"
   color "#F3EFE8"
   mass 16 g
   made by injection_mold then coat
   or made by print(process: "SLS"), material "PA12"
   or made by print, material "ABS"
-  // 위팔 소매와 아래팔 판 사이를 매끈하게 잇는 둥근 뚜껑. 팔꿈치 축 둘레로 둥글어서 굽혀도 모양이 그대로입니다
+  // Round cap that joins the sleeve of the upper arm and the forearm plate. It is round about the elbow axis, so the shape stays the same when the arm bends
   sketch dome_plan on xz { half = path([210.4, 1020], line([210.4, 1051]), line([229.5, 1051]), spline([[233.8, 1048.6], [236.4, 1042.5], [237.9, 1032], [238.4, 1020]])) }
   drum = revolve(dome_plan, axis: x, at: 1020)
-  // 연결봉 머리가 도는 자리
+  // space in which the heads of the rods turn
   sketch rod_room_plan on yz(230.8) { outline = circle(r: 29.4, center: [0, 1020]) }
   rod_room = cut(rod_room_plan, depth: 12.6)
-  // 가볍게 비운 속
+  // hollow to save weight
   sketch dome_room_plan on yz(234.8) { outline = circle(r: 24.5, center: [0, 1020]) }
   dome_room = cut(dome_room_plan, depth: 4.8)
-  // 강철 갈래의 바깥 판 자리
+  // space for the outer plate of the steel fork
   sketch fork_disc_plan on yz(218.3) { outline = circle(r: 24.2, center: [0, 1020]) }
   fork_disc = cut(fork_disc_plan, depth: 9.3)
   sketch foot_room_plan on yz(218.3) { outline = circle(r: 26.6, center: [0, 1020]) }
@@ -24,7 +24,7 @@ part "팔꿈치 바깥 뚜껑" {
   fork_out = cut(fork_out_plan, depth: 9.3)
   sketch base_room_plan on yz(228.6) { outline = polygon([[-40, 980], [40, 980], [40, 991.4], [-40, 991.4]]) }
   base_room = cut(base_room_plan, depth: 19.6)
-  // 연결봉이 드나드는 열린 쪽
+  // open side for the rods
   sketch rod_open_plan on yz(230.8) { outline = polygon([[0.0, 1020.0], [30.9, 1071.43], [6.2, 1079.68], [-19.68, 1076.68], [-41.84, 1063.0], [-56.12, 1041.22], [-59.83, 1015.44], [-52.26, 990.52], [-58.05, 970.83], [-5.8, 1000.31]]) }
   rod_open = cut(rod_open_plan, depth: 12.6)
   frame elbow_axis = place(origin: [200, 0, 1020], z: [1, 0, 0], x: [0, -1, 0])

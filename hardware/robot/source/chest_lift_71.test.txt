@@ -1,5 +1,5 @@
 {
- "title": "가슴, 들어 올리는 고리 하나로 71 kg",
+ "title": "chest, 71 kg on one lifting eye",
  "format": "5.160",
  "target": 5,
  "body": "main.asm#torso",
@@ -19,19 +19,19 @@
  "down": [0,0,0],
  "clamps": [
   {
-   "name": "허리 모터 자리",
+   "name": "waist motor seat",
    "faces": [
     "pitch_bore flat [-1,0,0] from [43.8,-62.3,1067.7] to [43.8,62.3,1192.3] 0t7z-lpm3-39-@4b82"
    ]
   },
   {
-   "name": "왼쪽 허리 귀",
+   "name": "left waist ear",
    "faces": [
     "pin_hole_in hole [-1,0,0] from [60.6,-8.7,983.3] to [71.3,8.7,1000.7] 0t7z-lpm3-193-@b6ca"
    ]
   },
   {
-   "name": "오른쪽 허리 귀",
+   "name": "right waist ear",
    "faces": [
     "pin_hole hole [-1,0,0] from [-71.2,-8.7,983.3] to [-63.6,8.7,1000.7] 0t7z-lpm3-137-@b6ca"
    ]
@@ -39,7 +39,7 @@
  ],
  "forces": [
   {
-   "name": "왼쪽 고리 하나가 로봇 전체 무게를 30도 비스듬히 당기는 힘",
+   "name": "the weight of the whole robot on the left eye, pulled 30 degrees off",
    "faces": [
     "lift_taps hole [0,0,-1] from [74.6,-3.4,1344] to [81.4,3.4,1359.4] 0t7z-s0yb-314-pdwk-@typ6"
    ],

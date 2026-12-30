@@ -1,5 +1,5 @@
 {
- "title": "멈춤판 1,500 N",
+ "title": "stop plate 1,500 N",
  "format": "5.159",
  "target": 1.5,
  "body": "main.asm#w_stop",
@@ -19,7 +19,7 @@
  "down": [0,0,0],
  "clamps": [
   {
-   "name": "하우징 턱",
+   "name": "housing shoulder",
    "faces": [
     "plate flat [0,0,1] from [-8.4,-8.4,1.4] to [8.4,8.4,1.4] 0t7z-lpm3-7-@69vo"
    ],
@@ -28,7 +28,7 @@
  ],
  "forces": [
   {
-   "name": "고무",
+   "name": "rubber",
    "faces": [
     "pad_seat flat [0,0,-1] from [-5.95,-5.95,0.1] to [5.95,5.95,0.1] 0t7z-lpm3-50-@g6ok"
    ],

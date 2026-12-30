@@ -1,5 +1,5 @@
 {
- "status": "계산값이며 실제로 잰 값은 없음",
+ "status": "calculated, nothing was measured",
  "units": {
   "F": {
    "size_mm": [
@@ -90,9 +90,9 @@
      46,
      69
     ],
-    "planet_pin_note": "양 끝 고정과 단순 지지 두 경우. 경화 베어링강 항복 약 2000 MPa(추정)",
+    "planet_pin_note": "both cases, ends fixed and simply supported. Hardened bearing steel yields at about 2000 MPa (estimate)",
     "stop_lug_pressure_MPa_both_lugs": 430,
-    "stop_lug_note": "3초 토크로 천천히 닿을 때. 한쪽만 닿으면(240도 세트) 두 배. 빠른 충돌은 joint_motors.json의 stop 항목",
+    "stop_lug_note": "Slow contact at the 3 second torque. Twice as much if only one side touches (240 degree set). Fast impact: entry stop in joint_motors.json",
     "link_bolt_friction_over_peak": 2.18
    }
   },
@@ -185,9 +185,9 @@
      241,
      361
     ],
-    "planet_pin_note": "양 끝 고정과 단순 지지 두 경우. 경화 베어링강 항복 약 2000 MPa(추정)",
+    "planet_pin_note": "both cases, ends fixed and simply supported. Hardened bearing steel yields at about 2000 MPa (estimate)",
     "stop_lug_pressure_MPa_both_lugs": 315,
-    "stop_lug_note": "3초 토크로 천천히 닿을 때. 한쪽만 닿으면(240도 세트) 두 배. 빠른 충돌은 joint_motors.json의 stop 항목",
+    "stop_lug_note": "Slow contact at the 3 second torque. Twice as much if only one side touches (240 degree set). Fast impact: entry stop in joint_motors.json",
     "link_bolt_friction_over_peak": 1.2
    }
   },
@@ -280,9 +280,9 @@
      649,
      974
     ],
-    "planet_pin_note": "양 끝 고정과 단순 지지 두 경우. 경화 베어링강 항복 약 2000 MPa(추정)",
+    "planet_pin_note": "both cases, ends fixed and simply supported. Hardened bearing steel yields at about 2000 MPa (estimate)",
     "stop_lug_pressure_MPa_both_lugs": 224,
-    "stop_lug_note": "3초 토크로 천천히 닿을 때. 한쪽만 닿으면(240도 세트) 두 배. 빠른 충돌은 joint_motors.json의 stop 항목",
+    "stop_lug_note": "Slow contact at the 3 second torque. Twice as much if only one side touches (240 degree set). Fast impact: entry stop in joint_motors.json",
     "link_bolt_friction_over_peak": 1.75
    }
   },
@@ -375,9 +375,9 @@
      1016,
      1525
     ],
-    "planet_pin_note": "양 끝 고정과 단순 지지 두 경우. 경화 베어링강 항복 약 2000 MPa(추정)",
+    "planet_pin_note": "both cases, ends fixed and simply supported. Hardened bearing steel yields at about 2000 MPa (estimate)",
     "stop_lug_pressure_MPa_both_lugs": 100,
-    "stop_lug_note": "3초 토크로 천천히 닿을 때. 한쪽만 닿으면(240도 세트) 두 배. 빠른 충돌은 joint_motors.json의 stop 항목",
+    "stop_lug_note": "Slow contact at the 3 second torque. Twice as much if only one side touches (240 degree set). Fast impact: entry stop in joint_motors.json",
     "link_bolt_friction_over_peak": 1.79
    }
   }
@@ -385,31 +385,31 @@
  "stress_tests": [
   {
    "test": "s_carrier",
-   "result": "추정 통과",
+   "result": "passes by estimate",
    "factor": 2.97,
    "target": 2
   },
   {
    "test": "x_carrier",
-   "result": "추정 통과",
+   "result": "passes by estimate",
    "factor": 2.01,
    "target": 2
   },
   {
    "test": "f_carrier",
-   "result": "추정 통과",
+   "result": "passes by estimate",
    "factor": 2.93,
    "target": 2
   },
   {
    "test": "m_carrier",
-   "result": "추정 통과",
+   "result": "passes by estimate",
    "factor": 2.2,
    "target": 2
   },
   {
    "test": "m_sleeve",
-   "result": "추정 통과",
+   "result": "passes by estimate",
    "factor": 2.43,
    "target": 2
   }

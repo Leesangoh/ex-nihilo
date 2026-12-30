@@ -1,11 +1,11 @@
 partdown 2
-part "손목 나사 모터 W" {
+part "wrist screw motor W" {
   material "7075-T6"
   color "#5E6368"
   mass 110.5 g
   bought
-  designation "손목 나사 모터 W"
-  // why: 속 부품은 손목 모터 설계에 따로 있고, 여기서는 바깥 모양과 무게만 씁니다
+  designation "wrist screw motor W"
+  // why: the inside has its own drawing in the wrist motor, only outside and weight are used here
   sketch can_plan on xy(0) { outline = circle(r: 12.5, center: [0, 0]) }
   can = extrude(can_plan, 51.5)
   sketch floor_bore_plan on xy(3.5) { outline = circle(r: 8, center: [0, 0]) }
@@ -16,7 +16,7 @@ part "손목 나사 모터 W" {
   mount = cut(mount_plan, depth: 3.5)
   sketch plug_plan on place(origin: [2.95, -11, 45], z: [0, 0, 1], x: [0.966, 0.259, 0]) { outline = rect(6, 3.6, center: [0, -1.8]) }
   plug = extrude(plug_plan, 5)
-  // 하우징 바닥의 강철 멈춤판. 위쪽 고무 멈춤이 여기에 붙습니다
+  // Steel stop plate at the bottom of the housing. The upper rubber stop is glued to it
   sketch stop_plan on xy(0) { outline = circle(r: 8.1, center: [0, 0]) - circle(r: 3.2, center: [0, 0]) }
   stop = extrude(stop_plan, 1.4)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])

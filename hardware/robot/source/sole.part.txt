@@ -1,11 +1,10 @@
 partdown 2
-part "밑창" {
+part "sole" {
   material "TPU" (density: 0.0012 g/mm3)
   color "#383B3F"
-  mass 100 g
   made by injection_mold
   or made by print, material "TPU" (density: 0.0012 g/mm3)
-  // 신발보다 조금 넓게 나온 밑창
+  // sole, a little wider than the shoe
   let upper_s = [66, 62, 54, 42, 26, 8, -12, -32, -54, -78, -102, -124, -143, -156, -164, -167]
   let upper_w = [9.3, 19.53, 26.56, 30.81, 33.25, 35.04, 36.55, 38.39, 40.82, 43.1, 44.33, 43.29, 38.45, 29.76, 17.67, 6.51]
   let upper_f = [55, 55, 55, 54.36, 53.97, 53.96, 53.49, 52.66, 51.1, 48.7, 46.3, 44.17, 42.87, 43, 43.5, 44]
@@ -16,10 +15,10 @@ part "밑창" {
   let upper_y = [35, 35, 35, 34.36, 33.97, 33.96, 33.49, 32.66, 31.1, 28.7, 26.3, 24.17, 22.87, 23, 23.5, 24]
   let upper_curves = plot(i, from: 0, to: 15, count: 16, at: plot(j, from: 0, to: 36, count: 37, at: [upper_x[i] + (upper_w[i] + 1.3) * cos(upper_t[j] * 1 deg) * (1 + upper_q[i] * sin(upper_t[j] * 1 deg) * sin(upper_t[j] * 1 deg)), upper_s[i], upper_y[i] + (max(0, sin(upper_t[j] * 1 deg)) * (upper_b[i] + 1.3) + min(0, sin(upper_t[j] * 1 deg)) * (upper_f[i] + 1.3)) * (1 + upper_q[i] * cos(upper_t[j] * 1 deg) * cos(upper_t[j] * 1 deg))]))
   upper = sew([upper_curves])
-  // 신발 덮개와 만나는 선
+  // line that meets the shoe upper
   sketch above_plan on yz(170) { outline = path([90, 12.2], line([-120, 12.2]), spline([[-140, 13.7], [-156, 17.2], [-180, 25.7]], smooth: start), line([-180, 140]), line([90, 140])) }
   above = cut(above_plan, depth: 150)
-  // 발끝과 뒤꿈치가 살짝 들린 바닥
+  // bottom with toe and heel slightly raised
   sketch ground_plan on yz(170) { outline = path([90, 6], spline([[70, 3.5], [52, 0]]), line([-122, 0]), spline([[-145, 3.2], [-180, 15]], smooth: start), line([-180, -60]), line([90, -60])) }
   ground = cut(ground_plan, depth: 150)
   frame ankle_roll = place(origin: [92, 0, 90], z: [0, -1, 0], x: [0, 0, 1])

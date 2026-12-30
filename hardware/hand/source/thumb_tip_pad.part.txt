@@ -1,10 +1,10 @@
 partdown 2
-part "손끝 패드" {
+part "fingertip pad" {
   material "Silicone rubber" (density: 0.00115 g/mm3)
   color "#33363A"
   made by mold
   or made by print, material "TPU" (density: 0.00121 g/mm3)
-  // 물건에 닿는 말랑한 면
+  // soft face that touches things
   let skin_z = [2.0, 11.76, 15.902, 19.769, 23.107, 25.695, 27.361, 27.995]
   let skin_w = [9.75, 9.75, 9.43, 8.493, 7.001, 5.057, 2.803, 0.681]
   let skin_f = [8.82, 8.82, 8.544, 7.734, 6.438, 4.735, 2.727, 0.745]
@@ -17,10 +17,10 @@ part "손끝 패드" {
   skin_body = sew([skin_curves])
   sketch pad_plan on xz(30) { outline = ellipse(16.002, 21.18, center: [0, 16.24]) }
   pad_shape = cut(pad_plan, outside: true)
-  // 살짝 납작한 앞면
+  // slightly flat front
   flat = cut(below: xz(5.05))
   face = cut(above: xz(8.32))
-  // 물이 빠지는 얕은 홈
+  // shallow grooves that drain water
   sketch groove_plan on xz(8.32) { grooves = repeat(rect(19.4, 0.7, center: [0, 7.84]), at: row(from: [0, 0], to: [0, 16.8], count: 8)) }
   grooves = cut(groove_plan, depth: 0.7)
   sketch near_room_plan on yz { outline = circle(r: 8.15) + polygon([[0.0, 0.0], [20.521, -56.382], [-30.0, -60.0], [-30.0, 32.171]]) }

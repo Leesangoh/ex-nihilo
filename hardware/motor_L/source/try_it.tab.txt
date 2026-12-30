@@ -371,7 +371,7 @@
  },
  "scenes": [
   {
-   "title": "무릎으로 들기",
+   "title": "lift with the knee",
    "seconds": 9,
    "expect": [
     "joint of output under -80 deg"
@@ -381,7 +381,7 @@
    ],
    "sliders": [
     {
-     "name": "발목 무게",
+     "name": "weight at the ankle",
      "id": "load",
      "range": [
       "5 kg",
@@ -420,7 +420,7 @@
       "level": "min(0.35, nm / 900)"
      },
      {
-      "mark": "무릎 토크",
+      "mark": "knee torque",
       "at": [
        "carrier2",
        0,
@@ -437,7 +437,7 @@
       "color": "#b5622f"
      },
      {
-      "mark": "권선 온도",
+      "mark": "winding temperature",
       "at": [
        "cover",
        0,
@@ -454,26 +454,26 @@
      "for": 0.1,
      "set": "up",
      "to": 1,
-     "button": "무릎 접어 들기"
+     "button": "bend the knee and lift"
     },
     {
      "t": 4.5,
      "for": 0.1,
      "set": "up",
      "to": 0,
-     "button": "천천히 내리기"
+     "button": "lower slowly"
     },
     {
      "t": 7,
      "for": 0.1,
      "set": "up",
      "to": 1,
-     "button": "다시 들기"
+     "button": "lift again"
     }
    ]
   },
   {
-   "title": "속 들여다보기",
+   "title": "look inside",
    "seconds": 10,
    "expect": [],
    "inputs": [
@@ -501,7 +501,7 @@
      "for": 1,
      "change": "cover",
      "opacity": 0.1,
-     "button": "껍데기 비우기"
+     "button": "empty the shell"
     },
     {
      "t": 0.5,
@@ -654,7 +654,7 @@
      "to": -100,
      "hand": false,
      "most": "50 N·m",
-     "button": "기어 돌리기"
+     "button": "turn the gears"
     }
    ]
   }

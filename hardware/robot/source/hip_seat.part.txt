@@ -1,11 +1,10 @@
 partdown 2
-part "엉덩이 천" {
+part "seat cloth" {
   material "TPU" (density: 0.0012 g/mm3)
   color "#383B3F"
-  mass 40 g
-  made by injection_mold then "knit cover"
+  made by injection_mold
   or made by print, material "TPU" (density: 0.0012 g/mm3)
-  // 양쪽 엉덩이를 하나로 잇는 편평한 천
+  // flat cloth that joins both seats
   let seat_s = [898, 886, 874, 860, 845, 830, 812, 797, 784.2, 765.8]
   let seat_w = [110.6, 121.5, 130.5, 137, 140.4, 141.5, 141.5, 141, 140, 139.2]
   let seat_f = [40, 40, 40, 40, 40, 40, 40, 40, 40, 40]
@@ -14,40 +13,45 @@ part "엉덩이 천" {
   let seat_t = [0, 7.5, 15, 22.5, 30, 37.5, 45, 52.5, 60, 67.5, 75, 82.5, 90, 97.5, 105, 112.5, 120, 127.5, 135, 142.5, 150, 157.5, 165, 172.5, 180, 187.5, 195, 202.5, 210, 217.5, 225, 232.5, 240, 247.5, 255, 262.5, 270, 277.5, 285, 292.5, 300, 307.5, 315, 322.5, 330, 337.5, 345, 352.5, 360]
   let seat_curves = plot(i, from: 0, to: 9, count: 10, at: plot(j, from: 0, to: 48, count: 49, at: [0 + (seat_w[i]) * cos(seat_t[j] * 1 deg) * (1 + seat_q[i] * sin(seat_t[j] * 1 deg) * sin(seat_t[j] * 1 deg)), (max(0, sin(seat_t[j] * 1 deg)) * (seat_b[i]) + min(0, sin(seat_t[j] * 1 deg)) * (seat_f[i])) * (1 + seat_q[i] * cos(seat_t[j] * 1 deg) * cos(seat_t[j] * 1 deg)), seat_s[i]]))
   seat = sew([seat_curves])
+  // hollow
+  // why: the cloth is 2.2 mm thick, hollow inside
+  let seat_in_curves = plot(i, from: 0, to: 9, count: 10, at: plot(j, from: 0, to: 48, count: 49, at: [0 + (seat_w[i] - 2.2) * cos(seat_t[j] * 1 deg) * (1 + seat_q[i] * sin(seat_t[j] * 1 deg) * sin(seat_t[j] * 1 deg)), (max(0, sin(seat_t[j] * 1 deg)) * (seat_b[i] - 2.2) + min(0, sin(seat_t[j] * 1 deg)) * (seat_f[i] - 2.2)) * (1 + seat_q[i] * cos(seat_t[j] * 1 deg) * cos(seat_t[j] * 1 deg)), seat_s[i]]))
+  inside = cut(sew: [seat_in_curves])
+  // end of hollow
   front = cut(above: xz(-13.4))
   inner = cut(below: yz(47.6))
-  // 옆에서 앞쪽과 매끈하게 만납니다
+  // runs smoothly into the front at the sides
   sketch side_ease_plan on xy(905) { outline = polygon([[136.6, 10], [142, 52], [170, 52], [170, 10]]) }
   side_ease = cut(side_ease_plan, depth: 135)
   sketch cable_room_plan on xz(-16) { outline = polygon([[83.5, 830], [100.5, 830], [100.5, 876], [83.5, 876]]) }
   cable_room = cut(cable_room_plan, depth: 15)
   sketch link_room_plan on yz(55) { outline = circle(r: 31, center: [18, 830]) }
   link_room = cut(link_room_plan, depth: 8)
-  // 좌우 액추에이터 통 자리
+  // place of the roll actuator tube
   sketch drum_room_plan on xz(-13) { outline = circle(r: 44.3, center: [92, 830]) }
   drum_room = cut(drum_room_plan, depth: 17.4)
   sketch drum_back_room_plan on xz(-13) { outline = circle(r: 42.4, center: [92, 830]) }
   drum_back_room = cut(drum_back_room_plan, depth: 62.4)
   sketch drum_end_room_plan on xz(-13) { outline = circle(r: 38.6, center: [92, 830]) }
   drum_end_room = cut(drum_end_room_plan, depth: 66.7)
-  // 뒤 아래 모서리를 고관절 축 둘레로 둥글립니다
+  // rounds the rear lower edge around the hip axis
   sketch low_back_plan on yz(170) { outline = polygon([[93.72, 803.13], [91.88, 797.36], [89.68, 791.73], [87.13, 786.24], [84.25, 780.92], [81.04, 775.79], [77.52, 770.87], [73.71, 766.18], [69.61, 761.73], [65.24, 757.54], [50, 750], [130, 750], [130, 803.13]]) }
   low_back = cut(low_back_plan, depth: 130)
-  // 다리 회전 액추에이터 자리
+  // place of the leg twist actuator
   sketch yaw_room_plan on xy(789) { outline = circle(r: 37, center: [92, 0]) }
   yaw_room = cut(yaw_room_plan, depth: 29)
   frame hip = place(origin: [92, 0, 830], z: [1, 0, 0], x: [0, -1, 0])
   frame hip_r = place(origin: [92, 0, 830], z: [-1, 0, 0], x: [0, -1, 0])
-  // 다리 회전 통을 잡는 고리 자리
+  // place of the ring that holds the leg twist tube
   sketch socket_room_plan on xy(791) { outline = circle(r: 44, center: [92, 0]) }
   socket_room = cut(socket_room_plan, depth: 41)
-  // 골반 모터 앞 고리 자리
+  // place of the front ring of the pelvis motor
   sketch motor_ring_room_plan on yz(48.7) { outline = circle(r: 70.8, center: [0, 830]) }
   motor_ring_room = cut(motor_ring_room_plan, depth: 4.7)
-  // 고관절 좌우 모터 앞 고리 자리
+  // place of the front ring of the hip roll motor
   sketch roll_ring_room_plan on xz(-9.7) { outline = circle(r: 44.6, center: [92, 830]) }
   roll_ring_room = cut(roll_ring_room_plan, depth: 21.3)
-  // 금속 고리 자리
+  // place of the metal ring
   sketch ring_big_room_plan on xz(-9) { outline = circle(r: 43.8, center: [92, 830]) + polygon([[92, 830], [57.988, 858.54], [55.328, 855.031], [53.029, 851.275], [51.114, 847.311], [49.6, 843.176], [48.504, 838.912], [47.835, 834.56], [47.6, 830.163], [47.802, 825.765], [48.439, 821.408], [49.504, 817.136], [50.988, 812.99], [52.874, 809.012], [55.145, 805.24], [57.779, 801.711], [60.749, 798.461], [64.026, 795.52], [67.579, 792.919], [71.372, 790.683], [75.367, 788.833]]) + polygon([[92, 830], [122.843, 798.061], [125.594, 800.969], [128.072, 804.112], [130.256, 807.465], [132.13, 811.002], [133.678, 814.693], [134.887, 818.508]]) + polygon([[92, 830], [134.206, 811.209], [135.893, 815.584], [137.129, 820.108], [137.899, 824.734], [138.196, 829.414], [138.018, 834.1], [137.365, 838.743], [136.245, 843.297], [134.669, 847.714], [132.654, 851.948], [130.219, 855.956], [127.391, 859.697]]) + polygon([[92, 830], [131.401, 860.783], [128.101, 864.593], [124.436, 868.052], [120.44, 871.124], [116.156, 873.778], [111.626, 875.987], [106.897, 877.729], [102.016, 878.987], [97.034, 879.746], [92, 880], [86.966, 879.746], [81.984, 878.987], [77.103, 877.729], [72.374, 875.987], [67.844, 873.778], [63.56, 871.124], [59.564, 868.052], [55.899, 864.593], [52.599, 860.783]]) }
   ring_big_room = cut(ring_big_room_plan, depth: 37.2)
   sketch ring_rear_room_plan on xz(-44) { outline = circle(r: 50, center: [92, 830]) }

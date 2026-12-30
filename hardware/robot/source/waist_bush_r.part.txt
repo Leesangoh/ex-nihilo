@@ -1,0 +1,10 @@
+partdown 2
+part "waist pin bush right" {
+  material "304 stainless"
+  color "#8C9196"
+  bought
+  designation "PTFE lined plain bush 17 x 19 x 7.2"
+  sketch ring_plan on yz(-70.9) { outline = circle(r: 9.45, center: [0, 992]) - circle(r: 8.52, center: [0, 992]) }
+  ring = extrude(ring_plan, 7.2)
+  frame pitch = place(origin: [0, 0, 992], z: [1, 0, 0], x: [0, -1, 0])
+}

@@ -1,11 +1,10 @@
 partdown 2
-part "목" {
+part "neck" {
   material "TPU" (density: 0.0012 g/mm3)
   color "#383B3F"
-  mass 80 g
-  made by injection_mold then "knit cover"
+  made by injection_mold
   or made by print, material "TPU" (density: 0.0012 g/mm3)
-  // 앞으로 살짝 기울고, 위쪽은 머리 안으로 들어가는 목
+  // neck that leans forward a little and goes up into the head
   let knit_s = [1353, 1367, 1380, 1395, 1412, 1427, 1440, 1451, 1461, 1469]
   let knit_w = [45.75, 44.04, 40.76, 37.08, 35.88, 35.8, 36.2, 38.2, 41, 43.2]
   let knit_f = [44.72, 42.98, 39.95, 36.72, 36, 35.2, 35.6, 36.6, 39, 41.6]
@@ -15,19 +14,24 @@ part "목" {
   let knit_y = [-0.03, -0.53, -2.18, -4.87, -7.66, -8.8, -8.2, -6.6, -4, -2]
   let knit_curves = plot(i, from: 0, to: 9, count: 10, at: plot(j, from: 0, to: 32, count: 33, at: [0 + (knit_w[i]) * cos(knit_t[j] * 1 deg) * (1 + knit_q[i] * sin(knit_t[j] * 1 deg) * sin(knit_t[j] * 1 deg)), knit_y[i] + (max(0, sin(knit_t[j] * 1 deg)) * (knit_b[i]) + min(0, sin(knit_t[j] * 1 deg)) * (knit_f[i])) * (1 + knit_q[i] * cos(knit_t[j] * 1 deg) * cos(knit_t[j] * 1 deg)), knit_s[i]]))
   knit = sew([knit_curves])
-  // 목 회전 액추에이터 자리
+  // hollow
+  // why: the cloth is 2.2 mm thick, hollow inside
+  let knit_in_curves = plot(i, from: 0, to: 9, count: 10, at: plot(j, from: 0, to: 32, count: 33, at: [0 + (knit_w[i] - 2.2) * cos(knit_t[j] * 1 deg) * (1 + knit_q[i] * sin(knit_t[j] * 1 deg) * sin(knit_t[j] * 1 deg)), knit_y[i] + (max(0, sin(knit_t[j] * 1 deg)) * (knit_b[i] - 2.2) + min(0, sin(knit_t[j] * 1 deg)) * (knit_f[i] - 2.2)) * (1 + knit_q[i] * cos(knit_t[j] * 1 deg) * cos(knit_t[j] * 1 deg)), knit_s[i]]))
+  inside = cut(sew: [knit_in_curves])
+  // end of hollow
+  // place of the neck actuator
   sketch motor_room_plan on xy(1369.4) { outline = circle(r: 25, center: [0, 0]) }
   motor_room = cut(motor_room_plan, depth: 19.4)
-  // 전선 턱이 지나가는 홈
+  // groove for the wire lip
   sketch cable_13_plan on xy(1366) { outline = polygon([[-7.6, 0], [7.6, 0], [7.6, 27.6], [-7.6, 27.6]]) }
   cable_13 = cut(cable_13_plan, depth: 14)
   frame neck = place(origin: [0, 0, 1380], z: [0, 0, 1], x: [0, -1, 0])
   sketch can_room_plan on xy(1372.5) { outline = circle(r: 28, center: [0, 0]) }
   can_room = cut(can_room_plan, depth: 32.5)
-  // 목 모터 통과 볼트 자리
+  // places of the neck motor tube and its screws
   sketch flange_room_plan on xy(1361) { outline = circle(r: 39.5, center: [0, 0]) }
   flange_room = cut(flange_room_plan, depth: 21)
-  // 머리 기둥이 도는 자리
+  // space in which the head post turns
   sketch post_room_plan on xy(1480) { outline = circle(r: 17.5, center: [0, 0]) }
   post_room = cut(post_room_plan, depth: 115)
   sketch top_room_plan on xy(1480) { outline = circle(r: 60, center: [0, 0]) }

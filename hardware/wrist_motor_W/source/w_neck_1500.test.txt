@@ -1,5 +1,5 @@
 {
- "title": "W 멈춤 목 1500 N",
+ "title": "W stop neck 1500 N",
  "format": "5.160",
  "target": 1.5,
  "body": "w.w_screw",
@@ -19,7 +19,7 @@
  "down": [0,0,0],
  "clamps": [
   {
-   "name": "볼",
+   "name": "balls",
    "faces": [
     "thread convex [0,0,1] from [-2.95,-2.95,48.12] to [2.95,2.95,48.34] 0t7z-kuv8-11-olzl-teml-@jaf9",
     "thread convex [0,0,1] from [-2.95,-2.95,47.12] to [2.95,2.95,47.34] 0t7z-idwn-11-j4t3-y583-@jaf9",
@@ -30,7 +30,7 @@
  ],
  "forces": [
   {
-   "name": "멈춤 너트",
+   "name": "stop nut",
    "faces": [
     "neck convex [0,0,1] from [-2,-2,51.6] to [2,2,62] 0t7z-lpm3-314-@ow6f"
    ],

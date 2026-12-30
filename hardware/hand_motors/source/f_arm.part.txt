@@ -1,19 +1,19 @@
 partdown 2
-part "가운데 마디가 붙는 포크" {
+part "fork that carries the middle phalanx" {
   material "7075-T6"
   color "#4a4e53"
   made by machine
   or made by print(process: "SLM") then machine
-  // 출력 축에 붙는 앞판
+  // front plate on the output shaft
   sketch plate_plan on xy(18.1) {
     outline = circle(r: 7.7) + slot(from: [0, 0], to: [10.6, 0], width: 9.6) + rect(8, 9.6, center: [10.4, 0], corner: 1.4)
   }
   plate = extrude(plate_plan, 1.2)
-  // 앞뒤를 잇는 다리. 몸통 바깥으로 지나간다
+  // bridge between front and rear, runs outside the body
   sketch bridge_plan on xy(1.25) { bridge = rect(5.4, 9.6, center: [11.7, 0], corner: 1.4) }
   bridge = extrude(bridge_plan, 17.2)
   soft = fillet(edges(plate.top, plate.sides), 0.4)
-  // 멈춤 턱
+  // stop
   sketch tab_plan on xy(17.35) { tab = turn(path([6.0559, -1.2321], arc([6.0559, 1.2321], through: [6.18, 0]), line([7.0751, 1.4394]), arc([7.0751, -1.4394], through: [7.22, 0])), 52.5 deg) }
   tab = extrude(tab_plan, 0.85)
   bolts = hole(plate.top, at: ring(center: [0, 0], d: 6.4, count: 3, start: 60 deg), d: 1.75, countersink_d: 3)

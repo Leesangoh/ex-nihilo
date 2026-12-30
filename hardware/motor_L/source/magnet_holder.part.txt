@@ -1,11 +1,11 @@
 partdown 3
-part "모터 엔코더 자석 집" {
+part "motor encoder magnet holder" {
   material "304 stainless"
   color "#c9ccd1"
   made by turn
   or made by turn, material "7075-T6"
-  // 축의 9 mm 구멍에 0.02 mm 억지로 끼우고 접착한다. 자석은 바닥이 막힌 주머니에 들어가 기판 쪽으로 빠질 수 없다
-  // why: 자석이 돌거나 빠지면 제어기가 모터 각도를 잃는다. 자성이 없는 재료여야 한다
+  // Pressed 0.02 mm tight into the 9 mm bore of the shaft and glued. The magnet sits in a pocket with a closed bottom and cannot fall towards the board
+  // why: if the magnet turns or falls out, the controller loses the motor angle. The material must not be magnetic
   sketch flange_plan on xy(7.4 mm) { flange = circle(d: 12 mm) }
   flange = extrude(flange_plan, 1.2 mm)
   sketch stem_plan on xy(8.6 mm) { stem = circle(d: 9 mm) }

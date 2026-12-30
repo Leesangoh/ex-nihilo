@@ -1,5 +1,5 @@
 partdown 2
-part "어깨 좌우 출력 볼트" {
+part "shoulder roll output screws" {
   material "alloy steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
   color "#5C6066"
   mass 22.8 g

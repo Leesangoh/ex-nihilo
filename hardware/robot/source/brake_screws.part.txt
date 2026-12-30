@@ -1,9 +1,9 @@
 partdown 2
-part "제동 저항 볼트와 너트" {
+part "screws and nuts of the braking resistors" {
   material "alloy steel" (density: 0.00785 g/mm3)
   color "#5C6066"
   bought
-  designation "낮은 머리 M2.5x8 8개, 풀림 방지 너트 8개. 바깥에서 끼우고 안쪽에서 너트로 조임"
+  designation "8 low head M2.5x8, 8 locking nuts. Put in from outside, nuts inside"
   sketch rod_plan on yz(110.9) { rods = circle(r: 1.25, center: [49.6, 1261.6]) + circle(r: 1.25, center: [49.6, 1301.4]) + circle(r: 1.25, center: [71, 1261.6]) + circle(r: 1.25, center: [71, 1301.4]) }
   rods = extrude(rod_plan, 7.6, down: true)
   sketch nut_plan on yz(106.4) { nuts = circle(r: 2.9, center: [49.6, 1261.6]) + circle(r: 2.9, center: [49.6, 1301.4]) + circle(r: 2.9, center: [71, 1261.6]) + circle(r: 2.9, center: [71, 1301.4]) }

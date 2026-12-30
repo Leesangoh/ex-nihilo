@@ -1,5 +1,5 @@
 {
- "title": "발목 좌우 긴 봉 당김 2.3 kN",
+ "title": "long rod of ankle roll, pull 2.3 kN",
  "format": "5.161",
  "target": 1.5,
  "body": "main.asm#ank_rod_r_l",
@@ -19,7 +19,7 @@
  "down": [0,0,0],
  "clamps": [
   {
-   "name": "위쪽 공자리",
+   "name": "upper ball seat",
    "faces": [
     "cup_a curved [0,-0.05,0.05] from [92,-2.8,199.02] to [102,2.8,209] 0t7z-lpm3-104-@ehu6"
    ]
@@ -27,7 +27,7 @@
  ],
  "forces": [
   {
-   "name": "아래쪽 공자리",
+   "name": "lower ball seat",
    "faces": [
     "cup_b curved [0,0,0] from [110.93,-4.99,85] to [114.9,4.99,95] 0t7z-lpm3-119-@uofj"
    ],

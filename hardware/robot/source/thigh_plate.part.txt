@@ -1,12 +1,12 @@
 partdown 2
-part "허벅지 갑옷판" {
-  // why: 안쪽에 뜨거운 모터가 있어 난연 UL94 V-0 등급 이름을 적었습니다. 이 등급은 두께 1.5 mm부터 인정됩니다
+part "thigh shell" {
+  // why: a hot motor is behind it, so the flame class UL94 V-0 is named. It is listed from 1.5 mm thickness
   material "Bayblend FR3010 PC-ABS, UL94 V-0" (density: 0.00118 g/mm3, modulus: 2700 MPa, yield: 60 MPa)
   color "#F0ECE5"
   mass 232 g
   made by injection_mold then coat
   or made by print, material "PolyMax PC-FR, UL94 V-0" (density: 0.0012 g/mm3, modulus: 2634 MPa, yield: 46 MPa)
-  // 얇은 흰 판의 겉면, 긴 모서리 하나가 빛을 받습니다
+  // outside of the thin white plate, one long edge catches the light
   let plate_s = [909, 896, 880, 860, 835, 805, 770, 730, 690, 650, 605, 560, 515, 475, 440, 400]
   let plate_w = [14.25, 21.53, 28.93, 35.77, 42.13, 47.45, 51.65, 57, 59.5, 60.2, 57.5, 51.7, 46.38, 43.3, 42.47, 43.57]
   let plate_f = [17.19, 29.86, 40.81, 50.69, 58.63, 63.16, 65.8, 67.8, 69.3, 69.2, 64.8, 57.8, 50.54, 45.34, 42.85, 41.79]
@@ -17,7 +17,7 @@ part "허벅지 갑옷판" {
   let plate_k = [1.008, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1.008, 1.017, 1.027, 1.036, 1.045, 1.045, 1.036, 1.027, 1.017, 1.008]
   let plate_curves = plot(i, from: 0, to: 15, count: 16, at: plot(j, from: 0, to: 33, count: 34, at: [plate_x[i] + (plate_w[i] + 2.4) * cos(plate_t[j] * 1 deg) * (1 + plate_q[i] * sin(plate_t[j] * 1 deg) * sin(plate_t[j] * 1 deg)) * plate_k[j], (max(0, sin(plate_t[j] * 1 deg)) * (plate_b[i] + 2.4) + min(0, sin(plate_t[j] * 1 deg)) * (plate_f[i] + 2.4)) * (1 + plate_q[i] * cos(plate_t[j] * 1 deg) * cos(plate_t[j] * 1 deg)) * plate_k[j], plate_s[i]]))
   plate = sew([plate_curves])
-  // 안쪽을 비워 얇은 판으로 만듭니다
+  // hollowed to a thin plate
   let plate_in_s = [912, 896, 880, 860, 835, 805, 770, 730, 690, 650, 605, 560, 515, 475, 440, 397]
   let plate_in_w = [12.5, 21.53, 28.93, 35.77, 42.13, 47.45, 51.65, 57, 59.5, 60.2, 57.5, 51.7, 46.38, 43.3, 42.47, 43.72]
   let plate_in_f = [14, 29.86, 40.81, 50.69, 58.63, 63.16, 65.8, 67.8, 69.3, 69.2, 64.8, 57.8, 50.54, 45.34, 42.85, 41.74]
@@ -28,13 +28,13 @@ part "허벅지 갑옷판" {
   let plate_in_k = [1.008, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1.008, 1.017, 1.027, 1.036, 1.045, 1.045, 1.036, 1.027, 1.017, 1.008]
   let plate_in_curves = plot(i, from: 0, to: 15, count: 16, at: plot(j, from: 0, to: 33, count: 34, at: [plate_in_x[i] + (plate_in_w[i] - 0.2) * cos(plate_in_t[j] * 1 deg) * (1 + plate_in_q[i] * sin(plate_in_t[j] * 1 deg) * sin(plate_in_t[j] * 1 deg)) * plate_in_k[j], (max(0, sin(plate_in_t[j] * 1 deg)) * (plate_in_b[i] - 0.2) + min(0, sin(plate_in_t[j] * 1 deg)) * (plate_in_f[i] - 0.2)) * (1 + plate_in_q[i] * cos(plate_in_t[j] * 1 deg) * cos(plate_in_t[j] * 1 deg)) * plate_in_k[j], plate_in_s[i]]))
   plate_in = cut(sew: [plate_in_curves])
-  // 골반 옆으로 뾰족하게 올라가는 잎 모양
+  // leaf shape that rises to a point beside the pelvis
   sketch leaf_plan on xz { outline = path([2, 380], line([2, 578]), spline([[38, 640], [58, 700], [82, 770], [102, 835], [112, 880], [116, 911]]), line([182, 911]), line([182, 380])) }
   leaf = cut(leaf_plan, outside: true)
-  // 뒤쪽은 천으로 남깁니다
+  // the rear stays cloth
   sketch back_line_plan on yz { outline = path([-110, 388.6], line([-1.6, 460.5]), line([27.6, 503]), spline([[25, 600], [23, 690], [17, 740], [4, 785], [-6, 835], [-11, 880], [-14, 911]]), spline([[-40, 884], [-65, 836], [-110, 760]])) }
   back_line = cut(back_line_plan, outside: true)
-  // 둥근 무릎 통을 비켜 갑니다
+  // clear of the round knee tube
   sketch drum_room_plan on yz(70) { outline = circle(r: 42.4, center: [0, 460]) }
   drum_room = cut(drum_room_plan, depth: 70)
   frame yaw = place(origin: [92, 0, 740], z: [0, 0, 1], x: [0, -1, 0])

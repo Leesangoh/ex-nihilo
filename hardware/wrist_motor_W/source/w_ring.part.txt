@@ -1,9 +1,9 @@
 partdown 2
-part "W 베어링 누름 고리" {
+part "W bearing clamp ring" {
   material "4340 steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
   color "#8C9196"
   made by turn
-  // 바깥 고리 두 개를 바닥에 눌러 잡습니다. 자석이 지나갈 수 있는 구멍
+  // Presses both outer rings on the floor. The magnets pass through its hole
   sketch ring_plan on xy(13.55) { outline = circle(r: 10.95, center: [0, 0]) - circle(r: 7.25, center: [0, 0]) }
   ring = extrude(ring_plan, 1.75)
   sketch wrench_plan on xy(15.4) { outline = circle(r: 0.6, center: [9.4, 0]) + circle(r: 0.6, center: [0, 9.4]) + circle(r: 0.6, center: [-9.4, 0]) + circle(r: 0.6, center: [-0, -9.4]) }

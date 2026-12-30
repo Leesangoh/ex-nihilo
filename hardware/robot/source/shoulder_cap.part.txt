@@ -1,14 +1,14 @@
 partdown 2
-part "어깨 공 뒤 뚜껑" {
+part "shoulder ball rear lid" {
   material "7075-T6"
   color "#F0ECE5"
   made by machine then coat
   or made by cast, material "6061-T6"
-  // 공 모양 어깨 관절
+  // ball shaped shoulder joint
   sketch knit_plan on xz { half = path([200, 1236.2], arc([200, 1343.8], through: [253.8, 1290])) }
   knit = revolve(knit_plan, axis: y, at: 200)
-  // 베어링 안쪽 고리에 끼우는 목
-  // 어깨 앞뒤 액추에이터 출력에 붙는 목
+  // neck that goes into the inner ring of the bearing
+  // neck on the output of the shoulder pitch actuator
   frame far_bearing = place(origin: [200, 39.5, 1290], z: [0, -1, 0], x: [0, 0, 1])
   frame shoulder = place(origin: [200, 0, 1290], z: [1, 0, 0], x: [0, -1, 0])
   frame shoulder_r = place(origin: [200, 0, 1290], z: [-1, 0, 0], x: [0, -1, 0])
@@ -21,7 +21,7 @@ part "어깨 공 뒤 뚜껑" {
   side_off = cut(side_off_plan, depth: 120)
   sketch motor_room_plan on xz(-19) { outline = circle(r: 41, center: [200, 1290]) }
   motor_room = cut(motor_room_plan, depth: 15.8)
-  // 벌림 축 뒤쪽 베어링 자리
+  // rear bearing seat of the spread axis
   sketch far_seat_plan on xz(-34) { outline = circle(r: 21, center: [200, 1290]) }
   far_seat = cut(far_seat_plan, depth: 9)
   sketch pin_way_plan on xz(-42) { outline = circle(r: 16, center: [200, 1290]) }

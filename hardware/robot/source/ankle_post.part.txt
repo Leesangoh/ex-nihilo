@@ -1,9 +1,9 @@
 partdown 2
-part "발목 기둥" {
+part "ankle post" {
   material "4340 steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
   color "#383B3F"
   made by machine then heat_treat
-  // 발바닥 받침에 M5 여섯 개로 붙습니다. 앞뒤 두 귀가 십자축을 잡고, 앞 갈래는 앞뒤 봉을, 옆 팔의 공은 좌우 봉을 받습니다
+  // Held by six M5 on the foot frame. Two ears front and rear hold the cross, the front fork takes the pitch rod, the ball on the side arm takes the roll rod
   frame ankle_roll = place(origin: [92, 0, 90], z: [0, -1, 0], x: [0, 0, 1])
   frame pitch_pin = place(origin: [92, -24, 90], z: [1, 0, 0], x: [0, -1, 0])
   sketch base_plan on xy(20) { outline = rect(42, 54, center: [92, -9], corner: 6) }
@@ -12,15 +12,13 @@ part "발목 기둥" {
   body = extrude(body_plan, 49)
   sketch ear_0_plan on xz(7.4) { outline = circle(r: 9.2, center: [92, 90]) + rect(14, 24, center: [92, 78]) }
   ear_0 = extrude(ear_0_plan, 6.5)
-  sketch ear_1_plan on xz(-13.9) { outline = circle(r: 9.2, center: [92, 90]) + rect(14, 24, center: [92, 78]) }
-  ear_1 = extrude(ear_1_plan, 6.5)
   sketch front_arm_plan on yz(82.4) { outline = polygon([[-14, 46], [-26, 62], [-28, 76.5], [-16.5, 76.5], [-10, 74], [-10, 46]]) }
   front_arm = extrude(front_arm_plan, 19.2)
   sketch cheek_0_plan on yz(82.4) { outline = circle(r: 7.6, center: [-24, 90]) + polygon([[-31.6, 90], [-28, 76], [-16.2, 74], [-16, 90]]) }
   cheek_0 = extrude(cheek_0_plan, 3.5)
   sketch cheek_1_plan on yz(98.1) { outline = circle(r: 7.6, center: [-24, 90]) + polygon([[-31.6, 90], [-28, 76], [-16.2, 74], [-16, 90]]) }
   cheek_1 = extrude(cheek_1_plan, 3.5)
-  // why: 날카로운 안쪽 구석에 힘이 몰려 둥글렸습니다
+  // why: load gathered in the sharp inner corner, so it is rounded
   slot_l = fillet(edges(front_arm, cheek_0, near: [85.9, -22, 76.5]), 2)
   slot_r = fillet(edges(front_arm, cheek_1, near: [98.1, -22, 76.5]), 2)
   sketch side_arm_plan on xz(-7) { outline = polygon([[92, 48], [116, 56], [122, 63.2], [122, 90], [117.3, 90], [117.3, 82], [110.6, 77], [106, 67], [92, 67]], corner: [0, 0, 0, 0, 0, 3, 0, 0, 0]) }
@@ -43,4 +41,11 @@ part "발목 기둥" {
   taps = cut(taps_plan, depth: 8)
   frame eye_0 = place(origin: [92, -10.8, 90], z: [0, -1, 0], x: [0, 0, 1])
   frame eye_1 = place(origin: [92, 10.8, 90], z: [0, -1, 0], x: [0, 0, 1])
+  // why: the rear ear is a part of its own. It goes on from the rear with three M4 and two pins once the cross is in
+  sketch rear_seat_plan on xz(-9) { outline = rect(30, 60, center: [92, 76]) }
+  rear_seat = cut(rear_seat_plan, depth: 20)
+  sketch rear_taps_plan on xz(4) { outline = circle(r: 1.65, center: [87, 52]) + circle(r: 1.65, center: [97, 52]) + circle(r: 1.65, center: [92, 67]) + circle(r: 1.5, center: [87, 60]) + circle(r: 1.5, center: [97, 60]) }
+  rear_taps = cut(rear_taps_plan, depth: 20)
+  sketch strap_room_plan on xz(-7.3) { outline = rect(14.6, 10, center: [92, 70.7]) }
+  strap_room = cut(strap_room_plan, depth: 12)
 }

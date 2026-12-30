@@ -1,11 +1,11 @@
 partdown 2
-part "전원함 기판 두 장" {
+part "two power box boards" {
   material "FR4 board" (density: 0.0019 g/mm3)
   color "#2e6b4f"
   mass 190 g
   bought
-  designation "power_supply (아래)와 power_switch (위), 82 x 65 x 1.6 mm, KiCad 파일 있음. 20줄 2 mm 리본 케이블과 2.5 mm2 선 두 가닥으로 이음. 무게는 추정"
-  // 아래 기판은 비상 정지 타이머와 24 V, 18 V 전원, 위 기판은 배터리 보호와 주 스위치, 퓨즈
+  designation "power_supply (lower) and power_switch (upper), 82 x 65 x 1.6 mm, KiCad files included. Joined by a 20 way 2 mm ribbon cable and two 2.5 mm2 wires. Weight estimated"
+  // The lower board holds the emergency stop timer and the 24 V and 18 V supplies, the upper one the battery protection, main switch and fuses
   sketch supply_plan on place(origin: [0, 8.5, 1265.8], z: [0, 0, 1], x: [1, 0, 0]) { supply = rect(82, 65, corner: 3) }
   supply = extrude(supply_plan, 1.6)
   sketch supply_cap_back_55_plan on place(origin: [0, 8.5, 1265.8], z: [0, 0, 1], x: [1, 0, 0]) { supply_cap_back_55 = rect(1, 0.5, center: [29.1, -1.2]) + rect(1, 0.5, center: [-30.1, 12.4]) + rect(1, 0.5, center: [19.1, -19.6]) + rect(1, 0.5, center: [-11.7, 18]) + rect(1, 0.5, center: [31.5, 20.4]) + rect(1, 0.5, center: [-11.7, 16.4], turn: -90 deg) + rect(1, 0.5, center: [13.5, -16.4]) + rect(1, 0.5, center: [32.7, -4.8]) + rect(1, 0.5, center: [29.1, -4], turn: -90 deg) + rect(1, 0.5, center: [-32.1, 12.4]) + rect(1, 0.5, center: [18.3, -25.2], turn: -90 deg) + rect(1, 0.5, center: [-31.7, 21.2]) + rect(1, 0.5, center: [30.7, -4.8]) + rect(1, 0.5, center: [-20.1, 13.2], turn: -90 deg) + rect(1, 0.5, center: [17.1, -26.8], turn: -90 deg) + rect(1, 0.5, center: [19.1, -18.4]) + rect(1, 0.5, center: [-14.1, 12.4], turn: -90 deg) + rect(1, 0.5, center: [30.7, 0.8], turn: -90 deg) + rect(1, 0.5, center: [-38.1, 12.4]) + rect(1, 0.5, center: [-22.1, 17.2]) }

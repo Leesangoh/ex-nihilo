@@ -1,10 +1,10 @@
 partdown 2
-part "S 240도용 완충 조각" {
+part "S bumper for 240 degrees" {
   material "Polyurethane 95A" (density: 0.0012 g/mm3, modulus: 60 MPa, yield: 40 MPa)
   color "#b8693a"
   made by "water jet" then glue
   or made by injection_mold
-  // 돌기가 금속에 닿기 전에 먼저 눌리는 우레탄 완충 조각
+  // urethane bumper that is squeezed before the stop meets metal
   sketch plan on xy(56) { outline = (turn(polygon([[0.4000, -0.5308], [27.5000, -36.4937], [27.5000, 36.4937], [0.4000, 0.5308]]), 270 deg) - turn(polygon([[0.4000, -0.4742], [27.5000, -32.6002], [27.5000, 32.6002], [0.4000, 0.4742]]), 270 deg)) & (circle(r: 24.68) - circle(r: 22.12)) }
   pads = extrude(plan, 1.9)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])

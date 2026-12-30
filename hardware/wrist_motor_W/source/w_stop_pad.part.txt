@@ -1,9 +1,9 @@
 partdown 2
-part "W 위 멈춤 고무" {
+part "W upper stop rubber" {
   material "polyurethane 90A" (density: 0.0012 g/mm3)
   color "#D9822B"
   made by mold then glue
-  // 피스톤이 허용 범위를 0.3 mm 넘으면 닿습니다. 눌릴 때 옆으로 퍼질 자리를 남겼습니다
+  // Touches when the piston passes its range by 0.3 mm. Has space to bulge when squeezed
   sketch pad_plan on xy(-2.45) { outline = circle(r: 5.9, center: [0, 0]) - circle(r: 3.6, center: [0, 0]) }
   pad = extrude(pad_plan, 2.53)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

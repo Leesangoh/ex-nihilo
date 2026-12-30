@@ -1,10 +1,10 @@
 partdown 2
-part "M 크로스 롤러 베어링" {
+part "M crossed roller bearing" {
   material "100Cr6 bearing steel" (density: 0.00781 g/mm3)
   color "#c9ccd1"
   bought
-  designation "크로스 롤러 50 x 66 x 8 (IKO CRBS508V, 꽉 찬 롤러)"
-  // 팔다리의 무게와 휘는 힘을 받는 출력 베어링
+  designation "crossed roller 50 x 66 x 8 (IKO CRBS508V, full complement)"
+  // output bearing that carries the weight and bending of the limb
   sketch section on xz {
     inner = rect(3.36, 8, center: [26.68, 57.8], corner: 0.3)
     outer = rect(3.36, 8, center: [31.32, 57.8], corner: 0.3)

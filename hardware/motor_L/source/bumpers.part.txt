@@ -1,10 +1,10 @@
 partdown 3
-part "L 멈춤 완충 조각" {
+part "L stop bumper" {
   material "Polyurethane 95A" (density: 0.0012 g/mm3, modulus: 60 MPa, yield: 40 MPa)
   color "#b8693a"
   made by "water jet" then glue
   or made by injection_mold
-  // 출력의 돌기가 하우징 멈춤에 닿기 전에 먼저 눌리는 우레탄 조각. 허용 각도를 1도 넘으면 닿는다
+  // Urethane piece that is squeezed before the tab of the output reaches the stop of the housing. Touches 1 degree past the allowed angle
   sketch plan on xy(54.2 mm) {
     block = polygon([[30 mm, -5.29 mm], [60 mm, -10.58 mm], [60 mm, 10.58 mm], [30 mm, 5.29 mm]])
     wide = polygon([[30 mm, -6.377 mm], [60 mm, -12.753 mm], [60 mm, 12.753 mm], [30 mm, 6.377 mm]])

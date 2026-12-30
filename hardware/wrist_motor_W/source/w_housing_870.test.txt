@@ -1,5 +1,5 @@
 {
- "title": "하우징 870 N",
+ "title": "housing 870 N",
  "format": "5.159",
  "target": 1.5,
  "body": "main.asm#w_housing",
@@ -19,25 +19,25 @@
  "down": [0,0,0],
  "clamps": [
   {
-   "name": "볼트 1",
+   "name": "screw 1",
    "faces": [
     "mount hole [0,0,-1] from [6.02,6.02,0] to [8.12,8.12,3.5] 0t7z-seke-314-0wmo-vwji-@pgjn"
    ]
   },
   {
-   "name": "볼트 2",
+   "name": "screw 2",
    "faces": [
     "mount hole [0,0,-1] from [-8.12,6.02,0] to [-6.02,8.12,3.5] 0t7z-bkrc-314-g37z-u4o3-@91ux"
    ]
   },
   {
-   "name": "볼트 3",
+   "name": "screw 3",
    "faces": [
     "mount hole [0,0,-1] from [-8.12,-8.12,0] to [-6.02,-6.02,3.5] 0t7z-lbb2-314-vwji-0wmo-@8njw"
    ]
   },
   {
-   "name": "볼트 4",
+   "name": "screw 4",
    "faces": [
     "mount hole [0,0,-1] from [6.02,-8.12,0] to [8.12,-6.02,3.5] 0t7z-em1k-314-g37z-u4o3-@9g5y"
    ]
@@ -45,7 +45,7 @@
  ],
  "forces": [
   {
-   "name": "베어링 고리 나사산",
+   "name": "thread of the bearing ring",
    "faces": [
     "bore_ring hole [0,0,-1] from [-11,-11,13.55] to [11,11,15.35] 0t7z-lpm3-26-@ghzr"
    ],

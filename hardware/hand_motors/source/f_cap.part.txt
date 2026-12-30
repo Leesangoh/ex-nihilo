@@ -1,15 +1,15 @@
 partdown 2
-part "뒤 덮개와 고정 축" {
+part "rear cover with fixed axle" {
   material "Ti-6Al-4V" (density: 0.00443 g/mm3, modulus: 114000 MPa, yield: 880 MPa)
   color "#b9b4aa"
   made by machine
   or made by print(process: "SLM") then machine
-  // 뒤쪽 받침 링이 도는 원통. 안에 관절 각도 센서가 들어간다
+  // cylinder on which the rear support ring turns. The joint angle sensor goes inside
   sketch cup_plan on xy { cup = circle(r: 5.9) }
   cup = extrude(cup_plan, 1.2)
   sketch room_plan on cup.top { room = circle(r: 5.3) }
   room = cut(room_plan, depth: 0.9)
-  // 몸통을 닫는 얇은 판
+  // thin plate that closes the body
   sketch flange_plan on xy(1.2) {
     neck = polygon([[-3, -6.2], [-9, -5.5], [-13.5, -5.5], [-13.5, 5.5], [-9, 5.5], [-3, 6.2]], corner: [0, 1, 0.8, 0.8, 1, 0])
     outline = circle(r: 8) + neck - circle(r: 5.3)
@@ -17,16 +17,16 @@ part "뒤 덮개와 고정 축" {
   flange = extrude(flange_plan, 0.44999999999999996)
   sketch ear_plan on xy(0.4) { ear = polygon([[-8.35, -5.4], [-13.5, -5.5], [-13.5, 5.5], [-8.35, 5.4]], corner: 1) }
   ear = extrude(ear_plan, 1.25)
-  // 고정자를 눌러 잡는 테
+  // rim that presses on the stator
   sketch press_plan on xy(1.65) { press = circle(r: 7.47) - circle(r: 6.95) }
   press = extrude(press_plan, 1.0500000000000003)
-  // 회전자 베어링 두 개를 끼우는 움직이지 않는 축
+  // fixed axle for the two rotor bearings
   sketch boss_plan on xy(0.2) { boss = circle(r: 1.6) }
   boss = extrude(boss_plan, 0.95)
   sketch post_plan on xy(0.2) { post = circle(r: 1) }
   post = extrude(post_plan, 6.25)
   post_tap = hole(post.top, at: [0, 0], d: 0.75, depth: 2)
-  // 전선이 나가는 홈
+  // groove for the wires
   sketch notch_plan on xy(2.7) { notch = rect(12, 3.6, center: [-10.8, 0]) }
   notch = cut(notch_plan, depth: 1.5)
   screws = hole(ear.bottom, at: [[-10.7, 3.6], [-10.7, -3.6]], d: 1.75, countersink_d: 3.1)

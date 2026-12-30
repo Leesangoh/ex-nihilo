@@ -1,10 +1,10 @@
 partdown 2
-part "W 고정자 철심 12슬롯" {
+part "W stator core, 12 slots" {
   material "Silicon steel 0.2 mm" (density: 0.0076 g/mm3)
   color "#7f858d"
   made by stamp then "laminate stacking"
   or made by laser then glue, material "Silicon steel 0.2 mm" (density: 0.0076 g/mm3)
-  // 0.2 mm 규소강판 120장을 쌓은 철심
+  // core of 120 silicon steel sheets of 0.2 mm
   sketch lam_plan on xy(18.5) {
     yoke = circle(r: 11.48) - circle(r: 10.6)
     tooth = rect(3.2, 1.574, center: [9.4, 0])

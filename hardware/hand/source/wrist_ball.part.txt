@@ -1,13 +1,13 @@
 partdown 2
-part "손목 공" {
+part "wrist ball" {
   material "7075-T6"
   color "#45474A"
   made by machine then coat
   or made by print(process: "DMLS"), material "AlSi10Mg" (density: 0.00268 g/mm3)
-  // 천으로 감싸는 속 빈 공
+  // hollow ball covered with cloth
   sketch ball_plan on xz { half = path([9, -18.307], arc([18.3, 9.014], through: [20.4, 0]), line([18.3, 10.6]), line([13.4, 10.6]), arc([9, -15.5], through: [17.4, -1.5])) }
   ball_body = revolve(ball_plan, axis: y)
-  // 손을 붙이는 나사 네 개
+  // four screws that hold the hand
   mount = hole(ball_body.top, at: [[11.24, 11.24], [-11.24, 11.24], [-11.24, -11.24], [11.24, -11.24]], thread: "M2.5", depth: 6)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   frame wrist = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])

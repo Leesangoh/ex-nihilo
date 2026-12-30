@@ -1,75 +1,75 @@
 partdown 3
-part "F 앞 하우징" {
+part "F front housing" {
   material "7075-T6"
   color "#ece7dd"
   made by machine
-  or made by cast then machine as "Die casting", material "ADC12" (density: 0.0027 g/mm3), warning "주조 합금은 항복 강도가 가공재보다 낮아 강도를 다시 시험해야 합니다"
-  param sleeve_wall: length = 2.1 mm in 1..4 mm "기어 통 두께"
-  // 다리나 팔에 붙는 앞판과 테두리
+  or made by cast then machine as "Die casting", material "ADC12" (density: 0.0027 g/mm3), warning "cast alloys yield earlier than wrought ones, so the strength must be tested again"
+  param sleeve_wall: length = 2.1 mm in 1..4 mm "wall of the gear can"
+  // front plate and rim that join the leg or arm
   sketch rim_plan on xy(36.5 mm) {
     cases = turn(spin(circle(r: 3.4 mm, center: [58 mm, 0]), count: 6), 45 deg)
     mounts = turn(spin(circle(r: 4.7 mm, center: [55.6 mm, 0]), count: 6), 15 deg)
     outline = round(circle(r: 57.2 mm) + cases + mounts, 1.5 mm)
   }
   rim = extrude(rim_plan, 8.3 mm)
-  // 기판이 들어가는 고리 모양 방. 전선은 회전자 앞에서 끝나 회전하는 부품을 지나지 않는다
+  // Ring shaped room for the board. The wires end in front of the rotor and pass no turning part
   sketch bay_plan on xy(41.4 mm) {
     bosses = turn(spin(circle(r: 4.3 mm, center: [55.6 mm, 0]), count: 6), 15 deg)
     bay = circle(r: 55.3 mm) - bosses
   }
   bay = cut(bay_plan, depth: 4.9 mm)
-  // 볼트 자리 밑에서 회전자가 지나갈 틈
+  // clearance for the rotor under the screw places
   sketch clear_plan on xy(37.9 mm) { clear_room = circle(r: 55.3 mm) }
   clear_room = cut(clear_plan, depth: 1.4 mm)
-  // 콘덴서가 들어가는 얕은 자리
-  // 높은 부품이 들어가는 홈. 부품과 0.5 mm 넘게 떨어진다
+  // shallow pocket for the capacitors
+  // pocket for the tall parts, more than 0.5 mm clear
   sketch cap_plan on xy(42.2 mm) { caps = rect(4.2 mm, 2.6 mm, center: [4.405 mm, 46.09 mm], turn: -5.459 deg) + rect(4.2 mm, 2.6 mm, center: [-49.43 mm, 14.738 mm], turn: 73.398 deg) + rect(4.2 mm, 2.6 mm, center: [32.603 mm, 39.969 mm], turn: -39.205 deg) + rect(4.2 mm, 2.6 mm, center: [31.569 mm, 30.159 mm], turn: -46.309 deg) + rect(4.2 mm, 2.6 mm, center: [36.454 mm, 24.028 mm], turn: -56.61 deg) + rect(4.2 mm, 2.6 mm, center: [-47.966 mm, 18.967 mm], turn: 68.425 deg) + rect(3 mm, 2.25 mm, center: [-21.222 mm, -39.159 mm], turn: 61.545 deg) + rect(4.2 mm, 2.6 mm, center: [4.593 mm, 48.061 mm], turn: -5.459 deg) + rect(4.2 mm, 2.6 mm, center: [35.945 mm, 36.992 mm], turn: -44.178 deg) + rect(4.2 mm, 2.6 mm, center: [-12.706 mm, 41.77 mm], turn: 16.919 deg) + rect(4.2 mm, 2.6 mm, center: [45.74 mm, -13.249 mm], turn: -16.154 deg) + rect(4.2 mm, 2.6 mm, center: [23.64 mm, 41.591 mm], turn: -29.614 deg) + rect(4.2 mm, 2.6 mm, center: [-0.841 mm, 51.573 mm], turn: 0.934 deg) + rect(4.2 mm, 2.6 mm, center: [-46.876 mm, 23.059 mm], turn: -26.193 deg) + rect(4.2 mm, 2.6 mm, center: [-18.403 mm, 43.443 mm], turn: 22.958 deg) + rect(4.2 mm, 2.6 mm, center: [43.438 mm, 29.019 mm], turn: 33.745 deg) + rect(5 mm, 5 mm, center: [49.393 mm, -16.321 mm], turn: -18.286 deg) + rect(4.2 mm, 2.6 mm, center: [-5.309 mm, 51.306 mm], turn: 5.907 deg) + rect(4.2 mm, 2.6 mm, center: [39.432 mm, 33.251 mm], turn: -49.861 deg) + rect(4.2 mm, 2.6 mm, center: [-43.452 mm, 4.253 mm], turn: 84.409 deg) + rect(4.2 mm, 2.6 mm, center: [-39.056 mm, 19.514 mm], turn: 63.452 deg) + rect(4.2 mm, 2.6 mm, center: [-10.363 mm, 50.528 mm], turn: 11.591 deg) + rect(4.2 mm, 2.6 mm, center: [-47.399 mm, -0.371 mm], turn: -89.552 deg) }
   cap_seats = cut(cap_plan, depth: 0.8 mm)
-  // 전력 칩 바로 위로 내려온 받침. 0.5 mm 방열 시트를 눌러 열을 이 하우징으로 뺀다
+  // Pad that comes down right above the power chips. It squeezes the 0.5 mm heat pad and leads the heat into this housing
   sketch heat_plan on xy(41.05 mm) { heat_pads = (rect(4.8 mm, 3.3 mm, center: [-9.734 mm, 46.594 mm], turn: -78.2 deg) + rect(4.8 mm, 3.3 mm, center: [37.764 mm, 28.977 mm], turn: 37.5 deg) + rect(4.8 mm, 3.3 mm, center: [27.166 mm, 39.087 mm], turn: 55.2 deg) + rect(4.8 mm, 3.3 mm, center: [-46.772 mm, 8.838 mm], turn: -10.7 deg) + rect(4.8 mm, 3.3 mm, center: [-45.616 mm, 13.599 mm], turn: -16.6 deg) + rect(4.8 mm, 3.3 mm, center: [31.04 mm, 36.087 mm], turn: 49.3 deg) + rect(4.8 mm, 3.3 mm, center: [-14.472 mm, 45.347 mm], turn: -72.3 deg) + rect(4.8 mm, 3.3 mm, center: [-4.893 mm, 47.348 mm], turn: -84.1 deg) + rect(4.8 mm, 3.3 mm, center: [-43.977 mm, 18.216 mm], turn: -22.5 deg) + rect(4.8 mm, 3.3 mm, center: [-47.433 mm, 3.983 mm], turn: -4.8 deg) + rect(4.8 mm, 3.3 mm, center: [34.585 mm, 32.705 mm], turn: 43.4 deg) + rect(4.8 mm, 3.3 mm, center: [0 mm, 47.6 mm], turn: -90 deg)) - (rect(4.1 mm, 2.5 mm, center: [4.405 mm, 46.09 mm], turn: -5.459 deg) + rect(4.1 mm, 2.5 mm, center: [-49.43 mm, 14.738 mm], turn: 73.398 deg) + rect(4.1 mm, 2.5 mm, center: [32.603 mm, 39.969 mm], turn: -39.205 deg) + rect(4.1 mm, 2.5 mm, center: [31.569 mm, 30.159 mm], turn: -46.309 deg) + rect(4.1 mm, 2.5 mm, center: [36.454 mm, 24.028 mm], turn: -56.61 deg) + rect(4.1 mm, 2.5 mm, center: [-47.966 mm, 18.967 mm], turn: 68.425 deg) + rect(2.9 mm, 2.15 mm, center: [-21.222 mm, -39.159 mm], turn: 61.545 deg) + rect(4.1 mm, 2.5 mm, center: [4.593 mm, 48.061 mm], turn: -5.459 deg) + rect(4.1 mm, 2.5 mm, center: [35.945 mm, 36.992 mm], turn: -44.178 deg) + rect(4.1 mm, 2.5 mm, center: [-12.706 mm, 41.77 mm], turn: 16.919 deg) + rect(4.1 mm, 2.5 mm, center: [45.74 mm, -13.249 mm], turn: -16.154 deg) + rect(4.1 mm, 2.5 mm, center: [23.64 mm, 41.591 mm], turn: -29.614 deg) + rect(4.1 mm, 2.5 mm, center: [-0.841 mm, 51.573 mm], turn: 0.934 deg) + rect(4.1 mm, 2.5 mm, center: [-46.876 mm, 23.059 mm], turn: -26.193 deg) + rect(4.1 mm, 2.5 mm, center: [-18.403 mm, 43.443 mm], turn: 22.958 deg) + rect(4.1 mm, 2.5 mm, center: [43.438 mm, 29.019 mm], turn: 33.745 deg) + rect(4.9 mm, 4.9 mm, center: [49.393 mm, -16.321 mm], turn: -18.286 deg) + rect(4.1 mm, 2.5 mm, center: [-5.309 mm, 51.306 mm], turn: 5.907 deg) + rect(4.1 mm, 2.5 mm, center: [39.432 mm, 33.251 mm], turn: -49.861 deg) + rect(4.1 mm, 2.5 mm, center: [-43.452 mm, 4.253 mm], turn: 84.409 deg) + rect(4.1 mm, 2.5 mm, center: [-39.056 mm, 19.514 mm], turn: 63.452 deg) + rect(4.1 mm, 2.5 mm, center: [-10.363 mm, 50.528 mm], turn: 11.591 deg) + rect(4.1 mm, 2.5 mm, center: [-47.399 mm, -0.371 mm], turn: -89.552 deg)) }
   heat_pads = extrude(heat_plan, 0.4 mm)
   sketch sense_plan on xy(40.95 mm) { sense_pad = rect(1.65 mm, 1.14 mm, center: [-27.12 mm, -34.215 mm], turn: 51.599 deg) }
   sense_pad = extrude(sense_plan, 0.5 mm)
-  // 기판을 띄워 잡는 기둥 4개. 그 위에 절연 방열 시트와 기판이 놓인다
-  // why: 기판이 움직여 하우징에 닿으면 전원이 바로 합선된다
+  // 4 posts that hold the board off the metal. Heat pad and board lie on them
+  // why: if the board moves and touches the housing, the supply is shorted
   sketch stand_plan on xy(39.9 mm) { stands = turn(spin(circle(r: 2.15 mm, center: [48 mm, 0]), count: 2), 30 deg) + turn(spin(circle(r: 2.15 mm, center: [48 mm, 0]), count: 2), 150 deg) }
   stands = extrude(stand_plan, 1.7 mm)
   stand_taps_a = hole(stands.bottom, at: ring(center: [0, 0], d: 96 mm, count: 2, start: 30 deg), thread: "M2.5", depth: 4 mm)
   stand_taps_b = hole(stands.bottom, at: ring(center: [0, 0], d: 96 mm, count: 2, start: 150 deg), thread: "M2.5", depth: 4 mm)
-  // 고정자와 링 기어를 함께 잡는 통. 권선의 열이 앞판으로 빠지는 길
+  // can that holds stator and ring gear. The heat of the winding leaves here to the front plate
   sketch sleeve_plan on xy(8 mm) { sleeve = circle(r: 37.4 mm + sleeve_wall) }
   sleeve = extrude(sleeve_plan, 36.8 mm)
-  // 고정자가 닿는 턱
+  // shoulder for the stator
   sketch collar_plan on xy(32.5 mm) { collar = circle(r: 41.4 mm) }
   collar = extrude(collar_plan, 4.2 mm)
-  // 출력 베어링 벽
+  // wall of the output bearing
   sketch wall_plan on xy(37.6 mm) { bearing_wall = circle(r: 40.5 mm) }
   bearing_wall = extrude(wall_plan, 7.2 mm)
   sketch bore_plan on rim.top { bore = circle(r: 37.4 mm) }
   bore = cut(bore_plan, depth: 35.8 mm)
   sketch lip_plan on rim.top { lip_hole = circle(r: 36.6 mm) }
   lip_hole = cut(lip_plan, depth: 37.8 mm)
-  // 출력 베어링 자리
+  // seat of the output bearing
   sketch seat_plan on rim.top { seat = circle(r: 38 mm) }
   seat = cut(seat_plan, depth: 8 mm)
 
-  // 고정자가 돌지 못하게 거는 홈 3개와 뒤를 막는 멈춤 링 홈
+  // 3 grooves that keep the stator from turning, and a groove for the retaining ring behind it
   sketch key_plan on xy(32.5 mm) { keys = turn(spin(circle(r: 0.9 mm, center: [39.5 mm, 0]), count: 3), 30 deg) }
   key_ways = cut(key_plan, depth: 24.5 mm)
   sketch groove_plan on xy(10.45 mm) { groove = circle(r: 42.5 mm) - circle(r: 38.95 mm) }
   snap_groove = cut(groove_plan, depth: 1.2 mm)
-  // 링 기어가 돌지 못하게 잡는 핀 자리. 절반은 여기, 절반은 기어에 있다
-  // why: 핀이 없으면 최대 토크에서 링 기어가 헛돌아 관절이 풀린다
+  // pin places that keep the ring gear from turning. Half here, half in the gear
+  // why: without the pins the ring gear slips at peak torque and the joint goes loose
   sketch pin_plan on xy(36.8 mm) { pins = turn(spin(circle(r: 1 mm, center: [37.4 mm, 0]), count: 8), 2.069 deg) }
   pin_ways = cut(pin_plan, depth: 21.6 mm)
   sketch ring_groove_plan on xy(34.45 mm) { ring_groove = circle(r: 37.9 mm) }
   ring_groove = cut(ring_groove_plan, depth: 1.05 mm)
-  // 출력 각도 센서 칩과 연결 필름이 지나는 틈
+  // gap for the output angle chip and its flex
   sketch chip_plan on xy(36.7 mm) { chip_slot = turn(rect(4.6 mm, 8.8 mm, center: [0, 37.6 mm]), -132 deg) }
   chip_slot = cut(chip_plan, depth: 2.2 mm)
   sketch film_plan on xy(40.2 mm) { film_slot = turn(rect(4.6 mm, 3 mm, center: [0, 40.9 mm]), -132 deg) }
   film_slot = cut(film_plan, depth: 3.6 mm)
-  // 전원선과 통신선이 나가는 자리
+  // way out for power and signal wires
   sketch exit_plan on xy(41.9 mm) { wire_exit = rect(13.5 mm, 14.9 mm, center: [0, -57.75 mm]) }
   wire_exit = cut(exit_plan, depth: 5.4 mm)
   cases = hole(rim.top, at: ring(center: [0, 0], d: 116 mm, count: 6, start: 45 deg), d: 3.3 mm, counterbore_d: 5.8 mm, counterbore_depth: 3.8 mm)

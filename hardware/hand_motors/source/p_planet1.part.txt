@@ -1,10 +1,10 @@
 partdown 2
-part "1단 유성 기어 30T" {
+part "stage 1 planet gear 30T" {
   material "18CrNiMo7-6 case-hardened" (density: 0.00785 g/mm3, modulus: 207000 MPa, yield: 1000 MPa)
   color "#b9bec5"
   made by "gear hobbing" then heat_treat then grind
   or made by "wire EDM" then heat_treat
-  // 청동 부싱을 끼운 유성 기어. 핀 위에서 돈다
+  // planet gear with a bronze bush, turns on its pin
   sketch gear_plan on xy(12.35) { outline = (gear(30, module: 0.25, shift: -0.42, turn: 180 deg - 180 deg / 30, backlash: 0.025, arcs: true) & circle(r: 3.87)) - circle(r: 1.01) }
   gear_body = extrude(gear_plan, 1.5)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])

@@ -1,10 +1,10 @@
 partdown 2
-part "M 240도용 출력 고정판" {
+part "M output clamp plate for 240 degrees" {
   material "42CrMo4 steel, hardened" (density: 0.00785 g/mm3, modulus: 207000 MPa, yield: 1000 MPa)
   color "#a7adb5"
   made by laser then heat_treat then grind
   or made by machine then heat_treat
-  // 베어링 안쪽 링을 누르고, 돌기 1개가 멈춤에 닿아 더 돌지 못하게 한다
+  // Presses on the inner ring of the bearing. Its single tab meets the stop and ends the travel
   sketch plan on xy(61.8) {
     wedge = polygon([[20, -2.4557], [35, -4.2975], [35, 4.2975], [20, 2.4557]])
     lugs = turn(wedge, 90 deg) & circle(r: 31.9)
@@ -12,7 +12,7 @@ part "M 240도용 출력 고정판" {
   }
   plate = extrude(plan, 2.2)
   bolts_0 = hole(plate.top, at: ring(center: [0, 0], d: 40, count: 8, start: 22.5 deg), d: 4.3)
-  // 링크와 함께 맞춤 핀을 꽂는 자리. 볼트 마찰만으로 모자랄 때 토크를 받는다
+  // places for dowels shared with the link. They carry the torque when the friction of the screws is not enough
   dowel_seats = hole(plate.top, at: ring(center: [0, 0], d: 40, count: 4, start: 45 deg), d: 3)
   holds = hole(plate.top, at: ring(center: [0, 0], d: 40, count: 4), d: 2.7, countersink_d: 4.9)
   frame hold_seats = spin(place(origin: [20, 0, 64], z: [0, 0, 1]), count: 4, about: z)

@@ -1,12 +1,12 @@
 partdown 2
-part "발목 십자축" {
+part "ankle cross" {
   material "4340 steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
   color "#383B3F"
   made by machine then heat_treat
   frame ankle = place(origin: [92, 0, 90], z: [1, 0, 0], x: [0, -1, 0])
   frame ankle_r = place(origin: [92, 0, 90], z: [-1, 0, 0], x: [0, -1, 0])
   frame ankle_roll = place(origin: [92, 0, 90], z: [0, -1, 0], x: [0, 0, 1])
-  // 앞뒤 축과 좌우 축이 한가운데서 만나는 십자 축
+  // cross in which pitch and roll axis meet in the middle
   sketch hub_plan on yz(83.4) { outline = rect(13.4, 16, center: [0, 90], corner: 2.4) }
   hub = extrude(hub_plan, 17.2)
   sketch pitch_pin_plan on yz(77.7) { outline = circle(r: 6, center: [0, 90]) }

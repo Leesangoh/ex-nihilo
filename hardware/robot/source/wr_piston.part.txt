@@ -1,10 +1,10 @@
 partdown 2
-part "손목 피스톤" {
+part "wrist piston" {
   material "4340 steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
   color "#8C9196"
   made by turn then machine then coat
-  // why: 위와 아래 끝을 짧게 해서 고무 멈춤 자리를 만들었습니다
-  // 나사 모터의 나사봉과 연결봉을 잇는 피스톤. 원점은 연결봉이 도는 점
+  // why: both ends are shorter to make room for the rubber stops
+  // Piston between the screw rod of the motor and the connecting rod. The origin is the pivot of the rod
   sketch body_plan on xy(-3.8) { outline = circle(r: 6.5, center: [0, 0]) }
   body = extrude(body_plan, 15.7)
   sketch fork_plan on xy(5.9) { outline = rect(5.4, 14, center: [0, 0]) }

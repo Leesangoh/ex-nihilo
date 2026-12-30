@@ -1,0 +1,22 @@
+partdown 2
+part "inner cover of the thigh" {
+  material "TPU" (density: 0.0012 g/mm3)
+  color "#383B3F"
+  made by print, material "TPU" (density: 0.0012 g/mm3)
+  // why: Closes the window through which parts go in, so that no hand meets the turning crank. The edge is sealed with silicone and cut free for repairs
+  let core_s = [764, 740, 710, 680, 650, 620, 585, 550, 515, 485, 455, 425, 395, 365]
+  let core_w = [52.48, 55.83, 58.58, 59.85, 60.2, 58.85, 55.1, 50.39, 46.38, 43.88, 42.58, 42.67, 43.82, 45.46]
+  let core_f = [66.14, 67.35, 68.64, 69.52, 69.2, 66.7, 61.85, 56.14, 50.54, 46.45, 43.65, 42.33, 41.72, 41.47]
+  let core_b = [84.96, 82.69, 81.38, 81.67, 80.5, 74.16, 64.63, 56.25, 49.35, 44.86, 42.22, 42.92, 49.34, 56.54]
+  let core_q = [0.21, 0.25, 0.33, 0.42, 0.45, 0.4, 0.33, 0.29, 0.23, 0.17, 0.11, 0.1, 0.11, 0.12]
+  let core_t = [0, 10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150, 160, 170, 180, 190, 200, 210, 220, 230, 240, 250, 260, 270, 280, 290, 300, 310, 320, 330, 340, 350, 360]
+  let core_x = [93.15, 92.38, 91.12, 90.43, 90.6, 90.22, 89.5, 88.58, 87.42, 87.01, 87.15, 87.92, 90.12, 91.77]
+  let core_curves = plot(i, from: 0, to: 13, count: 14, at: plot(j, from: 0, to: 36, count: 37, at: [core_x[i] + (core_w[i] - 0.6) * cos(core_t[j] * 1 deg) * (1 + core_q[i] * sin(core_t[j] * 1 deg) * sin(core_t[j] * 1 deg)), (max(0, sin(core_t[j] * 1 deg)) * (core_b[i] - 0.6) + min(0, sin(core_t[j] * 1 deg)) * (core_f[i] - 0.6)) * (1 + core_q[i] * cos(core_t[j] * 1 deg) * cos(core_t[j] * 1 deg)), core_s[i]]))
+  core = sew([core_curves])
+  let in_curves = plot(i, from: 0, to: 13, count: 14, at: plot(j, from: 0, to: 36, count: 37, at: [core_x[i] + (core_w[i] - 2.6) * cos(core_t[j] * 1 deg) * (1 + core_q[i] * sin(core_t[j] * 1 deg) * sin(core_t[j] * 1 deg)), (max(0, sin(core_t[j] * 1 deg)) * (core_b[i] - 2.6) + min(0, sin(core_t[j] * 1 deg)) * (core_f[i] - 2.6)) * (1 + core_q[i] * cos(core_t[j] * 1 deg) * cos(core_t[j] * 1 deg)), core_s[i]]))
+  inside = cut(sew: [in_curves])
+  sketch window_plan on yz(66) { outline = circle(r: 39.9, center: [3, 655]) + rect(65.4, 80, center: [0, 604]) + polygon([[-32.7, 662], [32.7, 662], [32.7, 541], [-32.7, 541]]) }
+  window = cut(window_plan, outside: true)
+  half = cut(above: yz(66))
+  frame yaw = place(origin: [92, 0, 740], z: [0, 0, 1], x: [0, -1, 0])
+}

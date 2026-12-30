@@ -1,11 +1,11 @@
 partdown 2
-part "XS 앞 고정 링과 멈춤" {
+part "XS front clamp ring with stop" {
   material "42CrMo4 steel, hardened" (density: 0.00785 g/mm3, modulus: 207000 MPa, yield: 1000 MPa)
   color "#3b3f45"
   made by laser then heat_treat then grind
   or made by machine then heat_treat
-  // 베어링 바깥 링을 눌러 잡고, 출력이 150도 넘게 돌지 못하게 막는다. 관절마다 이 링만 바꾼다
-  // why: 멈춤이 없으면 제어가 풀렸을 때 관절이 꺾인다
+  // Holds the outer ring of the bearing and ends the travel of the output at 150 degrees. Only this ring differs from joint to joint
+  // why: without a stop the joint folds when control is lost
   sketch plan on xy(52.2) {
     blocks = spin(polygon([[8.0000, -0.4729], [17.5000, -1.0344], [17.5000, 1.0344], [8.0000, 0.4729]]), count: 2)
     travel = circle(r: 14.7) - (blocks - circle(r: 12.1))

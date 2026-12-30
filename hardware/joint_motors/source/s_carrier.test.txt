@@ -1,5 +1,5 @@
 {
- "title": "S 캐리어 48 Nm",
+ "title": "S carrier 48 Nm",
  "format": "3.154",
  "target": 2,
  "body": "s.carrier2",
@@ -21,49 +21,49 @@
  "down": [0,-1,0],
  "clamps": [
   {
-   "name": "볼트 1",
+   "name": "screw 1",
    "faces": [
     "taps_0 hole [0,0,-1] from [13.16,4.72,50.8] to [15.66,7.22,56] 0t7z-gplw-314-1u5q-qt6h-@t8rw"
    ]
   },
   {
-   "name": "볼트 2",
+   "name": "screw 2",
    "faces": [
     "taps_0 hole [0,0,-1] from [4.72,13.16,50.8] to [7.22,15.66,56] 0t7z-ukzo-314-lpls-37rx-@zn8z"
    ]
   },
   {
-   "name": "볼트 3",
+   "name": "screw 3",
    "faces": [
     "taps_0 hole [0,0,-1] from [-7.22,13.16,50.8] to [-4.72,15.66,56] 0t7z-swpq-314-73rz-1u5q-@nje2"
    ]
   },
   {
-   "name": "볼트 4",
+   "name": "screw 4",
    "faces": [
     "taps_0 hole [0,0,-1] from [-15.66,4.72,50.8] to [-13.16,7.22,56] 0t7z-pvfi-314-7rc0-37rx-@sqip"
    ]
   },
   {
-   "name": "볼트 5",
+   "name": "screw 5",
    "faces": [
     "taps_0 hole [0,0,-1] from [-15.66,-7.22,50.8] to [-13.16,-4.72,56] 0t7z-9zj8-314-0ze0-73rz-@8ry0"
    ]
   },
   {
-   "name": "볼트 6",
+   "name": "screw 6",
    "faces": [
     "taps_0 hole [0,0,-1] from [-7.22,-15.66,50.8] to [-4.72,-13.16,56] 0t7z-d0tg-314-7rc0-x32p-@1qnj"
    ]
   },
   {
-   "name": "볼트 7",
+   "name": "screw 7",
    "faces": [
     "taps_0 hole [0,0,-1] from [4.72,-15.66,50.8] to [7.22,-13.16,56] 0t7z-6bge-314-qt6h-0ze0-@1mxi"
    ]
   },
   {
-   "name": "볼트 8",
+   "name": "screw 8",
    "faces": [
     "taps_0 hole [0,0,-1] from [13.16,-7.22,50.8] to [15.66,-4.72,56] 0t7z-wli6-314-x32p-lpls-@58st"
    ]
@@ -71,7 +71,7 @@
  ],
  "forces": [
   {
-   "name": "핀 1 뒤",
+   "name": "pin 1 rear",
    "faces": [
     "pin_holes hole [0,0,1] from [6.9,-2.1,17.5] to [11.1,2.1,20.5] 0t7z-mzem-224-k4pm-cilz-@p97o"
    ],
@@ -79,7 +79,7 @@
    "supports": false
   },
   {
-   "name": "핀 1 앞",
+   "name": "pin 1 front",
    "faces": [
     "pin_holes hole [0,0,1] from [6.9,-2.1,47] to [11.1,2.1,50.7] 0t7z-69ar-276-cilz-k4pm-@p97o"
    ],
@@ -87,7 +87,7 @@
    "supports": false
   },
   {
-   "name": "핀 2 뒤",
+   "name": "pin 2 rear",
    "faces": [
     "pin_holes hole [0,0,1] from [-6.6,5.69,17.5] to [-2.4,9.89,20.5] 0t7z-qo1k-224-k4pm-elu4-@grhe"
    ],
@@ -95,7 +95,7 @@
    "supports": false
   },
   {
-   "name": "핀 2 앞",
+   "name": "pin 2 front",
    "faces": [
     "pin_holes hole [0,0,1] from [-6.6,5.69,47] to [-2.4,9.89,50.7] 0t7z-543l-276-elu4-k4pm-@grhe"
    ],
@@ -103,7 +103,7 @@
    "supports": false
   },
   {
-   "name": "핀 3 뒤",
+   "name": "pin 3 rear",
    "faces": [
     "pin_holes hole [0,0,1] from [-6.6,-9.89,17.5] to [-2.4,-5.69,20.5] 0t7z-kip0-224-cilz-elu4-@gm6j"
    ],
@@ -111,7 +111,7 @@
    "supports": false
   },
   {
-   "name": "핀 3 앞",
+   "name": "pin 3 front",
    "faces": [
     "pin_holes hole [0,0,1] from [-6.6,-9.89,47] to [-2.4,-5.69,50.7] 0t7z-tpxp-276-cilz-elu4-@gm6j"
    ],

@@ -1,9 +1,9 @@
 partdown 2
-part "10극 링 자석" {
+part "10 pole ring magnet" {
   material "NdFeB N50H" (density: 0.0075 g/mm3)
   color "#d5d8dc"
   bought
-  designation "NdFeB N50H 10극 링 9.9 x 6.7 x 7.6 mm"
+  designation "NdFeB N50H 10 pole ring 9.9 x 6.7 x 7.6 mm"
   sketch plan on xy(2.8) { outline = circle(r: 4.95) - circle(r: 3.35) }
   magnet = extrude(plan, 7.6)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])

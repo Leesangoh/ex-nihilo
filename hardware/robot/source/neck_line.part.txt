@@ -1,11 +1,11 @@
 partdown 2
-part "목 구리선" {
+part "neck copper line" {
   material "C110 copper" (density: 0.0089 g/mm3)
   color "#BC7A40"
   mass 3 g
   made by form
   or made by print(process: "SLM"), material "C18150 copper" (density: 0.00889 g/mm3)
-  // 가는 구리선
+  // thin copper line
   let line_s = [1383, 1382.2, 1381.4]
   let line_w = [39.86, 40.1, 40.34]
   let line_f = [39.14, 39.35, 39.57]
@@ -15,7 +15,7 @@ part "목 구리선" {
   let line_y = [-2.71, -2.57, -2.43]
   let line_curves = plot(i, from: 0, to: 2, count: 3, at: plot(j, from: 0, to: 32, count: 33, at: [0 + (line_w[i] + 0.5) * cos(line_t[j] * 1 deg) * (1 + line_q[i] * sin(line_t[j] * 1 deg) * sin(line_t[j] * 1 deg)), line_y[i] + (max(0, sin(line_t[j] * 1 deg)) * (line_b[i] + 0.5) + min(0, sin(line_t[j] * 1 deg)) * (line_f[i] + 0.5)) * (1 + line_q[i] * cos(line_t[j] * 1 deg) * cos(line_t[j] * 1 deg)), line_s[i]]))
   line = sew([line_curves])
-  // 안쪽을 비워 얇은 판으로 만듭니다
+  // hollowed to a thin plate
   let line_in_s = [1385, 1382.2, 1379.5]
   let line_in_w = [39.28, 40.1, 40.91]
   let line_in_f = [38.62, 39.35, 40.08]

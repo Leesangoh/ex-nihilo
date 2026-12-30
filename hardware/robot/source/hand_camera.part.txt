@@ -1,11 +1,11 @@
 partdown 2
-part "손바닥 카메라" {
+part "palm camera" {
   material "Glass" (density: 0.0025 g/mm3)
   color "#0E1013"
   mass 4 g
   bought
-  designation "광각 카메라 모듈 지름 13 mm"
-  // 렌즈와 몸통
+  designation "wide angle camera module, 13 mm diameter"
+  // lens and body
   sketch lens_plan on xz { half = path([0, 0], line([6.4, 0]), line([6.4, 3.4]), arc([0, 5], radius: 14, way: ccw)) }
   lens = revolve(lens_plan, axis: y)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])

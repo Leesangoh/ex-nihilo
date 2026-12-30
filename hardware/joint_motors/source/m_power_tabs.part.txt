@@ -1,11 +1,11 @@
 partdown 2
-part "M 전원 단자" {
+part "M power terminal" {
   material "C110 copper, tinned" (density: 0.00894 g/mm3)
   color "#c0642c"
   made by stamp
   or made by laser
-  // 기판에 납땜한 납작한 구리 단자. 선은 하우징 밖에서 이 끝에 붙어, 회전하는 부품 쪽으로 들어오지 않는다
-  // why: 굵은 선이 안으로 들어오면 도는 자석 링에 피복이 벗겨진다
+  // Flat copper terminals soldered to the board. The wires join them outside the housing and stay away from turning parts
+  // why: a thick wire inside would lose its insulation on the turning magnet ring
   sketch plan on xy(50.7) {
     power = rect(3, 11.35, center: [3.95, -39.675], corner: 0.4) + rect(3, 11.35, center: [-3.95, -39.675], corner: 0.4)
   }

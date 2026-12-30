@@ -1,10 +1,10 @@
 partdown 2
-part "바람길 틀" {
+part "fan duct" {
   material "Bayblend FR3010 PC-ABS, UL94 V-0" (density: 0.00118 g/mm3, modulus: 2700 MPa, yield: 60 MPa)
   color "#4A4E54"
   made by injection_mold
   or made by print, material "PolyMax PC-FR, UL94 V-0" (density: 0.0012 g/mm3, modulus: 2634 MPa, yield: 46 MPa)
-  // 방열판 둘레를 막아 더운 바람이 가슴 속이나 배터리로 새지 않게 합니다. 뚜껑과 닿는 가장자리에 스펀지를 붙입니다
+  // Closes the space around the heat sink so that warm air does not leak into the chest or to the battery. Foam on the edge that meets the lid
   sketch side_la_plan on yz(48.7) { outline = polygon([[63.20, 1246.60], [90.85, 1246.60], [91.56, 1256.00], [91.95, 1261.90], [63.20, 1261.90]]) }
   side_la = extrude(side_la_plan, 1.7)
   sketch side_lb_plan on yz(48.7) { outline = polygon([[63.20, 1312.10], [86.78, 1312.10], [85.42, 1318.00], [83.54, 1324.00], [81.41, 1330.00], [78.32, 1336.00], [63.20, 1336.00]]) }

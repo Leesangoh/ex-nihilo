@@ -1,10 +1,10 @@
 partdown 2
-part "모터와 기어를 나누는 판" {
+part "plate between motor and gears" {
   material "PEEK" (density: 0.00132 g/mm3, modulus: 3700 MPa, yield: 95 MPa)
   color "#cbb891"
   made by machine
   or made by injection_mold
-  // 고정자와 몸통 턱 사이에 끼워 기어 그리스가 모터로 넘어가지 않게 한다
+  // sits between stator and shoulder and keeps gear grease out of the motor
   sketch disc_plan on xy(11.75) { disc = circle(r: 9.38) - circle(r: 2.0) }
   disc = extrude(disc_plan, 0.5)
   sketch lip_plan on xy(10.3) { lip = circle(r: 9.38) - circle(r: 8.85) }

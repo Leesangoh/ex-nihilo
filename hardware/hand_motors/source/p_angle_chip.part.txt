@@ -1,9 +1,9 @@
 partdown 2
-part "출력 각도 칩" {
+part "output angle chip" {
   material "Electronics" (density: 0.002 g/mm3)
   color "#1f2226"
   bought
-  designation "3 x 3 mm 자기 각도 칩, 링 자석 옆에서 읽음"
+  designation "3 x 3 mm magnetic angle chip, reads from the side of the ring magnet"
   sketch pcb_plan on xy(25.4) { pcb = rect(4.2, 3.2, center: [-9.5, 0]) }
   pcb = extrude(pcb_plan, 0.4)
   sketch chip_plan on pcb.top { chip = rect(3, 3, center: [-9.2, 0]) }

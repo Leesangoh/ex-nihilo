@@ -1,10 +1,10 @@
 partdown 2
-part "F 출력 각도 센서와 연결 필름" {
+part "F output angle sensor with flex" {
   material "Polyimide and silicon" (density: 0.0018 g/mm3)
   color "#a06a2c"
   bought
-  designation "MA600A 각도 센서 3 x 3 x 0.9, 여섯 줄 연성 기판"
-  // 자석 고리 바로 바깥에 눕힌 칩. 고리와 칩 가운데 높이가 같다
+  designation "MA600A angle sensor 3 x 3 x 0.9, six line flex board"
+  // Chip lying just outside the magnet ring, at the same middle height
   sketch film_plan on xy(34.55) { film = turn(rect(3.4, 6.6, center: [0, 36.6]), -132 deg) }
   film = extrude(film_plan, 0.3)
   sketch chip_plan on xy(34.849999999999994) { chip = turn(rect(3, 3, center: [0, 35]), -132 deg) }

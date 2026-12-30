@@ -1,11 +1,11 @@
 partdown 3
-part "뒤 커버" {
+part "rear cover" {
   material "6061-T6"
   color "#ece7dd"
   made by machine
-  or made by cast then machine as "Die casting", material "ADC12" (density: 0.0027 g/mm3), warning "주조 합금은 항복 강도가 가공재보다 낮아 강도를 다시 시험해야 합니다"
+  or made by cast then machine as "Die casting", material "ADC12" (density: 0.0027 g/mm3), warning "cast alloys yield earlier than wrought ones, so the strength must be tested again"
 
-  // 기판을 덮고 스위치의 열을 받는 뚜껑
+  // lid that covers the board and takes the heat of the switches
   sketch cover_plan on xy(-2 mm) {
     ear = turn(circle(d: 8 mm, center: [58.2 mm, 0]), 15 deg)
     outline = round(circle(d: 113 mm) + spin(ear, count: 12) + rect(20 mm, 10 mm, center: [0, 58.4 mm]), 1.5 mm)
@@ -14,28 +14,28 @@ part "뒤 커버" {
   soft = fillet(edges(cap.bottom, cap.sides), 1.5 mm)
   sketch room_plan on cap.top { room = circle(d: 109 mm) }
   room = cut(room_plan, depth: 10 mm)
-  // 전력 스위치가 닿는 열전달 단
+  // heat step touched by the power switches
   sketch pad_plan on room.floor { pad = circle(r: 46 mm) - circle(r: 38 mm) }
   pad = extrude(pad_plan, 2.85 mm)
-  // 기판을 받치는 기둥 네 개와 나사 구멍
+  // four posts for the board, with screw holes
   sketch post_plan on room.floor { posts = spin(circle(r: 2.4 mm, center: [22.6274 mm, 22.6274 mm]), count: 4) }
   posts = extrude(post_plan, 4 mm)
   post_taps = hole(posts.top, at: ring(center: [0, 0], d: 64 mm, count: 4, start: 45 deg), thread: "M2.5", depth: 4 mm)
-  // 소용돌이 모양 냉각 홈
+  // spiral cooling grooves
   sketch groove_plan on cap.bottom {
     vane = stroke([26 mm, 0], arc([49 mm, 16 mm], radius: 40 mm, way: ccw), width: 2.2 mm)
     grooves = spin(vane, count: 24)
   }
   grooves = cut(groove_plan, depth: 1.1 mm)
-  // 구리색 링이 들어가는 자리와 글자
+  // seat of the copper ring, lettering
   sketch badge_plan on cap.bottom { badge = circle(r: 22 mm) - circle(r: 19.5 mm) }
   badge_seat = cut(badge_plan, depth: 0.8 mm)
   sketch label_plan on cap.bottom { words = turn(text("300 Nm", height: 5 mm, font: bold, at: [0, 1.2 mm], align: center) + text("48 V  23:1", height: 3 mm, font: sans, at: [0, -5.6 mm], align: center), 180 deg) }
   label = cut(label_plan, depth: 0.4 mm)
-  // 권선 선이 통로에서 기판으로 들어오는 자리
+  // where the winding leads come from the channel to the board
   sketch wire_plan on cap.top { wires = rect(13 mm, 9.6 mm, center: [0, 57 mm]) }
   wire_room = cut(wire_plan, depth: 10 mm)
-  // 전원 단자와 CAN 단자가 지나가는 자리
+  // opening for the power and CAN connectors
   sketch port_plan on cap.top { ports = rect(22.4 mm, 8 mm, center: [0, -56 mm]) }
   port_gap = cut(port_plan, depth: 6.4 mm)
   sketch can_plan on cap.top { can = rect(8 mm, 9.4 mm, center: [56 mm, 0]) }

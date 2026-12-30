@@ -1,20 +1,20 @@
 partdown 2
-part "손등 덮개" {
+part "hand back cover" {
   material "PA66-GF30, V-0" (density: 0.00137 g/mm3)
   color "#2B2E33"
   made by injection_mold then coat
-  or made by print(process: "SLS"), material "PA12", warning "보통 PA12는 불이 붙으면 계속 탑니다. V-0 등급 난연 분말만 쓰세요"
-  // 구동 기판을 덮는 판. 손등 곡면에 맞닿고 바깥은 납작하다
+  or made by print(process: "SLS"), material "PA12", warning "Ordinary PA12 keeps burning once lit. Use only flame retardant powder of class V-0"
+  // Plate over the drive board. Follows the curve of the hand and is flat outside
   sketch cover_plan on xz(-6) { outline = rect(79.6, 67.6, center: [0, 60], corner: 9) }
   cover = extrude(cover_plan, 17.7, down: true)
   soft = fillet(edges(cover.end, cover.sides), 3)
-  // 기판과 부품이 들어가는 방
+  // room for board and parts
   sketch room_plan on xz(-6) { outline = rect(76.4, 64.4, center: [0, 60], corner: 7.4) }
   room = cut(room_plan, depth: 16.1)
-  // 나사가 기판을 누르는 기둥
+  // posts through which the screws press the board
   sketch post_plan on xz(-19.9) { outline = circle(r: 2.3, center: [-32.4, 33.6]) + circle(r: 2.3, center: [-32.4, 86.4]) + circle(r: 2.3, center: [32.4, 33.6]) + circle(r: 2.3, center: [32.4, 86.4]) }
   posts = extrude(post_plan, 2.6, down: true)
-  // 손등 곡면만큼 비운다
+  // hollowed to the curve of the hand back
   let skin_z = [11.0, 16.0, 24.0, 36.0, 52.0, 66.0, 82.0, 96.0, 110.0, 122.0]
   let skin_w = [26.5, 33.0, 38.0, 41.4, 43.4, 44.4, 45.1, 45.7, 45.7, 44.5]
   let skin_f = [16.6, 18.5, 18.8, 18.5, 18.4, 18.2, 18.0, 17.7, 16.8, 15.0]
@@ -25,10 +25,10 @@ part "손등 덮개" {
   let skin_sq = formula(c, m, is: c * (1 - m + m * 1.01 / sqrt(abs(c) + 0.02)))
   let skin_curves = plot(i, from: 0, to: 9, count: 10, at: plot(t, from: 0, to: 360, count: 29, at: [skin_x[i] + skin_w[i] * skin_sq(cos(t * 1 deg), skin_q[i]), skin_y[i] + max(0, skin_sq(sin(t * 1 deg), skin_q[i])) * skin_b[i] + min(0, skin_sq(sin(t * 1 deg), skin_q[i])) * skin_f[i], skin_z[i]]))
   back_fit = cut(sew: [skin_curves])
-  // 엄지 쪽 손바닥 밑동이 불룩한 자리를 비킨다
+  // clears the bulge of the palm base at the thumb
   sketch heel_gap_plan on xz(-6) { outline = rect(12, 16, center: [-38, 28]) }
   heel_gap = cut(heel_gap_plan, depth: 7)
-  // 표식
+  // mark
   sketch mark_plan on cover.end { mark = circle(r: 7, center: [0, 60]) - circle(r: 5.7, center: [0, 60]) }
   mark = cut(mark_plan, depth: 0.4)
   color mark.floor "#b8693a"

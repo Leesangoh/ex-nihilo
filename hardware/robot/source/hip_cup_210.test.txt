@@ -1,5 +1,5 @@
 {
- "title": "고관절 앞 받침 210 N·m",
+ "title": "front hip bracket 210 Nm",
  "format": "5.161",
  "target": 1.3,
  "body": "main.asm#hip_cup_l",
@@ -19,7 +19,7 @@
  "down": [0,0,0],
  "clamps": [
   {
-   "name": "출력 볼트",
+   "name": "output screws",
    "faces": [
     "bolt_holes hole [0,1,0] from [82.2,7.3,809.37] to [86.5,13.3,813.67] 0t7z-kip0-314-3hrf-wd14-@yu0x",
     "bolt_holes hole [0,1,0] from [97.5,7.3,809.37] to [101.8,13.3,813.67] 0t7z-c87e-314-wd14-390v-@jgia",
@@ -32,7 +32,7 @@
  ],
  "forces": [
   {
-   "name": "회전 통 앞쪽",
+   "name": "front of the twist tube",
    "faces": [
     "tube_taps hole [0,0,1] from [65.41,-31.37,764] to [68.71,-28.07,774] 0t7z-7pc5-314-w6q5-5osg-@vj4u",
     "tube_taps hole [0,0,1] from [108.56,-35.91,764] to [111.87,-32.61,774] 0t7z-wipg-314-x22v-95u5-@7cwl",

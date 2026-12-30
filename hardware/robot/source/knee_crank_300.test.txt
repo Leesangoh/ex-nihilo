@@ -1,5 +1,5 @@
 {
- "title": "무릎 크랭크 300 N·m",
+ "title": "knee crank 300 Nm",
  "format": "5.161",
  "target": 1.3,
  "body": "main.asm#knee_crank_l",
@@ -20,14 +20,14 @@
  "down": [0,0,0],
  "clamps": [
   {
-   "name": "볼트",
+   "name": "screw",
    "faces": [
     "bolt_1 hole [-1,0,0] from [45.4,17.81,674.53] to [51,24.21,680.93] 0t7z-lpm3-274-@twvr",
     "bolt_2 hole [-1,0,0] from [45.4,28.61,655.14] to [51,35.01,661.54] 0t7z-lpm3-274-@3f9y"
    ]
   },
   {
-   "name": "모터 출력면",
+   "name": "motor output",
    "faces": [
     "disc flat [1,0,0] from [51,-33.5,618.5] to [51,39.5,691.5] 0t7z-lpm3-48-@028z"
    ],
@@ -36,7 +36,7 @@
  ],
  "forces": [
   {
-   "name": "앞쪽 봉",
+   "name": "front rod",
    "faces": [
     "pin_a convex [1,0,0] from [35.8,-16.92,668.4] to [42.5,-0.92,684.4] 0t7z-lpm3-131-@jjk8"
    ],
@@ -45,7 +45,7 @@
    "supports": false
   },
   {
-   "name": "뒤쪽 봉",
+   "name": "rear rod",
    "faces": [
     "pin_b convex [1,0,0] from [35.8,6.92,625.6] to [42.5,22.92,641.6] 0t7z-lpm3-131-@eulp"
    ],
@@ -54,7 +54,7 @@
    "supports": false
   },
   {
-   "name": "맞춤 핀 1",
+   "name": "dowel pin 1",
    "faces": [
     "dowel_1 hole [-1,0,0] from [47.4,8.44,680.39] to [51,13.44,685.39] 0t7z-lpm3-226-@x5k5"
    ],
@@ -62,7 +62,7 @@
    "supports": false
   },
   {
-   "name": "맞춤 핀 2",
+   "name": "dowel pin 2",
    "faces": [
     "dowel_2 hole [-1,0,0] from [47.4,28.39,644.56] to [51,33.39,649.56] 0t7z-lpm3-226-@bapk"
    ],
@@ -70,7 +70,7 @@
    "supports": false
   },
   {
-   "name": "맞춤 핀 3",
+   "name": "dowel pin 3",
    "faces": [
     "dowel_3 hole [-1,0,0] from [47.4,-7.44,624.61] to [51,-2.44,629.61] 0t7z-lpm3-168-@hzaz"
    ],
@@ -78,7 +78,7 @@
    "supports": false
   },
   {
-   "name": "맞춤 핀 4",
+   "name": "dowel pin 4",
    "faces": [
     "dowel_4 hole [-1,0,0] from [47.4,-27.39,660.44] to [51,-22.39,665.44] 0t7z-lpm3-168-@5yhq"
    ],

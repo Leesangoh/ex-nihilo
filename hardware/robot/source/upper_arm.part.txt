@@ -1,13 +1,12 @@
 partdown 2
-part "위팔 아랫부분" {
+part "upper arm bottom" {
   material "7075-T6"
   color "#383B3F"
-  mass 260 g
-  made by machine then "knit cover"
-  or made by cast then "knit cover", material "6061-T6"
-  // why: 오른쪽은 같은 모터를 쓰므로 나사 자리만 30도 돌립니다
-  param hand: count = 0 in 0..1 "왼쪽 0, 오른쪽 1"
-  // 위팔 아랫부분 천 겉면
+  made by machine
+  or made by cast, material "6061-T6"
+  // why: the right side uses the same motor, so only its screw places turn by 30 degrees
+  param hand: count = 0 in 0..1 "0 left, 1 right"
+  // outside cloth of the lower upper arm
   let core_s = [1168, 1160, 1152, 1145, 1138, 1121, 1110, 1100, 1084, 1074, 1062, 1050, 1038, 1026, 1005, 980, 955, 925]
   let core_w = [44.62, 44.2, 43.49, 42.8, 42.2, 41.1, 40.79, 40.5, 39.4, 38.64, 37.69, 36.6, 34.32, 32.44, 32.63, 36.94, 38.36, 36.28]
   let core_f = [45.6, 45.6, 45.56, 45.5, 45.42, 45.1, 44.12, 42.6, 38.8, 36.65, 34.62, 33.2, 32.1, 31.26, 31.68, 36.45, 38.61, 36.84]
@@ -17,59 +16,62 @@ part "위팔 아랫부분" {
   let core_x = [199.94, 199.8, 199.53, 199.2, 198.8, 198.2, 198.42, 198.8, 199.6, 199.98, 200.27, 200.4, 200.25, 200.12, 200.12, 200.68, 200.99, 200.78]
   let core_curves = plot(i, from: 0, to: 17, count: 18, at: plot(j, from: 0, to: 32, count: 33, at: [core_x[i] + (core_w[i] - 1.4) * cos(core_t[j] * 1 deg) * (1 + core_q[i] * sin(core_t[j] * 1 deg) * sin(core_t[j] * 1 deg)), (max(0, sin(core_t[j] * 1 deg)) * (core_b[i] - 1.4) + min(0, sin(core_t[j] * 1 deg)) * (core_f[i] - 1.4)) * (1 + core_q[i] * cos(core_t[j] * 1 deg) * cos(core_t[j] * 1 deg)), core_s[i]]))
   core = sew([core_curves])
-  // 팔 회전 베어링 바깥 고리를 감싸는 목
+  // neck around the outer ring of the arm twist bearing
   sketch collar_plan on xy(1162) { outline = circle(r: 44.5, center: [200, 0]) }
   collar = extrude(collar_plan, 16.8)
-  // 액추에이터 뒤쪽을 덮는 둥근 면
-  sketch motor_cover_plan on yz(157.9) { outline = circle(r: 42.2, center: [1.0, 1121.0]) }
+  // round face behind the actuator
+  sketch motor_cover_plan on yz(157.9) { outline = circle(r: 45, center: [1.0, 1121.0]) }
   motor_cover = extrude(motor_cover_plan, 17.1)
   motor_cover_edge = fillet(edges(motor_cover.start, motor_cover.sides), 2.5)
-  // 베어링 자리
+  // bearing seat
   sketch ring_seat_plan on xy(1182) { outline = circle(r: 43, center: [200, 0]) }
   ring_seat = cut(ring_seat_plan, depth: 11.2)
   sketch ring_step_plan on xy(1174) { outline = circle(r: 38.9, center: [200, 0]) }
   ring_step = cut(ring_step_plan, depth: 5.7)
-  // 회전 액추에이터 출력에 붙는 턱
+  // collar on the output of the twist actuator
   sketch output_boss_plan on xy(1165) { outline = circle(r: 24, center: [200, 0]) }
   output_boss = extrude(output_boss_plan, 7.4)
-  // 둥근 팔꿈치 끝
+  // round end of the elbow
   sketch hem_plan on yz(280) { outline = polygon([[-110, 845.73], [-13.4, 997.7], [-11.8, 996.8], [-10.2, 996.1], [-8.5, 995.4], [-6.7, 994.9], [-5.0, 994.2], [-3.2, 993.7], [-1.4, 993.2], [0.5, 992.9], [2.4, 992.8], [4.3, 992.7], [6.3, 992.8], [8.2, 993.2], [10.0, 993.9], [11.8, 994.6], [13.6, 995.5], [15.2, 996.5], [16.9, 997.6], [18.4, 998.9], [19.8, 1000.2], [21.1, 1001.6], [22.4, 1003.1], [110, 946.97], [110, 800], [-110, 800]]) }
   hem = cut(hem_plan, depth: 160)
-  // 아래팔 안쪽 판이 도는 자리
+  // space in which the inner plate of the forearm turns
   sketch lug_room_plan on yz(184.3) { outline = circle(r: 24.8, center: [0, 1020]) }
   lug_room = cut(lug_room_plan, depth: 7.4)
-  // 팔을 굽힐 때 안쪽 판이 지나는 길
+  // path of the inner plate when the arm bends
   sketch web_way_plan on yz(184.3) { outline = polygon([[0, 1020], [44.99, 1010.44], [43.43, 1004.84], [41.17, 999.48], [38.26, 994.46], [34.73, 989.84], [30.65, 985.7], [26.08, 982.11], [21.1, 979.12], [15.77, 976.79], [10.2, 975.15], [4.46, 974.22], [-1.35, 974.02], [-7.13, 974.56], [-12.8, 975.82], [-18.27, 977.79], [-23.45, 980.43], [-28.25, 983.7], [-32.6, 987.55], [-36.43, 991.92], [-39.68, 996.74], [-42.3, 1001.93], [-44.24, 1007.4], [-45.48, 1013.08], [-45.99, 1018.87], [-45.76, 1024.68], [-44.81, 1030.41], [-43.14, 1035.98], [-40.78, 1041.29], [-37.77, 1046.26], [-34.16, 1050.81], [-30.0, 1054.87], [-25.36, 1058.38], [-20.32, 1061.27], [-14.96, 1063.5], [-9.35, 1065.04], [-3.6, 1065.86], [2.21, 1065.95], [7.99, 1065.3]]) }
   web_way = cut(web_way_plan, depth: 7.4)
   sketch web_way_out_plan on yz(280) { outline = polygon([[0, 1020], [44.99, 1010.44], [43.43, 1004.84], [41.17, 999.48], [38.26, 994.46], [34.73, 989.84], [30.65, 985.7], [26.08, 982.11], [21.1, 979.12], [15.77, 976.79], [10.2, 975.15], [4.46, 974.22], [-1.35, 974.02], [-7.13, 974.56], [-12.8, 975.82], [-18.27, 977.79], [-23.45, 980.43], [-28.25, 983.7], [-32.6, 987.55], [-36.43, 991.92], [-39.68, 996.74], [-42.3, 1001.93], [-44.24, 1007.4], [-45.48, 1013.08], [-45.99, 1018.87], [-45.76, 1024.68], [-44.81, 1030.41], [-43.14, 1035.98], [-40.78, 1041.29], [-37.77, 1046.26], [-34.16, 1050.81], [-30.0, 1054.87], [-25.36, 1058.38], [-20.32, 1061.27], [-14.96, 1063.5], [-9.35, 1065.04], [-3.6, 1065.86], [2.21, 1065.95], [7.99, 1065.3]]) }
   web_way_out = cut(web_way_out_plan, depth: 69.9)
-  // 아래팔 바깥쪽 팔꿈치 통이 도는 자리
+  // space in which the outer elbow tube of the forearm turns
   sketch drum_room_plan on yz(280) { outline = circle(r: 32.2, center: [0, 1020]) }
   drum_room = cut(drum_room_plan, depth: 69.9)
-  // 팔을 끝까지 굽힐 때 아래팔 윗단이 들어오는 자리
+  // space for the top edge of the forearm with the arm fully bent
   sketch front_crease_plan on yz(280) { outline = polygon([[-13.3, 996.96], [-16.38, 999.04], [-19.13, 1001.52], [-21.52, 1004.36], [-23.49, 1007.51], [-25.0, 1010.9], [-26.02, 1014.47], [-26.54, 1018.14], [-26.54, 1021.86], [-26.02, 1025.53], [-25.0, 1029.1], [-23.49, 1032.49], [-21.52, 1035.64], [-19.13, 1038.48], [-16.38, 1040.96], [-13.3, 1043.04], [-9.96, 1044.66], [-6.44, 1045.81], [-12.77, 1060.1], [-23.73, 1079.53], [-39.67, 1093.77], [-51.33, 1099.61], [-65.53, 1105.1], [-83.7, 1113.69], [-110, 1125], [-110, 850], [-36, 950]]) }
   front_crease = cut(front_crease_plan, depth: 160)
-  // 아래팔 안쪽을 비켜 가는 옆면
+  // side that stays clear of the inside of the forearm
   sketch cheek_in_plan on xz(60) { outline = polygon([[120, 955], [171.6, 955], [171.6, 1026], [120, 1026]]) }
   cheek_in = cut(cheek_in_plan, depth: 120)
-  // 팔꿈치 액추에이터 자리
+  // place of the elbow actuator
   sketch elbow_pocket_plan on yz(214.5) { outline = circle(r: 40.9, center: [1.0, 1121.0]) }
   elbow_pocket = cut(elbow_pocket_plan, depth: 55.2)
   sketch elbow_rim_plan on yz(223.7) { outline = circle(r: 42.4, center: [1.0, 1121.0]) }
   elbow_rim = cut(elbow_rim_plan, depth: 9.6)
-  // 크랭크와 연결봉 머리가 도는 자리
+  // space for crank and rod heads
   sketch crank_room_plan on yz(238.3) { outline = circle(r: 32.4, center: [1.0, 1121.0]) }
   crank_room = cut(crank_room_plan, depth: 14.8)
-  // 전선 턱이 지나가는 홈
+  // groove for the wire lip
   sketch cable_way_plan on yz(215.5) { outline = polygon([[9.77, 1140.52], [27.16, 1157.91], [37.91, 1147.16], [20.52, 1129.77]]) }
   cable_way = cut(cable_way_plan, depth: 76)
-  // 곧은 연결봉 두 개가 오르내리는 길
+  // path of the two straight rods
   sketch rod_way_plan on xz(22.6) { outline = polygon([[227.29, 1124], [238.49, 1124], [229.55, 1030], [218.35, 1030]]) }
   rod_way = cut(rod_way_plan, depth: 46.0)
-  // 팔꿈치 축 구멍
+  // elbow axle hole
   sketch axle_hole_plan on yz(211) { outline = circle(r: 5.2, center: [0, 1020]) }
   axle_hole = cut(axle_hole_plan, depth: 27)
-  // 바늘 베어링 자리
+  // way in for the inner needle bearing
+  sketch needle_way_plan on yz(190) { outline = circle(r: 7.6, center: [0, 1020]) }
+  needle_way = cut(needle_way_plan, depth: 60)
+  // needle bearing seat
   sketch needle_a_plan on yz(196.7) { outline = circle(r: 7, center: [0, 1020]) }
   needle_a = cut(needle_a_plan, depth: 12.7)
   sketch needle_b_plan on yz(210.6) { outline = circle(r: 7, center: [0, 1020]) }
@@ -86,7 +88,7 @@ part "위팔 아랫부분" {
   frame bearing_in_r = place(origin: [190.5, 0, 1020], z: [-1, 0, 0], x: [0, -1, 0])
   frame bearing_out = place(origin: [203.9, 0, 1020], z: [1, 0, 0], x: [0, -1, 0])
   frame bearing_out_r = place(origin: [203.9, 0, 1020], z: [-1, 0, 0], x: [0, -1, 0])
-  // 팔 회전 출력 볼트 여덟 개. 팔꿈치 모터를 넣기 전에 아래에서 조입니다
+  // eight output screws of arm twist. Tightened from below before the elbow motor goes in
   sketch yaw_heads_plan on xy(1169.5) { outline = repeat(circle(r: 2.95), at: [[214.413, -5.97], [205.97, -14.413], [194.03, -14.413], [185.587, -5.97], [185.587, 5.97], [194.03, 14.413], [205.97, 14.413], [214.413, 5.97]]) }
   yaw_heads = cut(yaw_heads_plan, depth: 29.5)
   sketch yaw_bolts_plan on xy(1173) { outline = repeat(circle(r: 1.65), at: [[214.413, -5.97], [205.97, -14.413], [194.03, -14.413], [185.587, -5.97], [185.587, 5.97], [194.03, 14.413], [205.97, 14.413], [214.413, 5.97]]) }
@@ -95,29 +97,34 @@ part "위팔 아랫부분" {
   yaw_pins = cut(yaw_pins_plan, depth: 2.8)
   frame s_out = place(origin: [200, 0, 1172.4], z: [0, 0, -1], x: [1, 0, 0])
   frame s_out_r = place(origin: [200, 0, 1172.4], z: [0, 0, -1], x: [-1, 0, 0])
-  // 팔꿈치 모터는 팔 안쪽에서 넣어 바깥쪽 턱에 닿게 합니다
+  // the elbow motor goes in from the inside of the arm up to the outer shoulder
   sketch motor_bore_plan on yz(223.5) { outline = circle(r: 42.4, center: [1, 1121]) }
   motor_bore = cut(motor_bore_plan, depth: 83.5)
-  // 모터 고정 나사 머리와 렌치 자리. 왼팔과 오른팔이 서로 다른 여섯 자리를 씁니다
+  // Space for heads and wrench of the motor screws. Left and right arm use six different places
   sketch motor_heads_plan on yz(242) { outline = repeat(circle(r: 4.3), at: [[-31.822, 1139.95], [-36.9, 1121], [-31.822, 1102.05], [-17.95, 1088.18], [1, 1083.1], [19.95, 1088.18], [33.822, 1102.05], [38.9, 1121], [33.822, 1139.95], [19.95, 1153.82], [1, 1158.9], [-17.95, 1153.82]]) }
   motor_heads = cut(motor_heads_plan, depth: 15.5)
   motor_screws = hole(motor_heads.floor, at: ring(center: [1, 1121], d: 75.8, count: 6, start: 150 deg + hand * 30 deg), d: 4.3, countersink_d: 8.4)
-  // 모터 뚜껑의 귀 자리
+  // places for the ears of the motor lid
   sketch cover_seat_plan on yz(160.2) { outline = rect(28.4, 12.2, center: [1, 1164]) }
   cover_seat = cut(cover_seat_plan, depth: 10.2)
   sketch cover_taps_plan on yz(169) { outline = repeat(circle(r: 1.25), at: [[-8, 1166.4], [10, 1166.4]]) }
   cover_taps = cut(cover_taps_plan, depth: 9)
-  // 고무 멈춤 자리
+  // place of the rubber stops
   sketch elbow_0_seat_plan on yz(204.30) { outline = polygon([[22.50, 991.00], [30.80, 991.00], [30.80, 1006.00], [22.50, 1006.00]]) }
   elbow_0_seat = cut(elbow_0_seat_plan, depth: 18.60)
-  // 고무 멈춤 자리
+  // place of the rubber stops
   sketch elbow_120_seat_plan on yz(201.30) { outline = polygon([[-21.26, 1059.52], [-29.26, 1071.02], [-19.80, 1077.56], [-11.80, 1066.06]]) }
   elbow_120_seat = cut(elbow_120_seat_plan, depth: 11.60)
-  // 팔꿈치가 끝을 3도 넘어도 아래팔이 닿지 않게
+  // keeps the forearm clear even 3 degrees past the end of the elbow
   sketch stop_room_a_plan on yz(242.00) { outline = polygon([[21.00, 990.00], [36.00, 990.00], [36.00, 999.50], [24.00, 1005.00]]) }
   stop_room_a = cut(stop_room_a_plan, depth: 82.00)
-  // 팔꿈치가 끝을 3도 넘어도 아래팔이 닿지 않게
+  // keeps the forearm clear even 3 degrees past the end of the elbow
   sketch stop_room_b_plan on yz(242.00) { outline = polygon([[-3.00, 1042.00], [-14.00, 1042.00], [-46.00, 1090.00], [-42.50, 1094.00], [-21.50, 1079.00]]) }
   stop_room_b = cut(stop_room_b_plan, depth: 82.00)
   frame stop_fit = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
+  // why: the thin films of 0.7 and 0.5 mm carried nothing and buckled first, so they are gone. The white plate covers the outer hole
+  sketch film_a_plan on yz(224.8) { outline = rect(46.4, 14, center: [0.5, 1091.8]) }
+  film_a = cut(film_a_plan, depth: 1.4)
+  sketch film_b_plan on yz(245) { outline = circle(r: 32.4, center: [1.0, 1121.0]) & rect(56, 24, center: [1.0, 1136]) }
+  film_b = cut(film_b_plan, depth: 7)
 }

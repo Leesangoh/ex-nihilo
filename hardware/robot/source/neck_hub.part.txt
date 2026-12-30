@@ -1,9 +1,9 @@
 partdown 2
-part "목 출력 꼭지" {
+part "neck output hub" {
   material "4340 steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
   color "#8C9196"
   made by turn then machine
-  // 목 모터 출력면에 M2.5 여섯 개로 붙습니다. 머리 기둥이 위에서 씌워지고 가로 볼트 두 개가 둘을 묶습니다
+  // Held by six M2.5 on the output of the neck motor. The head post goes over it and two cross screws tie them
   frame neck_axis = place(origin: [0, 0, 1380], z: [0, 0, 1], x: [0, -1, 0])
   sketch disc_plan on xy(1369) { outline = circle(r: 13.9, center: [0, 0]) }
   disc = extrude(disc_plan, 4)
@@ -11,7 +11,7 @@ part "목 출력 꼭지" {
   stub = extrude(stub_plan, 24)
   sketch cable_way_plan on xy(1400) { outline = circle(r: 4.2, center: [0, 0]) }
   cable_way = cut(cable_way_plan, depth: 32)
-  // 볼트 머리 자리
+  // space for the screw heads
   sketch heads_plan on xy(1400) { outline = repeat(circle(r: 2.5), at: [[6.322, 3.65], [0, 7.3], [-6.322, 3.65], [-6.322, -3.65], [-0, -7.3], [6.322, -3.65]]) }
   heads = cut(heads_plan, depth: 28.6)
   sketch holes_plan on xy(1372) { outline = repeat(circle(r: 1.4), at: [[6.322, 3.65], [0, 7.3], [-6.322, 3.65], [-6.322, -3.65], [-0, -7.3], [6.322, -3.65]]) }

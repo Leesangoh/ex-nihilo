@@ -1,5 +1,5 @@
 {
- "title": "어깨판 앞쪽 158 N·m",
+ "title": "shoulder plate front 158 Nm",
  "format": "5.161",
  "target": 1.3,
  "body": "main.asm#arm_plate_l",
@@ -19,7 +19,7 @@
  "down": [0,0,0],
  "clamps": [
   {
-   "name": "출력 볼트",
+   "name": "output screws",
    "faces": [
     "out_bolts hole [0,1,0] from [190.2,-35.5,1306.33] to [194.5,-29.5,1310.63] 0t7z-ljj2-314-77ou-58k3-@2aof",
     "out_bolts hole [0,1,0] from [179.37,-35.5,1295.5] to [183.67,-29.5,1299.8] 0t7z-f0ke-314-spur-cajv-@mcug",
@@ -34,7 +34,7 @@
  ],
  "forces": [
   {
-   "name": "위팔 볼트",
+   "name": "upper arm screws",
    "faces": [
     "base_taps hole [0,0,-1] from [231.12,-24.59,1236.5] to [234.42,-21.29,1247] 0t7z-tfqm-314-ri90-si62-@kpkq",
     "base_taps hole [0,0,-1] from [215.25,-37.9,1236.5] to [218.56,-34.6,1247] 0t7z-x26j-314-ga3u-si62-@l161",

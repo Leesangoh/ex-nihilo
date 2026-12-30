@@ -1,14 +1,14 @@
 partdown 2
-part "피스톤 위치 센서 기판" {
+part "piston position sensor board" {
   material "FR4 board" (density: 0.0019 g/mm3)
   color "#2e6b4f"
   mass 2 g
   bought
-  designation "sense_wrist_rods, 33 x 26.5 x 1.2 mm, KiCad 파일 있음"
-  // 피스톤 위치를 읽는 센서 기판. 멈춤 핀이 빠지는 것도 막습니다
+  designation "sense_wrist_rods, 33 x 26.5 x 1.2 mm, KiCad files included"
+  // Sensor board that reads the position of the pistons. It also keeps the stop pins in
   sketch pcb_plan on place(origin: [0, -10.3, 834.5], z: [0, 1, 0], x: [1, 0, 0]) { outline = polygon([[-16.5, 0], [16.5, 0], [16.5, -26.5], [-16.5, -26.5]]) }
   pcb = extrude(pcb_plan, 1.2)
-  // why: 자석이 움직이는 26 mm를 네 개가 5 mm 간격으로 나눠 봅니다
+  // why: four sensors, 5 mm apart, share the 26 mm travel of the magnet
   sketch chips_plan on place(origin: [0, -11.4, 837], z: [0, 1, 0], x: [1, 0, 0]) { outline = rect(3, 2.9, center: [12.7, -6.6]) + rect(3, 2.9, center: [12.7, -11.6]) + rect(3, 2.9, center: [12.7, -16.6]) + rect(3, 2.9, center: [12.7, -21.6]) + rect(3, 2.9, center: [-12.7, -6.6]) + rect(3, 2.9, center: [-12.7, -11.6]) + rect(3, 2.9, center: [-12.7, -16.6]) + rect(3, 2.9, center: [-12.7, -21.6]) }
   chips = extrude(chips_plan, 1.2)
   sketch hole_a838_plan on place(origin: [4.3, -12, 838.5], z: [0, -1, 0], x: [1, 0, 0]) { outline = circle(r: 0.85, center: [0, 0]) }

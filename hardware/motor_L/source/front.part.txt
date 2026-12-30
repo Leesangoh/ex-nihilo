@@ -1,12 +1,12 @@
 partdown 3
-part "기어 하우징" {
+part "gear housing" {
   material "7075-T6"
   color "#ece7dd"
   made by machine
-  or made by cast then machine as "Die casting", material "ADC12" (density: 0.0027 g/mm3), warning "주조 합금은 항복 강도가 가공재보다 낮아 강도를 다시 시험해야 합니다"
+  or made by cast then machine as "Die casting", material "ADC12" (density: 0.0027 g/mm3), warning "cast alloys yield earlier than wrought ones, so the strength must be tested again"
 
-  param sleeve_od: length = 102 mm in 100..110 mm "바깥지름"
-  // 다리 구조물에 볼트로 붙는 플랜지. 귀와 볼트 자리가 부드럽게 이어진다
+  param sleeve_od: length = 102 mm in 100..110 mm "outer diameter"
+  // Flange that is screwed to the leg. Ears and screw places flow into each other
   sketch flange_plan on xy(54 mm) {
     ear = turn(circle(d: 8 mm, center: [58.2 mm, 0]), 15 deg)
     lug = slot(from: [50 mm, 0], to: [63 mm, 0], width: 22 mm, end_width: 14 mm)
@@ -15,14 +15,14 @@ part "기어 하우징" {
   flange = extrude(flange_plan, 5 mm)
   sketch sleeve_plan on xy(54 mm) { sleeve = circle(d: sleeve_od) }
   sleeve = extrude(sleeve_plan, 33 mm)
-  // 앞 고정 링과 이어지는 칼라
+  // collar that meets the front clamp ring
   sketch collar_plan on xy(81 mm) { collar = circle(d: 104 mm) }
   collar = extrude(collar_plan, 6 mm)
-  // 링 기어, 간격 링, 출력 베어링이 차례로 앉는 구멍
+  // bore for ring gear, spacer ring and output bearing, one after the other
   sketch room_plan on xy(87 mm) { room = circle(d: 95 mm) }
   room = cut(room_plan, depth: 28 mm)
-  // 링 기어가 닿는 턱과 출력이 더 돌지 못하게 막는 멈춤 2개
-  // why: 멈춤이 없으면 제어가 풀렸을 때 무릎이 -140~0도 밖으로 꺾인다
+  // shoulder for the ring gear and 2 stops that end the travel of the output
+  // why: without stops the knee folds beyond -140 to 0 degrees when control is lost
   sketch stop_plan on xy(59 mm) {
     wedge = polygon([[30 mm, -5.29 mm], [60 mm, -10.58 mm], [60 mm, 10.58 mm], [30 mm, 5.29 mm]])
     blocks = turn(spin(wedge, count: 2), 30 deg) & (circle(r: 50 mm) - circle(r: 40.1 mm))
@@ -30,14 +30,14 @@ part "기어 하우징" {
     travel = circle(r: 45.5 mm) - blocks + relief
   }
   travel = cut(stop_plan, depth: 5 mm)
-  // 링 기어를 못 돌게 잡는 핀 자리. 뒤쪽 면에서 뚫는다
+  // pin places that keep the ring gear from turning. Drilled from the rear
   sketch pin_plan on xy(54 mm) { pins = spin(circle(d: 3 mm, center: [47.5 mm, 0]), count: 6) }
   pin_seats = cut(pin_plan, depth: 21 mm, from: -21 mm)
-  // 플랜지와 원통을 잇는 곡선 리브
+  // curved ribs between flange and cylinder
   sketch rib_plan on xz { blade = path([50 mm, 58 mm], line([57.6 mm, 58 mm]), line([57.6 mm, 60.5 mm]), arc([50.8 mm, 84 mm], radius: 46 mm, way: cw), line([50 mm, 84 mm])) }
   rib_one = extrude(rib_plan, 2.4 mm, both: true)
   ribs = spin(rib_one, count: 12, about: z)
-  // 링 기어가 보이는 창. 무게를 줄이고 열을 뺀다
+  // windows that show the ring gear, save weight and let heat out
   frame window_seat = place(origin: [52.1600 mm, 13.9762 mm, 68 mm], z: [52.1600, 13.9762, 0], x: [-13.9762, 52.1600, 0])
   sketch window_plan on window_seat { window = rect(16 mm, 11 mm, corner: 3 mm) }
   window = cut(window_plan, depth: 9 mm)

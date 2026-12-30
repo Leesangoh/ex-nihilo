@@ -1,5 +1,5 @@
 {
- "title": "손목 도는 틀 최대",
+ "title": "turning wrist frame, peak",
  "format": "5.161",
  "target": 1.5,
  "body": "main.asm#wr_carrier[0]",
@@ -19,37 +19,37 @@
  "down": [0,0,0],
  "clamps": [
   {
-   "name": "XS 볼트 1",
+   "name": "XS screw 1",
    "faces": [
     "xs_bolts hole [0,0,-1] from [4.97,2.3,925.4] to [7.67,5,931.8] 0t7z-f1jl-314-luwx-lxd0-@21we"
    ]
   },
   {
-   "name": "XS 볼트 2",
+   "name": "XS screw 2",
    "faces": [
     "xs_bolts hole [0,0,-1] from [-1.35,5.95,925.4] to [1.35,8.65,931.8] 0t7z-ek6p-314-4k7p-be7k-@ixkf"
    ]
   },
   {
-   "name": "XS 볼트 3",
+   "name": "XS screw 3",
    "faces": [
     "xs_bolts hole [0,0,-1] from [-7.67,2.3,925.4] to [-4.97,5,931.8] 0t7z-rn25-314-0lwy-lxd0-@jbvg"
    ]
   },
   {
-   "name": "XS 볼트 4",
+   "name": "XS screw 4",
    "faces": [
     "xs_bolts hole [0,0,-1] from [-7.67,-5,925.4] to [-4.97,-2.3,931.8] 0t7z-mj7b-314-4k7p-cdv1-@jq6h"
    ]
   },
   {
-   "name": "XS 볼트 5",
+   "name": "XS screw 5",
    "faces": [
     "xs_bolts hole [0,0,-1] from [-1.35,-8.65,925.4] to [1.35,-5.95,931.8] 0t7z-c87e-314-0lwy-luwx-@k4hi"
    ]
   },
   {
-   "name": "XS 볼트 6",
+   "name": "XS screw 6",
    "faces": [
     "xs_bolts hole [0,0,-1] from [4.97,-5,925.4] to [7.67,-2.3,931.8] 0t7z-htor-314-be7k-cdv1-@kisj"
    ]
@@ -57,7 +57,7 @@
  ],
  "forces": [
   {
-   "name": "모터 볼트 1",
+   "name": "motor screw 1",
    "faces": [
     "w_bolts hole [0,0,-1] from [18.42,5.72,868.6] to [21.12,8.42,871] 0t7z-gplw-279-fmxc-7tsf-@xbps"
    ],
@@ -65,7 +65,7 @@
    "supports": false
   },
   {
-   "name": "모터 볼트 2",
+   "name": "motor screw 2",
    "faces": [
     "w_bolts hole [0,0,-1] from [18.42,-8.42,868.6] to [21.12,-5.72,871] 0t7z-66t4-279-4rfz-9ots-@trmp"
    ],
@@ -73,7 +73,7 @@
    "supports": false
   },
   {
-   "name": "모터 볼트 3",
+   "name": "motor screw 3",
    "faces": [
     "w_bolts hole [0,0,-1] from [4.28,5.72,868.6] to [6.98,8.42,871] 0t7z-lawa-224-6f7n-4rfz-@u5xq"
    ],
@@ -81,7 +81,7 @@
    "supports": false
   },
   {
-   "name": "모터 볼트 4",
+   "name": "motor screw 4",
    "faces": [
     "w_bolts hole [0,0,-1] from [4.28,-8.42,868.6] to [6.98,-5.72,871] 0t7z-6bge-279-item-fmxc-@sz0n"
    ],
@@ -89,7 +89,7 @@
    "supports": false
   },
   {
-   "name": "모터 볼트 5",
+   "name": "motor screw 5",
    "faces": [
     "w_bolts hole [0,0,-1] from [-6.98,5.72,868.6] to [-4.28,8.42,871] 0t7z-6jzs-224-fmxc-item-@tdbo"
    ],
@@ -97,7 +97,7 @@
    "supports": false
   },
   {
-   "name": "모터 볼트 6",
+   "name": "motor screw 6",
    "faces": [
     "w_bolts hole [0,0,-1] from [-6.98,-8.42,868.6] to [-4.28,-5.72,871] 0t7z-d0tg-279-4rfz-6f7n-@s6el"
    ],
@@ -105,7 +105,7 @@
    "supports": false
   },
   {
-   "name": "모터 볼트 7",
+   "name": "motor screw 7",
    "faces": [
     "w_bolts hole [0,0,-1] from [-21.12,5.72,868.6] to [-18.42,8.42,871] 0t7z-pvfi-279-6f7n-cpmq-@skpm"
    ],
@@ -113,7 +113,7 @@
    "supports": false
   },
   {
-   "name": "모터 볼트 8",
+   "name": "motor screw 8",
    "faces": [
     "w_bolts hole [0,0,-1] from [-21.12,-8.42,868.6] to [-18.42,-5.72,871] 0t7z-jq2y-279-3p3b-item-@xqoz"
    ],
@@ -121,7 +121,7 @@
    "supports": false
   },
   {
-   "name": "긴 볼트 1",
+   "name": "long screw 1",
    "faces": [
     "long_taps hole [0,0,-1] from [5.05,11.45,866] to [7.55,13.95,870.5] 0t7z-xghk-314-vjk6-334u-@2crr"
    ],
@@ -129,7 +129,7 @@
    "supports": false
   },
   {
-   "name": "긴 볼트 2",
+   "name": "long screw 2",
    "faces": [
     "long_taps hole [0,0,-1] from [-7.55,11.45,866] to [-5.05,13.95,870.5] 0t7z-nq4e-314-ai8l-334u-@zhi2"
    ],
@@ -137,7 +137,7 @@
    "supports": false
   },
   {
-   "name": "긴 볼트 3",
+   "name": "long screw 3",
    "faces": [
     "long_taps hole [0,0,-1] from [-1.25,-6.85,866] to [1.25,-4.35,870.5] 0t7z-rmna-314-vjk6-ai8l-@z371"
    ],

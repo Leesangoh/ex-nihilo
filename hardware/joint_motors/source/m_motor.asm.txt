@@ -1,5 +1,5 @@
 partdown 2
-assembly "M 관절 모터 158 Nm" {
+assembly "M joint motor 158 Nm" {
   use front = part("m_front.part")
   use cup = part("m_cup.part")
   use ring = part("m_ring.part")
@@ -60,7 +60,7 @@ assembly "M 관절 모터 158 Nm" {
   joint signal_tab_joint = fixed(front.o, signal_tab.o, same_way: true)
   joint cable_exit_joint = fixed(front.o, cable_exit.o, same_way: true)
   joint cable_cover_joint = fixed(front.o, cable_cover.o, same_way: true)
-  // 출력이 1바퀴 돌 때 모터는 25.41바퀴 돈다
+  // the motor turns 25.41 times for one turn of the output
   joint output = revolute(front.o, carrier2.o, limit: -75..75 deg, at: 0 deg, same_way: true)
   joint stage1 = revolute(front.o, carrier1.o, follows: output, ratio: 4.320000, at: 0 deg, same_way: true)
   joint motor = revolute(front.o, rotor.o, follows: output, ratio: 25.411765, at: 0 deg, same_way: true)

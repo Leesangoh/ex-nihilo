@@ -1,12 +1,12 @@
 partdown 2
-part "W 위 멈춤판" {
+part "W upper stop plate" {
   material "100Cr6 bearing steel" (density: 0.00781 g/mm3, modulus: 205000 MPa, yield: 1700 MPa)
   color "#7C828A"
   made by turn then heat_treat then grind
-  // 하우징 턱과 손목 틀 사이에 끼는 단단한 판. 고무 링이 아래쪽에 붙습니다
+  // Hard plate between the housing shoulder and the wrist frame. The rubber ring is glued to its lower side
   sketch plate_plan on xy(0) { outline = circle(r: 8.4, center: [0, 0]) - circle(r: 3.2, center: [0, 0]) }
   plate = extrude(plate_plan, 1.4)
-  // 바깥 테두리만 하우징 턱에 닿게 윗면을 안쪽으로 0.06 mm 비스듬히 낮춥니다. 아래에는 고무가 앉는 얕은 자리
+  // The top slopes inwards by 0.06 mm so that only the outer rim touches the shoulder. Shallow seat for the rubber below
   sketch relief_plan on xz { half = polygon([[8, 1.4], [3, 1.34], [3, 1.5], [8, 1.5]]) }
   relief = cut(relief_plan, axis: y)
   sketch pad_seat_plan on xy(0.1) { outline = circle(r: 5.95, center: [0, 0]) - circle(r: 3.6, center: [0, 0]) }

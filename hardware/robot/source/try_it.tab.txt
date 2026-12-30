@@ -4,7 +4,7 @@
   "format": "3.154",
   "physics": 8,
   "result": "illustrated",
-  "about": "스튜디오에서 걷고 손짓하는 모습. 걸음은 계산한 궤적이며 학습된 정책이 아닙니다. 골반은 고정되어 있습니다.",
+  "about": "Walking and waving in a studio. The gait is a computed path, not a trained policy. The pelvis is fixed.",
   "place": {
     "sky": "studio"
   },
@@ -324,7 +324,7 @@
           ]
         }
       },
-      "title": "걷기",
+      "title": "walk",
       "seconds": 15,
       "expect": [
         "design stays upright"
@@ -353,7 +353,7 @@
           "for": 0.05,
           "set": "go",
           "to": 1,
-          "button": "걷기"
+          "button": "walk"
         },
         {
           "t": 2.6,
@@ -371,7 +371,7 @@
           "for": 0.05,
           "set": "go",
           "to": 0,
-          "button": "멈추기"
+          "button": "stop"
         },
         {
           "t": 11.2,
@@ -585,7 +585,7 @@
           ]
         }
       },
-      "title": "손짓",
+      "title": "wave",
       "seconds": 13,
       "expect": [
         "design stays upright"
@@ -614,7 +614,7 @@
           "for": 0.05,
           "set": "lift",
           "to": 1,
-          "button": "손 들기"
+          "button": "raise the hand"
         },
         {
           "t": 3.6,
@@ -661,7 +661,7 @@
           "for": 0.05,
           "set": "lift",
           "to": 0,
-          "button": "손 내리기"
+          "button": "lower the hand"
         },
         {
           "t": 9.6,

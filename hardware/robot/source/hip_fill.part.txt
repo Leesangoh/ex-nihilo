@@ -1,11 +1,11 @@
 partdown 2
-part "사타구니 천" {
+part "groin cloth" {
   material "TPU" (density: 0.0012 g/mm3)
   color "#383B3F"
   mass 8 g
-  made by injection_mold then "knit cover"
+  made by injection_mold
   or made by print, material "TPU" (density: 0.0012 g/mm3)
-  // 허벅지 안쪽 위를 메우는 천
+  // cloth that fills the top of the inner thigh
   let fill_s = [822, 806, 790, 777, 764.2]
   let fill_w = [44.79, 47.31, 49.24, 50.75, 52.45]
   let fill_f = [61.02, 63.05, 64.49, 65.38, 66.13]
@@ -15,7 +15,7 @@ part "사타구니 천" {
   let fill_x = [96.09, 94.88, 94.06, 93.57, 93.16]
   let fill_curves = plot(i, from: 0, to: 4, count: 5, at: plot(j, from: 0, to: 32, count: 33, at: [fill_x[i] + (fill_w[i] - 0.8) * cos(fill_t[j] * 1 deg) * (1 + fill_q[i] * sin(fill_t[j] * 1 deg) * sin(fill_t[j] * 1 deg)), (max(0, sin(fill_t[j] * 1 deg)) * (fill_b[i] - 0.8) + min(0, sin(fill_t[j] * 1 deg)) * (fill_f[i] - 0.8)) * (1 + fill_q[i] * cos(fill_t[j] * 1 deg) * cos(fill_t[j] * 1 deg)), fill_s[i]]))
   fill = sew([fill_curves])
-  // 골반 옆 좁은 자리만 남깁니다
+  // only the narrow part beside the pelvis remains
   sketch spot_plan on xz { outline = path([47.6, 764.2], line([51.6, 764.2]), line([64.6, 786]), line([57.6, 818]), line([47.6, 818])) }
   spot = cut(spot_plan, outside: true)
   sketch seat_room_plan on xz(-13.2) { outline = polygon([[40, 760], [120, 760], [120, 830], [40, 830]]) }
@@ -25,15 +25,15 @@ part "사타구니 천" {
   sketch fill_arm_room_plan on yz(55) { outline = circle(r: 51.5, center: [0, 830]) }
   fill_arm_room = cut(fill_arm_room_plan, depth: 9)
   frame base = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])
-  // 골반 모터 앞 고리 자리
+  // place of the front ring of the pelvis motor
   sketch motor_ring_room_plan on yz(48.7) { outline = circle(r: 70.8, center: [0, 830]) }
   motor_ring_room = cut(motor_ring_room_plan, depth: 4.7)
   sketch crumb_plan on yz(51.5) { outline = rect(12, 30, center: [9.5, 775]) }
   crumb = cut(crumb_plan, depth: 4.5)
-  // 다리 회전 통 자리
+  // place of the leg twist tube
   sketch tube_room_plan on xy(787) { outline = circle(r: 43.6, center: [92, 0]) }
   tube_room = cut(tube_room_plan, depth: 37)
-  // 고관절 뒤 받침의 아래쪽 살이 지나는 자리
+  // space for the lower rib of the rear hip bracket
   sketch block_room_plan on xz(-8.4) { outline = polygon([[50, 807], [58, 807], [70, 798], [70, 780], [50, 780]]) }
   block_room = cut(block_room_plan, depth: 20)
 }

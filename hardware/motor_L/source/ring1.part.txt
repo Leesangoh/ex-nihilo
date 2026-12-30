@@ -1,11 +1,11 @@
 partdown 2
-part "1단 링 기어 66T" {
+part "stage 1 ring gear 66T" {
   material "20CrMnTi case-hardened steel" (density: 0.00785 g/mm3, modulus: 207000 MPa, yield: 850 MPa)
   color "#9aa0a8"
   made by machine then heat_treat then grind
-  or made by "powder sintering" then heat_treat, material "Sintered steel" (density: 0.007 g/mm3), warning "소결 기어는 최대 토크를 견디지 못할 수 있습니다"
+  or made by "powder sintering" then heat_treat, material "Sintered steel" (density: 0.007 g/mm3), warning "sintered gears may not survive the peak torque"
 
-  // 고정자 안쪽에 끼우는 1단 링 기어
+  // stage 1 ring gear, sits inside the stator
   sketch ring_plan on xy(24.05) { outline = circle(r: 31) - gear(66, module: 0.8, inside: true, turn: 180 deg / 66, arcs: true) - turn(spin(circle(d: 2.5, center: [31, 0]), count: 4), 7.5 deg) }
   gear_ring = extrude(ring_plan, 13.25)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])

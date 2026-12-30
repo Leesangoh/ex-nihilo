@@ -1,5 +1,5 @@
 partdown 2
-part "허리 좌우 출력 볼트" {
+part "waist roll output screws" {
   material "alloy steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
   color "#5C6066"
   mass 12.4 g

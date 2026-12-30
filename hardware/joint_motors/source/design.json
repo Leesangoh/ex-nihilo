@@ -4,7 +4,7 @@
   "v": 1,
   "at": "2026-12-24T07:40:00Z"
  },
- "title": "휴머노이드 관절 모터 4종",
+ "title": "four joint motors of the humanoid",
  "units": "engineering",
  "couldInjure": true,
  "risks": [
@@ -13,15 +13,15 @@
  "suggest": [
   {
    "title": "Try it",
-   "about": "네 모터가 각자 관절의 무게를 들기"
+   "about": "the four motors lift the load of their joints"
   },
   {
    "title": "Estimate heat",
-   "about": "Estimate 토크별로 버티는 시간"
+   "about": "Estimate holding time by torque"
   },
   {
    "title": "Compare motors",
-   "about": "Estimate 같은 크기 시판 모터와 비교"
+   "about": "Estimate comparison with motors on the market of the same size"
   }
  ],
  "safetyCheck": {"risks":["injury"],"outcome":"done","at":"2026-12-24T10:03:42.206Z"}

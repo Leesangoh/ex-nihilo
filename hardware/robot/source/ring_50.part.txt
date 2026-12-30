@@ -1,12 +1,12 @@
 partdown 2
-part "교차 롤러 베어링 50" {
+part "crossed roller bearing 50" {
   material "4340 steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
   color "#8C9196"
   mass 80 g
   bought
   designation "crossed roller ring 50 x 66 x 8"
-  // rough: 구름알은 한 덩어리 고리로 그렸습니다
-  // 바깥 고리와 안쪽 고리
+  // rough: the rollers are drawn as one ring
+  // outer and inner ring
   sketch outer_plan on xy(-4) { outer = circle(d: 66) - circle(d: 59.44) }
   outer = extrude(outer_plan, 8)
   sketch inner_plan on xy(-4) { inner = circle(d: 56.56) - circle(d: 50) }

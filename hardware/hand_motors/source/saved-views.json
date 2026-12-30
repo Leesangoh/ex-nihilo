@@ -1,12 +1,12 @@
 {
  "views": [
   {
-   "name": "펼친 모습",
+   "name": "spread out",
    "look": "home",
    "explode": 0.75
   },
   {
-   "name": "가로 단면",
+   "name": "cross section",
    "look": "right",
    "section": {
     "axis": "x",
@@ -14,7 +14,7 @@
    }
   },
   {
-   "name": "속이 비치게",
+   "name": "see through",
    "look": "home",
    "ghost": true
   }

@@ -1,9 +1,9 @@
 partdown 2
-part "무릎 고무 멈춤" {
+part "rubber stop of the knee" {
   material "polyurethane 95A" (density: 0.0012 g/mm3)
   color "#2B2D30"
   made by mold then glue
-  // why: 무릎이 120도보다 굽으면 0.5도 뒤에 닿습니다. 허벅지 뼈대에 파인 자리에 붙입니다
+  // why: touches 0.5 degrees after the knee bends past 120. Glued into the pocket of the thigh
   sketch knee_120_plan on yz(84.00) { outline = polygon([[25.45, 511.66], [18.37, 514.91], [25.34, 530.26], [32.44, 527.06]]) }
   knee_120 = extrude(knee_120_plan, 13.00)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])

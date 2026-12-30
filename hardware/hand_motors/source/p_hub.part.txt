@@ -1,11 +1,11 @@
 partdown 2
-part "2단 캐리어와 출력 축" {
+part "stage 2 carrier with output shaft" {
   material "18Ni300 maraging steel" (density: 0.008 g/mm3, modulus: 190000 MPa, yield: 1600 MPa)
   color "#9aa0a8"
   made by machine then heat_treat then grind
   or made by "wire EDM" then heat_treat
-  param pin_r: length = 1.4 in 0.8..1.5 "핀 반지름"
-  // 유성 기어 핀 3개와 출력 축이 한 덩어리
+  param pin_r: length = 1.4 in 0.8..1.5 "pin radius"
+  // 3 planet pins and the output shaft in one piece
   sketch hub_plan on xy(20.45) { hub = circle(r: 6) }
   hub = extrude(hub_plan, 7.3)
   sketch lip_plan on xy(20.45) { lip = circle(r: 6.7) }
@@ -13,10 +13,10 @@ part "2단 캐리어와 출력 축" {
   sketch pin_plan on xy(14.9) { pins = spin(circle(r: pin_r, center: [4.875, 0]), count: 3) }
   pins = extrude(pin_plan, 5.65)
   root = fillet(edges(lip_ring.bottom, pins.sides), 0.08)
-  // 링크가 붙는 나사 3개와 위치 핀 3개
+  // 3 screws and 3 dowels for the link
   taps = hole(hub.top, at: ring(center: [0, 0], d: 7.6, count: 3, start: 60 deg), thread: "M2", depth: 4.5)
   dowels = hole(hub.top, at: ring(center: [0, 0], d: 7.6, count: 3), d: 2, depth: 2.6)
-  // 가볍게 하는 가운데 구멍
+  // bore in the middle to save weight
   hollow = hole(hub.top, at: [0, 0], d: 4.8, depth: 6)
   frame pin_seats = spin(place(origin: [4.875, 0, 0], z: [0, 0, 1], x: [1, 0, 0]), count: 3, about: z)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])

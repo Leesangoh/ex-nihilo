@@ -1,10 +1,10 @@
 partdown 2
-part "손바닥 패드" {
+part "palm pad" {
   material "Silicone rubber" (density: 0.00115 g/mm3)
   color "#33363A"
   made by mold
   or made by print, material "TPU" (density: 0.00121 g/mm3)
-  // 살짝 오목하게 물건을 받치는 말랑한 면
+  // soft face, slightly hollow, that supports things
   let out_z = [14.0, 24.0, 36.0, 52.0, 66.0, 82.0, 95.0, 106.0]
   let out_w = [30.836, 38.0, 41.4, 43.4, 44.4, 45.1, 45.694, 45.7]
   let out_f = [19.224, 21.2, 21.1, 20.4, 19.7, 19.7, 19.631, 18.538]
@@ -18,7 +18,7 @@ part "손바닥 패드" {
   sketch outline_plan on xz(-1) { outline = path([5.5, 18.8], line([18, 18.8]), spline([[30, 24], [36.5, 40], [38.5, 60], [38, 78], [34, 89]]), spline([[22, 94.5], [6, 98], [-11, 99.5], [-24, 97], [-32, 92.5]]), spline([[-33.8, 87], [-29, 80], [-19.5, 74.5], [-12.6, 65], [-10.3, 52], [-7.5, 38], [-2.5, 25.5], [5.5, 18.8]])) }
   outline_cut = cut(outline_plan, outside: true)
   back_half = cut(below: xz(9))
-  // 손바닥 겉면에 맞춘 뒷면
+  // rear face that follows the palm
   let inn_z = [9.0, 24.0, 36.0, 52.0, 66.0, 82.0, 95.0, 110.0]
   let inn_w = [26.75, 38.25, 41.65, 43.65, 44.65, 45.35, 45.944, 45.95]
   let inn_f = [16.85, 19.05, 18.75, 18.65, 18.45, 18.25, 17.981, 17.05]

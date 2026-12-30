@@ -1,5 +1,5 @@
 partdown 3
-assembly "W 손목 직선 모터 870 N" {
+assembly "W wrist linear motor 870 N" {
   use w_housing = part("w_housing.part")
   use w_bearing_a = part("w_bearing_a.part")
   use w_bearing_b = part("w_bearing_b.part")
@@ -25,7 +25,7 @@ assembly "W 손목 직선 모터 870 N" {
   use w_out_washer = part("w_out_washer.part")
   use w_out_sleeve = part("w_out_sleeve.part")
   use w_out_nut = part("w_out_nut.part")
-  // 회전자가 1바퀴 돌면 나사봉이 1 mm 움직입니다. 나사봉은 돌지 않습니다
+  // the screw rod moves 1 mm for one turn of the rotor. The rod does not turn
   joint stroke = prismatic(w_housing.o, w_screw.o, same_way: true, limit: -11.5 mm..12 mm, at: 0, offset_a: place(origin: [0, 0, -26.23 mm], z: [0, 0, 1], x: [0, 1, 0]))
   joint spin = revolute(w_housing.o, w_rotor.o, same_way: true, follows: stroke, ratio: 360 deg/mm, at: 0 deg)
   joint w_bearing_a_fit = fixed(w_housing.o, w_bearing_a.o, same_way: true)
@@ -46,7 +46,7 @@ assembly "W 손목 직선 모터 870 N" {
   joint w_enc_magnet_fit = fixed(w_rotor.o, w_enc_magnet.o, same_way: true)
   joint w_board_fit = fixed(w_housing.o, w_board.o, same_way: true)
   joint w_plug_fit = fixed(w_housing.o, w_plug.o, same_way: true)
-  // 아래로 끝까지 나갔을 때의 멈춤. 나사봉과 함께 움직입니다
+  // stop at the lower end of the travel. Moves with the screw rod
   joint w_out_washer_fit = fixed(w_screw.o, w_out_washer.o, same_way: true)
   joint w_out_sleeve_fit = fixed(w_screw.o, w_out_sleeve.o, same_way: true)
   joint w_out_nut_fit = fixed(w_screw.o, w_out_nut.o, same_way: true)

@@ -1,10 +1,10 @@
 partdown 2
-part "F 링 기어 87T" {
+part "F ring gear 87T" {
   material "18CrNiMo7-6 case-hardened" (density: 0.00785 g/mm3, modulus: 207000 MPa, yield: 1000 MPa)
   color "#9aa0a8"
   made by machine then heat_treat then grind
   or made by "power skiving" then heat_treat
-  // 두 단이 함께 쓰는 링 기어. 한 번에 깎는다
+  // ring gear shared by both stages, cut in one go
   sketch ring_plan on xy(9) {
     teeth = gear(87, module: 0.8, inside: true, arcs: true)
     pins = turn(spin(circle(r: 1, center: [37.4, 0]), count: 8), 2.069 deg)

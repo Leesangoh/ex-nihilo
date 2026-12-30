@@ -1,11 +1,11 @@
 partdown 2
-part "제동 저항 두 개" {
+part "two braking resistors" {
   material "6061-T6"
   color "#b9964a"
   mass 64 g
   bought
-  designation "HS50 형 알루미늄 외함 저항 1.5 옴 50 W, 두 개를 직렬로 연결해 3 옴. 한 개에 온도 센서(NTC)를 붙임. 앞에 10 A 퓨즈"
-  // 로봇이 갑자기 멈출 때 돌아오는 전기를 열로 바꾼다. 가슴 옆벽에 붙여 열을 벽으로 내보낸다
+  designation "HS50 type aluminium cased resistor 1.5 ohm 50 W, two in series for 3 ohm. One carries a temperature sensor (NTC). 10 A fuse in front"
+  // Turns the power that comes back when the robot stops suddenly into heat. Sits on the side wall of the chest and leads the heat into the wall
   sketch base_plan on yz(109) { base = rect(29.7, 50, center: [60.3, 1281.5], corner: 3) - (circle(r: 1.65, center: [49.6, 1261.6]) + circle(r: 1.65, center: [49.6, 1301.4]) + circle(r: 1.65, center: [71, 1261.6]) + circle(r: 1.65, center: [71, 1301.4])) }
   base = extrude(base_plan, 2.6, down: true)
   sketch body_plan on yz(106.5) { body = rect(15.5, 50, center: [60.3, 1281.5]) }

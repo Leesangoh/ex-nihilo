@@ -1,11 +1,11 @@
 partdown 3
-part "M 구동 회로 기판" {
+part "M drive board" {
   material "FR4 board" (density: 0.0019 g/mm3)
   color "#2e6b4f"
   bought
-  designation "M 맞춤 FOC 구동 기판, KiCad 파일 drive_M. 여덟 층. 전원선은 +x 쪽 빨강이 플러스, 선 끝은 극이 정해진 커넥터"
-  // 회전자 앞쪽의 고리 모양 기판. 하우징과 닿는 곳은 나사 4개뿐이고, 구리 배선은 모든 금속에서 1 mm 넘게 떨어진다
-  // why: 전원 단자가 하우징에 닿으면 배터리가 합선된다
+  designation "M own FOC drive board, KiCad file drive_M. Eight layers. The red wire on the +x side is plus, the wires end in a polarised connector"
+  // Ring shaped board in front of the rotor. It touches the housing at 4 screws only, copper stays more than 1 mm away from all metal
+  // why: a power terminal that touches the housing shorts the battery
   sketch pcb_plan on xy(49.3 mm) {
     bosses = turn(spin(circle(r: 3.9 mm, center: [37.9 mm, 0]), count: 6), 15 deg)
     outline = circle(r: 37.5 mm) - circle(r: 29.1 mm) - bosses - (rect(16.6 mm, 9 mm, center: [0, -37.9 mm]) - circle(r: 36.35 mm))
@@ -13,7 +13,7 @@ part "M 구동 회로 기판" {
   pcb = extrude(pcb_plan, 1.4 mm)
   screws_a = hole(pcb.bottom, at: ring(center: [0, 0], d: 64.8 mm, count: 2, start: 30 deg), d: 2.2 mm)
   screws_b = hole(pcb.bottom, at: ring(center: [0, 0], d: 64.8 mm, count: 2, start: 150 deg), d: 2.2 mm)
-  // 부품 자리와 높이는 회로 기판 파일에서 그대로 옮겼다. 전력 칩 12개는 앞쪽, 제어 칩과 모터 각도 칩은 뒤쪽에 있다
+  // Places and heights of the parts come straight from the board file. The 12 power chips are at the front, controller and motor angle chip at the rear
   sketch cap_back_55_plan on xy(49.3 mm) { cap_back_55 = rect(1 mm, 0.5 mm, center: [18.627 mm, 25.104 mm], turn: -36.574 deg) + rect(1 mm, 0.5 mm, center: [25.275 mm, 26.388 mm], turn: -43.766 deg) + rect(1 mm, 0.5 mm, center: [14.145 mm, 32.974 mm], turn: 66.782 deg) + rect(1 mm, 0.5 mm, center: [34.837 mm, -3.379 mm], turn: 84.46 deg) + rect(1 mm, 0.5 mm, center: [26.985 mm, 22.289 mm], turn: -50.444 deg) + rect(1 mm, 0.5 mm, center: [-6.799 mm, 34.333 mm], turn: 11.201 deg) + rect(1 mm, 0.5 mm, center: [-18.33 mm, 30.845 mm], turn: -59.278 deg) + rect(1 mm, 0.5 mm, center: [1.341 mm, 35.635 mm], turn: 87.844 deg) + rect(1 mm, 0.5 mm, center: [-32.73 mm, 12.4 mm], turn: 69.25 deg) + rect(1 mm, 0.5 mm, center: [-13.072 mm, 34.122 mm], turn: 20.961 deg) + rect(1 mm, 0.5 mm, center: [-32.014 mm, -8.09 mm], turn: -75.818 deg) + rect(1 mm, 0.5 mm, center: [-1.82 mm, 34.953 mm], turn: 2.981 deg) + rect(1 mm, 0.5 mm, center: [23.522 mm, 25.918 mm], turn: -42.225 deg) + rect(1 mm, 0.5 mm, center: [-11.933 mm, 32.903 mm], turn: 19.934 deg) + rect(1 mm, 0.5 mm, center: [-35.872 mm, 0.77 mm], turn: -1.229 deg) + rect(1 mm, 0.5 mm, center: [-35.444 mm, 8.884 mm], turn: 75.928 deg) + rect(1 mm, 0.5 mm, center: [-31.547 mm, 15.66 mm], turn: -26.401 deg) + rect(1 mm, 0.5 mm, center: [22.898 mm, 27.623 mm], turn: 50.344 deg) + rect(1 mm, 0.5 mm, center: [-34.613 mm, -5.192 mm], turn: 8.532 deg) + rect(1 mm, 0.5 mm, center: [23.278 mm, -19.862 mm], turn: 49.528 deg) + rect(1 mm, 0.5 mm, center: [-23.203 mm, -21.599 mm], turn: -47.05 deg) + rect(1 mm, 0.5 mm, center: [29.231 mm, 19.646 mm], turn: 33.905 deg) + rect(1 mm, 0.5 mm, center: [-36.46 mm, 2.42 mm], turn: 86.203 deg) + rect(1 mm, 0.5 mm, center: [19.314 mm, 29.189 mm], turn: -33.492 deg) + rect(1 mm, 0.5 mm, center: [-34.089 mm, 11.195 mm], turn: -18.181 deg) + rect(1 mm, 0.5 mm, center: [15.895 mm, 32.901 mm], turn: -25.786 deg) + rect(1 mm, 0.5 mm, center: [26.612 mm, 24.066 mm], turn: 42.124 deg) + rect(1 mm, 0.5 mm, center: [-16.754 mm, -26.13 mm], turn: 57.334 deg) + rect(1 mm, 0.5 mm, center: [-35.613 mm, -4.367 mm], turn: 6.99 deg) + rect(1 mm, 0.5 mm, center: [-15.897 mm, -27.426 mm], turn: -30.097 deg) }
   cap_back_55 = extrude(cap_back_55_plan, 0.55 mm, down: true)
   sketch cap_back_55b_plan on xy(49.3 mm) { cap_back_55b = rect(1 mm, 0.5 mm, center: [-18.756 mm, -24.178 mm], turn: 52.197 deg) + rect(1 mm, 0.5 mm, center: [-8.54 mm, 34.849 mm], turn: -76.231 deg) + rect(1 mm, 0.5 mm, center: [-35.339 mm, 6.207 mm], turn: -9.962 deg) + rect(1 mm, 0.5 mm, center: [-34.166 mm, 7.594 mm], turn: 77.469 deg) + rect(1 mm, 0.5 mm, center: [-6.454 mm, 35.966 mm], turn: 10.173 deg) + rect(1 mm, 0.5 mm, center: [-19.488 mm, 28.007 mm], turn: 34.832 deg) + rect(1 mm, 0.5 mm, center: [-19.275 mm, -29.478 mm], turn: 56.82 deg) + rect(1 mm, 0.5 mm, center: [-21.441 mm, -21.832 mm], turn: -44.481 deg) + rect(1 mm, 0.5 mm, center: [-16.075 mm, -30.842 mm], turn: -27.529 deg) + rect(1 mm, 0.5 mm, center: [-18.448 mm, 29.224 mm], turn: -57.737 deg) + rect(1 mm, 0.5 mm, center: [-17.822 mm, -27.797 mm], turn: -32.666 deg) + rect(1 mm, 0.5 mm, center: [-3.47 mm, 35.712 mm], turn: -84.45 deg) }

@@ -1,31 +1,31 @@
 partdown 2
-part "고관절 뒤 받침" {
+part "rear hip bracket" {
   material "7075-T6"
   color "#383B3F"
   made by machine then coat
   or made by cast, material "6061-T6"
-  // why: 오른쪽은 같은 모터를 쓰므로 나사 자리만 30도 돌립니다
-  param hand: count = 0 in 0..1 "왼쪽 0, 오른쪽 1"
-  // 좌우로 벌리는 액추에이터를 감싸는 통
+  // why: the right side uses the same motor, so only its screw places turn by 30 degrees
+  param hand: count = 0 in 0..1 "0 left, 1 right"
+  // tube around the actuator that spreads the leg
   sketch drum_plan on xz(-30) { outline = circle(r: 43.3, center: [92, 830]) }
   drum = extrude(drum_plan, 19.7)
   inner = cut(below: yz(47.6))
-  // 고관절 앞뒤 액추에이터 출력에 붙는 판
+  // plate on the output of the hip pitch actuator
   sketch flange_plan on yz(47.4) { outline = circle(r: 30, center: [18, 830]) }
   flange = extrude(flange_plan, 6.6)
-  // 고관절 좌우 액추에이터 자리
+  // place of the hip roll actuator
   sketch motor_pocket_plan on xz(-13.3) { outline = circle(r: 42.3, center: [92, 830]) }
   motor_pocket = cut(motor_pocket_plan, depth: 70)
-  // 전선 턱이 지나가는 홈
-  // why: 홈의 앞쪽 끝을 둥글려 힘이 한 점에 몰리지 않게 했습니다
+  // groove for the wire lip
+  // why: the front end of the groove is rounded so that load does not gather in one spot
   sketch cable_up_plan on xy(874.8) { outline = rect(15.2, 60, center: [92, 45.8], corner: 4) }
   cable_up = cut(cable_up_plan, depth: 44.8)
-  // 다리 앞쪽까지 뻗어 좌우 벌림 축의 반대편을 잡는 팔
+  // arm that reaches around the front of the leg and holds the far side of the spread axis
   sketch arm_plan on yz(47.6) { arm = polygon([[-46, 813], [12.8, 808], [12.8, 852], [-46, 847]]) }
   arm = extrude(arm_plan, 6.4)
   sketch finger_plan on xz(33) { outline = polygon([[47.6, 813], [92, 811.6], [92, 848.4], [47.6, 847]]) + circle(r: 18.4, center: [92, 830]) }
   finger = extrude(finger_plan, 13)
-  // 바늘 베어링 자리
+  // needle bearing seat
   sketch needle_seat_plan on xz(47) { outline = circle(r: 14, center: [92, 830]) }
   needle_seat = cut(needle_seat_plan, depth: 15)
   frame far_bearing = place(origin: [92, -39.5, 830], z: [0, -1, 0], x: [0, 0, 1])
@@ -34,37 +34,37 @@ part "고관절 뒤 받침" {
   frame roll = place(origin: [92, 0, 830], z: [0, -1, 0], x: [0, 0, 1])
   frame motor = place(origin: [92, 45.3, 830], z: [0, -1, 0], x: [-1, 0, 0])
   frame motor_r = place(origin: [92, 45.3, 830], z: [0, -1, 0], x: [1, 0, 0])
-  // 앞뒤 모터 출력면에 닿는 판
+  // plate on the output of the pitch motor
   sketch out_plate_plan on yz(47.1) { outline = circle(r: 36.2, center: [0, 830]) }
   out_plate = extrude(out_plate_plan, 5.3)
-  // 좌우 모터를 감싸는 고리. 엉덩이 쿠션 속에 숨습니다
+  // Ring around the roll motor, hidden in the seat cushion
   sketch ring_big_plan on xz(-46) { outline = circle(r: 43.3, center: [92, 830]) + polygon([[92, 830], [57.988, 858.54], [55.328, 855.031], [53.029, 851.275], [51.114, 847.311], [49.6, 843.176], [48.504, 838.912], [47.835, 834.56], [47.6, 830.163], [47.802, 825.765], [48.439, 821.408], [49.504, 817.136], [50.988, 812.99], [52.874, 809.012], [55.145, 805.24], [57.779, 801.711], [60.749, 798.461], [64.026, 795.52], [67.579, 792.919], [71.372, 790.683], [75.367, 788.833]]) + polygon([[92, 830], [122.843, 798.061], [125.594, 800.969], [128.072, 804.112], [130.256, 807.465], [132.13, 811.002], [133.678, 814.693], [134.887, 818.508]]) + polygon([[92, 830], [134.206, 811.209], [135.893, 815.584], [137.129, 820.108], [137.899, 824.734], [138.196, 829.414], [138.018, 834.1], [137.365, 838.743], [136.245, 843.297], [134.669, 847.714], [132.654, 851.948], [130.219, 855.956], [127.391, 859.697]]) + polygon([[92, 830], [131.401, 860.783], [128.101, 864.593], [124.436, 868.052], [120.44, 871.124], [116.156, 873.778], [111.626, 875.987], [106.897, 877.729], [102.016, 878.987], [97.034, 879.746], [92, 880], [86.966, 879.746], [81.984, 878.987], [77.103, 877.729], [72.374, 875.987], [67.844, 873.778], [63.56, 871.124], [59.564, 868.052], [55.899, 864.593], [52.599, 860.783]]) }
   ring_big = extrude(ring_big_plan, 32.7)
   sketch ring_front_plan on xz(-14) { outline = circle(r: 43.3, center: [92, 830]) + polygon([[92, 830], [132.24, 811.236], [133.965, 815.497], [135.239, 819.914], [136.05, 824.439], [136.389, 829.023], [136.252, 833.618], [135.641, 838.174], [134.562, 842.643], [133.027, 846.976], [131.052, 851.127], [128.658, 855.051], [125.871, 858.707], [122.721, 862.055], [119.242, 865.06], [115.471, 867.689], [111.449, 869.914], [107.217, 871.711], [102.823, 873.061], [98.313, 873.949], [93.735, 874.366], [89.138, 874.308], [84.572, 873.774], [80.086, 872.772], [75.727, 871.311], [71.543, 869.407], [67.578, 867.08], [63.875, 864.356], [60.474, 861.264], [57.41, 857.837], [54.717, 854.111], [52.424, 850.127], [50.555, 845.927], [49.13, 841.557], [48.165, 837.062], [47.67, 832.492], [47.65, 827.895], [48.105, 823.321], [49.031, 818.818], [50.418, 814.435], [52.25, 810.219], [54.508, 806.215], [57.168, 802.466], [60.202, 799.012], [63.577, 795.89], [67.256, 793.134], [71.2, 790.773], [75.367, 788.833]]) }
   ring_front = extrude(ring_front_plan, 3.7)
-  // 모터 몸통 뒤쪽을 받치는 고리
+  // ring that supports the rear of the motor
   sketch ring_rear_plan on xz(-60) { outline = circle(r: 49.5, center: [92, 830]) }
   ring_rear = extrude(ring_rear_plan, 15.5)
-  // 앞뒤 모터 판과 고리를 잇는 위쪽 살
-  // why: 고리와 직각으로 만나던 구석에서 응력이 항복을 넘어, 완만한 비탈로 이었습니다
+  // upper rib between pitch motor plate and ring
+  // why: stress passed yield in the corner square to the ring, so it is a gentle ramp now
   sketch block_up_plan on xz(-60) { outline = polygon([[48.6, 846], [72, 860], [92, 862], [100, 873.4], [84, 886], [58, 886], [48.6, 878]]) }
   block_up = extrude(block_up_plan, 46.7)
-  // 아래쪽 살
+  // lower rib
   sketch block_low_plan on xz(-46) { outline = polygon([[48.6, 818], [57, 806], [56, 795], [48.6, 795]]) }
   block_low = extrude(block_low_plan, 52)
-  // why: 통과 만나는 날카로운 틈을 메워 힘이 한 점에 몰리지 않게 했습니다
+  // why: fills the sharp gap at the tube so that load does not gather in one spot
   sketch block_low_c_plan on xz(-46) { outline = polygon([[50, 806], [57.5, 806], [59.3, 801.5], [56.5, 792.5], [50, 792.5]]) }
   block_low_c = extrude(block_low_c_plan, 37)
-  // 살의 끝이 통을 따라 점점 얇아집니다
+  // the end of the rib gets thinner along the tube
   sketch block_tail_plan on xz(-46) { outline = polygon([[58.12, 803.53], [61.59, 799.59], [65.53, 796.12], [70.50, 792.76], [74.51, 790.72], [73.57, 790.48], [70.00, 791.89], [66.36, 793.38], [62.50, 794.84], [58.64, 796.05], [55.02, 797.85]]) }
   block_tail = extrude(block_tail_plan, 34.8)
   sketch block_low_b_plan on xz(-60) { outline = polygon([[48.6, 818], [60, 800], [66, 786], [48.6, 786]]) }
   block_low_b = extrude(block_low_b_plan, 15.5)
-  // why: 아래쪽 살과 통이 만나는 날카로운 구석을 둥글립니다
+  // why: rounds the sharp corner between lower rib and tube
   round_low = fillet(edges(block_low, drum, concave), 1.5)
   sketch plate_big_plan on yz(48.6) { outline = circle(r: 46, center: [0, 830]) & rect(66, 100, center: [11, 830]) }
   plate_big = extrude(plate_big_plan, 5.4)
-  // 골반에 붙은 모터 앞 고리를 비켜 갑니다
+  // clear of the front motor ring on the pelvis
   sketch ring_way_plan on yz(48.6) { outline = circle(r: 90, center: [0, 830]) - circle(r: 36.6, center: [0, 830]) }
   ring_way = cut(ring_way_plan, depth: 18.6)
   sketch f_out_way_plan on yz(47.1) { outline = circle(r: 36.8, center: [0, 830]) }
@@ -73,22 +73,22 @@ part "고관절 뒤 받침" {
   cable_b = cut(cable_b_plan, depth: 20)
   sketch rim_bore_plan on xz(-13.3) { outline = circle(r: 42.05, center: [92, 830]) }
   rim_bore = cut(rim_bore_plan, depth: 71.7)
-  // 좌우 모터는 뒤에서 넣어 이 턱에 닿게 합니다
+  // the roll motor goes in from the rear up to this shoulder
   sketch motor_bore_plan on xz(-22.4) { outline = circle(r: 42.3, center: [92, 830]) }
   motor_bore = cut(motor_bore_plan, depth: 62.6)
   sketch out_way_plan on xz(-9) { outline = circle(r: 32.6, center: [92, 830]) }
   out_way = cut(out_way_plan, depth: 5)
-  // 출력 볼트 여섯 개의 머리 자리
+  // space for the heads of the six output screws
   sketch out_heads_plan on yz(58) { outline = repeat(circle(r: 4.6), at: [[-22.825, 822.584], [-14.107, 810.584], [-0, 806], [0, 854], [-14.107, 849.416], [-22.825, 837.416]]) }
   out_heads = cut(out_heads_plan, depth: 7.4)
   sketch out_bolts_plan on yz(51) { outline = repeat(circle(r: 2.65), at: [[-22.825, 822.584], [-14.107, 810.584], [-0, 806], [0, 854], [-14.107, 849.416], [-22.825, 837.416]]) }
   out_bolts = cut(out_bolts_plan, depth: 5)
   roll_screws = hole(drum.end, at: ring(center: [92, 830], d: 75.8, count: 6, start: -165 deg + hand * 30 deg), d: 4.3, countersink_d: 8.4)
   frame f_out = place(origin: [47.1, 0, 830], z: [1, 0, 0], x: [0, -1, 0])
-  // 뒤 지지 고리 M3 나사 구멍
+  // M3 holes for the rear support ring
   sketch band_taps_plan on xz(-50) { outline = repeat(circle(r: 1.25), at: [[133.69, 849.44], [111.44, 871.69], [72.56, 871.69], [50.31, 849.44], [54.319, 803.615], [129.681, 803.615]]) }
   band_taps = cut(band_taps_plan, depth: 11)
-  // 출력 핀 네 개의 구멍. 모터 쪽 면에서 뚫습니다
+  // holes of the four output pins. Drilled from the motor side
   sketch out_pins_plan on place(origin: [47.1, 0, 830], z: [-1, 0, 0], x: [0, 1, 0]) { outline = circle(r: 2, center: [-19.416, -14.107]) + circle(r: 2, center: [7.416, -22.825]) + circle(r: 2, center: [7.416, 22.825]) + circle(r: 2, center: [-19.416, 14.107]) }
   out_pins = cut(out_pins_plan, depth: 5.2)
 }

@@ -1,10 +1,10 @@
 partdown 2
-part "S 자석 28개" {
+part "S 28 magnets" {
   material "NdFeB N42SH" (density: 0.0075 g/mm3)
   color "#d5d8dc"
   bought
-  designation "NdFeB N42SH 33.5 x 5.1 x 2 mm, 곡면"
-  // N극과 S극을 번갈아 붙이는 네오디뮴 자석
+  designation "NdFeB N42SH 33.5 x 5.1 x 2 mm, curved"
+  // neodymium magnets, north and south in turn
   sketch magnet_plan on xy(8.3) {
     band = circle(r: 27.6) - circle(r: 25.6)
     bar = rect(6, 5.13, center: [26.6, 0])

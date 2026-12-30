@@ -1,9 +1,9 @@
 partdown 2
-part "손목 연결봉 핀 5" {
+part "wrist rod pin 5" {
   material "4340 steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
   color "#8C9196"
   made by grind then heat_treat
-  // 연결봉 핀. 양 끝을 멈춤 고리로 막고, 뿔과 공 사이에 고리를 둡니다
+  // Rod pin. Retaining rings at both ends, spacers between horn and ball
   sketch pin_plan on yz(-14.4) { outline = circle(r: 2.48, center: [12.951, -1.133]) }
   pin = extrude(pin_plan, 28.8)
   sketch groove_a_plan on yz(13.8) { outline = circle(r: 4, center: [12.951, -1.133]) - circle(r: 2, center: [12.951, -1.133]) }

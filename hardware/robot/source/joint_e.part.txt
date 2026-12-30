@@ -1,12 +1,12 @@
 partdown 2
-part "미끄럼 부시 12" {
+part "plain bush 12" {
   material "304 stainless"
   color "#8C9196"
   mass 2.3 g
   bought
   designation "PTFE lined plain bush 12 x 14 x 7"
-  // why: 봉이 도는 각이 작고 느려서, 눈의 살을 두껍게 남기는 얇은 부시를 씁니다
-  // 핀 뿌리의 둥근 자리를 피해 안쪽 양 끝을 깎았습니다
+  // why: the rod turns slowly and by a small angle, so thin bushes are used and the eyes keep thick walls
+  // cut at both inner ends to stay clear of the rounded foot of the pin
   sketch half_plan on xz { half = polygon([[6, -2.2], [6.8, -3.5], [7, -3.5], [7, 3.5], [6.8, 3.5], [6, 2.2]]) }
   ring = revolve(half_plan, axis: y, at: 0)
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])

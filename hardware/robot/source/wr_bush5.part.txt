@@ -1,5 +1,5 @@
 partdown 2
-part "미끄럼 부시 5 네 개" {
+part "four plain bushes 5" {
   material "304 stainless"
   color "#C9A46A"
   mass 1.8 g

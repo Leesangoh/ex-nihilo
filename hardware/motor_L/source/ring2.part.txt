@@ -1,11 +1,11 @@
 partdown 2
-part "2단 링 기어 83T" {
+part "stage 2 ring gear 83T" {
   material "20CrMnTi case-hardened steel" (density: 0.00785 g/mm3, modulus: 207000 MPa, yield: 850 MPa)
   color "#9aa0a8"
   made by machine then heat_treat then grind
-  or made by "powder sintering" then heat_treat, material "Sintered steel" (density: 0.007 g/mm3), warning "소결 기어는 최대 토크를 견디지 못할 수 있습니다"
+  or made by "powder sintering" then heat_treat, material "Sintered steel" (density: 0.007 g/mm3), warning "sintered gears may not survive the peak torque"
 
-  // 300 Nm의 반력을 받는 링 기어
+  // ring gear that takes the reaction of 300 Nm
   sketch ring_plan on xy(59) { outline = circle(d: 95) - gear(83, module: 1, inside: true, arcs: true) - spin(circle(d: 3, center: [47.5, 0]), count: 6) }
   gear_ring = extrude(ring_plan, 16)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])

@@ -4,7 +4,7 @@
  "format": "3.154",
  "physics": 8,
  "result": "simulated",
- "about": "모터가 10초 동안 낼 수 있는 힘으로 잡아 본 장면",
+ "about": "gripping with the force that the motors can give for 10 seconds",
  "floor": {
   "material": "floor_tiles",
   "z": -900
@@ -657,7 +657,7 @@
  "scaleProp": false,
  "scenes": [
   {
-   "title": "컵 집기",
+   "title": "picking up a cup",
    "seconds": 11,
    "inputs": [],
    "expect": [
@@ -851,7 +851,7 @@
      "lift": 0,
      "hold": 999,
      "hand": false,
-     "button": "컵 집기"
+     "button": "picking up a cup"
     },
     {
      "t": 1.3,
@@ -1234,7 +1234,7 @@
    ]
   },
   {
-   "title": "접시 집기",
+   "title": "picking up a plate",
    "seconds": 8,
    "camera": {
     "from": [
@@ -2024,7 +2024,7 @@
      "lift": 0,
      "hold": 999,
      "hand": false,
-     "button": "접시 집기"
+     "button": "picking up a plate"
     },
     {
      "t": 2.3,

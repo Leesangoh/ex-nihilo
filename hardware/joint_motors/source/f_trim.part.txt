@@ -1,18 +1,18 @@
 partdown 2
-part "F 앞 고정 링과 멈춤" {
+part "F front clamp ring with stop" {
   material "42CrMo4 steel, hardened" (density: 0.00785 g/mm3, modulus: 207000 MPa, yield: 1000 MPa)
   color "#3b3f45"
   made by laser then heat_treat then grind
   or made by machine then heat_treat
-  // 베어링 바깥 링을 눌러 잡고, 출력이 150도 넘게 돌지 못하게 막는다. 관절마다 이 링만 바꾼다
-  // why: 멈춤이 없으면 제어가 풀렸을 때 관절이 꺾인다
+  // Holds the outer ring of the bearing and ends the travel of the output at 150 degrees. Only this ring differs from joint to joint
+  // why: without a stop the joint folds when control is lost
   sketch plan on xy(44.8) {
     blocks = spin(polygon([[24.0000, -2.3415], [40.0000, -3.9024], [40.0000, 3.9024], [24.0000, 2.3415]]), count: 2)
     travel = circle(r: 36.6) - (blocks - circle(r: 33.1))
     outline = circle(r: 43.2) - travel
   }
   trim = extrude(plan, 2.2)
-  // 구리색 선이 되는 바깥 모서리
+  // outer edge that becomes the copper line
   soft = chamfer(edges(near: [0, -43.2, 47]), 0.8)
   bolts = hole(trim.top, at: ring(center: [0, 0], d: 81.4, count: 12, start: 15 deg), d: 2.7, countersink_d: 4.9)
   color soft "#b8693a"

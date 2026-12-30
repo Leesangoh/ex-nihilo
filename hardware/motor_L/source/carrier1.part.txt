@@ -1,26 +1,27 @@
 partdown 2
-part "1단 캐리어와 2단 태양 기어" {
+part "stage 1 carrier with stage 2 sun gear" {
   material "20CrMnTi case-hardened steel" (density: 0.00785 g/mm3, modulus: 207000 MPa, yield: 850 MPa)
   color "#9aa0a8"
   made by machine then heat_treat then grind
-  or made by "powder sintering" then heat_treat, material "Sintered steel" (density: 0.007 g/mm3), warning "소결 기어는 최대 토크를 견디지 못할 수 있습니다"
+  or made by "powder sintering" then heat_treat, material "Sintered steel" (density: 0.007 g/mm3), warning "sintered gears may not survive the peak torque"
 
-  // 유성 기어 3개의 핀을 잡는 판
+  // plate that holds the pins of 3 planets
   sketch plate_plan on xy(38) { plate = round(circle(r: 14) + spin(circle(r: 6.5, center: [16.8, 0]), count: 3), 5) }
   plate = extrude(plate_plan, 4.5)
   sketch pin_plan on xy(25.5) { pins = spin(circle(d: 7, center: [16.8, 0]), count: 3) }
   pins = extrude(pin_plan, 14)
-  // 1단 태양 기어 끝을 받치는 베어링 자리
+  // bearing seat for the end of the stage 1 sun gear
   sketch journal_plan on xy(42) { journal = circle(d: 25) }
   journal = extrude(journal_plan, 11)
   sketch pocket_plan on xy(38) { pocket = circle(d: 16) }
   pocket = cut(pocket_plan, depth: 5.2, from: -5.2)
-  // 2단 태양 기어
+  // stage 2 sun gear
+  // why: the sun twists under load. Grind both flanks with a lead relief of 4.8 um at the driven end, falling as a parabola to 0 at the far end, so that the whole tooth carries (hardware/joint_motors/gear_teeth.py)
   sketch sun_plan on xy(52) { sun = gear(21, module: 1, arcs: true) }
   sun = extrude(sun_plan, 23)
   sketch nose_plan on xy(74) { nose = circle(d: 10) }
   nose = extrude(nose_plan, 7.5)
-  // 속을 비운 축
+  // hollow shaft
   bore = hole(nose.end, at: [0, 0], d: 5)
   sketch hollow_plan on xy(43) { hollow = circle(d: 12) }
   hollow = cut(hollow_plan, depth: 28, from: -28)

@@ -1,17 +1,17 @@
 partdown 2
-part "배터리 통" {
+part "battery box" {
   material "Bayblend FR3010 PC-ABS, UL94 V-0" (density: 0.00118 g/mm3, modulus: 2700 MPa, yield: 60 MPa)
   color "#D98A1F"
-  // why: 안에서 불이 나도 스스로 꺼지는 등급이고, 벽 1.5 mm는 이 등급이 인정된 두께입니다
+  // why: this class goes out by itself after a fire inside, and 1.5 mm is a wall thickness for which it is listed
   made by injection_mold then "ultrasonic weld"
   or made by print, material "PolyMax PC-FR, UL94 V-0" (density: 0.0012 g/mm3, modulus: 2634 MPa, yield: 46 MPa)
-  // 앞뚜껑을 열고 앞으로 빼내는 통
+  // box that comes out at the front once the front lid is off
   sketch body_plan on xy(1195.7) { outline = rect(162.80, 153.70, center: [0.00, -2.15], corner: 3) }
   body = extrude(body_plan, 47.50)
-  // 보호 기판과 전원 단자가 들어가는 앞쪽 탑
+  // front tower for the protection board and the power terminals
   sketch tower_plan on xy(1241) { outline = rect(80.00, 24.30, center: [0.00, -58.45], corner: 2) }
   tower = extrude(tower_plan, 69.00)
-  // 위쪽을 어깨 관에 잡는 나사 귀
+  // screw ears that hold the top to the shoulder tube
   sketch ear_l_plan on xy(1260) { outline = rect(19.00, 4.00, center: [48.50, -52.00]) }
   ear_l = extrude(ear_l_plan, 26.50)
   sketch ear_r_plan on xy(1260) { outline = rect(19.00, 4.00, center: [-48.50, -52.00]) }
@@ -20,13 +20,13 @@ part "배터리 통" {
   room = cut(room_plan, depth: 44.50)
   sketch tower_room_plan on xy(1308.5) { outline = rect(77.00, 21.30, center: [0.00, -58.45], corner: 1) }
   tower_room = cut(tower_room_plan, depth: 68.50)
-  // M5 나사 구멍
+  // M5 holes
   sketch bolts_plan on xz(60) { outline = repeat(circle(r: 2.7), at: [[52.5, 1279], [-52.5, 1279]]) }
   bolts = cut(bolts_plan, depth: 20)
-  // 뒤로 나오는 전원 단자 자리
+  // place of the power terminals at the rear
   sketch plug_way_plan on xz(50) { outline = rect(34.4, 17.4, center: [0, 1300], corner: 3) }
   plug_way = cut(plug_way_plan, depth: 6)
-  // 가스가 나가는 구멍. 얇은 막이 터지면 등 밖으로 빠집니다
+  // Hole for gas. When the thin membrane bursts, the gas leaves through the back
   sketch vent_plan on xz(-70) { outline = rect(40, 16, center: [0, 1219.5], corner: 5) }
   vent = cut(vent_plan, depth: 8)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])

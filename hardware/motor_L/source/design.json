@@ -4,7 +4,7 @@
   "v": 1,
   "at": "2026-12-24T06:40:00Z"
  },
- "title": "300Nm 무릎 액추에이터",
+ "title": "300Nm knee actuator",
  "units": "engineering",
  "couldInjure": true,
  "risks": [
@@ -13,15 +13,15 @@
  "suggest": [
   {
    "title": "Try it",
-   "about": "발목에 단 무거운 추 들어 올리기"
+   "about": "lifting a heavy weight at the ankle"
   },
   {
    "title": "Estimate heat",
-   "about": "Estimate 토크별 권선 온도와 버티는 시간"
+   "about": "Estimate winding temperature and holding time by torque"
   },
   {
    "title": "Compare motors",
-   "about": "Estimate 시판 400 Nm 모듈과 비교"
+   "about": "Estimate comparison with a 400 Nm module on the market"
   }
  ],
  "safetyCheck": {"risks":["injury"],"outcome":"done","at":"2026-12-24T07:37:17.692Z"}

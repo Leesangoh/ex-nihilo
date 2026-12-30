@@ -1,13 +1,13 @@
 partdown 2
-part "축 12x52.2" {
+part "pin 12x52.2" {
   material "4340 steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
   color "#8C9196"
   made by turn then heat_treat
-  // 나사로 막아 빠지지 않는 축
+  // axle held in by a screw
   frame seat = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
   sketch pin_plan on xy(-26.1) { outline = circle(r: 6, center: [0, 0]) }
   pin = extrude(pin_plan, 52.2)
-  // 한쪽 끝 M4 나사 구멍
+  // M4 hole at one end
   sketch tap_plan on xy(-14) { outline = circle(r: 1.68, center: [0, 0]) }
   tap = cut(tap_plan, depth: 13)
 }

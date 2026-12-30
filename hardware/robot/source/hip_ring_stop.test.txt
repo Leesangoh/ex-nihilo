@@ -1,5 +1,5 @@
 {
- "title": "고관절 멈춤 턱 1,600 N",
+ "title": "hip stop shoulder 1,600 N",
  "format": "5.161",
  "target": 1.5,
  "body": "main.asm#hip_ring_l",
@@ -19,91 +19,91 @@
  "down": [0,0,0],
  "clamps": [
   {
-   "name": "볼트 1",
+   "name": "screw 1",
    "faces": [
     "ring_holes hole [0,0,1] from [55.18,-35.25,0] to [59.48,-30.95,1.15] 0t7z-tmf5-84-nxcz-ddad-@nfo3"
    ]
   },
   {
-   "name": "볼트 2",
+   "name": "screw 2",
    "faces": [
     "ring_holes hole [0,0,1] from [30.95,-59.48,0] to [35.25,-55.18,1.15] 0t7z-uaop-84-jv6x-6c0g-@0jbg"
    ]
   },
   {
-   "name": "볼트 3",
+   "name": "screw 3",
    "faces": [
     "ring_holes hole [0,0,1] from [-35.25,-59.48,0] to [-30.95,-55.18,1.15] 0t7z-6bge-84-t0ei-nxcz-@lsrl"
    ]
   },
   {
-   "name": "볼트 4",
+   "name": "screw 4",
    "faces": [
     "ring_holes hole [0,0,1] from [-59.48,-35.25,0] to [-55.18,-30.95,1.15] 0t7z-cxcv-84-sq3g-6c0g-@iwzu"
    ]
   },
   {
-   "name": "볼트 5",
+   "name": "screw 5",
    "faces": [
     "ring_holes hole [0,0,1] from [-68.35,-2.15,0] to [-64.05,2.15,1.15] 0t7z-pvfi-84-t0ei-qsyz-@hwen"
    ]
   },
   {
-   "name": "볼트 6",
+   "name": "screw 6",
    "faces": [
     "ring_holes hole [0,0,1] from [-59.48,30.95,0] to [-55.18,35.25,1.15] 0t7z-oe12-84-htvw-sq3g-@1dlk"
    ]
   },
   {
-   "name": "볼트 7",
+   "name": "screw 7",
    "faces": [
     "ring_holes hole [0,0,1] from [-37.23,53.99,0] to [-32.93,58.29,1.15] 0t7z-edvl-84-qsyz-sq3g-@l46l"
    ]
   },
   {
-   "name": "볼트 8",
+   "name": "screw 8",
    "faces": [
     "ring_holes hole [0,0,1] from [32.93,53.99,0] to [37.23,58.29,1.15] 0t7z-qg5m-84-htvw-jv6x-@hiba"
    ]
   },
   {
-   "name": "모터 볼트 1",
+   "name": "motor screw 1",
    "faces": [
     "motor_holes hole [0,0,1] from [51.06,11.74,0] to [56.36,17.04,0.7] 0t7z-yz6u-41-q0ut-uoym-@n816"
    ]
   },
   {
-   "name": "모터 볼트 2",
+   "name": "motor screw 2",
    "faces": [
     "motor_holes hole [0,0,1] from [11.74,51.06,0] to [17.04,56.36,0.7] 0t7z-t61a-41-ep9y-qv0l-@od6p"
    ]
   },
   {
-   "name": "모터 볼트 3",
+   "name": "motor screw 3",
    "faces": [
     "motor_holes hole [0,0,1] from [-41.97,36.67,0] to [-36.67,41.97,0.7] 0t7z-nkr7-41-q0ut-nw4z-@sxf0"
    ]
   },
   {
-   "name": "모터 볼트 4",
+   "name": "motor screw 4",
    "faces": [
     "motor_holes hole [0,0,1] from [-56.36,-17.04,0] to [-51.06,-11.74,0.7] 0t7z-96x6-41-iljp-ep9y-@v9wz"
    ]
   },
   {
-   "name": "모터 볼트 5",
+   "name": "motor screw 5",
    "faces": [
     "motor_holes hole [0,0,1] from [-17.04,-56.36,0] to [-11.74,-51.06,0.7] 0t7z-c87e-41-uoym-nw4z-@x9li"
    ]
   },
   {
-   "name": "모터 볼트 6",
+   "name": "motor screw 6",
    "faces": [
     "motor_holes hole [0,0,1] from [36.67,-41.97,0] to [41.97,-36.67,0.7] 0t7z-htor-41-iljp-qv0l-@0vgt"
    ]
   },
   {
-   "name": "모터 앞면",
+   "name": "motor front",
    "faces": [
     "stop_rib flat [0,0,-1] from [-70.4,-73,0] to [64.18,64.2,0] 0t7z-lpm3-40-@zaz9"
    ],
@@ -112,7 +112,7 @@
  ],
  "forces": [
   {
-   "name": "고무 멈춤",
+   "name": "rubber stop",
    "faces": [
     "stop_up flat [-0.99,0.13,0] from [-9.47,-72.3,5.8] to [-8.43,-64.4,10.7] 0t7z-lpm3-101-@4uiz"
    ],

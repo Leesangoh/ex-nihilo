@@ -1,5 +1,5 @@
 {
- "title": "2단 기어 이 300 Nm",
+ "title": "stage 2 teeth 300 Nm",
  "format": "3.154",
  "target": 1.5,
  "body": "planet2[0]",
@@ -22,7 +22,7 @@
  "down": [0,-1,0],
  "clamps": [
   {
-   "name": "니들 베어링 자리",
+   "name": "seat of the needle bearing",
    "faces": [
     "gear_body hole [0,0,1] from [-7,-7,60] to [7,7,74] 0t7z-lpm3-314-@y9hz"
    ]
@@ -30,7 +30,7 @@
  ],
  "forces": [
   {
-   "name": "태양 기어 쪽 이",
+   "name": "tooth on the sun side",
    "faces": [
     "gear_body convex [0,0,1] from [-16.45,0.89,60] to [-15.66,1.33,74] 0t7z-vtbn-114-79s5-7kfa-@sepm",
     "gear_body convex [0,0,1] from [-15.66,0.65,60] to [-15.06,0.89,74] 0t7z-5c6j-107-t6ch-va5z-@0p1l"
@@ -39,7 +39,7 @@
    "supports": false
   },
   {
-   "name": "링 기어 쪽 이",
+   "name": "tooth on the ring side",
    "faces": [
     "gear_body convex [0,0,1] from [15.67,-0.7,60] to [16.5,-0.34,74] 0t7z-2y4f-109-u88n-ef39-@g9l4",
     "gear_body convex [0,0,1] from [15.05,-0.87,60] to [15.67,-0.7,74] 0t7z-hk19-104-oz7t-13bj-@f79l"

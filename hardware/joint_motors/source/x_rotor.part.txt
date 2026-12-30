@@ -1,10 +1,10 @@
 partdown 2
-part "XS 회전자 축과 1단 태양 기어 15T" {
+part "XS rotor shaft with stage 1 sun gear 15T" {
   material "18CrNiMo7-6 case-hardened" (density: 0.00785 g/mm3, modulus: 207000 MPa, yield: 1000 MPa)
   color "#9aa0a8"
   made by machine then heat_treat then grind
   or made by "power skiving" then heat_treat
-  // 베어링을 감싸는 허브와 태양 기어가 강철 한 덩어리
+  // hub around the bearings and sun gear in one piece of steel
   sketch hub_plan on xy(2.2) { hub = circle(r: 4.8) }
   hub = extrude(hub_plan, 3.8)
   sketch flange_plan on xy(3.6) { flange = circle(r: 7.3) }
@@ -12,6 +12,7 @@ part "XS 회전자 축과 1단 태양 기어 15T" {
   taps = hole(flange.bottom, at: ring(center: [0, 0], d: 12.4, count: 6), d: 1.1, depth: 1.1)
   sketch seat_plan on hub.bottom { seat = circle(r: 4) }
   bearing_seat = cut(seat_plan, depth: 3.1)
+  // why: the sun twists under load. Grind both flanks with a lead relief of 4.1 um at the driven end, falling as a parabola to 0 at the far end, so that the whole tooth carries (hardware/joint_motors/gear_teeth.py)
   sketch sun_plan on xy(5.7) { sun = gear(15, module: 0.25, arcs: true) }
   sun = extrude(sun_plan, 6.8)
   sketch nose_plan on xy(11.9) { nose = circle(r: 0.8) }

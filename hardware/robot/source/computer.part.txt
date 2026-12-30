@@ -1,21 +1,21 @@
 partdown 2
-part "메인 컴퓨터" {
+part "main computer" {
   material "6061-T6"
   color "#2F8F5B"
-  // rough: 모듈 100 x 87 mm는 제조사 치수이고, 두께와 방열판은 어림입니다
+  // rough: 100 x 87 mm is the size given by the maker, thickness and heat sink are guesses
   mass 680 g
   bought
   designation "Jetson T5000 module 100 x 87 mm (40 to 130 W, set to 60 W) on a custom carrier with 96 x 83 mm finned heat sink (thickness and 680 g assumed)"
-  // 받침 기판
+  // carrier board
   sketch carrier_plan on xy(1246.8) { outline = rect(100.00, 5.70, center: [0.00, 48.15], corner: 2) }
   carrier = extrude(carrier_plan, 87.20)
-  // 컴퓨터 모듈
+  // computer module
   sketch module_plan on xy(1246.8) { outline = rect(100.00, 12.00, center: [0.00, 57.00], corner: 2) }
   module = extrude(module_plan, 87.20)
-  // 방열판
+  // heat sink
   sketch plate_plan on xy(1249) { outline = rect(96.00, 3.00, center: [0.00, 64.50], corner: 1.5) }
   plate = extrude(plate_plan, 83.00)
-  // 얇은 날개 32장 사이로 바람이 지나갑니다
+  // air passes between 32 thin fins
   sketch fins_plan on xy(1250) { outline = repeat(rect(1, 5.8), at: [[-46.5, 68.6], [-43.5, 68.6], [-40.5, 68.6], [-37.5, 68.6], [-34.5, 68.6], [-31.5, 68.6], [-28.5, 68.6], [-25.5, 68.6], [-22.5, 68.6], [-19.5, 68.6], [-16.5, 68.6], [-13.5, 68.6], [-10.5, 68.6], [-7.5, 68.6], [-4.5, 68.6], [-1.5, 68.6], [1.5, 68.6], [4.5, 68.6], [7.5, 68.6], [10.5, 68.6], [13.5, 68.6], [16.5, 68.6], [19.5, 68.6], [22.5, 68.6], [25.5, 68.6], [28.5, 68.6], [31.5, 68.6], [34.5, 68.6], [37.5, 68.6], [40.5, 68.6], [43.5, 68.6], [46.5, 68.6]]) }
   fins = extrude(fins_plan, 81)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])

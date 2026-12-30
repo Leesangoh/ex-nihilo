@@ -1,13 +1,13 @@
 partdown 2
-part "컴퓨터 받침판" {
+part "computer tray" {
   material "6061-T6"
   color "#AEB4BB"
   made by laser then bend
   or made by machine
-  // 컴퓨터는 바깥 면에, 전원 상자는 안쪽 면에 나사로 붙습니다
+  // the computer is screwed to the outer face, the power box to the inner face
   sketch sheet_plan on xz(-43.2) { outline = rect(101, 100.5, center: [0, 1296.75], corner: 3) + rect(16, 6, center: [25, 1246.6]) + rect(16, 6, center: [-25, 1246.6]) }
   sheet = extrude(sheet_plan, 2, down: true)
-  // 가슴에 거는 M4 나사 구멍과 전선 구멍
+  // M4 holes for the chest and holes for wires
   sketch holes_plan on xz(-40) { outline = repeat(circle(r: 2.2), at: [[15, 1341.5], [-15, 1341.5]]) + slot(from: [47, 1262], to: [47, 1318], width: 4) }
   holes = cut(holes_plan, depth: 8)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])

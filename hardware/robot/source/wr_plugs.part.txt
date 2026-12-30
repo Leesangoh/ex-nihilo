@@ -1,10 +1,10 @@
 partdown 2
-part "아래팔 나사 마개" {
+part "forearm screw plugs" {
   material "TPU" (density: 0.0012 g/mm3)
   color "#383B3F"
   made by injection_mold
   or made by print, material "TPU" (density: 0.0012 g/mm3)
-  // 아래팔 벽 나사 구멍을 겉면과 나란히 막는 마개
+  // plug that closes a screw hole in the forearm wall flush
   sketch plug_0_plan on place(origin: [33.66, 0, 929.05], z: [1, 0, 0], x: [0, 0, 1]) { outline = circle(r: 2.95, center: [0, 0]) }
   plug_0 = extrude(plug_0_plan, 1.6)
   sketch plug_1_plan on place(origin: [16.972, 29.396, 929.05], z: [0.5, 0.866, 0], x: [0, 0, 1]) { outline = circle(r: 2.95, center: [0, 0]) }

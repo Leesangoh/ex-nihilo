@@ -1,6 +1,6 @@
 partdown 2
-assembly "240도 멈춤 세트 (M, S, XS)" {
-  // 어깨 앞뒤(M), 어깨 비틀기(S), 손목 비틀기(XS)에서 앞 고정 링, 출력 고정판, 완충 조각을 이 세트로 바꾼다
+assembly "240 degree stop set (M, S, XS)" {
+  // This set replaces front clamp ring, output clamp plate and bumpers at shoulder pitch (M), shoulder twist (S) and wrist twist (XS)
   use m_trim240 = part("m_trim240.part")
   use m_clamp240 = part("m_clamp240.part")
   use m_bumpers240 = part("m_bumpers240.part")

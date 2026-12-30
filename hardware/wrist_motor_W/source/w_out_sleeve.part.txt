@@ -1,10 +1,10 @@
 partdown 3
-part "W 아래 멈춤 고무" {
+part "W lower stop rubber" {
   material "Polyurethane 95A" (density: 0.0012 g/mm3, modulus: 60 MPa, yield: 40 MPa)
   color "#D9822B"
   made by mold
   or made by turn
-  // 부딪히는 힘을 줄이는 대롱. 눌릴 때 옆으로 퍼질 자리를 남겼습니다
+  // tube that softens the impact. Has space to bulge when squeezed
   sketch plan on xy(52.4 mm) { outline = circle(r: 2.9 mm) - circle(r: 2.05 mm) }
   sleeve = extrude(plan, 8 mm)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])

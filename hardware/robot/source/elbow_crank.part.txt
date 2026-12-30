@@ -1,45 +1,45 @@
 partdown 2
-part "팔꿈치 크랭크" {
+part "elbow crank" {
   material "18Ni300 maraging steel" (density: 0.008 g/mm3, modulus: 190000 MPa, yield: 1600 MPa)
   color "#8C9196"
   made by machine then heat_treat
   or made by forge then machine then heat_treat
-  // 액추에이터 출력에 붙는 판, 핀 두 개가 서로 반대편에 있습니다
+  // plate on the output of the actuator, with two pins on opposite sides
   sketch disc_plan on yz(223.6) { disc = circle(r: 26, center: [1, 1121]) }
   disc = extrude(disc_plan, 4.4)
-  // 모터 출력 가운데 홈에 들어가 중심을 맞추고 판을 두껍게 하는 턱
+  // collar that sits in the middle recess of the motor output, centres the plate and makes it thicker
   sketch boss_plan on yz(218.6) { outline = circle(r: 14.7, center: [1, 1121]) }
   boss = extrude(boss_plan, 6.0)
-  // 핀 뿌리 턱
+  // collar at the foot of the pin
   sketch foot_a_plan on yz(227.0) { outline = circle(r: 8.4, center: [-7.645, 1106.362]) }
   foot_a = extrude(foot_a_plan, 1.95)
-  // 연결봉 핀
+  // rod pins
   sketch pin_a_plan on yz(227.0) { outline = circle(r: 6.0, center: [-7.645, 1106.362]) }
   pin_a = extrude(pin_a_plan, 9.3)
   sketch foot_b_plan on yz(227.0) { outline = circle(r: 8.4, center: [9.645, 1135.638]) }
   foot_b = extrude(foot_b_plan, 1.95)
   sketch pin_b_plan on yz(227.0) { outline = circle(r: 6.0, center: [9.645, 1135.638]) }
   pin_b = extrude(pin_b_plan, 9.3)
-  // 핀 뿌리를 둥글려 응력이 몰리지 않게 합니다
+  // the foot of the pin is rounded so that stress spreads
   root_a = fillet(edges(disc.end, foot_a.sides), 0.9)
   root_b = fillet(edges(disc.end, foot_b.sides), 0.9)
   neck_a = fillet(edges(foot_a.end, pin_a.sides), 1.4)
   neck_b = fillet(edges(foot_b.end, pin_b.sides), 1.4)
-  // why: 연결봉이 지나가지 않는 쪽에만 볼트 두 개를 둡니다. 토크는 맞춤 핀이 받습니다
-  // 출력 볼트 두 개
+  // why: two screws only on the side that the rods do not pass. The dowels carry the torque
+  // two output screws
   sketch bolt_1_plan on yz(229.0) { outline = circle(r: 2.2, center: [-18.80, 1123.81]) }
   bolt_1 = cut(bolt_1_plan, depth: 6.4)
   sketch bolt_2_plan on yz(229.0) { outline = circle(r: 2.2, center: [-11.02, 1136.99]) }
   bolt_2 = cut(bolt_2_plan, depth: 6.4)
-  // 토크를 받는 맞춤 핀, 모터 쪽에서만 막힌 구멍
+  // dowels that carry the torque, holes closed at the motor side
   sketch dowel_1_plan on yz(227.6) { outline = circle(r: 1.5, center: [-18.37, 1116.02]) }
   dowel_1 = cut(dowel_1_plan, depth: 4.0)
   sketch dowel_2_plan on yz(227.6) { outline = circle(r: 1.5, center: [-3.98, 1140.37]) }
   dowel_2 = cut(dowel_2_plan, depth: 4.0)
   sketch dowel_3_plan on yz(227.05) { outline = circle(r: 1.5, center: [5.98, 1101.63]) }
   dowel_3 = cut(dowel_3_plan, depth: 3.45)
-  // 기울어진 연결봉이 스치지 않게 단계로 낮춘 면
-  // why: 낮춘 면의 뾰족한 구석에서 응력이 항복을 넘어 1.5 mm로 둥글렸습니다
+  // face lowered in steps so that the tilted rod stays clear
+  // why: stress passed yield in the sharp corner of the lowered face, so it has a 1.5 mm radius
   sketch step_a1_plan on yz(228.000) { outline = round(polygon([[-12.65, 1106.41], [-13.34, 1036.42], [22.18, 1037.55], [47.59, 1055.63], [63.45, 1082.48], [67.02, 1113.46], [50.86, 1145.12], [-10.1, 1110.72]]) - circle(r: 9.57, center: [-7.645, 1106.362]), 1.5) }
   step_a1 = cut(step_a1_plan, depth: 1.001)
   sketch step_a2_plan on yz(228.000) { outline = polygon([[-12.65, 1106.41], [-13.34, 1036.42], [22.18, 1037.55], [47.59, 1055.63], [63.45, 1082.48], [67.02, 1113.46], [50.86, 1145.12], [-10.1, 1110.72]]) - circle(r: 20.11, center: [-7.645, 1106.362]) }
@@ -52,11 +52,11 @@ part "팔꿈치 크랭크" {
   step_b2 = cut(step_b2_plan, depth: 2.002)
   sketch step_b3_plan on yz(228.000) { outline = polygon([[4.65, 1135.69], [3.95, 1065.69], [39.47, 1066.82], [64.88, 1084.9], [80.74, 1111.76], [84.31, 1142.74], [68.15, 1174.39], [7.19, 1139.99]]) - circle(r: 30.64, center: [9.645, 1135.638]) }
   step_b3 = cut(step_b3_plan, depth: 3.001)
-  // 핀 끝: 뚜껑의 턱이 물리는 홈과 M3 나사 구멍
+  // end of the pin: groove for the lip of the cap and M3 hole
   sketch lock_a_plan on yz(236.3) { outline = circle(r: 4.05, center: [-7.645, 1106.362]) & rect(8.2, 8.2, center: [-8.295, 1106.362]) }
   lock_a = cut(lock_a_plan, depth: 0.8)
   lock_tap_a = hole(pin_a.end, at: [-7.645, 1106.362], thread: "M3", depth: 9)
-  // 핀 끝: 뚜껑의 턱이 물리는 홈과 M3 나사 구멍
+  // end of the pin: groove for the lip of the cap and M3 hole
   sketch lock_b_plan on yz(236.3) { outline = circle(r: 4.05, center: [9.645, 1135.638]) & rect(8.2, 8.2, center: [8.995, 1135.638]) }
   lock_b = cut(lock_b_plan, depth: 0.8)
   lock_tap_b = hole(pin_b.end, at: [9.645, 1135.638], thread: "M3", depth: 9)

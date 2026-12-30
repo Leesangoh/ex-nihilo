@@ -1,15 +1,15 @@
 partdown 3
-part "S 회전자 원판" {
+part "S rotor disc" {
   material "7075-T6"
   color "#3b3f45"
   made by machine
-  or made by cast then machine as "Die casting", material "ADC12" (density: 0.0027 g/mm3), warning "주조 합금은 항복 강도가 가공재보다 낮아 강도를 다시 시험해야 합니다"
-  // 자석 통과 축을 잇는 가벼운 원판
+  or made by cast then machine as "Die casting", material "ADC12" (density: 0.0027 g/mm3), warning "cast alloys yield earlier than wrought ones, so the strength must be tested again"
+  // light disc between magnet can and shaft
   sketch disc_plan on xy(2.3 mm) { disc = circle(r: 28.9 mm) - circle(r: 7.3 mm) }
   disc = extrude(disc_plan, 1.6 mm)
   sketch window_plan on disc.top { windows = spin(slot(from: [14.6 mm, 0], to: [19.2 mm, 0], width: 4 mm, end_width: 12 mm), count: 6) }
   windows = cut(window_plan)
-  // 철 링이 앉는 받침, 중심을 잡는 단차, 헛돌지 않게 거는 돌기 3개
+  // seat of the iron ring, a step that centres it, 3 bumps that keep it from slipping
   sketch base_plan on disc.top { base = circle(r: 28.9 mm) - circle(r: 26 mm) }
   base = extrude(base_plan, 1 mm)
   sketch pilot_plan on disc.top { pilot = circle(r: 27.57 mm) - circle(r: 26 mm) }

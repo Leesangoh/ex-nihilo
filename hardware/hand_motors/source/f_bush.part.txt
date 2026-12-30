@@ -1,5 +1,5 @@
 partdown 2
-part "뒤쪽 미끄럼 부싱" {
+part "rear plain bush" {
   material "Iglidur polymer" (density: 0.00146 g/mm3)
   color "#d9c9a3"
   made by machine

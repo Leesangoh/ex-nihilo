@@ -1,5 +1,5 @@
 {
- "title": "가슴, 왼팔 158 N·m",
+ "title": "chest, left arm 158 Nm",
  "format": "5.161",
  "target": 1.5,
  "body": "main.asm#torso",
@@ -22,19 +22,19 @@
  "down": [0,0,-1],
  "clamps": [
   {
-   "name": "허리 모터 자리",
+   "name": "waist motor seat",
    "faces": [
     "pitch_bore flat [-1,0,0] from [43.8,-62.3,1067.7] to [43.8,62.3,1192.3] 0t7z-lpm3-39-@4b82"
    ]
   },
   {
-   "name": "왼쪽 허리 귀",
+   "name": "left waist ear",
    "faces": [
     "pin_hole_in hole [-1,0,0] from [60.6,-8.7,983.3] to [71.3,8.7,1000.7] 0t7z-lpm3-193-@b6ca"
    ]
   },
   {
-   "name": "오른쪽 허리 귀",
+   "name": "right waist ear",
    "faces": [
     "pin_hole hole [-1,0,0] from [-71.2,-8.7,983.3] to [-63.6,8.7,1000.7] 0t7z-lpm3-137-@b6ca"
    ]
@@ -42,7 +42,7 @@
  ],
  "forces": [
   {
-   "name": "팔을 드는 힘과 옆으로 벌리는 힘",
+   "name": "torque of lifting the arm and of spreading it",
    "faces": [
     "shoulder_bore flat [-1,0,0] from [111,-42.29,1247.71] to [111,42.29,1332.29] 0t7z-lpm3-31-@gct2"
    ],

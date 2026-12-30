@@ -1,5 +1,5 @@
 partdown 2
-part "팔꿈치 축" {
+part "elbow axle" {
   material "4340 steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
   color "#8C9196"
   made by turn then heat_treat

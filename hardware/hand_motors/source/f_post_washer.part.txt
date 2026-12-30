@@ -1,10 +1,10 @@
 partdown 2
-part "축 끝 와셔와 M1 나사" {
+part "shaft end washer and M1 screw" {
   material "Alloy steel" (density: 0.00785 g/mm3)
   color "#53585f"
   bought
-  designation "M1 x 1.6 와셔 머리 나사, 나사 고정제"
-  // 앞쪽 베어링 안쪽 링을 눌러 회전자가 빠지지 않게 한다
+  designation "M1 x 1.6 washer head screw, thread lock"
+  // presses on the inner ring of the front bearing so that the rotor stays in
   sketch plan on xy(6.45) { washer = circle(r: 1.35) }
   washer = extrude(plan, 0.25)
   sketch rod_plan on xy(6.45) { rod = circle(r: 0.37) }

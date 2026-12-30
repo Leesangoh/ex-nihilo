@@ -1,10 +1,10 @@
 partdown 2
-assembly "휴머노이드 관절 모터 4종" {
+assembly "four joint motors of the humanoid" {
   use f = assembly("f_motor.asm")
   use m = assembly("m_motor.asm")
   use s = assembly("s_motor.asm")
   use x = assembly("x_motor.asm")
-  // 출력축이 앞(-Y)을 보게 나란히 세운다
+  // set up side by side with the output shafts to the front (-Y)
   frame f_place = place(origin: [-125, 0, 0], z: [0, -1, 0], x: [1, 0, 0])
   joint f_stand = fixed(f_place, f.front.o, same_way: true)
   frame m_place = place(origin: [-8, 0, 0], z: [0, -1, 0], x: [1, 0, 0])

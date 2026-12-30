@@ -1,5 +1,5 @@
 {
- "title": "M 기어 통 158 Nm",
+ "title": "M gear can 158 Nm",
  "format": "3.154",
  "target": 2,
  "body": "m.front",
@@ -21,37 +21,37 @@
  "down": [0,-1,0],
  "clamps": [
   {
-   "name": "M4 볼트 1",
+   "name": "M4 screw 1",
    "faces": [
     "mounts hole [0,0,-1] from [34.96,8.16,53.8] to [38.26,11.46,61.8] 0t7z-yz6u-314-nbtf-u3ou-@46nj"
    ]
   },
   {
-   "name": "M4 볼트 2",
+   "name": "M4 screw 2",
    "faces": [
     "mounts hole [0,0,-1] from [8.16,34.96,53.8] to [11.46,38.26,61.8] 0t7z-t61a-314-wuer-gqeg-@75yw"
    ]
   },
   {
-   "name": "M4 볼트 3",
+   "name": "M4 screw 3",
    "faces": [
     "mounts hole [0,0,-1] from [-28.45,25.15,53.8] to [-25.15,28.45,61.8] 0t7z-nkr7-314-9ar7-nbtf-@7ost"
    ]
   },
   {
-   "name": "M4 볼트 4",
+   "name": "M4 screw 4",
    "faces": [
     "mounts hole [0,0,-1] from [-38.26,-11.46,53.8] to [-34.96,-8.16,61.8] 0t7z-96x6-314-gqeg-bxtb-@42xi"
    ]
   },
   {
-   "name": "M4 볼트 5",
+   "name": "M4 screw 5",
    "faces": [
     "mounts hole [0,0,-1] from [-11.46,-38.26,53.8] to [-8.16,-34.96,61.8] 0t7z-c87e-314-u3ou-9ar7-@238z"
    ]
   },
   {
-   "name": "M4 볼트 6",
+   "name": "M4 screw 6",
    "faces": [
     "mounts hole [0,0,-1] from [25.15,-28.45,53.8] to [28.45,-25.15,61.8] 0t7z-htor-314-bxtb-wuer-@vorw"
    ]
@@ -59,7 +59,7 @@
  ],
  "forces": [
   {
-   "name": "핀 1",
+   "name": "pin 1",
    "faces": [
     "pin_ways concave [0,0,-1] from [22.92,-0.13,15.3] to [23.98,1.87,52.7] 0t7z-fn4s-158-fn0r-izdm-@wfew"
    ],
@@ -67,7 +67,7 @@
    "supports": false
   },
   {
-   "name": "핀 2",
+   "name": "pin 2",
    "faces": [
     "pin_ways concave [0,0,-1] from [14.89,16.17,15.3] to [16.64,17.87,52.7] 0t7z-fr20-180-w88k-wv5d-@knjt"
    ],
@@ -75,7 +75,7 @@
    "supports": false
   },
   {
-   "name": "핀 3",
+   "name": "pin 3",
    "faces": [
     "pin_ways concave [0,0,-1] from [-1.87,22.92,15.3] to [0.13,23.98,50.7] 0t7z-iawf-158-tr92-fn0r-@l1uu"
    ],
@@ -83,7 +83,7 @@
    "supports": false
   },
   {
-   "name": "핀 4",
+   "name": "pin 4",
    "faces": [
     "pin_ways concave [0,0,-1] from [-17.87,14.89,15.3] to [-16.17,16.64,52.7] 0t7z-s7lo-180-tnga-wv5d-@juxr"
    ],
@@ -91,7 +91,7 @@
    "supports": false
   },
   {
-   "name": "핀 5",
+   "name": "pin 5",
    "faces": [
     "pin_ways concave [0,0,-1] from [-23.98,-1.87,15.3] to [-22.92,0.13,52.7] 0t7z-pai1-158-ig3p-tr92-@k98s"
    ],
@@ -99,7 +99,7 @@
    "supports": false
   },
   {
-   "name": "핀 6",
+   "name": "pin 6",
    "faces": [
     "pin_ways concave [0,0,-1] from [-16.64,-17.87,15.3] to [-14.89,-16.17,52.7] 0t7z-sbs9-180-tnga-f8xv-@j2bp"
    ],
@@ -107,7 +107,7 @@
    "supports": false
   },
   {
-   "name": "핀 7",
+   "name": "pin 7",
    "faces": [
     "pin_ways concave [0,0,-1] from [-0.13,-23.98,15.3] to [1.87,-22.92,52.7] 0t7z-k5en-158-izdm-ig3p-@jgmq"
    ],
@@ -115,7 +115,7 @@
    "supports": false
   },
   {
-   "name": "핀 8",
+   "name": "pin 8",
    "faces": [
     "pin_ways concave [0,0,-1] from [16.17,-16.64,15.3] to [17.87,-14.89,52.7] 0t7z-o7mf-180-w88k-f8xv-@i9pn"
    ],

@@ -1,12 +1,12 @@
 partdown 2
-part "고정 핀" {
+part "dowel pin" {
   material "100Cr6 bearing steel" (density: 0.00781 g/mm3)
   color "#c9ccd1"
   bought
   designation "ISO 8734 {d} x {len}"
 
-  param d: length = 3 in 1.5..6 "지름"
-  param len: length = 20 in 4..40 "길이"
+  param d: length = 3 in 1.5..6 "diameter"
+  param len: length = 20 in 4..40 "length"
   sketch plan on xy { pin = circle(d: d) }
   pin = extrude(plan, len)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])

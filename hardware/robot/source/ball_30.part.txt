@@ -1,12 +1,12 @@
 partdown 2
-part "볼 베어링 30" {
+part "ball bearing 30" {
   material "4340 steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
   color "#8C9196"
   mass 26 g
   bought
   designation "6806, 30 x 42 x 7"
-  // rough: 구름알은 한 덩어리 고리로 그렸습니다
-  // 바깥 고리와 안쪽 고리
+  // rough: the rollers are drawn as one ring
+  // outer and inner ring
   sketch outer_plan on xy(-3.5) { outer = circle(d: 42) - circle(d: 37.08) }
   outer = extrude(outer_plan, 7)
   sketch inner_plan on xy(-3.5) { inner = circle(d: 34.92) - circle(d: 30) }

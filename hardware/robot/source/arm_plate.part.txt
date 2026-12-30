@@ -1,11 +1,11 @@
 partdown 2
-part "어깨 갑옷판 앞쪽" {
+part "shoulder shell front" {
   material "7075-T6"
   color "#F0ECE5"
   made by machine then coat
   or made by cast, material "6061-T6"
-  // why: 어깨 벌림 축을 앞뒤로 잡는 판이라 플라스틱 대신 알루미늄을 씁니다. 안쪽 살을 덜어 낸 무게입니다
-  // 어깨를 덮는 둥근 판, 바깥쪽이 뾰족하게 내려옵니다
+  // why: this plate holds the spread axle of the shoulder front and back, so it is aluminium, not plastic. Weight without the inner pockets
+  // round plate over the shoulder, pointed at the outside
   let plate_s = [1345.4, 1343, 1338, 1330, 1319, 1305, 1290, 1270, 1254, 1240, 1230, 1222, 1213, 1205, 1196]
   let plate_w = [10.03, 18.99, 29.42, 39.62, 48.26, 54.26, 56.3, 54.7, 52.14, 50.6, 49.59, 48.85, 48.24, 47.9, 47.64]
   let plate_f = [10.03, 18.99, 29.42, 39.62, 48.26, 54.26, 56.3, 55.39, 53.66, 51.9, 50.56, 49.55, 48.64, 48.1, 47.74]
@@ -15,48 +15,48 @@ part "어깨 갑옷판 앞쪽" {
   let plate_x = [200, 200, 200, 200, 200, 200, 200, 201, 202.28, 201.9, 201.49, 201.05, 200.54, 200.2, 200.02]
   let plate_curves = plot(i, from: 0, to: 14, count: 15, at: plot(j, from: 0, to: 32, count: 33, at: [plate_x[i] + (plate_w[i] + 1.4) * cos(plate_t[j] * 1 deg) * (1 + plate_q[i] * sin(plate_t[j] * 1 deg) * sin(plate_t[j] * 1 deg)), (max(0, sin(plate_t[j] * 1 deg)) * (plate_b[i] + 1.4) + min(0, sin(plate_t[j] * 1 deg)) * (plate_f[i] + 1.4)) * (1 + plate_q[i] * cos(plate_t[j] * 1 deg) * cos(plate_t[j] * 1 deg)), plate_s[i]]))
   plate = sew([plate_curves])
-  // 어깨 공 자리
+  // space for the shoulder ball
   sketch socket_plan on xz { half = path([200, 1235.6], arc([200, 1344.4], through: [254.4, 1290])) }
   socket = cut(socket_plan, axis: y, at: 200)
-  // 위팔의 흰 소매가 안에서 도는 자리
+  // space in which the white sleeve of the upper arm turns
   sketch sleeve_room_plan on xy(1234.6) { outline = circle(r: 47.6, center: [200, 0]) }
   sleeve_room = cut(sleeve_room_plan, depth: 84.6)
-  // 위팔 윗통이 붙는 자리
+  // place where the top of the upper arm joins
   sketch top_seat_plan on xy(1236.5) { outline = circle(r: 44.9, center: [200, 0]) }
   top_seat = cut(top_seat_plan, depth: 6.5)
-  // 어깨 축이 지나가는 줄
+  // line of the shoulder axis
   sketch stripe_plan on xz(18.5) { outline = polygon([[200, 1290], [122.06, 1245.0], [110.05, 1293.14], [125.39, 1340.33], [163.39, 1372.22], [212.53, 1379.12], [257.85, 1358.94]]) }
   stripe = cut(stripe_plan, depth: 37.0)
-  // 둥근 줄 끝
+  // round end of the line
   sketch stripe_end_plan on yz(262) { outline = circle(r: 18.5, center: [0, 1331]) }
   stripe_end = cut(stripe_end_plan, depth: 57)
-  // 가슴 옆이 도는 자리
+  // space in which the side of the chest turns
   sketch notch_plan on xz { room = path([120, 1290], line([120, 1380]), line([148, 1373]), line([160, 1363]), line([174, 1353.5]), line([174, 1290])) - circle(r: 56.6, center: [200, 1290]) }
   notch = cut(notch_plan, axis: x, at: 1290)
-  // 안쪽은 천으로 남깁니다
+  // the inside stays cloth
   sketch front_view_plan on xz { outline = path([130, 1360], line([130, 1240]), line([174, 1231]), spline([[179, 1195], [184, 1150], [193, 1106]]), spline([[206, 1086], [220, 1067], [233, 1048], [243, 1030]]), line([270, 1030]), line([270, 1360])) }
   front_view = cut(front_view_plan, outside: true)
-  // 바깥쪽이 더 내려오는 소매 끝
+  // end of the sleeve, lower at the outside
   sketch sleeve_edge_plan on xz(80) { outline = path([110, 1236], line([160, 1236]), line([174, 1232]), spline([[200, 1221], [226, 1208], [250, 1199]]), line([262, 1195]), line([262, 1140]), line([110, 1140]), line([110, 1236])) }
   sleeve_edge = cut(sleeve_edge_plan, depth: 160)
   frame roll = place(origin: [200, 0, 1290], z: [0, -1, 0], x: [0, 0, 1])
-  // 왼쪽 옆선에서 앞뒤 두 장으로 나눕니다. 그래야 어깨 공을 감쌀 수 있습니다
+  // Split into front and rear half at the left side line, so that it can go around the shoulder ball
   sketch half_plan on xz(0.05) { outline = rect(400, 500, center: [200, 1250]) }
   half = cut(half_plan, depth: 90.05)
-  // 좌우 모터 출력면에서 바깥 판까지 힘을 보내는 속 살
+  // inner ribs that carry the load from the roll motor to the outer plate
   sketch hub_fill_plan on xy(1290) { half = path([200, -33.1], line([243.423, -33.1]), arc([200, -54.6], through: [223.935, -49.074])) }
   hub_fill = revolve(hub_fill_plan, axis: y, at: 200)
-  // 모터 출력면에 닿는 턱
+  // collar on the output of the motor
   sketch out_boss_plan on xz(29.5) { outline = circle(r: 31.3, center: [200, 1290]) }
   out_boss = extrude(out_boss_plan, 6.5)
-  // 앞 뚜껑을 빼면 출력 볼트 여덟 개가 보입니다
+  // with the front cap off, eight output screws can be seen
   sketch front_hole_plan on xz(70) { outline = circle(r: 28.3, center: [200, 1290]) }
   front_hole = cut(front_hole_plan, depth: 34.5)
   sketch out_bolts_plan on xz(36) { outline = repeat(circle(r: 2.15), at: [[192.346, 1308.48], [181.522, 1297.65], [181.522, 1282.35], [192.346, 1271.52], [207.654, 1271.52], [218.478, 1282.35], [218.478, 1297.65], [207.654, 1308.48]]) }
   out_bolts = cut(out_bolts_plan, depth: 7)
   sketch out_pins_plan on xz(32.9) { outline = repeat(circle(r: 1.5), at: [[185.858, 1304.14], [185.858, 1275.86], [214.142, 1275.86], [214.142, 1304.14]]) }
   out_pins = cut(out_pins_plan, depth: 3.9)
-  // 위팔 윗부분에 조이는 M4 나사 구멍
+  // M4 holes for the top of the upper arm
   sketch base_taps_plan on xy(1247) { outline = repeat(circle(r: 1.65), at: [[232.766, -22.943], [216.905, -36.252], [196.514, -39.848], [181.221, -35.318]]) }
   base_taps = cut(base_taps_plan, depth: 11)
   frame m_out = place(origin: [200, -29.5, 1290], z: [0, -1, 0], x: [0, 0, 1])

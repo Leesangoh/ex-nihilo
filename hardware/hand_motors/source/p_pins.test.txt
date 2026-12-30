@@ -1,5 +1,5 @@
 {
- "title": "손바닥 축 2.2 Nm",
+ "title": "palm shaft 2.2 Nm",
  "format": "3.154",
  "target": 2,
  "body": "palm.hub",
@@ -21,7 +21,7 @@
  "down": [-1,0,0],
  "clamps": [
   {
-   "name": "링크 나사 자리",
+   "name": "link screw positions",
    "faces": [
     "taps hole [0,0,-1] from [1.1,2.49,23.25] to [2.7,4.09,27.75] 0t7z-eww0-314-ekwd-g5jj-@2h3r",
     "taps hole [0,0,-1] from [-4.6,-0.8,23.25] to [-3,0.8,27.75] 0t7z-nq4e-314-g5jj-ui42-@6cg0",
@@ -31,7 +31,7 @@
  ],
  "forces": [
   {
-   "name": "핀 1",
+   "name": "pin 1",
    "faces": [
     "pins convex [0,0,1] from [3.48,-1.4,14.9] to [6.28,1.4,20.37] 0t7z-xghk-314-5bon-dbi6-@eh1b"
    ],
@@ -39,7 +39,7 @@
    "supports": false
   },
   {
-   "name": "핀 2",
+   "name": "pin 2",
    "faces": [
     "pins convex [0,0,1] from [-3.84,2.82,14.9] to [-1.04,5.62,20.37] 0t7z-b6gb-314-5bon-tbyh-@tis2"
    ],
@@ -47,7 +47,7 @@
    "supports": false
   },
   {
-   "name": "핀 3",
+   "name": "pin 3",
    "faces": [
     "pins convex [0,0,1] from [-3.84,-5.62,14.9] to [-1.04,-2.82,20.37] 0t7z-kx01-314-tbyh-dbi6-@t4h1"
    ],

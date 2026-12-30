@@ -1,5 +1,5 @@
 partdown 2
-part "손목 회전 모터 볼트" {
+part "wrist twist motor screws" {
   material "alloy steel" (density: 0.00785 g/mm3, modulus: 205000 MPa, yield: 1080 MPa)
   color "#5C6066"
   mass 4.3 g

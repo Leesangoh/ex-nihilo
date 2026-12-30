@@ -1,9 +1,9 @@
 partdown 2
-part "무릎 펴짐 멈춤" {
+part "straight stop of the knee" {
   material "polyurethane 75D" (density: 0.0012 g/mm3)
   color "#2B2D30"
   made by mold then glue
-  // why: 무릎이 0도보다 펴지면 0.5도 뒤에 닿습니다. 자리가 좁아 단단한 75D를 씁니다. 허벅지 뼈대에 파인 자리에 붙입니다
+  // why: touches 0.5 degrees after the knee straightens past 0. Little space, so hard 75D is used. Glued into the pocket of the thigh
   sketch knee_0_plan on yz(74.00) { outline = polygon([[-41.17, 442.48], [-41.17, 454.97], [-33.53, 454.97], [-33.53, 445.14]]) }
   knee_0 = extrude(knee_0_plan, 29.00)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, -1, 0])

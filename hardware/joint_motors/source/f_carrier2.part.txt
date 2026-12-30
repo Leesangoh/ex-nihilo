@@ -1,29 +1,31 @@
 partdown 2
-part "F 출력 캐리어" {
+part "F output carrier" {
   material "7075-T6"
   color "#a7adb5"
   made by machine
-  // 뒤판과 앞 허브가 핀을 양쪽에서 잡는다
+  // rear plate and front hub hold the pins at both ends
   sketch rear_plan on xy(18.7) { rear = circle(r: 33.6) }
   rear = extrude(rear_plan, 3)
   sketch post_plan on xy(18.7) { posts = round(circle(r: 33.6) - circle(r: 20.64) - spin(circle(r: 11.95, center: [24, 0]), count: 5), 0.8) }
   posts = extrude(post_plan, 15.1)
   sketch neck_plan on xy(33.3) { neck = circle(r: 30.3) }
   neck = extrude(neck_plan, 3.5)
-  // 기둥 양 끝을 둥글려 힘이 한곳에 몰리지 않게 한다
+  // both ends of the posts are rounded so that the load spreads
   root = fillet(edges(rear.top, posts.sides) + edges(neck.bottom, posts.sides), 0.5)
-  // 출력 베어링 안쪽 링이 닿는 턱
+  // shoulder for the inner ring of the output bearing
   sketch step_plan on xy(36) { step = circle(r: 32.6) }
   step = extrude(step_plan, 0.8)
   sketch hub_plan on xy(36) { hub = circle(r: 30) }
   hub = extrude(hub_plan, 8.8)
-  // 태양 기어와 앞 끝이 들어오는 자리
+  // space for the sun gear and its front end
   sketch sun_plan on rear.bottom { sun_room = circle(r: 14.4) }
   sun_room = cut(sun_plan, depth: 14.6)
   sketch nose_plan on rear.bottom { nose_seat = circle(r: 9.5) }
   nose_seat = cut(nose_plan, depth: 19.7)
   pin_holes = hole(rear.bottom, at: ring(center: [0, 0], d: 48, count: 5), d: 8, depth: 20.1)
   taps_0 = hole(hub.top, at: ring(center: [0, 0], d: 48, count: 10, start: 18 deg), thread: "M5", depth: 10)
+  // places for the four 4 x 12 dowels of the hip. They carry the torque, the screws only clamp
+  dowel_seats = hole(hub.top, at: ring(center: [0, 0], d: 48, count: 5, start: 36 deg), d: 4, depth: 7.4)
   hold_taps = hole(hub.top, at: ring(center: [0, 0], d: 48, count: 5), thread: "M3", depth: 4)
   frame pin_seats = spin(place(origin: [24, 0, 18.8], z: [0, 0, 1]), count: 5, about: z)
   frame o = place(origin: [0, 0, 0], z: [0, 0, 1])

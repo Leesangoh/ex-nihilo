@@ -1,13 +1,13 @@
 partdown 2
-part "기어 하우징" {
+part "gear housing" {
   material "7075-T6"
   color "#ece7dd"
   mass 700 g
   made by machine
   or made by cast then machine as "Die casting", material "ADC12" (density: 0.0027 g/mm3)
 
-  param sleeve_od: length = 102 in 100..110 "바깥지름"
-  // 다리 구조물에 볼트로 붙는 플랜지. 귀와 볼트 자리가 부드럽게 이어진다
+  param sleeve_od: length = 102 in 100..110 "outer diameter"
+  // Flange that is screwed to the leg. Ears and screw places flow into each other
   sketch flange_plan on xy(54) {
     ear = turn(circle(d: 8, center: [58.2, 0]), 15 deg)
     lug = slot(from: [50, 0], to: [63, 0], width: 22, end_width: 14)
@@ -16,14 +16,14 @@ part "기어 하우징" {
   flange = extrude(flange_plan, 5)
   sketch sleeve_plan on xy(54) { sleeve = circle(d: sleeve_od) }
   sleeve = extrude(sleeve_plan, 33)
-  // 앞 고정 링과 이어지는 칼라
+  // collar that meets the front clamp ring
   sketch collar_plan on xy(81) { collar = circle(d: 104) }
   collar = extrude(collar_plan, 6)
-  // 링 기어, 간격 링, 출력 베어링이 차례로 앉는 구멍
+  // bore for ring gear, spacer ring and output bearing, one after the other
   sketch room_plan on xy(87) { room = circle(d: 95) }
   room = cut(room_plan, depth: 28)
-  // 링 기어가 닿는 턱과 출력이 더 돌지 못하게 막는 멈춤 2개
-  // why: 멈춤이 없으면 제어가 풀렸을 때 무릎이 -140~0도 밖으로 꺾인다
+  // shoulder for the ring gear and 2 stops that end the travel of the output
+  // why: without stops the knee folds beyond -140 to 0 degrees when control is lost
   sketch stop_plan on xy(59) {
     wedge = polygon([[30, -5.29], [60, -10.58], [60, 10.58], [30, 5.29]])
     blocks = turn(spin(wedge, count: 2), 30 deg) & (circle(r: 50) - circle(r: 40.1))
@@ -31,15 +31,15 @@ part "기어 하우징" {
     travel = circle(r: 45.5) - blocks + relief
   }
   travel = cut(stop_plan, depth: 5)
-  // 링 기어를 못 돌게 잡는 핀 자리. 뒤쪽 면에서 뚫는다
+  // pin places that keep the ring gear from turning. Drilled from the rear
   sketch pin_plan on xy(54) { pins = spin(circle(d: 3, center: [47.5, 0]), count: 6) }
   pin_seats = cut(pin_plan, depth: 21, from: -21)
-  // 플랜지와 원통을 잇는 곡선 리브
+  // curved ribs between flange and cylinder
   sketch rib_plan on xz { blade = path([50, 58], line([57.6, 58]), line([57.6, 60.5]), arc([50.8, 84], radius: 46, way: cw), line([50, 84])) }
   rib_one = extrude(rib_plan, 2.4, both: true)
   ribs = spin(rib_one, count: 12, about: z)
-  // 링 기어가 보이는 창. 무게를 줄이고 열을 뺀다
-  // 허벅지 앞쪽 살을 남기려고 귀 끝만 살짝 다듬었습니다. M5 여섯 개로 허벅지에 조입니다
+  // windows that show the ring gear, save weight and let heat out
+  // only the tips of the ears are trimmed to keep the front of the thigh. Held to the thigh with six M5
   sketch slim_plan on xy(-20) { outline = circle(r: 70.2) }
   slim = cut(slim_plan, outside: true)
   frame window_seat = place(origin: [52.1600, 13.9762, 68], z: [52.1600, 13.9762, 0], x: [-13.9762, 52.1600, 0])

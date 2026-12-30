@@ -1,9 +1,9 @@
 partdown 2
-part "전원함 뚜껑" {
+part "power box lid" {
   material "PA66-GF30, V-0" (density: 0.00137 g/mm3)
   color "#D9601F"
   made by injection_mold
-  // 위를 덮는 판. 받침대 기둥을 눌러 기판 두 장을 함께 잡는다
+  // Plate over the top. Presses on the posts of the holder and so holds both boards
   sketch lid_plan on xy(1310.9) { outline = rect(86, 69, center: [0, 8.5], corner: 3) }
   lid = extrude(lid_plan, 2.1)
   sketch vent_plan on xy(1313) { vents = rect(2, 26, center: [-6, 12], corner: 0.9) + rect(2, 26, center: [0, 12], corner: 0.9) + rect(2, 26, center: [6, 12], corner: 0.9) + rect(2, 26, center: [12, 12], corner: 0.9) + rect(2, 26, center: [18, 12], corner: 0.9) + rect(2, 26, center: [24, 12], corner: 0.9) + rect(2, 26, center: [30, 12], corner: 0.9) + rect(2, 26, center: [36, 12], corner: 0.9) }

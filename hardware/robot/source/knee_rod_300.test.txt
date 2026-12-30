@@ -1,5 +1,5 @@
 {
- "title": "무릎 봉 300 N·m",
+ "title": "knee rod 300 Nm",
  "format": "5.161",
  "target": 1.3,
  "body": "main.asm#knee_rod_l[0]",
@@ -19,7 +19,7 @@
  "down": [0,0,0],
  "clamps": [
   {
-   "name": "아래 베어링",
+   "name": "lower bearing",
    "faces": [
     "low_seat hole [-1,0,0] from [50.5,-20.42,472.9] to [58.5,-3.42,489.9] 0t7z-lpm3-148-@9gmi"
    ]
@@ -27,7 +27,7 @@
  ],
  "forces": [
   {
-   "name": "위 베어링",
+   "name": "upper bearing",
    "faces": [
     "top_seat hole [-1,0,0] from [36,-17.92,667.4] to [44,0.08,685.4] 0t7z-lpm3-139-@yjxx"
    ],
