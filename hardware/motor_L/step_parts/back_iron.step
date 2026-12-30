@@ -8,7 +8,7 @@ DATA;
 #1=APPLICATION_CONTEXT('shapes of mechanical parts');
 #2=APPLICATION_PROTOCOL_DEFINITION('international standard','automotive_design',2000,#1);
 #3=PRODUCT_CONTEXT('',#1,'mechanical');
-#4=PRODUCT('\X2\C790C11D\X0\ \X2\B4A4CABD\X0\ \X2\CCA0\X0\ \X2\B9C1\X0\','\X2\C790C11D\X0\ \X2\B4A4CABD\X0\ \X2\CCA0\X0\ \X2\B9C1\X0\','',(#3));
+#4=PRODUCT('iron ring behind the magnets','iron ring behind the magnets','',(#3));
 #5=PRODUCT_DEFINITION_FORMATION('1','',#4);
 #6=PRODUCT_DEFINITION_CONTEXT('part definition',#1,'design');
 #7=PRODUCT_DEFINITION('as built','',#5,#6);
