@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Can the parts be put together? For each pair of parts this looks for a way to take the first out of the second with up to four straight moves, corners included,
 and if that fails with a random search that also turns the part. No way out means no way in.
+Soft covers (such as the neck fabric) are left out, since they stretch over the parts.
 
     pip install trimesh python-fcl;  python tools/assembly_check.py built.json      # the .json that `model.export` of 3D Builds writes
 """
@@ -15,6 +16,12 @@ def load(f):
     for b in j['bodies']:
         s=j['shapes'][b['shape']]; rb=lambda k: base64.b64decode(s[k]); v=np.frombuffer(rb('positions'),np.float32).reshape(-1,3).astype(float); r=rb('indices'); t=np.frombuffer(r,np.uint32); t=(t if len(t)%3==0 and t.max()<len(v) else np.frombuffer(r,np.uint16).astype(np.uint32)).reshape(-1,3); M=np.array(b['matrix']).reshape(4,4).T
         B[b['id'].split('#')[-1]]=trimesh.Trimesh(v@M[:3,:3].T+M[:3,3],t,process=False)
+    for k in ('wr_axle_x[0]',):                                                   # one file, two pins that go in from opposite sides
+        if k in B:
+            m=B[k].copy(); m.merge_vertices()
+            for i,q in enumerate(m.split(only_watertight=False)):                 # the retaining ring (radius 4 mm) is off while the pin moves
+                c=m.bounds.mean(0); u=q.vertices.mean(0)-c; u/=np.linalg.norm(u); w=q.vertices-c; far=np.linalg.norm(w-np.outer(w@u,u),axis=1)>3.7
+                B[f'{k}/{i}']=trimesh.Trimesh(q.vertices,q.faces[~far[q.faces].any(1)],process=False)
     return B
 
 
@@ -96,8 +103,8 @@ def escape(a,rest,n=25000,sec=45,seed=0,goal=170.):
 PAIRS=[('m_fw','torso'),('waist_crank','torso'),('m_m[4]','torso'),('ring_50[0]','torso'),('m_m[0]','abdomen'),('waist_cross','abdomen m_m[0]'),('torso','waist_cross abdomen m_m[0]'),('m_s[0]','pelvis'),('m_f[0]','pelvis'),('hip_link_l','m_f[0] pelvis'),('hip_cup_l','hip_link_l'),('m_m[1]','hip_link_l hip_cup_l'),('hip_yaw_tube_l','hip_cup_l'),('m_s[1]','hip_yaw_tube_l'),('m_s[1]','thigh_l'),
  ('l_front_l','thigh_l'),('knee_crank_l','thigh_l'),('knee_rod_l[0]','thigh_l'),('needle_15[2]','thigh_l'),('needle_15[3]','thigh_l'),('knee_axle_l','thigh_l'),('knee_axle_l','knee_lever_l'),('knee_lever_l','shin_l'),('knee_lever_l','thigh_l'),('m_m[2]','shin_l'),('m_s[2]','shin_l'),('ankle_ball_l','shin_l'),('ankle_post_l','ankle_ball_l'),('foot_l','ankle_post_l foot_frame_l'),('ankle_post_l','foot_l'),('ank_bell_p_l','shin_l'),('ank_bell_r_l','shin_l'),('ank_crank_p_l','shin_l'),('ank_crank_r_l','shin_l'),('ank_rod_p_l','shin_l'),('ank_rod_r_l','shin_l'),('ank_link_p_l','shin_l'),('ank_link_r_l','shin_l'),('pin_8d[0]','shin_l'),('pin_12[0]','shin_l'),('pin_10[0]','shin_l'),
  ('shoulder_ball_l','shoulder_neck_l'),('m_m[3]','shoulder_ball_l'),('shoulder_cap_l','shoulder_ball_l'),('arm_plate_l','shoulder_ball_l shoulder_neck_l m_m[3]'),('arm_back_l','shoulder_ball_l arm_plate_l'),('arm_top_l','shoulder_ball_l'),('m_s[3]','arm_top_l'),('ring_70[4]','arm_top_l'),('ring_70[4]','upper_arm_l'),('m_s[3]','upper_arm_l'),('m_ml','upper_arm_l'),('elbow_crank_l','upper_arm_l'),('elbow_rod_l[0]','upper_arm_l'),('elbow_rod_l[1]','upper_arm_l'),('elbow_lever_l','upper_arm_l'),('elbow_axle_l','upper_arm_l'),('elbow_axle_l','elbow_lever_l'),('needle_10[0]','upper_arm_l'),('needle_10[1]','upper_arm_l'),('elbow_lever_l','forearm_l'),
- ('m_xs_l','forearm_l'),('wr_guide[0]','forearm_l'),('wr_carrier[0]','forearm_l'),('wr_guide[0]','wrist_sleeve_l'),('ball_35[0]','forearm_l'),('ball_35[0]','wr_guide[0]'),('motor_w_p[0]','wr_carrier[0]'),('wr_piston[0]','wr_guide[0]'),('wr_rod_p[0]','wr_guide[0]'),('wr_rod_p[0]','wrist_sleeve_l'),('wrist_ball_l','wrist_sleeve_l'),('hand_ball_l','wrist_ball_l'),('wrist_sleeve_l','forearm_l'),('wr_axle_x[0]','wrist_sleeve_l'),('wr_axle_y[0]','hand_ball_l'),
- ('neck_can','torso'),('m_xs','neck_can'),('neck_post','neck_hub'),('head','neck_post'),('power_box','torso'),('battery_case','torso'),('computer_tray','torso'),('computer','torso'),('air_fans','torso'),('neck','torso'),
+ ('m_xs_l','forearm_l'),('wr_guide[0]','forearm_l'),('wr_carrier[0]','forearm_l'),('wr_guide[0]','wrist_sleeve_l'),('ball_35[0]','forearm_l'),('ball_35[0]','wr_guide[0]'),('motor_w_p[0]','wr_carrier[0]'),('wr_piston[0]','wr_guide[0]'),('wr_rod_p[0]','wr_guide[0]'),('wr_rod_p[0]','wrist_sleeve_l'),('wrist_ball_l','wrist_sleeve_l'),('hand_ball_l','wrist_ball_l'),('wrist_sleeve_l','forearm_l'),('wr_axle_x[0]/0','wrist_sleeve_l'),('wr_axle_x[0]/1','wrist_sleeve_l'),('wr_axle_y[0]','hand_ball_l'),
+ ('neck_can','torso'),('m_xs','neck_can'),('neck_post','neck_hub'),('head','neck_post'),('power_box','torso'),('battery_case','torso'),('computer_tray','torso'),('computer','torso'),('air_fans','torso'),
  ('ankle_ball_l','ankle_ear[0]'),('ankle_ball_l','ankle_ear[1]'),('ankle_ear[0]','shin_l'),('ankle_ear[1]','shin_l'),('ankle_ball_l','ankle_post_l'),('ankle_post_ear[0]','ankle_post_l'),('ankle_post_l','foot_l'),('calf_cover_l','shin_l'),('waist_pin[0]','torso waist_cross'),('waist_pin[1]','torso waist_cross'),
  ('ank_bell_p_l','shin_l'),('ank_bell_r_l','shin_l'),('ank_crank_p_l','shin_l'),('ank_crank_r_l','shin_l'),('ank_link_p_l','shin_l'),('ank_link_r_l','shin_l'),('ank_rod_p_l','shin_l'),('ank_rod_r_l','shin_l'),('m_s[2]','shin_l'),('l_body[0]','thigh_l'),('l_front_l','thigh_l'),('needle_10[0]','upper_arm_l'),('needle_10[1]','upper_arm_l'),('m_ml','upper_arm_l'),('ring_50_spacer[0]','torso')]
 
@@ -108,6 +115,8 @@ if __name__ == "__main__":
         if a not in B or any(k not in B for k in r.split()): print(a, r, "not in this model"); continue
         p, b = leave(a, r.split(), step=2.)
         if p: print(f"{a:18s} out of {r:28s}", "  ".join(f"{m} {s:.0f} mm" for m, s in p), flush=True); continue
-        p, w, _ = escape(a, r.split(), sec=40)
+        for seed in range(4):                                                     # random search: a miss in one try proves nothing
+            p, w, _ = escape(a, r.split(), sec=60, seed=seed)
+            if p is not None: break
         bad += p is None; print(f"{a:18s} out of {r:28s}", "NO WAY" if p is None else f"with turning, up to {np.degrees(np.linalg.norm(p[:, 3:], axis=1).max() / w):.0f} degrees", flush=True)
     print(bad, "pairs without a way")

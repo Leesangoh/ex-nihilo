@@ -4,7 +4,7 @@ From loose parts to the first step. Read it once to the end before you start.
 
 > **Nobody has built this robot.** The order below was found by calculation: a program takes the finished 3D model apart and looks for a way out for every part ([tools/assembly_check.py](../tools/assembly_check.py)). Whether hands and tools fit, whether the parts come out as drawn and whether the motors give what was calculated can only be found on the bench. Every place where the drawing cannot give the answer is marked **EXPERT**. At these places a person of that trade has to look and decide before you go on.
 
-Contents: [0 People, room, tools](#0-people-room-tools) | [1 Parts](#1-get-the-parts) | [2 Boards](#2-boards) | [3 Motors](#3-motors) | [4 Hands](#4-hands) | [5 Lower body](#5-lower-body) | [6 Chest and waist](#6-chest-waist-and-neck) | [7 Arms](#7-arms) | [8 Wiring](#8-wiring) | [9 Battery](#9-battery) | [10 Covers](#10-covers) | [11 First power](#11-first-power) | [12 Set-up](#12-teach-every-motor) | [13 First steps](#13-first-steps) | [14 Dishes](#14-dishes)
+Contents: [0 People, room, tools](#0-people-room-tools) | [1 Parts](#1-get-the-parts) | [2 Boards](#2-boards) | [3 Motors](#3-motors) | [4 Hands](#4-hands) | [5 Lower body](#5-lower-body) | [6 Chest and waist](#6-chest-waist-and-neck) | [7 Arms](#7-arms) | [8 Wiring](#8-wiring) | [9 Battery](#9-battery) | [10 Covers](#10-covers) | [11 First power](#11-first-power) | [12 Set-up](#12-teach-every-motor) | [13 First steps](#13-first-steps) | [14 Dishes](#14-dishes) | [Small parts](#small-parts)
 
 ## 0 People, room, tools
 
@@ -22,7 +22,7 @@ Room: a hoist or ceiling point rated for 250 kg over a clear area of 3 x 3 m wit
 
 Tools: hex keys 1.5 to 6 mm with long arms, torque screwdriver 0.2 to 3 Nm, torque wrench 2 to 25 Nm, arbor press, bearing press rings, dial gauge, calliper, feeler gauges, angle gauge (0.1 degree), soldering station, crimp tools for 10 mm2 lugs and for GH1.25, laboratory supply 0 to 60 V, 0 to 10 A with current limit, oscilloscope, multimeter, insulation tester, milliohm meter, ST-LINK/V3 programmer, spot welder for nickel, thermal camera.
 
-Consumables: thread lock medium (blue), bearing grease, gear grease, retaining compound for bearings, magnet epoxy, thermal paste and 0.5 mm insulating heat sheet, conformal coating, neutral-cure silicone, hook and loop tape.
+Consumables: thread lock medium (blue), bearing grease, gear grease, retaining compound for bearings, magnet epoxy, thermal paste and 0.5 mm insulating heat sheet, conformal coating, neutral-cure silicone, hook and loop tape, two-part epoxy for rubber stops and shells, glue for cloth, eight M2 brass heat-set inserts (3.2 mm outside, 3 mm long) with a few spare ones.
 
 ### Screws
 
@@ -128,9 +128,9 @@ Two hands, mirrored. Work on a white tray, the smallest screw is M2.
 5. Glue the two halves `mid_shell_..._front` and `mid_shell_..._back` round the bone. The back half of the little finger is two small pieces. Turn `tip_shell` over the tip, bond the pad `tip_pad`.
 6. **Join.** Turn the finger over its root. Press the two pins `bend_dowel` (4 x 5) from the outside through the first part into the ring, with retaining compound on the ring side only. The finger must swing 10 degrees to each side and bend by 85.
 7. **Thumb.** `thumb_post` from above into the bore of `wrist_frame`. From below the disc `thumb_post_head`, three M2 x 6 countersunk screws. Slide the fifth palm motor from the open side into the post. `thumb_gear`, `thumb_pinion` and the pin `thumb_pin`, then `thumb_base`, `thumb_mid_frame` and `thumb_tip_frame` with their motors as in a finger. `turn_crank` and its rod last.
-8. Camera with its ring, then the two halves `palm_shell_front` and `palm_shell_back` round the wrist frame, glued along the edge. `palm_pad`, `web`, `thumb_muscle`.
+8. Melt four M2 brass inserts into the posts on the outside of `palm_shell_back` with a soldering iron at about 250 degrees, flush, never deeper. Camera with its ring, then the two halves `palm_shell_front` and `palm_shell_back` round the wrist frame, glued along the edge. `palm_pad`, `web`, `thumb_muscle`.
 9. **Board.** Solder the data wires and the 18 V wires to `hand_drive`, plug the 16 motor films, screw the board to the back of the frame, close `back_cover` with four M2 x 6.
-10. `wrist_ball` goes on when the hand meets the arm, chapter 7.
+10. The ball of the hand, `wrist_ball` in the hand folder and `hand_wrist_ball` in the robot folder, meets the arm in chapter 7.
 
 The way of every part of index finger, thumb and palm into its place was calculated pair by pair. The other three fingers are built the same way. The order of the steps was not calculated for the hand, so build the first finger from plastic prints.
 
@@ -199,7 +199,7 @@ Order matters here. The motor has to be in the waist before the cross, the cross
 8. Shoulder bearings: `ring_50` from the inside into the shoulder hole, then the ring `ring_50_spacer`, then the shoulder motor M (`shoulder_pitch`, numbers 4 and 9). The motor goes in turned by about 45 degrees and presses the bearing home through the spacer. Six M4 x 12 (`set_m_fix5`).
 9. Neck: motor XS (`neck_yaw`, number 3) into `neck_can` from below, six M2.5 x 8 (`set_x_fix`). `neck_hub` onto its output, six M2.5 x 8 (`set_nout`). Then `neck_can` into the chest from above, eight M4 x 12 (`set_can`). `neck_post` onto the hub, two M4 x 25 across with lock nuts (`set_ncross`).
 10. Brake resistors, eight M2.5 x 8 with lock nuts, thermal paste, on the side walls.
-11. Power box without its boards, computer tray with the computer, fans with the duct, emergency stop button with its guard in the back door.
+11. Power box without its boards, computer tray with the computer, fans with the duct, emergency stop button with its guard in the back door. Where each of them sits is in [Small parts](#small-parts).
 
 **EXPERT, mechanical:** the two waist pins carry up to 20 kN. Their fit in the cross (17 H7/p6) has to be measured and signed.
 
@@ -214,7 +214,7 @@ Build each arm on the bench and hang it on the robot at the end.
 5. Needle bearings `needle_10` into the elbow end, one from each side. Elbow motor M from the inner side, M4 x 10 (`set_eb_l`, `set_eb_r`). `elbow_crank` with three pins and two M4 x 14. Rods, bushes, caps. Lid `elbow_motor_cover`.
 6. Forearm: press `ball_35` and the ring `wr_ring`. Motor XS (`wrist_yaw`) onto the turning frame `wr_carrier`. The two motors W go into the frame, turned. `wr_guide` with the two pistons `wr_piston`, keys `wr_key`, rods `wr_rod`. Slide the whole unit into the forearm from above. Screws from the outside, six M3 x 10 (`set_wr_wall`).
 7. `elbow_lever` onto the forearm from above, six screws M4. Bring the fork over the elbow, `elbow_axle` from the inner side. Rods on.
-8. `wrist_sleeve` from below onto the turning frame, three M3 x 55 (`set_wr_long`). Wrist cross `wrist_ball` with its two front pins: push each pin from the inside of the sleeve wall outwards and put the clip on. Then the hand with `wr_axle_y`. **Do chapter 12 step 3 before the wrist rods are pinned to the hand.**
+8. `wrist_sleeve` from below onto the turning frame, three M3 x 55 (`set_wr_long`). Hold the wrist cross `wrist_ball` in the open end of the sleeve. Push its two short pins (`wr_axle_x`) from the outside through the sleeve wall into the cross, until each head lies on the wall. Slide a retaining ring (DIN 6799, size 4) onto each pin from below, into the 0.9 mm gap between wall and cross. Then the hand: its ball `hand_wrist_ball` into the cross, pin `wr_axle_y` from the rear, screw plug behind it. **Do chapter 12 step 3 before the wrist rods are pinned to the hand.**
 9. Hang the arm on the chest: `shoulder_neck` through the bearing from outside, pins and eight M4 x 16 into the shoulder motor (`set_m_neck`).
 
 ## 8 Wiring
@@ -252,7 +252,7 @@ Every wire with both ends is in [harness.csv](../hardware/electronics/wiring/har
 5. Insulators `battery_insulator`, the 100 A bolt fuse, then `battery_board`. Coat.
 6. Slide all into `battery_case`, seal, gas membrane `battery_film` in front of the hole. Weld or bond the lid.
 7. First charge with a laboratory supply at 1 A up to 50 V, then with the 54.6 V, 5 A charger. Never leave it alone. Look with the thermal camera.
-8. The contacts at the bottom slide into `battery_contacts` in the chest. The door with its two M5 screws holds the pack.
+8. The contacts at the bottom slide into `battery_contacts` in the chest. Two M5 x 12 at the front hold the pack (`chest_screws`). Then the crossbar `battery_bar`, two M5 x 16. Then the front lid `chest_door`, ten M3 x 8.
 
 The membrane has to be chosen and tested with a real pack. There is no safety test of this pack.
 
@@ -350,6 +350,66 @@ A fall without power was simulated: the chest hits with 2.6 to 3.1 m/s. The rope
 2. Glue the markers on bench, cup, plate and draining stand as written on the sheets. Bench height 0.90 m, clear depth 0.66 m. The arrow points away from the robot.
 3. `python run.py cup`, then `python run.py plate`, first with a plastic cup and a plastic plate.
 4. The program stops if it cannot see enough markers. It does not guess.
+
+## Small parts
+
+Parts that the steps above do not call by name. Together with the steps, every line of the robot list and of the hand list is covered. A count is for the whole robot.
+
+| Part | Pieces | Where it goes | Step |
+|---|---|---|---|
+| `motor_f`, `motor_m`, `motor_s`, `motor_xs`, `motor_w` | 3, 11, 7, 3, 4 | the finished motors of chapter 3. In the robot drawing each is one closed body | 5 to 7 |
+| `l_body`, `l_front`, `l_mid`, `l_carrier2`, `l_cover`, `l_trim` | 2 each | the knee motor L. `l_trim` is the copper coloured ring that clamps its output bearing | 3, 5.3 |
+| `hip_plugs` | 2 | soft plugs, pushed into the wrench holes of `hip_cup` after the screws of 5.2 step 3 are tight | 5.2 |
+| `stop_cup` | 2 | rubber stop of hip roll, bonded into the pocket of `hip_cup` before the motor goes in | 5.2 |
+| `joint_k` | 4 | plain bush 15 x 17 x 8, lower eye of each knee rod | 5.3 |
+| `csk_m4x12` | 10 | countersunk M4 x 12. Eight on the caps of the knee rods, two on the caps of the waist rod | 5.3, 5.4, 6 |
+| `bush_12t` | 4 | plain bush 12 x 14 x 12, two in each `ank_bell_p` | 5.4 step 1 |
+| `bush_8t` | 4 | plain bush 8 x 10 x 10, two in each `ank_bell_r` | 5.4 step 1 |
+| `bush_10` | 2 | plain bush 10 x 12 x 7.6, upper eye of `ank_rod_p` | 5.4 step 1 |
+| `bush_12a` | 4 | plain bush 12 x 14 x 4.5, one in each `ankle_ear` | 5.4 step 1 |
+| `bush_12b` | 4 | plain bush 12 x 14 x 6.6, front eye of `ankle_post` and `ankle_post_ear` | 5.4 step 1 |
+| `sph_12w` | 4 | ball 12 wide, both eyes of `ank_link_p` | 5.4 step 1 |
+| `sph_14` | 2 | ball 14, eye of `ank_link_r` at the crank | 5.4 step 1 |
+| `sph_10` | 4 | ball 10, other eye of `ank_link_r` and upper eye of `ank_rod_r` | 5.4 step 1 |
+| `sph_13w` | 2 | ball 13 wide, lower eye of `ank_rod_p` | 5.4 step 1 |
+| `pin_8a` | 2 | pin 8 x 17.6 through `ank_crank_p` and `ank_link_p`, held by a `csk_m3x8` | 5.4 step 4 |
+| `pin_8b` | 2 | pin 8 x 20.8 through `ank_link_p` and `ank_bell_p`, a retaining ring DIN 471 at each end | 5.4 step 5 |
+| `csk_m4x16` | 2 | countersunk M4 x 16, holds `pin_12` in the shin | 5.4 step 5 |
+| `set_ank_r` | 2 | six M3 x 12 countersunk and two pins 2 x 8, `ank_crank_r` on the roll motor | 5.4 step 6 |
+| `pin_6a` | 4 | pin 6 x 15.6 in `ank_bell_r`, one for `ank_link_r`, one for `ank_rod_r`, a retaining ring DIN 471 at each end | 5.4 steps 6 and 7 |
+| `csk_m3x8` | 14 | countersunk M3 x 8. Eight on the caps of the elbow rods, two on `pin_8a`, two on `ank_crank_r`, two at the bottom of `calf_cover` | 5.4, 5.5, 7 |
+| `torso` | 1 | the metal frame of the chest | 6 step 4 |
+| `stop_waist` | 1 | rubber stop of waist roll, bonded to the floor plate of `abdomen` before the cross goes in | 6 step 3 |
+| `stop_bend` | 1 | rubber stop of waist pitch, bonded to the two shoulders of `torso` before `waist_crank` goes in | 6 step 4 |
+| `lift_eyes` | 2 | lifting eye bolts M8 x 13, DIN 580, into the threads of `torso`, tight down to the collar | 6 step 6 |
+| `brake_resistor`, `brake_screws` | 1, 1 | two resistors on the inside of the side walls. Screws from the outside, lock nuts inside | 6 step 10 |
+| `battery_plug`, `battery_seal` | 1, 1 | contact block and 3 mm silicone sponge around the gas duct, in the battery bay | 6 step 11 |
+| `computer_tray` | 1 | its tongues go into the two grooves of `torso`, two M4 x 8 at the top. Computer on the outer face, power box on the inner face | 6 step 11 |
+| `power_box`, `power_boards`, `power_sleeves`, `power_lid` | 1 each | lower board (supply), posts, upper board (switch), lid. The lid presses on the posts and holds both boards | 6 step 11, 8 step 7 |
+| `air_fans`, `air_duct` | 1, 1 | two 50 mm fans on the heat sink of the computer, duct around it, foam on the edge that meets the lid | 6 step 11 |
+| `stop_button`, `stop_guard` | 1, 1 | button in the 22 mm hole at the back, rim around it | 6 step 11 |
+| `chest_back_door` | 1 | rear lid of the chest, six M3 x 8 of `chest_screws` | after 8 |
+| `chest_door`, `chest_screws` | 1, 1 | front lid. The set holds 16 M3 x 8, two M5 x 12, two M5 x 16, two M4 x 8 | 9 step 8 |
+| `battery_cells`, `battery_bar` | 1, 1 | the 26 cells, and the crossbar in front of the pack | 9 |
+| `waist_door`, `set_door` | 1, 1 | lid over the waist motor, four M3 x 8 | after 8 |
+| `waist_panel` | 1 | key switch, start button, charging socket and lamp in `waist_door`. Wire it before the lid is closed | 8 |
+| `stop_elbow`, `stop_elbow_f` | 2, 2 | rubber stops, bonded into the pockets of `upper_arm` before the lever goes in | 7 step 5 |
+| `set_ecrank_l`, `set_ecrank_r` | 1, 1 | two M4 x 14 and three pins 3 x 9, `elbow_crank` | 7 step 5 |
+| `elbow_rod`, `joint_e`, `rod_cap_12` | 4, 8, 8 | two rods per elbow, a plain bush 12 x 14 x 7 in each eye, a cap on each pin. The lip of the cap sits in the groove of the pin | 7 steps 5 and 7 |
+| `set_ecov` | 2 | two M3 x 8, `elbow_motor_cover` | 7 step 5 |
+| `wr_stops` | 2 | rubber stops of the wrist drive. Upper one bonded to the steel plate of motor W, lower one to the floor of `wr_guide` | 7 step 6 |
+| `w_screw`, `wr_pin4`, `wr_ball7` | 4 each | screw rod of motor W into `wr_piston`, locked by `wr_key`. Pin 4 with ball 7 joins `wr_piston` and `wr_rod` | 7 step 6 |
+| `wr_board`, `wr_sense` | 2, 2 | drive boards on the posts of the frame, two M1.6 each. Sensor board over the pistons, it also keeps the stop pins in | 7 step 6 |
+| `set_wr_xs`, `set_wr_w` | 2, 2 | small screws of the wrist drive: XS motor six M2.5 x 8 and two pins 2 x 12, turning frame six M2.5 x 12, eight M2.5 x 5, two pins 3 x 7, four M1.6 x 5, four M1.4 x 4.5 | 7 step 6 |
+| `wr_plugs` | 2 | plugs that close the screw holes in the wall of `forearm` | 7 step 6 |
+| `wr_bush5` | 2 | four plain bushes 5 x 7, cut to 3.1 mm, in `wrist_ball` | 7 step 8 |
+| `wr_ball10`, `wr_horn_pin`, `wr_horn_rings` | 4, 2, 2 | lower end of the wrist rods at the hand: ball 10, pin 5, two spacers 5 x 5.8 x 2 and an E-clip DIN 6799-4 at each end | 7 step 8, after 12 step 3 |
+| `shoulder_front_cap` | 2 | round cap, its rim goes into the front hole of `arm_plate` until it is flush, silicone | 10 step 1 |
+| `ankle_patch` | 2 | cloth over the gap beside the foot, glued to `shin_plate` | 10 step 3 |
+| `neck_line` | 1 | thin copper line at the neck, silicone | 10 step 4 |
+| `head_b`, `head_b_glass`, `head_b_blade` | 1, 1, 2 | head, visor, side bands | 10 step 4 |
+
+Hands, count per hand: `finger_motor` (11) and `palm_motor` (5) of step 1. `mid_frame_a`, `_b`, `_c`, `base_shell_a`, `_b`, `_c`, `end_link2_a`, `_b`, `_c` and `mid_shell_a_front`, `mid_shell_a_back`, `mid_shell_b_front`, `mid_shell_b_back`, `mid_shell_c_front`, `mid_shell_c_back` are the three finger lengths: a for index and ring finger, b for the middle finger, c for the little finger. `thumb_mid_shell`, `thumb_tip_shell` and `thumb_tip_pad` close the thumb, step 7. `camera_ring` holds the camera, step 8. `hand_board` is the board `hand_drive` and `cover_screws` are the four M2 x 6 of step 9. `cuff` is the soft sleeve at the wrist and goes on last. In the robot list the same parts start with `hand_`.
 
 ## What this manual cannot tell you
 
