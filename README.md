@@ -129,7 +129,7 @@ Two networks run together in MuJoCo. Nothing holds the robot or the dishes from 
 
 With the plan alone, the plate job works 16 of 524 times. The table was measured at 72 kg, before the weight was corrected.
 
-**At the corrected weight of 79 kg**, without new training, with the real programs of motors, hands, power box and computer in the loop, from the key to the dish in the rack: cup 30 of 30, plate 27 of 30. The three plate trials that failed worked at the old weight. In two of them the plate fell. The networks should be trained again at the new weight.
+**At the corrected weight of 79 kg**, without new training: cup 63 of 64, plate 62 of 64 with the commands below. With the real programs of motors, hands, power box and computer in the loop, from the key to the dish in the rack: cup 30 of 30, plate 27 of 30. The three plate trials that failed worked at the old weight. In two of them the plate fell. The networks should be trained again at the new weight.
 
  Learning with the whole body in the loop took the cup job from 603 to 696 of 700, on the version that it was trained on. One GPU, about 2 hours per job.
 

@@ -2,7 +2,7 @@
 
 From loose parts to the first step. Read it once to the end before you start.
 
-> **Nobody has built this robot.** The order below was found by calculation: a program takes the finished 3D model apart and looks for a way out for every part ([tools/assembly_check.py](../tools/assembly_check.py)). Whether hands and tools fit, whether the parts come out as drawn and whether the motors give what was calculated can only be found on the bench. Every place where the drawing cannot give the answer is marked **EXPERT**. At these places a person of that trade has to look and decide before you go on.
+> **Nobody has built this robot.** The order below was found by calculation: a program takes the finished 3D model apart and looks for a way out for 97 pairs of parts, all the ones that have to pass each other ([tools/assembly_check.py](../tools/assembly_check.py)). Whether hands and tools fit, whether the parts come out as drawn and whether the motors give what was calculated can only be found on the bench. Every place where the drawing cannot give the answer is marked **EXPERT**. At these places a person of that trade has to look and decide before you go on.
 
 Contents: [0 People, room, tools](#0-people-room-tools) | [1 Parts](#1-get-the-parts) | [2 Boards](#2-boards) | [3 Motors](#3-motors) | [4 Hands](#4-hands) | [5 Lower body](#5-lower-body) | [6 Chest and waist](#6-chest-waist-and-neck) | [7 Arms](#7-arms) | [8 Wiring](#8-wiring) | [9 Battery](#9-battery) | [10 Covers](#10-covers) | [11 First power](#11-first-power) | [12 Set-up](#12-teach-every-motor) | [13 First steps](#13-first-steps) | [14 Dishes](#14-dishes) | [Small parts](#small-parts)
 
